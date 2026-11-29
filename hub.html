@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="sky" data-mode="dark" data-doc-title="hub_doc_title" data-site-root="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Hub de demos · Didaktikos Electromovilidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-tokens.css">
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-components.css">
+  <link rel="stylesheet" href="site/css/site.css">
+  <link rel="icon" type="image/svg+xml" href="web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
+  <script src="site/js/session.js"></script>
+  <script>
+    (function () {
+      if (!window.DidakSession) {
+        document.documentElement.style.visibility = "hidden";
+        window.location.replace("login.html");
+        return;
+      }
+      DidakSession.requireSession({ loginPath: "login.html" });
+    })();
+  </script>
+</head>
+<body class="site">
+  <a class="skip-link" href="#demos">Saltar a las demos</a>
+
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="site-brand" href="index.html">
+        <img src="web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-coral.svg" alt="Didaktikos Super Creativos">
+        <span class="site-brand-text">
+          <span class="site-brand-title">DIDAKTIKOS</span>
+          <span class="site-brand-sub" data-i18n="site_brand_sub">Electromovilidad</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="index.html" data-i18n="nav_home">Inicio</a>
+        <a href="hub.html" data-nav="hub" class="is-active" aria-current="page" data-i18n="nav_hub">Hub de demos</a>
+        <a href="wiki/index.html" data-i18n="nav_wiki">Wiki</a>
+        <a href="web/index.html" data-i18n="nav_demos">Demos</a>
+      </nav>
+
+      <div class="site-theme" role="group" aria-label="Tema Didaktikos">
+        <div class="ddk-theme-dots">
+          <button class="ddk-dot-btn" data-ddk-theme="sky" title="Novato (Sky)" data-i18n-title="theme_novato" aria-pressed="true" style="background:#7CDBD5;"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="golden" title="Principiante (Golden)" data-i18n-title="theme_principiante" aria-pressed="false" style="background:#F9BE02;"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="coral" title="Intermedio (Coral)" data-i18n-title="theme_intermedio" aria-pressed="false" style="background:#F53240;"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" data-i18n-title="theme_avanzado" aria-pressed="false" style="background:#02C8A7;"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="purple" title="Experto (Purple)" data-i18n-title="theme_experto" aria-pressed="false" style="background:#914499;"></button>
+        </div>
+        <button class="ddk-mode-btn" id="ddk_mode_toggle" aria-pressed="true" data-i18n="mode_dark">🌙 Oscuro</button>
+      </div>
+
+      <div class="site-lang" role="group" aria-label="Language selector">
+        <button class="lang-btn active" data-lang="es" title="Español" aria-pressed="true">ES</button>
+        <button class="lang-btn" data-lang="en" title="English" aria-pressed="false">EN</button>
+        <button class="lang-btn" data-lang="zh" title="中文 (普通话)" aria-pressed="false">中文</button>
+      </div>
+
+      <div class="session-chip">
+        <span class="session-initials" data-session-initials aria-hidden="true"></span>
+        <span class="session-name" data-session-user></span>
+        <button type="button" class="session-logout" data-session-logout="login.html" data-i18n="nav_logout">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="hub-hero">
+    <div class="hub-hero-row">
+      <div>
+        <span class="hero-badge" data-i18n="hub_badge">Sesión activa</span>
+        <h1 data-i18n="hub_title">Hub de demos</h1>
+        <p data-i18n="hub_desc">Ocho simuladores y dos documentos. Todo funciona sin conexión; el motor de simulación es el mismo de siempre.</p>
+      </div>
+      <div class="welcome-pill">
+        <span data-i18n="hub_welcome">Hola,</span>
+        <strong data-session-user></strong>
+      </div>
+    </div>
+    <p style="margin:14px 0 0;font-size:.82rem;color:var(--ddk-text-secondary);" data-i18n="hub_session_note">La sesión se guarda en este navegador. Cerrar sesión la revoca de inmediato.</p>
+  </div>
+
+  <div class="hub-groups" id="demos">
+    <section aria-labelledby="group_bev">
+      <div class="hub-group-head">
+        <h2 id="group_bev" data-i18n="hub_group_bev">Tracción BEV</h2>
+        <span data-i18n="hub_group_bev_desc">Cableado, principios de operación y autonomía.</span>
+      </div>
+      <div class="demo-grid">
+        <a class="demo-card" href="web/index.html?view=simulator&amp;module=bevWiring">
+          <span class="demo-icon" aria-hidden="true">🔌</span>
+          <h3 data-i18n="demo_bev_wiring">Cableado físico BEV</h3>
+          <p data-i18n="demo_bev_wiring_desc">Conecta batería, PDU, MCU, motor, OBC y DC-DC terminal a terminal y valida el circuito.</p>
+          <span class="demo-open" data-i18n="hub_open">Abrir demo</span>
+        </a>
+        <a class="demo-card" href="web/index.html?view=simulator&amp;module=bevPrinciples">
+          <span class="demo-icon" aria-hidden="true">🧭</span>
+          <h3 data-i18n="demo_bev_principles">Principios de operación</h3>
+          <p data-i18n="demo_bev_principles_desc">Diagrama de flujo de energía, señales VCU/BMS y enlaces mecánicos hacia las ruedas.</p>
+          <span class="demo-open" data-i18n="hub_open">Abrir demo</span>
+        </a>
+        <a class="demo-card" href="web/index.html?view=autonomy">
+          <span class="demo-icon" aria-hidden="true">🛣️</span>
+          <h3 data-i18n="demo_autonomy">Autonomía</h3>
+          <p data-i18n="demo_autonomy_desc">Calcula la autonomía con las cuatro resistencias, eficiencias en cascada y ventana útil de batería.</p>
+          <span class="demo-open" data-i18n="hub_open">Abrir demo</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="group_hev">
+      <div class="hub-group-head">
+        <h2 id="group_hev" data-i18n="hub_group_hev">Híbridos</h2>
+        <span data-i18n="hub_group_hev_desc">Serie, paralelo y combinado con divisor planetario.</span>
+      </div>
+      <div class="demo-grid">
+        <a class="demo-card" href="web/index.html?view=simulator&amp;module=hybridSeries">
+          <span class="demo-icon" aria-hidden="true">🔁</span>
+          <h3 data-i18n="demo_hev_series">Híbrido en serie</h3>
+          <p data-i18n="demo_hev_series_desc">El motor térmico solo genera; el eléctrico mueve las ruedas.</p>
+          <span class="demo-open" data-i18n="hub_open">Abrir demo</span>
+        </a>
+        <a class="demo-card" href="web/index.html?view=simulator&amp;module=hybridParallel">
+          <span class="demo-icon" aria-hidden="true">🔀</span>
+          <h3 data-i18n="demo_hev_parallel">Híbrido en paralelo</h3>
+          <p data-i18n="demo_hev_parallel_desc">Térmico y eléctrico pueden entregar par a las ruedas a través de la transmisión.</p>
+          <span class="demo-open" data-i18n="hub_open">Abrir demo</span>
+        </a>
+        <a class="demo-card" href="web/index.html?view=simulator&amp;module=hybridCombined">
+          <span class="demo-icon" aria-hidden="true">⚙️</span>
+          <h3 data-i18n="demo_hev_combined">Híbrido combinado</h3>
+          <p data-i18n="demo_hev_combined_desc">Serie-paralelo con divisor planetario: tracción mecánica y generación simultáneas.</p>
+          <span class="demo-open" data-i18n="hub_open">Abrir demo</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="group_bat">
+      <div class="hub-group-head">
+        <h2 id="group_bat" data-i18n="hub_group_bat">Baterías y competición</h2>
+        <span data-i18n="hub_group_bat_desc">Diseño de packs, BMS y la carrera E-Prix.</span>
+      </div>
+      <div class="demo-grid">
+        <a class="demo-card" href="web/index.html?view=batteryLab">
+          <span class="demo-icon" aria-hidden="true">🔋</span>
+          <h3 data-i18n="demo_battery_lab">Battery Design Lab</h3>
+          <p data-i18n="demo_battery_lab_desc">Dimensiona Ns/Np, simula el modelo electrotérmico, inyecta fallas y lee la telemetría del BMS.</p>
+          <span class="demo-open" data-i18n="hub_open">Abrir demo</span>
+        </a>
+        <a class="demo-card" href="web/index.html?view=eprix">
+          <span class="demo-icon" aria-hidden="true">🏎️</span>
+          <h3 data-i18n="demo_eprix">E-Prix Didaktikos</h3>
+          <p data-i18n="demo_eprix_desc">Cuatro plataformas, cuatro químicas y cuatro vueltas: gana quien administra la energía.</p>
+          <span class="demo-open" data-i18n="hub_open">Abrir demo</span>
+        </a>
+        <a class="demo-card" href="web/eprix/eprix.html">
+          <span class="demo-icon" aria-hidden="true">🏁</span>
+          <h3 data-i18n="demo_eprix_full">E-Prix · pantalla completa</h3>
+          <p data-i18n="demo_eprix_desc">Cuatro plataformas, cuatro químicas y cuatro vueltas: gana quien administra la energía.</p>
+          <span class="demo-open" data-i18n="hub_open">Abrir demo</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="group_docs">
+      <div class="hub-group-head">
+        <h2 id="group_docs" data-i18n="hub_group_docs">Documentación</h2>
+        <span data-i18n="hub_group_docs_desc">Anotaciones técnicas y wiki del curso.</span>
+      </div>
+      <div class="demo-grid">
+        <a class="demo-card" href="web/index.html?view=notes">
+          <span class="demo-icon" aria-hidden="true">📘</span>
+          <h3 data-i18n="demo_notes">Anotaciones de aprendizaje</h3>
+          <p data-i18n="demo_notes_desc">La referencia técnica canónica del motor de simulación y su topología.</p>
+          <span class="demo-open" data-i18n="hub_open_doc">Abrir documento</span>
+        </a>
+        <a class="demo-card" href="wiki/index.html">
+          <span class="demo-icon" aria-hidden="true">📚</span>
+          <h3 data-i18n="demo_wiki">Wiki del curso</h3>
+          <p data-i18n="demo_wiki_desc">Los diez temas del seminario con sus cifras citadas.</p>
+          <span class="demo-open" data-i18n="hub_open_doc">Abrir documento</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-bottom" style="margin-top:0;border-top:none;padding-top:0;">
+      <span>© <span id="site_year">2026</span> Didaktikos · <span data-i18n="site_brand_sub">Electromovilidad</span></span>
+      <span data-i18n="foot_rights">Sitio estático sin backend. La sesión local es una puerta de acceso didáctica, no seguridad real.</span>
+    </div>
+  </footer>
+
+  <script src="web/js/i18n.js"></script>
+  <script src="site/js/site-i18n.js"></script>
+  <script src="web/js/theme.js"></script>
+  <script src="site/js/site.js"></script>
+</body>
+</html>

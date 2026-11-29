@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-MX" data-theme="sky" data-mode="dark">
+<html lang="es-MX" data-theme="sky" data-mode="dark" data-site-root="../../">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,6 +13,18 @@
   <link rel="stylesheet" href="../vendor/didaktikos/css/didaktikos-components.css">
   <link rel="stylesheet" href="../css/didaktikos-theme-bridge.css">
   <link rel="icon" href="../vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg" type="image/svg+xml">
+  <!-- Puerta de acceso: sin sesión activa esta ruta redirige a ../../login.html -->
+  <script src="../../site/js/session.js"></script>
+  <script>
+    (function () {
+      if (!window.DidakSession) {
+        document.documentElement.style.visibility = "hidden";
+        window.location.replace("../../login.html");
+        return;
+      }
+      DidakSession.requireSession({ loginPath: "../../login.html" });
+    })();
+  </script>
 </head>
 <body style="margin: 0;">
 

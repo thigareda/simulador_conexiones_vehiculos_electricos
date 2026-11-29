@@ -513,3 +513,70 @@ body {
   border-color: var(--ddk-coral);
   color: #FCA5A5;
 }
+
+/* ==========================================================================
+   CHIP DE SESIÓN LOCAL (didaktikos.session) — espejo de site/css/site.css
+   ========================================================================== */
+.session-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 5px 4px 4px;
+  border-radius: var(--ddk-radius-pill);
+  background: rgba(255, 255, 255, 0.62);
+  border: 1.5px solid rgba(26, 19, 43, 0.16);
+}
+
+[data-mode="dark"] .session-chip {
+  background: rgba(26, 19, 43, 0.72);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.session-initials {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ddk-purple);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 0.7rem;
+  flex-shrink: 0;
+  border: 1.5px solid var(--ddk-accent-strong);
+}
+
+.session-name {
+  font-family: var(--ddk-font-body);
+  font-weight: 800;
+  font-size: 0.78rem;
+  color: #1A132B;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-mode="dark"] .session-name { color: #F8FAFC; }
+
+.session-logout {
+  border: none;
+  border-radius: var(--ddk-radius-pill);
+  background: var(--ddk-coral);
+  color: #FFFFFF;
+  font-family: var(--ddk-font-body);
+  font-weight: 800;
+  font-size: 0.72rem;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.session-logout:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+/* Enlaces del navbar (hub / wiki) con el mismo aspecto que los botones */
+.nav-btn--link {
+  text-decoration: none;
+  font-family: var(--ddk-font-body);
+}

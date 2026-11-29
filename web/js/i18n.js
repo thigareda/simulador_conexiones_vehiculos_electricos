@@ -938,9 +938,28 @@
     return { name: fb.name || "", label: fb.label };
   }
 
+  /**
+   * Registra claves nuevas sin reescribir este paquete de idiomas.
+   * Permite que landing, login, hub y wiki aporten sus propios diccionarios
+   * conservando el mismo motor (STORAGE_KEY, SUPPORTED_LANGS, data-i18n*).
+   * @param {{es:Object,en:Object,zh:Object}} packs
+   */
+  function register(packs) {
+    if (!packs || typeof packs !== "object") return;
+    SUPPORTED_LANGS.forEach(function (lang) {
+      var pack = packs[lang];
+      if (pack && typeof pack === "object") {
+        Object.keys(pack).forEach(function (key) {
+          UI_TRANSLATIONS[lang][key] = pack[key];
+        });
+      }
+    });
+  }
+
   function applyTranslations() {
     document.documentElement.lang = currentLang === "zh" ? "zh-CN" : (currentLang === "en" ? "en" : "es");
-    document.title = t("page_title");
+    var docTitleKey = document.documentElement.getAttribute("data-doc-title");
+    document.title = docTitleKey ? t(docTitleKey) : t("page_title");
 
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const key = el.getAttribute("data-i18n");
@@ -983,6 +1002,9 @@
   window.I18N = {
     get currentLang() { return currentLang; },
     getLang: () => currentLang,
+    supportedLangs: SUPPORTED_LANGS.slice(),
+    storageKey: STORAGE_KEY,
+    register,
     setLang,
     t,
     applyTranslations,

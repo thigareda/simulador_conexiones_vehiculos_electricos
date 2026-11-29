@@ -1,8 +1,14 @@
 @echo off
-title Simulador de Conexiones de Vehiculos Electricos
+title Didaktikos - Electromovilidad
 echo ==============================================================
-echo    Iniciando Simulador Web de Electromovilidad (BEV e Hibridos)
+echo    Didaktikos - Plataforma de Electromovilidad
+echo    Landing, wiki y simuladores BEV / HEV / Baterias / E-Prix
 echo ==============================================================
-echo Abriendo en tu navegador predeterminado...
-start "" "%~dp0web\index.html"
+echo.
+echo Abriendo la landing en tu navegador predeterminado...
+echo.
+echo   Acceso a las demos:  usuario  didaktiko
+echo                        contrasena  demo
+echo.
+start "" "%~dp0index.html"
 exit

@@ -1,109 +1,198 @@
-# Guía de Integración: E-Prix Didaktikos en Plataforma Didaktikos
+# Integración del sitio: landing, wiki y hub de demos
 
-Este documento detalla el procedimiento exacto y el diff mínimo necesario para integrar el módulo **E-Prix Didaktikos** dentro de la navegación principal del repositorio (`web/index.html` y `web/js/app.js`), preservando intacta la compatibilidad con los módulos existentes de cableado y principios (BEV y HEV).
+> Documento actualizado en la reestructuración v2. Describe la arquitectura de información, el
+> contrato de acceso a las demos y los pasos para añadir contenido sin romper el motor existente.
 
 ---
 
-## 1. Fragmento de Tarjeta para `view_home` (`web/index.html`)
+## 1 · Arquitectura de información
 
-Inserte este fragmento dentro del contenedor `<div class="modules-grid">` en `web/index.html` (inmediatamente después de la tarjeta de HEV o de Anotaciones). Sigue estrictamente la estructura, clases y tokens visuales de las tarjetas gemelas:
+```text
+Simulador/
+├── index.html              LANDING pública (hero, módulos, plataforma, wiki, CTA)
+├── login.html              LOGIN local (didaktiko / demo) + Google opcional
+├── hub.html                HUB de demos — PROTEGIDO
+├── wiki/
+│   ├── index.html          LECTURA del wiki (público)
+│   ├── wiki.js             índice, rutas por hash y render
+│   ├── wiki-data.js        payload offline generado (no editar a mano)
+│   ├── articles/*.md       fuente de los 12 artículos
+│   └── tools/              extractores y empaquetador
+├── site/
+│   ├── css/site.css        piel Didaktikos del sitio público
+│   └── js/                 session.js · site.js · site-i18n.js · login.js
+├── web/
+│   ├── index.html          SPA de simuladores — PROTEGIDA
+│   ├── js/                 motor y módulos (i18n.js, simulator.js, …)
+│   ├── css/                estilos del simulador
+│   ├── eprix/              E-Prix (eprix.html es ruta protegida)
+│   └── vendor/didaktikos/  tokens, componentes y activos vendored
+├── tools/                  verificación estática, prueba de navegador, capturas
+├── README_AUTH.md          login local, sesión y limitación de seguridad
+└── CHANGELOG.md            rutas y claves i18n de esta versión
+```
+
+**Regla única.** Landing, login y wiki son públicos. **Toda** ruta que monte un simulador exige
+sesión. No hay excepciones ni enlaces directos sin gate.
+
+---
+
+## 2 · Contrato de acceso
+
+Cada página protegida declara su profundidad y llama a la sesión antes de cargar el motor:
 
 ```html
-        <!-- Tarjeta E-Prix Didaktikos (Módulo de Carreras y Baterías) -->
-        <div class="module-card" id="card_goto_eprix">
-          <div class="card-icon-banner" aria-hidden="true" style="font-size: 2.2rem; background: linear-gradient(135deg, rgba(0, 245, 212, 0.2), rgba(67, 97, 238, 0.2)); border-radius: 8px; display: flex; align-items: center; justify-content: center; height: 140px;">🏎️</div>
-          <span class="card-tag" style="background: rgba(0, 245, 212, 0.15); color: var(--accent-cyan); border-color: rgba(0, 245, 212, 0.3);">Competición & Electroquímica</span>
-          <h2 class="card-title">E-Prix Didaktikos</h2>
-          <p class="card-desc">
-            Simula una carrera eléctrica top-down de 4 vueltas y descubre cómo la química de la batería, el C-rate y el freno regenerativo determinan la victoria.
-          </p>
-          <div class="card-btn">
-            Iniciar E-Prix ➔
-          </div>
-        </div>
+<html data-site-root="../">           <!-- "" raíz · "../" web/ · "../../" web/eprix/ -->
+<head>
+  <script src="../site/js/session.js"></script>
+  <script>DidakSession.requireSession({ loginPath: "../login.html" });</script>
+</head>
 ```
+
+- `requireSession()` no devuelve nada si redirige; oculta el documento mientras navega para evitar
+  el destello del contenido protegido.
+- El destino se conserva en `next`, relativo a `Simulador/`, y se sanea con `safeNext()`.
+- La sesión vive en `localStorage` (`didaktikos.session`) con respaldo en `sessionStorage`.
+- `login.js` valida las credenciales y llama a `DidakSession.login()`.
+
+Detalle completo en [`README_AUTH.md`](README_AUTH.md).
 
 ---
 
-## 2. Botón de la Barra de Navegación Superior (`web/index.html`)
+## 3 · Cómo añadir una demo nueva
 
-Dentro de `<nav class="nav-links">` en `web/index.html`, agregue el acceso directo:
-
-```html
-      <button class="nav-btn" id="nav_eprix">🏎️ E-Prix</button>
-```
-
----
-
-## 3. Punto Exacto de Registro en el Router (`web/js/app.js`)
-
-Dado que el módulo `E-Prix Didaktikos` cuenta con su propia vista interactiva en pantalla completa optimizada a 60 FPS, puede integrarse de dos formas:
-
-### Opción A: Navegación directa hacia el entorno autónomo (Recomendada)
-En `web/js/app.js`, dentro del evento `DOMContentLoaded`:
-
-```javascript
-  // Acceso al módulo E-Prix Didaktikos
-  const navEprixBtn = document.getElementById("nav_eprix");
-  const cardEprix = document.getElementById("card_goto_eprix");
-
-  if (navEprixBtn) {
-    navEprixBtn.addEventListener("click", () => {
-      window.location.href = "eprix/eprix.html";
-    });
-  }
-
-  if (cardEprix) {
-    cardEprix.addEventListener("click", () => {
-      window.location.href = "eprix/eprix.html";
-    });
-  }
-```
-
-### Opción B: Montaje inline en `web/index.html` mediante contenedor `<section class="app-view" id="view_eprix">`
-1. Añadir en `web/index.html`:
+1. **Crea la vista** dentro de la SPA (`web/index.html` + `web/js/app.js`) o como página autónoma
+   bajo `web/`.
+2. **Protege la ruta**:
+   - Si es vista de la SPA, ya hereda el gate de `web/index.html`.
+   - Si es página aparte, añade `data-site-root` y el bloque de `requireSession()` del punto 2.
+3. **Añade la tarjeta** en `hub.html` dentro del grupo correcto:
    ```html
-   <section class="app-view" id="view_eprix">
-     <div id="eprix_container_mount"></div>
-   </section>
+   <a class="demo-card" href="web/index.html?view=batteryLab">
+     <span class="demo-icon" aria-hidden="true">🔋</span>
+     <h3 data-i18n="demo_battery_lab">Battery Design Lab</h3>
+     <p data-i18n="demo_battery_lab_desc">Descripción…</p>
+     <span class="demo-open" data-i18n="hub_open">Abrir demo</span>
+   </a>
    ```
-2. En `web/js/app.js`:
-   ```javascript
-   views.eprix = document.getElementById("view_eprix");
-   ```
-3. Importar dinámicamente `eprix/eprix.js`:
-   ```javascript
-   import("./eprix/eprix.js").then(m => m.initEPrix("eprix_container_mount"));
-   ```
+4. **Traduce** las claves nuevas en `site/js/site-i18n.js` para `es`, `en` y `zh` (mismo conjunto de
+   claves en los tres idiomas).
+5. **Si la demo es una vista de la SPA**, habilita el enlace profundo en `app.js`
+   (`allowedViews` o `SIMULATOR_DATA`).
+6. Ejecuta `node tools/verify-site.mjs` y `node tools/browser-test.mjs <url>`.
+
+> No modifiques `simulator.js`, `battery_*`, `autonomy.js` ni `eprix/` para integrar la navegación.
+> El motor se conserva intacto; solo cambia dónde se enlaza.
 
 ---
 
-## 4. Diff Mínimo Exacto (Git Diff de Referencia)
+## 4 · Cómo añadir un artículo al wiki
 
-```diff
---- a/web/index.html
-+++ b/web/index.html
-@@ -25,6 +25,7 @@
-       <button class="nav-btn" id="nav_notes" data-i18n="nav_notes">📘 Anotaciones</button>
-+      <button class="nav-btn" id="nav_eprix">🏎️ E-Prix</button>
-       <button class="nav-btn" id="nav_back" style="display: none;" data-i18n="nav_back">⬅ Volver</button>
- 
-@@ -86,6 +87,20 @@
-           </div>
-         </div>
-+
-+        <!-- Tarjeta E-Prix Didaktikos -->
-+        <div class="module-card" id="card_goto_eprix">
-+          <div class="card-icon-banner" style="font-size: 2.2rem; height: 140px; display:flex; align-items:center; justify-content:center; background: rgba(0,245,212,0.1); border-radius:8px;">🏎️</div>
-+          <span class="card-tag">Competición & Electroquímica</span>
-+          <h2 class="card-title">E-Prix Didaktikos</h2>
-+          <p class="card-desc">
-+            Simula una carrera eléctrica y descubre cómo la química de la batería cambia el resultado.
-+          </p>
-+          <div class="card-btn">
-+            Iniciar E-Prix ➔
-+          </div>
-+        </div>
-       </div>
-     </section>
+1. Crea `wiki/articles/NN-slug.md`. Estructura obligatoria:
+   ```markdown
+   # N · Título
+
+   > **Resumen didáctico.** Dos o tres frases.
+
+   ## Conceptos clave
+   - **Término.** … [F31·s16]
+
+   ## Desarrollo
+   ### Subtítulo
+   Texto con tabla GFM y columna de fuente.
+
+   ## Cifras citadas
+   | Dato | Cifra | Fuente |
+   | --- | --- | --- |
+   | … | … | [F31·s16] |
+
+   ## Errores frecuentes
+   - **Error.** Corrección. [cita]
+
+   ## Demo relacionada
+   Qué debe hacer el estudiante en la demo.
+   ```
+2. Regenera el payload: `node wiki/tools/build-wiki-data.mjs`.
+3. Añade el artículo a `ARTICLES` en `wiki/wiki.js` (`id`, `num`, `icon`, claves de título y
+   descripción, `demo` y `demoLabel`).
+4. Traduce las claves nuevas en `site-i18n.js` (los tres idiomas) y, si aplica, añade la tarjeta en
+   la landing.
+5. Verifica: `node tools/verify-site.mjs`.
+
+**Citas.** Toda cifra lleva `[F#·s##]` (diapositiva), `[F#·n##]` (notas) o `[F#·p##]` (página).
+No se publica una cifra sin fuente. La confianza se interpreta como A (explícito), B (inferencia
+directa) o C (interpretación o cálculo).
+
+---
+
+## 5 · Idiomas
+
+`web/js/i18n.js` conserva el motor original:
+
+- `SUPPORTED_LANGS = ["es", "en", "zh"]`, clave `simulador_lang`.
+- Atributos `data-i18n`, `data-i18n-html`, `data-i18n-title` y `data-doc-title`.
+- `I18N.register(packs)` permite que `site-i18n.js` añada claves sin reescribir el paquete.
+
+Reglas:
+
+1. Ningún texto de interfaz se escribe solo en HTML: siempre `data-i18n` con clave en los tres
+   idiomas.
+2. El contenido largo del wiki queda en español canónico con aviso `wiki_lang_notice`.
+3. El selector ES / EN / 中文 está presente en landing, login, hub y wiki; la SPA conserva el suyo.
+4. Al cambiar idioma se emite `sim:langchange`; las vistas que generan HTML escuchan el evento y se
+   vuelven a pintar (hub, wiki, login y SPA ya lo hacen).
+
+---
+
+## 6 · Enlaces profundos de la SPA
+
+`web/index.html` acepta:
+
+| Parámetro | Valores |
+|---|---|
+| `view` | `home`, `bevMenu`, `hevMenu`, `batteryLab`, `autonomy`, `notes`, `eprix`, `simulator` |
+| `module` | `bevWiring`, `bevPrinciples`, `hybridSeries`, `hybridParallel`, `hybridCombined` |
+
+Ejemplos:
+
+```text
+web/index.html?view=simulator&module=bevWiring
+web/index.html?view=batteryLab
+web/index.html?view=eprix
 ```
+
+Sin parámetros válidos se conserva la portada. El enlace profundo no salta el gate: `web/index.html`
+ya está protegida.
+
+---
+
+## 7 · Criterios de aceptación y cómo comprobarlos
+
+| Criterio | Comprobación |
+|---|---|
+| `index.html` abre la landing | `browser-test`: «landing: no redirige» |
+| Sin sesión, toda demo va al login | `browser-test`: bloque «gate:» (SPA, E-Prix, hub) |
+| `didaktiko` / `demo` abre el hub | `browser-test`: «login: redirige al hub» |
+| ES / EN / 中文 en todas las vistas | `verify-site` (cobertura de claves) + `browser-test` (persistencia) |
+| Wiki con citas verificables | `verify-site`: 12 artículos, citas mínimas; `browser-test`: render y TOC |
+| Estilo Didaktikos | tokens vendored, HUD, botones, modo oscuro, 5 temas |
+| Motor intacto | `simulator.js`, `battery_*`, `autonomy.js` y `eprix/` sin cambios funcionales |
+
+Comandos:
+
+```bash
+cd Simulador
+node tools/verify-site.mjs
+node tools/browser-test.mjs http://localhost:8000/
+node tools/browser-test.mjs "file:///ruta/absoluta/Simulador/"
+```
+
+---
+
+## 8 · Notas de mantenimiento
+
+- `wiki/wiki-data.js` es **generado**. Edita los `.md` y vuelve a ejecutar el empaquetador.
+- `site/css/site.css` y `web/css/didaktikos-theme-bridge.css` comparten el chip de sesión: si cambias
+  uno, replica el cambio en el otro.
+- Los archivos `.md` de la raíz (`README_AUTH.md`, `INTEGRATION.md`, `LICENSE.md`) se enlazan desde
+  la landing; si se mueven, actualiza los `href`.

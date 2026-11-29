@@ -1,16 +1,523 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="sky" data-mode="dark">
+<html lang="es" data-theme="sky" data-mode="dark" data-doc-title="land_doc_title">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=web/index.html">
-  <title>Didaktikos — Redirigiendo al Simulador de Electromovilidad...</title>
-  <link rel="icon" type="image/svg+xml" href="web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Seminario de Electromovilidad Puebla 2026: landing del curso, wiki con fuentes citadas y plataforma Didaktikos de simuladores BEV, HEV, baterías y E-Prix.">
+  <meta name="theme-color" content="#1A132B">
+  <title>Didaktikos Electromovilidad · Seminario, wiki y simuladores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-tokens.css">
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-components.css">
+  <link rel="stylesheet" href="site/css/site.css">
+  <link rel="icon" type="image/svg+xml" href="web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
 </head>
-<body style="background:#1A132B; color:#F8FAFC; font-family:'Nunito', sans-serif; text-align:center; padding-top:12%; background-image:url('web/vendor/didaktikos/assets/svg/patrones/patron-robots-espacial.svg'); background-size:280px;">
-  <img src="web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-coral.svg" alt="Didaktikos Super Creativos" style="height:82px; margin-bottom:1.2rem;">
-  <h2 style="color:#FFFFFF; margin-bottom:0.8rem;">Cargando Simulador de Conexiones de Vehículos Eléctricos e Híbridos...</h2>
-  <p><a href="web/index.html" style="color:#7CDBD5; font-weight:700;">Haz clic aquí si no redirige automáticamente</a></p>
-  <p style="margin-top: 1rem;"><a href="web/eprix/eprix.html" style="color:#F9BE02; font-weight:700; text-decoration:none;">🏎️ Acceso directo a E-Prix Didaktikos (Simulador de Carreras)</a></p>
+<body class="site">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ============================================================ TOPBAR -->
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="site-brand" href="index.html" aria-label="Didaktikos Electromovilidad">
+        <img src="web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-coral.svg" alt="Didaktikos Super Creativos">
+        <span class="site-brand-text">
+          <span class="site-brand-title">DIDAKTIKOS</span>
+          <span class="site-brand-sub" data-i18n="site_brand_sub">Electromovilidad</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#inicio" data-nav="home" data-i18n="nav_home">Inicio</a>
+        <a href="#curso" data-i18n="nav_course">Curso</a>
+        <a href="#plataforma" data-i18n="nav_platform">Plataforma</a>
+        <a href="wiki/index.html" data-i18n="nav_wiki">Wiki</a>
+        <a href="login.html" data-session-guest data-i18n="nav_login">Entrar</a>
+        <a href="hub.html" data-session-member data-i18n="nav_hub" hidden>Hub de demos</a>
+      </nav>
+
+      <div class="site-theme" role="group" aria-label="Tema Didaktikos">
+        <div class="ddk-theme-dots">
+          <button class="ddk-dot-btn" data-ddk-theme="sky" title="Novato (Sky)" data-i18n-title="theme_novato" aria-pressed="true" style="background:#7CDBD5;"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="golden" title="Principiante (Golden)" data-i18n-title="theme_principiante" aria-pressed="false" style="background:#F9BE02;"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="coral" title="Intermedio (Coral)" data-i18n-title="theme_intermedio" aria-pressed="false" style="background:#F53240;"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" data-i18n-title="theme_avanzado" aria-pressed="false" style="background:#02C8A7;"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="purple" title="Experto (Purple)" data-i18n-title="theme_experto" aria-pressed="false" style="background:#914499;"></button>
+        </div>
+        <button class="ddk-mode-btn" id="ddk_mode_toggle" aria-pressed="true" data-i18n="mode_dark">🌙 Oscuro</button>
+      </div>
+
+      <div class="site-lang" role="group" aria-label="Language selector">
+        <button class="lang-btn active" data-lang="es" title="Español" aria-pressed="true">ES</button>
+        <button class="lang-btn" data-lang="en" title="English" aria-pressed="false">EN</button>
+        <button class="lang-btn" data-lang="zh" title="中文 (普通话)" aria-pressed="false">中文</button>
+      </div>
+
+      <div class="session-chip" data-session-member hidden>
+        <span class="session-initials" data-session-initials aria-hidden="true"></span>
+        <span class="session-name" data-session-user></span>
+        <button type="button" class="session-logout" data-session-logout="" data-i18n="nav_logout">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ============================================================= HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-inner">
+        <div>
+          <span class="hero-badge" data-i18n="land_hero_badge">Seminario de Electromovilidad · Puebla 2026</span>
+          <h1 class="hero-title" data-i18n="land_hero_title">La electromovilidad se aprende simulando</h1>
+          <p class="hero-lead" data-i18n="land_hero_lead">
+            Landing del seminario, wiki del curso y plataforma Didaktikos: ocho demos interactivas de cableado BEV y HEV, diseño de baterías, autonomía, BMS y E-Prix. Teoría con fuentes y práctica que se toca.
+          </p>
+          <div class="hero-actions">
+            <a class="site-btn site-btn--play" href="login.html?next=hub.html" data-i18n="land_hero_cta">Entrar a los simuladores</a>
+            <a class="site-btn site-btn--ghost" href="wiki/index.html" data-i18n="land_hero_cta_sub">Explorar el wiki del curso</a>
+          </div>
+          <p class="hero-note" data-i18n="land_hero_note">Acceso de demostración: usuario didaktiko · contraseña demo</p>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-ring"></div>
+          <img class="hero-mascot" src="web/vendor/didaktikos/assets/svg/simbolos/mascota-robot-golden.svg" alt="">
+          <span class="hero-chip hero-chip--a">BEV</span>
+          <span class="hero-chip hero-chip--b">HEV</span>
+          <span class="hero-chip hero-chip--c">BMS</span>
+          <span class="hero-chip hero-chip--d">E-Prix</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== HUD -->
+    <div class="hud-strip-wrap">
+      <div class="site-hud reveal" role="list">
+        <div class="hud-stat" role="listitem"><b>10</b><span data-i18n="land_hud_modules">Módulos</span></div>
+        <div class="hud-stat" role="listitem"><b>8</b><span data-i18n="land_hud_demos">Demos</span></div>
+        <div class="hud-stat" role="listitem"><b>3</b><span data-i18n="land_hud_langs">Idiomas</span></div>
+        <div class="hud-stat" role="listitem"><b>12</b><span data-i18n="land_hud_wiki">Artículos</span></div>
+        <div class="hud-stat" role="listitem"><b>16</b><span data-i18n="land_hud_combos">Combos E-Prix</span></div>
+      </div>
+    </div>
+
+    <!-- ============================================================ CURSO -->
+    <section class="section" id="curso">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <span class="section-badge" data-i18n="land_learn_badge">Ruta de aprendizaje</span>
+          <h2 class="section-title" data-i18n="land_learn_title">Qué aprenderás</h2>
+          <p class="section-desc" data-i18n="land_learn_desc">
+            Diez módulos que van del concepto al taller: qué es un NEV, cómo fluye la energía, cómo se dimensiona una batería, cómo se opera la alta tensión y cómo se lee el mercado. Cada módulo enlaza su artículo del wiki y su demo.
+          </p>
+        </div>
+
+        <div class="module-grid module-grid--course">
+          <article class="mcard reveal">
+            <div class="mcard-top">
+              <span class="mcard-num">01</span>
+              <span class="mcard-tag" data-i18n="land_module_word">Módulo</span>
+            </div>
+            <h3 class="mcard-title" data-i18n="land_m01_title">Conceptos y contexto NEV</h3>
+            <p class="mcard-desc" data-i18n="land_m01_desc">Qué es un vehículo de nueva energía, las cinco rutas tecnológicas y por qué México se electrifica por la puerta del híbrido.</p>
+            <div class="mcard-foot">
+              <span class="cite-chip">[F1·s36]</span>
+              <a class="mcard-link" href="wiki/index.html#f01" data-i18n="land_learn_cta">Ver el artículo</a>
+            </div>
+          </article>
+
+          <article class="mcard reveal">
+            <div class="mcard-top">
+              <span class="mcard-num">02</span>
+              <span class="mcard-tag" data-i18n="land_module_word">Módulo</span>
+            </div>
+            <h3 class="mcard-title" data-i18n="land_m02_title">Fundamentos de electricidad y electrónica</h3>
+            <p class="mcard-desc" data-i18n="land_m02_desc">IGBT, diodos, conversiones CA/CC y CC/CC, protecciones e instrumentos: el vocabulario del taller de alta tensión.</p>
+            <div class="mcard-foot">
+              <span class="cite-chip">[F2·n19]</span>
+              <a class="mcard-link" href="wiki/index.html#f02" data-i18n="land_learn_cta">Ver el artículo</a>
+            </div>
+          </article>
+
+          <article class="mcard reveal">
+            <div class="mcard-top">
+              <span class="mcard-num">03</span>
+              <span class="mcard-tag" data-i18n="land_module_word">Módulo</span>
+            </div>
+            <h3 class="mcard-title" data-i18n="land_m03_title">Modelos NEV</h3>
+            <p class="mcard-desc" data-i18n="land_m03_desc">Segmentos, precios de entrada y químicas: cómo se lee un catálogo y por qué el mercado no se explica solo por técnica.</p>
+            <div class="mcard-foot">
+              <span class="cite-chip">[F3·s06]</span>
+              <a class="mcard-link" href="wiki/index.html#f03" data-i18n="land_learn_cta">Ver el artículo</a>
+            </div>
+          </article>
+
+          <article class="mcard reveal">
+            <div class="mcard-top">
+              <span class="mcard-num">04</span>
+              <span class="mcard-tag" data-i18n="land_module_word">Módulo</span>
+            </div>
+            <h3 class="mcard-title" data-i18n="land_m04_title">Vehículo completo</h3>
+            <p class="mcard-desc" data-i18n="land_m04_desc">La cadena de energía, los seis bloques del BEV y los tres tipos de conexión entre componentes.</p>
+            <div class="mcard-foot">
+              <span class="cite-chip">[F30·s17]</span>
+              <a class="mcard-link" href="wiki/index.html#f04" data-i18n="land_learn_cta">Ver el artículo</a>
+            </div>
+          </article>
+
+          <article class="mcard reveal">
+            <div class="mcard-top">
+              <span class="mcard-num">05</span>
+              <span class="mcard-tag" data-i18n="land_module_word">Módulo</span>
+            </div>
+            <h3 class="mcard-title" data-i18n="land_m05_title">Batería de potencia</h3>
+            <p class="mcard-desc" data-i18n="land_m05_desc">Capacidad frente a energía, C-rate, estructura celda-módulo-pack y seguridad de la celda al sistema.</p>
+            <div class="mcard-foot">
+              <span class="cite-chip">[F31·s18]</span>
+              <a class="mcard-link" href="wiki/index.html#f05" data-i18n="land_learn_cta">Ver el artículo</a>
+            </div>
+          </article>
+
+          <article class="mcard reveal">
+            <div class="mcard-top">
+              <span class="mcard-num">06</span>
+              <span class="mcard-tag" data-i18n="land_module_word">Módulo</span>
+            </div>
+            <h3 class="mcard-title" data-i18n="land_m06_title">BMS — gestión de batería</h3>
+            <p class="mcard-desc" data-i18n="land_m06_desc">Diez funciones, medición de tensión por celda, estimación de SOC y los tres relojes del BMS.</p>
+            <div class="mcard-foot">
+              <span class="cite-chip">[F35·s06]</span>
+              <a class="mcard-link" href="wiki/index.html#f06" data-i18n="land_learn_cta">Ver el artículo</a>
+            </div>
+          </article>
+
+          <article class="mcard reveal">
+            <div class="mcard-top">
+              <span class="mcard-num">07</span>
+              <span class="mcard-tag" data-i18n="land_module_word">Módulo</span>
+            </div>
+            <h3 class="mcard-title" data-i18n="land_m07_title">Alta tensión y operación segura</h3>
+            <p class="mcard-desc" data-i18n="land_m07_desc">Plataformas de 400 V y 800 V, HVIL, aislamiento, PPE y los siete pasos del corte seguro.</p>
+            <div class="mcard-foot">
+              <span class="cite-chip">[F38·s10]</span>
+              <a class="mcard-link" href="wiki/index.html#f07" data-i18n="land_learn_cta">Ver el artículo</a>
+            </div>
+          </article>
+
+          <article class="mcard reveal">
+            <div class="mcard-top">
+              <span class="mcard-num">08</span>
+              <span class="mcard-tag" data-i18n="land_module_word">Módulo</span>
+            </div>
+            <h3 class="mcard-title" data-i18n="land_m08_title">Balanceo de celdas</h3>
+            <p class="mcard-desc" data-i18n="land_m08_desc">La regla de las S, balanceo pasivo contra activo y el diagnóstico que se resuelve en diez minutos.</p>
+            <div class="mcard-foot">
+              <span class="cite-chip">[F40·s01]</span>
+              <a class="mcard-link" href="wiki/index.html#f08" data-i18n="land_learn_cta">Ver el artículo</a>
+            </div>
+          </article>
+
+          <article class="mcard reveal">
+            <div class="mcard-top">
+              <span class="mcard-num">09</span>
+              <span class="mcard-tag" data-i18n="land_module_word">Módulo</span>
+            </div>
+            <h3 class="mcard-title" data-i18n="land_m09_title">Vehículos de baja velocidad</h3>
+            <p class="mcard-desc" data-i18n="land_m09_desc">LSEV: el segmento chino, la lección de Zhidou y el hueco normativo que México todavía no llena.</p>
+            <div class="mcard-foot">
+              <span class="cite-chip">[F39·s07]</span>
+              <a class="mcard-link" href="wiki/index.html#f09" data-i18n="land_learn_cta">Ver el artículo</a>
+            </div>
+          </article>
+
+          <article class="mcard reveal">
+            <div class="mcard-top">
+              <span class="mcard-num">10</span>
+              <span class="mcard-tag" data-i18n="land_module_word">Módulo</span>
+            </div>
+            <h3 class="mcard-title" data-i18n="land_m10_title">Mercado, política y formación</h3>
+            <p class="mcard-desc" data-i18n="land_m10_desc">Los instrumentos chinos y mexicanos, el vacío energético de la norma y las cuatro brechas curriculares.</p>
+            <div class="mcard-foot">
+              <span class="cite-chip">[F19·p08]</span>
+              <a class="mcard-link" href="wiki/index.html#f10" data-i18n="land_learn_cta">Ver el artículo</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= PLATAFORMA -->
+    <section class="section" id="plataforma">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <span class="section-badge" data-i18n="land_platform_badge">Plataforma Didaktikos</span>
+          <h2 class="section-title" data-i18n="land_platform_title">El servidor que sirve el curso</h2>
+          <p class="section-desc" data-i18n="land_platform_desc">
+            Aplicación web 100 % frontend estática (HTML5 + SVG/Canvas + CSS3 + JavaScript ES6+), sin backend y sin frameworks pesados. Funciona por file://, en http://localhost y en producción (didaktikos.com.mx).
+          </p>
+        </div>
+
+        <div class="platform-grid">
+          <div class="panel reveal">
+            <h3 class="panel-title" data-i18n="land_pf_1_title">Arquitectura estática</h3>
+            <p class="panel-sub" data-i18n="land_pf_1_desc">
+              Todo se ejecuta en el navegador: sin base de datos, sin API y sin instalar nada. SVG para el cableado, Canvas para el E-Prix y CSS3 para el HUD gamificado.
+            </p>
+            <p class="panel-sub" data-i18n="land_pf_stack">HTML5 · SVG/Canvas · CSS3 · JavaScript ES6+ · sin backend</p>
+            <div class="cmd-block">
+              <div class="cmd-head">
+                <span>iniciar_simulador.bat</span>
+                <button type="button" class="cmd-copy" data-copy="#cmd_lanzador" data-i18n="cmd_copy">Copiar</button>
+              </div>
+              <pre id="cmd_lanzador">Simulador\iniciar_simulador.bat</pre>
+            </div>
+            <div class="cmd-block">
+              <div class="cmd-head">
+                <span>python -m http.server</span>
+                <button type="button" class="cmd-copy" data-copy="#cmd_servidor" data-i18n="cmd_copy">Copiar</button>
+              </div>
+              <pre id="cmd_servidor">cd Simulador
+python -m http.server 8000
+<span class="cmt"># abrir http://localhost:8000/</span></pre>
+            </div>
+          </div>
+
+          <div class="panel reveal">
+            <h3 class="panel-title" data-i18n="land_pf_fhs_title">Árbol FHS del servidor</h3>
+            <p class="panel-sub" data-i18n="land_pf_fhs_desc">Basado en §23.1 del conocimiento acumulado.</p>
+            <pre class="tree"><span class="k">/</span>
+├── <span class="k">var/</span>
+│   ├── <span class="k">www/</span>                <span class="c">&lt;-- código web servido</span>
+│   └── <span class="k">log/</span>                <span class="c">&lt;-- nginx/, auth.log, syslog</span>
+├── <span class="k">etc/</span>
+│   ├── <span class="k">nginx/</span>              <span class="c">&lt;-- virtual hosts y proxy inverso</span>
+│   └── <span class="k">systemd/system/</span>     <span class="c">&lt;-- servicios propios</span>
+├── <span class="k">opt/</span>                   <span class="c">&lt;-- apps autónomas</span>
+├── <span class="k">home/</span> &lt;usuario&gt;/      <span class="c">&lt;-- .ssh/authorized_keys</span>
+├── <span class="k">root/</span>                  <span class="c">&lt;-- .ssh/authorized_keys</span>
+├── <span class="k">usr/</span>
+│   ├── <span class="k">bin/</span>                <span class="c">&lt;-- python3, node, git</span>
+│   └── <span class="k">local/</span>              <span class="c">&lt;-- software compilado</span>
+└── <span class="k">tmp/</span>                   <span class="c">&lt;-- temporales</span></pre>
+          </div>
+        </div>
+
+        <div class="platform-grid" style="margin-top:20px;">
+          <div class="panel reveal">
+            <h3 class="panel-title" data-i18n="land_pf_map_title">Mapa de sitio</h3>
+            <p class="panel-sub" data-i18n="land_pf_map_desc">Basado en §23.2 del conocimiento acumulado.</p>
+            <ul class="feature-list">
+              <li>
+                <span class="fi" aria-hidden="true">🏠</span>
+                <div>
+                  <h3><code>index.html</code> · <span data-i18n="nav_home">Inicio</span></h3>
+                  <p data-i18n="land_pf_4_desc">Qué ve el usuario, pantalla por pantalla: portada, centro de simulación, módulos didácticos y documentación.</p>
+                </div>
+              </li>
+              <li>
+                <span class="fi" aria-hidden="true">🔐</span>
+                <div>
+                  <h3><code>login.html</code> · <code>hub.html</code></h3>
+                  <p data-i18n="hub_locked_note">Todas las demos exigen sesión activa.</p>
+                </div>
+              </li>
+              <li>
+                <span class="fi" aria-hidden="true">🧪</span>
+                <div>
+                  <h3><code>web/</code> · <code>web/eprix/</code></h3>
+                  <p data-i18n="land_pf_1_desc">Todo se ejecuta en el navegador: sin base de datos, sin API y sin instalar nada. SVG para el cableado, Canvas para el E-Prix y CSS3 para el HUD gamificado.</p>
+                </div>
+              </li>
+              <li>
+                <span class="fi" aria-hidden="true">📚</span>
+                <div>
+                  <h3><code>wiki/</code> · <code>ANOTACIONES_APRENDIZAJE.md</code></h3>
+                  <p data-i18n="land_wiki_desc">El conocimiento del seminario convertido en artículos navegables: diez temas, glosario y tabla de cifras clave. Cada dato lleva su cita [F#·s##] para poder auditarlo.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel reveal">
+            <h3 class="panel-title" data-i18n="land_pf_5_title">Servidor de producción</h3>
+            <p class="panel-sub" data-i18n="land_pf_5_desc">
+              Nginx o Apache con virtual host, proxy inverso, certificados y registros. Contenido estático, sin procesos de aplicación.
+            </p>
+            <div class="cmd-block">
+              <div class="cmd-head">
+                <span>/etc/nginx/sites-enabled/didaktikos</span>
+                <button type="button" class="cmd-copy" data-copy="#cmd_nginx" data-i18n="cmd_copy">Copiar</button>
+              </div>
+              <pre id="cmd_nginx">server {
+  listen 443 ssl;
+  server_name didaktikos.com.mx;
+  root /var/www/didaktikos;
+  index index.html;
+
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+
+  access_log /var/log/nginx/didaktikos.access.log;
+  error_log  /var/log/nginx/didaktikos.error.log;
+}</pre>
+            </div>
+            <p class="panel-sub" style="margin-top:14px;" data-i18n="land_pf_nginx_desc">
+              Virtual host, proxy inverso, /var/www y /var/log. El mismo contenido estático que se prueba en local.
+            </p>
+          </div>
+        </div>
+
+        <div class="module-grid" style="margin-top:20px;">
+          <article class="mcard reveal">
+            <div class="mcard-top">
+              <span class="mcard-num">§</span>
+              <span class="mcard-tag" data-i18n="nav_platform">Plataforma</span>
+            </div>
+            <h3 class="mcard-title" data-i18n="land_pf_run_title">Cómo ejecutarla en local</h3>
+            <p class="mcard-desc" data-i18n="land_pf_run_desc">No requiere instalación ni dependencias. El lanzador abre el navegador predeterminado; el servidor estático sirve el sitio para probar el login de Google.</p>
+            <div class="mcard-foot">
+              <span class="cite-chip">file:// · localhost</span>
+            </div>
+          </article>
+
+          <article class="mcard reveal">
+            <div class="mcard-top">
+              <span class="mcard-num">©</span>
+              <span class="mcard-tag" data-i18n="foot_author">Autor</span>
+            </div>
+            <h3 class="mcard-title" data-i18n="land_pf_6_title">Créditos y licencia</h3>
+            <p class="mcard-desc" data-i18n="land_pf_6_desc">Autor: Tomás Emmanuel Higareda Pliego · Instituto Tecnológico de Zacatepec. Licencia híbrida GPL v3 + HEUL v1.0.</p>
+            <div class="mcard-foot">
+              <a class="mcard-link" href="LICENSE.md" data-i18n="land_pf_license_cta">Leer la licencia</a>
+              <a class="mcard-link" href="README_AUTH.md" data-i18n="land_pf_docs_cta">Guía de autenticación</a>
+            </div>
+          </article>
+
+          <article class="mcard reveal">
+            <div class="mcard-top">
+              <span class="mcard-num">↗</span>
+              <span class="mcard-tag" data-i18n="nav_demos">Demos</span>
+            </div>
+            <h3 class="mcard-title" data-i18n="land_cta_btn">Entrar al hub de demos</h3>
+            <p class="mcard-desc" data-i18n="land_cta_desc">Entra con la cuenta de demostración y recorre las ocho demos. La sesión se guarda en este navegador y se revoca al cerrar sesión.</p>
+            <div class="mcard-foot">
+              <a class="site-btn site-btn--golden site-btn--sm" href="login.html?next=hub.html" data-i18n="nav_demos">Demos</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= WIKI -->
+    <section class="section section--tight" id="wiki">
+      <div class="section-inner">
+        <div class="wiki-teaser">
+          <div class="panel wiki-teaser-main reveal">
+            <span class="section-badge" data-i18n="land_wiki_badge">Wiki del curso</span>
+            <h2 class="panel-title" style="font-size:clamp(1.5rem,3vw,2.1rem);" data-i18n="land_wiki_title">Doce artículos, cada cifra con su fuente</h2>
+            <p class="panel-sub" data-i18n="land_wiki_desc">
+              El conocimiento del seminario convertido en artículos navegables: diez temas, glosario y tabla de cifras clave. Cada dato lleva su cita [F#·s##] para poder auditarlo.
+            </p>
+            <ul class="wiki-topic-list">
+              <li data-i18n="land_m01_title">Conceptos y contexto NEV</li>
+              <li data-i18n="land_m02_title">Fundamentos de electricidad y electrónica</li>
+              <li data-i18n="land_m03_title">Modelos NEV</li>
+              <li data-i18n="land_m04_title">Vehículo completo</li>
+              <li data-i18n="land_m05_title">Batería de potencia</li>
+              <li data-i18n="land_m06_title">BMS — gestión de batería</li>
+              <li data-i18n="land_m07_title">Alta tensión y operación segura</li>
+              <li data-i18n="land_m08_title">Balanceo de celdas</li>
+              <li data-i18n="land_m09_title">Vehículos de baja velocidad</li>
+              <li data-i18n="land_m10_title">Mercado, política y formación</li>
+              <li data-i18n="wiki_a11_title">Glosario esencial</li>
+              <li data-i18n="wiki_a12_title">Cifras clave</li>
+            </ul>
+            <a class="site-btn site-btn--play site-btn--sm" href="wiki/index.html" data-i18n="land_wiki_cta">Abrir el wiki</a>
+          </div>
+
+          <div class="wiki-side">
+            <a class="wiki-side-card reveal" href="wiki/index.html#f11">
+              <span class="wiki-side-icon" aria-hidden="true">🔤</span>
+              <div>
+                <h3 data-i18n="land_wiki_glossary">Glosario esencial</h3>
+                <p data-i18n="land_wiki_glossary_desc">De NEV a HVIL, los términos que aparecen en todo el curso.</p>
+              </div>
+            </a>
+            <a class="wiki-side-card reveal" href="wiki/index.html#f12">
+              <span class="wiki-side-icon" aria-hidden="true">📊</span>
+              <div>
+                <h3 data-i18n="land_wiki_figures">Cifras clave</h3>
+                <p data-i18n="land_wiki_figures_desc">La tabla de consulta rápida del Anexo A, con su fuente.</p>
+              </div>
+            </a>
+            <a class="wiki-side-card reveal" href="wiki/index.html">
+              <span class="wiki-side-icon" aria-hidden="true">📚</span>
+              <div>
+                <h3 data-i18n="wiki_index">Índice</h3>
+                <p data-i18n="land_wiki_index">Ver los doce artículos</p>
+              </div>
+            </a>
+            <div class="panel reveal" style="padding:16px;">
+              <p class="panel-sub" style="margin:0;" data-i18n="wiki_cite_legend">Cada cifra lleva su cita: [F#·s##] diapositiva, [F#·n##] notas del orador, [F#·p##] página.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== CTA -->
+    <section class="section section--tight">
+      <div class="section-inner">
+        <div class="cta-band reveal">
+          <div>
+            <h2 data-i18n="land_cta_title">¿Listo para conectar el vehículo?</h2>
+            <p data-i18n="land_cta_desc">Entra con la cuenta de demostración y recorre las ocho demos. La sesión se guarda en este navegador y se revoca al cerrar sesión.</p>
+          </div>
+          <a class="site-btn" href="login.html?next=hub.html" data-i18n="land_cta_btn">Entrar al hub de demos</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================ FOOTER -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>
+        <img src="web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-golden.svg" alt="Didaktikos Super Creativos" style="height:44px;margin-bottom:12px;">
+        <p data-i18n="foot_place">Instituto Tecnológico de Zacatepec · Seminario de Electromovilidad</p>
+        <p data-i18n="foot_rights">Sitio estático sin backend. La sesión local es una puerta de acceso didáctica, no seguridad real.</p>
+      </div>
+      <div>
+        <h3 data-i18n="nav_course">Curso</h3>
+        <ul>
+          <li><a href="#curso" data-i18n="land_learn_title">Qué aprenderás</a></li>
+          <li><a href="wiki/index.html" data-i18n="nav_wiki">Wiki</a></li>
+          <li><a href="wiki/index.html#f12" data-i18n="land_wiki_figures">Cifras clave</a></li>
+          <li><a href="login.html?next=hub.html" data-i18n="nav_demos">Demos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="land_pf_6_title">Créditos y licencia</h3>
+        <ul>
+          <li><span data-i18n="foot_author">Autor</span>: <strong data-i18n="foot_author_name">Tomás Emmanuel Higareda Pliego</strong></li>
+          <li><span data-i18n="foot_license">Licencia</span>: <a href="LICENSE.md" data-i18n="foot_license_name">GPL v3 + HEUL v1.0</a></li>
+          <li><a href="README_AUTH.md" data-i18n="land_pf_docs_cta">Guía de autenticación</a></li>
+          <li><a href="INTEGRATION.md">INTEGRATION.md</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer-bottom">
+      <span>© <span id="site_year">2026</span> Didaktikos · <span data-i18n="site_brand_sub">Electromovilidad</span></span>
+      <span data-i18n="cite_confidence">Confianza de la cita: A = explícito en la fuente · B = inferencia directa · C = interpretación o cálculo.</span>
+    </div>
+  </footer>
+
+  <script src="web/js/i18n.js"></script>
+  <script src="site/js/site-i18n.js"></script>
+  <script src="web/js/theme.js"></script>
+  <script src="site/js/session.js"></script>
+  <script src="site/js/site.js"></script>
 </body>
 </html>

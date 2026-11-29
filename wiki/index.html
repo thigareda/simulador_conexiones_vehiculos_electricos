@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="sky" data-mode="dark" data-doc-title="wiki_doc_title" data-site-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wiki de electromovilidad del seminario Puebla 2026: conceptos NEV, batería de potencia, BMS, alta tensión, balanceo y mercado, con cifras citadas [F#·s##].">
+  <title>Wiki de electromovilidad · Didaktikos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-tokens.css">
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-components.css">
+  <link rel="stylesheet" href="../site/css/site.css">
+  <link rel="icon" type="image/svg+xml" href="../web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
+</head>
+<body class="site">
+  <a class="skip-link" href="#wiki_article">Saltar al artículo</a>
+
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="site-brand" href="../index.html">
+        <img src="../web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-coral.svg" alt="Didaktikos Super Creativos">
+        <span class="site-brand-text">
+          <span class="site-brand-title">DIDAKTIKOS</span>
+          <span class="site-brand-sub" data-i18n="site_brand_sub">Electromovilidad</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="../index.html" data-i18n="nav_home">Inicio</a>
+        <a href="../index.html#curso" data-i18n="nav_course">Curso</a>
+        <a href="../index.html#plataforma" data-i18n="nav_platform">Plataforma</a>
+        <a href="index.html" data-nav="wiki" class="is-active" aria-current="page" data-i18n="nav_wiki">Wiki</a>
+        <a href="../login.html" data-session-guest data-i18n="nav_login">Entrar</a>
+        <a href="../hub.html" data-session-member data-i18n="nav_hub" hidden>Hub de demos</a>
+      </nav>
+
+      <div class="site-theme" role="group" aria-label="Tema Didaktikos">
+        <div class="ddk-theme-dots">
+          <button class="ddk-dot-btn" data-ddk-theme="sky" title="Novato (Sky)" data-i18n-title="theme_novato" aria-pressed="true" style="background:#7CDBD5;"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="golden" title="Principiante (Golden)" data-i18n-title="theme_principiante" aria-pressed="false" style="background:#F9BE02;"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="coral" title="Intermedio (Coral)" data-i18n-title="theme_intermedio" aria-pressed="false" style="background:#F53240;"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" data-i18n-title="theme_avanzado" aria-pressed="false" style="background:#02C8A7;"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="purple" title="Experto (Purple)" data-i18n-title="theme_experto" aria-pressed="false" style="background:#914499;"></button>
+        </div>
+        <button class="ddk-mode-btn" id="ddk_mode_toggle" aria-pressed="true" data-i18n="mode_dark">🌙 Oscuro</button>
+      </div>
+
+      <div class="site-lang" role="group" aria-label="Language selector">
+        <button class="lang-btn active" data-lang="es" title="Español" aria-pressed="true">ES</button>
+        <button class="lang-btn" data-lang="en" title="English" aria-pressed="false">EN</button>
+        <button class="lang-btn" data-lang="zh" title="中文 (普通话)" aria-pressed="false">中文</button>
+      </div>
+
+      <div class="session-chip" data-session-member hidden>
+        <span class="session-initials" data-session-initials aria-hidden="true"></span>
+        <span class="session-name" data-session-user></span>
+        <button type="button" class="session-logout" data-session-logout="" data-i18n="nav_logout">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="padding-bottom:0;">
+      <div class="section-inner">
+        <div class="section-head reveal" style="margin-bottom:24px;">
+          <span class="section-badge" data-i18n="wiki_badge">Wiki de conocimientos</span>
+          <h1 class="section-title" style="font-size:clamp(2rem,4.4vw,3rem);" data-i18n="wiki_title">Electromovilidad, con fuentes</h1>
+          <p class="section-desc" data-i18n="wiki_desc">
+            Diez temas del seminario, glosario y cifras clave. El contenido canónico está en español; la navegación se traduce a los tres idiomas.
+          </p>
+          <p class="section-desc" style="margin-top:10px;font-size:.82rem;" data-i18n="wiki_cite_legend">
+            Cada cifra lleva su cita: [F#·s##] diapositiva, [F#·n##] notas del orador, [F#·p##] página.
+          </p>
+          <p style="margin-top:16px;">
+            <a class="site-btn site-btn--ghost site-btn--sm" href="index.html#f01" id="wiki_start" data-i18n="wiki_start">Empezar por el principio</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="wiki-layout">
+      <aside class="wiki-nav" aria-label="Índice del wiki">
+        <h2 data-i18n="wiki_all">Todos los temas</h2>
+        <ul class="wiki-nav-list" id="wiki_nav_list"></ul>
+      </aside>
+
+      <div class="wiki-main">
+        <article id="wiki_article">
+          <header class="wiki-article-head">
+            <span class="section-badge" id="wiki_article_num" data-i18n="wiki_article">Artículo</span>
+            <h1 id="wiki_title">Conceptos y contexto NEV</h1>
+            <p id="wiki_desc">Qué es un vehículo de nueva energía y cómo se ordena el temario.</p>
+          </header>
+
+          <p class="wiki-lang-notice" data-i18n="wiki_lang_notice">
+            El contenido del artículo está en español canónico para preservar la terminología del corpus. La navegación y los controles están traducidos a ES / EN / 中文.
+          </p>
+
+          <div class="wiki-body-grid">
+            <div class="wiki-content" id="wiki_content">
+              <noscript>Carga un navegador con JavaScript para leer los artículos del wiki.</noscript>
+            </div>
+
+            <aside class="wiki-aside">
+              <div class="wiki-toc-box">
+                <h2 data-i18n="wiki_toc">En este artículo</h2>
+                <nav id="wiki_toc" aria-label="Tabla de contenidos"></nav>
+              </div>
+              <div class="wiki-demo-box" id="wiki_demo_box" hidden></div>
+            </aside>
+          </div>
+
+          <nav class="wiki-pager" id="wiki_pager" aria-label="Navegación entre artículos"></nav>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>
+        <img src="../web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-golden.svg" alt="Didaktikos Super Creativos" style="height:40px;margin-bottom:10px;">
+        <p data-i18n="foot_place">Instituto Tecnológico de Zacatepec · Seminario de Electromovilidad</p>
+        <p data-i18n="foot_rights">Sitio estático sin backend. La sesión local es una puerta de acceso didáctica, no seguridad real.</p>
+      </div>
+      <div>
+        <h3 data-i18n="wiki_all">Todos los temas</h3>
+        <ul>
+          <li><a href="index.html#f01" data-i18n="land_m01_title">Conceptos y contexto NEV</a></li>
+          <li><a href="index.html#f05" data-i18n="land_m05_title">Batería de potencia</a></li>
+          <li><a href="index.html#f07" data-i18n="land_m07_title">Alta tensión y operación segura</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="land_pf_6_title">Créditos y licencia</h3>
+        <ul>
+          <li><span data-i18n="foot_author">Autor</span>: <strong data-i18n="foot_author_name">Tomás Emmanuel Higareda Pliego</strong></li>
+          <li><span data-i18n="foot_license">Licencia</span>: <a href="../LICENSE.md" data-i18n="foot_license_name">GPL v3 + HEUL v1.0</a></li>
+          <li><a href="../index.html" data-i18n="nav_back_site">Sitio principal</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer-bottom">
+      <span>© <span id="site_year">2026</span> Didaktikos · <span data-i18n="site_brand_sub">Electromovilidad</span></span>
+      <span data-i18n="cite_confidence">Confianza de la cita: A = explícito en la fuente · B = inferencia directa · C = interpretación o cálculo.</span>
+    </div>
+  </footer>
+
+  <script src="../web/js/i18n.js"></script>
+  <script src="../site/js/site-i18n.js"></script>
+  <script src="../web/js/theme.js"></script>
+  <script src="../site/js/session.js"></script>
+  <script src="../web/js/notes_renderer.js"></script>
+  <script src="../site/js/site.js"></script>
+  <script src="wiki-data.js"></script>
+  <script src="wiki.js"></script>
+</body>
+</html>

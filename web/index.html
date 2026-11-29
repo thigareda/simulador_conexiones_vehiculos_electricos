@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="sky" data-mode="dark">
+<html lang="es" data-theme="sky" data-mode="dark" data-site-root="../">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,6 +15,18 @@
   <link rel="stylesheet" href="vendor/didaktikos/css/didaktikos-components.css">
   <link rel="stylesheet" href="css/didaktikos-theme-bridge.css">
   <link rel="icon" href="vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg" type="image/svg+xml">
+  <!-- Puerta de acceso: sin sesión activa esta ruta redirige a ../login.html -->
+  <script src="../site/js/session.js"></script>
+  <script>
+    (function () {
+      if (!window.DidakSession) {
+        document.documentElement.style.visibility = "hidden";
+        window.location.replace("../login.html");
+        return;
+      }
+      DidakSession.requireSession({ loginPath: "../login.html" });
+    })();
+  </script>
 </head>
 <body>
 
@@ -36,14 +48,16 @@
       <button class="nav-btn" id="nav_hev" data-i18n="nav_hev">Vehículos Híbridos (HEV)</button>
       <button class="nav-btn" id="nav_notes" data-i18n="nav_notes">📘 Anotaciones</button>
       <button class="nav-btn" id="nav_eprix" data-i18n="nav_eprix">🏎️ E-Prix</button>
+      <a class="nav-btn nav-btn--link" href="../hub.html" data-i18n="nav_hub">Hub de demos</a>
+      <a class="nav-btn nav-btn--link" href="../wiki/index.html" data-i18n="nav_wiki">Wiki</a>
       <button class="nav-btn" id="nav_back" style="display: none;" data-i18n="nav_back">⬅ Volver</button>
       <div class="ddk-theme-controls" role="group" aria-label="Temas y modo Didaktikos">
         <div class="ddk-theme-dots">
-          <button class="ddk-dot-btn" data-ddk-theme="sky" title="Novato (Sky)" style="background:#7CDBD5;" aria-pressed="true"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="golden" title="Principiante (Golden)" style="background:#F9BE02;" aria-pressed="false"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="coral" title="Intermedio (Coral)" style="background:#F53240;" aria-pressed="false"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" style="background:#02C8A7;" aria-pressed="false"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="purple" title="Experto (Purple)" style="background:#914499;" aria-pressed="false"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="sky" title="Novato (Sky)" data-i18n-title="theme_novato" style="background:#7CDBD5;" aria-pressed="true"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="golden" title="Principiante (Golden)" data-i18n-title="theme_principiante" style="background:#F9BE02;" aria-pressed="false"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="coral" title="Intermedio (Coral)" data-i18n-title="theme_intermedio" style="background:#F53240;" aria-pressed="false"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" data-i18n-title="theme_avanzado" style="background:#02C8A7;" aria-pressed="false"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="purple" title="Experto (Purple)" data-i18n-title="theme_experto" style="background:#914499;" aria-pressed="false"></button>
         </div>
         <button class="ddk-mode-btn" id="ddk_mode_toggle" aria-pressed="true" title="Cambiar modo claro/oscuro">🌙 Oscuro</button>
       </div>
@@ -52,34 +66,11 @@
         <button class="lang-btn" data-lang="en" title="English">EN</button>
         <button class="lang-btn" data-lang="zh" title="中文 (普通话 / Chino Mandarín)">中文</button>
       </div>
-      <!-- Autenticación Google (solo frontend / UX local) -->
-      <div class="ddk-auth-widget" id="ddk_auth_widget">
-        <div id="ddk_auth_signed_out" class="ddk-auth-signed-out">
-          <div id="g_id_onload"
-               data-client_id="804801707494-0lkbdmrv5pagfat99l15v7c3c6ud04t2.apps.googleusercontent.com"
-               data-context="signin"
-               data-ux_mode="popup"
-               data-callback="didaktikosHandleGoogleCredential"
-               data-auto_prompt="false">
-          </div>
-          <div class="g_id_signin"
-               id="ddk_google_signin_btn"
-               data-type="standard"
-               data-shape="pill"
-               data-theme="filled_black"
-               data-text="signin_with"
-               data-size="medium"
-               data-logo_alignment="left">
-          </div>
-          <span class="ddk-auth-offline-badge" id="ddk_auth_offline_badge" data-i18n="auth_offline" hidden>Login Google sin conexión</span>
-        </div>
-        <div id="ddk_auth_signed_in" class="ddk-auth-signed-in" hidden>
-          <img id="ddk_auth_avatar" class="ddk-auth-avatar" alt="Avatar" referrerpolicy="no-referrer" hidden>
-          <span id="ddk_auth_initials" class="ddk-auth-initials" aria-hidden="true"></span>
-          <span id="ddk_auth_name" class="ddk-auth-name"></span>
-          <button type="button" class="ddk-auth-logout-btn" id="ddk_auth_logout_btn" data-i18n="auth_logout">Cerrar sesión</button>
-        </div>
-        <div id="ddk_auth_status" class="ddk-auth-status" role="status" aria-live="polite" hidden></div>
+      <!-- Sesión local del sitio (didaktikos.session). El acceso a demos pasa por login.html -->
+      <div class="session-chip" id="ddk_session_chip">
+        <span class="session-initials" data-session-initials aria-hidden="true"></span>
+        <span class="session-name" data-session-user></span>
+        <button type="button" class="session-logout" data-session-logout="../login.html" data-i18n="nav_logout">Cerrar sesión</button>
       </div>
     </nav>
   </header>
@@ -1538,6 +1529,7 @@
   <script src="js/theme.js"></script>
   <script src="js/data.js"></script>
   <script src="js/i18n.js"></script>
+  <script src="../site/js/site-i18n.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/simulator.js"></script>
   <script src="js/notes_data.js"></script>
@@ -1548,7 +1540,6 @@
   <script src="js/battery_physics.js"></script>
   <script src="js/battery_ui.js"></script>
   <script src="js/auth.js"></script>
-  <script id="ddk_gsi_script" src="https://accounts.google.com/gsi/client" async></script>
   <script src="js/app.js"></script>
 </body>
 </html>

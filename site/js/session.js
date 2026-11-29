@@ -1,0 +1,310 @@
+/**
+ * Didaktikos · Sesión local del sitio (100 % frontend)
+ * ---------------------------------------------------------------------------
+ * Fuente única de verdad del acceso a las demos.
+ *
+ * AVISO DE SEGURIDAD: este sitio es estático, sin backend. La validación de
+ * credenciales ocurre en el navegador y la "sesión" es un objeto en
+ * localStorage. No protege recursos de una persona con acceso al equipo ni
+ * sustituye a una autenticación real; solo separa la landing/wikI públicas del
+ * hub de demos, igual que el login de Google actual (que decodifica el JWT sin
+ * verificar la firma).
+ *
+ * Contrato:
+ *   clave      didaktikos.session
+ *   valor      { user: { name, provider, ... }, ts: <epoch ms> }
+ *   respaldo   sessionStorage (misma clave, si localStorage falla)
+ *   borrado    "Cerrar sesión" elimina ambas copias
+ */
+(function () {
+  "use strict";
+
+  var KEY = "didaktikos.session";
+  var LEGACY_KEY = "didaktikos.auth";
+  var THEME_LANG_REMEMBER = "simulador_lang";
+  var DEMO_USER = "didaktiko";
+  var DEMO_PASSWORD = "demo";
+
+  /* ---------------------------------------------------------------- storage */
+
+  function readRaw(store) {
+    try {
+      return store.getItem(KEY);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function parseSession(raw) {
+    if (!raw) return null;
+    try {
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== "object" || !data.user || typeof data.user !== "object") {
+        return null;
+      }
+      var ts = Number(data.ts);
+      if (!isFinite(ts) || ts <= 0) return null;
+      if (!data.user.name) return null;
+      return { user: data.user, ts: ts };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function get() {
+    var session = parseSession(readRaw(localStorage));
+    if (session) return session;
+    session = parseSession(readRaw(sessionStorage));
+    if (session) return session;
+    return null;
+  }
+
+  function isActive() {
+    return get() !== null;
+  }
+
+  function currentUser() {
+    var session = get();
+    return session ? session.user : null;
+  }
+
+  function save(user) {
+    if (!user || typeof user !== "object") return false;
+    var payload = JSON.stringify({ user: user, ts: Date.now() });
+    try {
+      localStorage.setItem(KEY, payload);
+      try {
+        sessionStorage.removeItem(KEY);
+      } catch (_) {}
+      return true;
+    } catch (_) {
+      try {
+        sessionStorage.setItem(KEY, payload);
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+  }
+
+  function clear() {
+    try {
+      localStorage.removeItem(KEY);
+    } catch (_) {}
+    try {
+      sessionStorage.removeItem(KEY);
+    } catch (_) {}
+    // La identidad de Google ya no mantiene acceso por sí sola.
+    try {
+      localStorage.removeItem(LEGACY_KEY);
+    } catch (_) {}
+    try {
+      sessionStorage.removeItem(LEGACY_KEY);
+    } catch (_) {}
+  }
+
+  /* ------------------------------------------------------------------ login */
+
+  /**
+   * Valida las credenciales locales del seminario.
+   * @returns {{ok:boolean, code?:string, user?:Object}}
+   */
+  function login(username, password) {
+    var user = String(username == null ? "" : username).trim();
+    var pass = String(password == null ? "" : password);
+
+    if (!user || !pass) {
+      return { ok: false, code: "empty" };
+    }
+    if (user.toLowerCase() !== DEMO_USER || pass !== DEMO_PASSWORD) {
+      return { ok: false, code: "credentials" };
+    }
+
+    var profile = {
+      name: user.toLowerCase(),
+      displayName: "Didaktiko",
+      provider: "local",
+      role: "student"
+    };
+    if (!save(profile)) {
+      return { ok: false, code: "storage" };
+    }
+    announce(profile);
+    return { ok: true, user: profile };
+  }
+
+  /**
+   * Alta de sesión con una identidad externa (por ejemplo Google).
+   * NUNCA sustituye la puerta: solo crea la misma sesión local.
+   */
+  function loginWithProfile(profile) {
+    if (!profile || typeof profile !== "object" || !profile.name) {
+      return { ok: false, code: "credentials" };
+    }
+    var user = {
+      name: String(profile.name),
+      displayName: String(profile.displayName || profile.name),
+      email: profile.email ? String(profile.email) : "",
+      picture: profile.picture ? String(profile.picture) : "",
+      provider: String(profile.provider || "external"),
+      role: "student"
+    };
+    if (!save(user)) {
+      return { ok: false, code: "storage" };
+    }
+    announce(user);
+    return { ok: true, user: user };
+  }
+
+  function logout(redirectTo) {
+    clear();
+    window.dispatchEvent(new CustomEvent("didaktikos:session", { detail: { user: null } }));
+    if (typeof redirectTo === "string" && redirectTo) {
+      window.location.replace(redirectTo);
+    }
+  }
+
+  function announce(user) {
+    window.dispatchEvent(new CustomEvent("didaktikos:session", { detail: { user: user } }));
+  }
+
+  /* ------------------------------------------------------------- navegación */
+
+  /** Profundidad declarada por la página en <html data-site-root="../">. */
+  function siteRootDepth() {
+    var root = document.documentElement.getAttribute("data-site-root") || "";
+    var matches = root.match(/\.\.\//g);
+    return matches ? matches.length : 0;
+  }
+
+  /** Ruta de la página actual relativa a la raíz de Simulador/. */
+  function currentRelativePath() {
+    var parts = window.location.pathname.split("/").filter(Boolean);
+    var depth = siteRootDepth();
+    var take = Math.min(depth + 1, parts.length);
+    return parts.slice(parts.length - take).join("/") +
+      window.location.search + window.location.hash;
+  }
+
+  /** Solo rutas relativas internas: evita redirecciones abiertas. */
+  function safeNext(next) {
+    if (!next || typeof next !== "string") return null;
+    var cleaned = next.replace(/\\/g, "/").replace(/^\/+/, "");
+    if (!cleaned || cleaned.indexOf("://") !== -1 || cleaned.indexOf("\u0000") !== -1) {
+      return null;
+    }
+    if (!/^[A-Za-z0-9._~\-/%]+(\?[^#\s]*)?(#\S*)?$/.test(cleaned)) return null;
+    return cleaned;
+  }
+
+  function loginUrl(loginPath, next) {
+    var target = safeNext(next) || currentRelativePath();
+    return loginPath + "?next=" + encodeURIComponent(target);
+  }
+
+  /**
+   * Puerta de acceso. Debe llamarse en el <head> de toda ruta de demo,
+   * antes de cargar el motor de simulación.
+   * @returns {Object|null} usuario activo, o null si redirige.
+   */
+  function requireSession(options) {
+    var opts = options || {};
+    var user = currentUser();
+    if (user) return user;
+    var loginPath = opts.loginPath || "login.html";
+    var next = opts.next || currentRelativePath();
+    // Evita el destello del contenido protegido mientras el navegador navega.
+    document.documentElement.style.visibility = "hidden";
+    window.location.replace(loginUrl(loginPath, next));
+    return null;
+  }
+
+  function readNextParam() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      return safeNext(params.get("next"));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function redirectAfterLogin(fallback) {
+    var next = readNextParam();
+    window.location.replace(next || fallback || "hub.html");
+  }
+
+  /* ------------------------------------------------------------ session UI */
+
+  function applySessionUI() {
+    var session = get();
+    var user = session ? session.user : null;
+
+    document.querySelectorAll("[data-session-user]").forEach(function (el) {
+      el.textContent = user ? (user.displayName || user.name) : "";
+    });
+    document.querySelectorAll("[data-session-email]").forEach(function (el) {
+      el.textContent = user && user.email ? user.email : "";
+    });
+    document.querySelectorAll("[data-session-initials]").forEach(function (el) {
+      el.textContent = user ? initialsOf(user.displayName || user.name) : "";
+    });
+    document.querySelectorAll("[data-session-when]").forEach(function (el) {
+      el.textContent = session ? new Date(session.ts).toLocaleString() : "";
+    });
+
+    document.querySelectorAll("[data-session-guest]").forEach(function (el) {
+      el.hidden = Boolean(user);
+    });
+    document.querySelectorAll("[data-session-member]").forEach(function (el) {
+      el.hidden = !user;
+    });
+
+    document.querySelectorAll("[data-session-logout]").forEach(function (btn) {
+      if (btn.dataset.sessionBound === "1") return;
+      btn.dataset.sessionBound = "1";
+      btn.addEventListener("click", function (event) {
+        event.preventDefault();
+        logout(btn.getAttribute("data-session-logout") || "");
+      });
+    });
+
+    document.querySelectorAll("[data-session-name-bind]").forEach(function (el) {
+      if (!user) return;
+      el.textContent = (el.textContent || "").replace("{user}", user.displayName || user.name);
+    });
+  }
+
+  function initialsOf(name) {
+    var parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+    return String(name || "?").slice(0, 2).toUpperCase();
+  }
+
+  window.DidakSession = {
+    KEY: KEY,
+    DEMO_USER: DEMO_USER,
+    DEMO_PASSWORD: DEMO_PASSWORD,
+    get: get,
+    getUser: currentUser,
+    isActive: isActive,
+    save: save,
+    clear: clear,
+    login: login,
+    loginWithProfile: loginWithProfile,
+    logout: logout,
+    requireSession: requireSession,
+    currentRelativePath: currentRelativePath,
+    safeNext: safeNext,
+    loginUrl: loginUrl,
+    readNextParam: readNextParam,
+    redirectAfterLogin: redirectAfterLogin,
+    applySessionUI: applySessionUI,
+    LANG_KEY: THEME_LANG_REMEMBER
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applySessionUI);
+  } else {
+    applySessionUI();
+  }
+})();

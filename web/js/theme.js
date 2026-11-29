@@ -7,6 +7,13 @@
   const MODE_KEY = "ddk_mode";
   const VALID_THEMES = ["sky", "golden", "coral", "aquamarine", "purple"];
 
+  function modeLabel(isDark) {
+    if (window.I18N && typeof window.I18N.t === "function") {
+      return window.I18N.t(isDark ? "mode_dark" : "mode_light");
+    }
+    return isDark ? "🌙 Oscuro" : "☀️ Claro";
+  }
+
   function applyPreferences(theme, mode) {
     const safeTheme = VALID_THEMES.includes(theme) ? theme : "sky";
     const safeMode = mode === "light" ? "light" : "dark";
@@ -20,7 +27,7 @@
     const modeBtn = document.getElementById("ddk_mode_toggle");
     if (modeBtn) {
       modeBtn.setAttribute("aria-pressed", String(safeMode === "dark"));
-      modeBtn.textContent = safeMode === "dark" ? "🌙 Oscuro" : "☀️ Claro";
+      modeBtn.textContent = modeLabel(safeMode === "dark");
     }
   }
 
@@ -52,5 +59,8 @@
         applyPreferences(savedTheme, savedMode);
       });
     }
+
+    // El idioma cambia la etiqueta del conmutador de modo.
+    window.addEventListener("sim:langchange", () => applyPreferences(savedTheme, savedMode));
   });
 })();

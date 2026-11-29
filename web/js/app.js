@@ -425,4 +425,39 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   initNotesView();
   switchView("home");
+
+  // ---------------------------------------------------------------------------
+  // Enlaces profundos desde hub.html: web/index.html?view=...&module=...
+  // Las vistas y el motor de simulación son los mismos: solo se selecciona la
+  // vista inicial. Sin parámetros válidos se conserva la portada.
+  // ---------------------------------------------------------------------------
+  (function applyDeepLink() {
+    let params;
+    try {
+      params = new URLSearchParams(window.location.search);
+    } catch (_) {
+      return;
+    }
+
+    const view = params.get("view");
+    const moduleKey = params.get("module");
+    const allowedViews = ["home", "bevMenu", "hevMenu", "batteryLab", "autonomy", "notes", "eprix"];
+
+    if (view === "simulator" && moduleKey) {
+      // SIMULATOR_DATA es un binding global léxico de data.js (no cuelga de window).
+      let known = false;
+      try {
+        known = typeof SIMULATOR_DATA !== "undefined" && Object.prototype.hasOwnProperty.call(SIMULATOR_DATA, moduleKey);
+      } catch (_) {
+        known = false;
+      }
+      if (known) {
+        openModule(moduleKey);
+        return;
+      }
+    }
+    if (view && allowedViews.indexOf(view) !== -1 && view !== "home") {
+      switchView(view);
+    }
+  })();
 });
