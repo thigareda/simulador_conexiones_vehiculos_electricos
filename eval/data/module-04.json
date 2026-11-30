@@ -1,0 +1,139 @@
+{
+  "module": 4,
+  "concepts": [
+    {
+      "id": "c4-1",
+      "module": 4,
+      "term": "Cadena de energía",
+      "definition": "Recorrido único que va de la red al OBC, batería, PDU, MCU, motor, reductor y ruedas, con retorno al frenar.",
+      "source": "[F30·s17]"
+    },
+    {
+      "id": "c4-2",
+      "module": 4,
+      "term": "PDU",
+      "definition": "Bloque que reparte la alta tensión, protege con fusibles y relés, detecta fugas y precarga el condensador del MCU.",
+      "source": "[F30·s26]"
+    },
+    {
+      "id": "c4-3",
+      "module": 4,
+      "term": "MCU",
+      "definition": "Convertidor del motor con tres capas, control, accionamiento y potencia, y puente trifásico de seis IGBT o SiC MOSFET.",
+      "source": "[F30·s11]"
+    },
+    {
+      "id": "c4-4",
+      "module": 4,
+      "term": "BMS",
+      "definition": "Sistema que mide celda por celda, calcula el estado de carga, equilibra, protege e informa al resto del vehículo.",
+      "source": "[F30·s12]"
+    },
+    {
+      "id": "c4-5",
+      "module": 4,
+      "term": "Frenada regenerativa",
+      "definition": "El motor pasa a generador y devuelve energía, pero siempre convive con el freno hidráulico en un sistema doble.",
+      "source": "[F30·s31]"
+    },
+    {
+      "id": "c4-6",
+      "module": 4,
+      "term": "Autonomía por ciclo",
+      "definition": "La autonomía se declara con un ciclo normalizado y no a velocidad constante; WLTC es el más realista de los tres.",
+      "source": "[F30·s23]"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q4-1",
+      "kind": "mc",
+      "module": 4,
+      "conceptIds": ["c4-1"],
+      "prompt": "En una carga doméstica, la red entrega 230 V de CA y la batería solo admite CC. ¿Qué bloque de la cadena realiza esa conversión antes de que la PDU reparta?",
+      "options": [
+        {"text": "El OBC, que convierte la CA de la red en CC para el paquete.", "correct": true, "why": "Es su función dentro de la cadena: acondiciona la corriente alterna de la red antes de la PDU."},
+        {"text": "El DC/DC, que baja 400 V a 12 V para los auxiliares.", "correct": false, "why": "El DC/DC solo sostiene la red de 12 V; no convierte la CA de la red de carga."},
+        {"text": "La MCU, que transforma la CC del paquete en CA trifásica.", "correct": false, "why": "La MCU hace lo contrario: pasa CC a CA trifásica para mover el motor de tracción."},
+        {"text": "El BMS, que regula la corriente que entra a cada celda.", "correct": false, "why": "El BMS mide y protege celdas, pero no rectifica la corriente alterna de la red."}
+      ],
+      "explanation": "Evalúa el orden de la cadena de carga: el OBC rectifica la CA de la red y la PDU solo reparte la CC resultante.",
+      "source": "[F30·s13] [F30·s17]"
+    },
+    {
+      "id": "q4-2",
+      "kind": "mc",
+      "module": 4,
+      "conceptIds": ["c4-2", "c4-4"],
+      "prompt": "Un diagrama muestra un bloque que reparte alta tensión, aloja fusibles y relés, vigila fugas a chasis y precarga el condensador del MCU. ¿Qué bloque es?",
+      "options": [
+        {"text": "La PDU.", "correct": true, "why": "Reúne esas cuatro funciones: reparto, protección, detección de fugas y precarga del MCU."},
+        {"text": "El BMS.", "correct": false, "why": "El BMS mide celdas, calcula SOC y equilibra; no reparte alta tensión ni precarga el MCU."},
+        {"text": "La VCU.", "correct": false, "why": "La VCU decide par y reparto de freno; no aloja fusibles ni relés de alta tensión."},
+        {"text": "El OBC.", "correct": false, "why": "El OBC rectifica la CA de carga; no distribuye la alta tensión entre los bloques."}
+      ],
+      "explanation": "Evalúa la asignación de funciones por bloque: el reparto de alta tensión con protección, fugas y precarga es propio de la PDU.",
+      "source": "[F30·s26] [F30·s12]"
+    },
+    {
+      "id": "q4-3",
+      "kind": "mc",
+      "module": 4,
+      "conceptIds": ["c4-3"],
+      "prompt": "El vehículo no tiene engranaje de reversa ni embrague. Para dar marcha atrás, ¿qué cambia la MCU en el puente trifásico?",
+      "options": [
+        {"text": "Invierte el orden de las fases que alimentan el motor.", "correct": true, "why": "Al invertir la secuencia de fases el motor gira en sentido contrario sin ningún engranaje."},
+        {"text": "Reduce la tensión del paquete a la mitad.", "correct": false, "why": "Bajar la tensión solo reduce velocidad y par; no invierte el sentido de giro."},
+        {"text": "Abre el reductor y cambia la relación de engranes.", "correct": false, "why": "El reductor es de relación fija y no se conmuta para retroceder."},
+        {"text": "Conecta el motor a la red de 12 V auxiliar.", "correct": false, "why": "La red de 12 V alimenta tablero y relés; no puede mover el motor de tracción."}
+      ],
+      "explanation": "Evalúa la reversibilidad del motor y el papel de la MCU: el sentido de giro se invierte electrónicamente, sin mecánica añadida.",
+      "source": "[F30·s18] [F30·s11]"
+    },
+    {
+      "id": "q4-4",
+      "kind": "mc",
+      "module": 4,
+      "conceptIds": ["c4-1", "c4-2"],
+      "prompt": "El paquete marca 400 V y el vehículo no enciende: tablero muerto y los relés principales no cierran. ¿Qué rama conviene revisar primero?",
+      "options": [
+        {"text": "El DC/DC y su salida de 12 V.", "correct": true, "why": "Sin 12 V nadie cierra los relés, aunque el paquete de alta tensión esté cargado."},
+        {"text": "El OBC y su etapa de rectificación.", "correct": false, "why": "El OBC solo interviene durante la carga; el vehículo está detenido y sin red."},
+        {"text": "El motor de tracción y su bobinado.", "correct": false, "why": "Un motor averiado no explica que falten 12 V en el tablero."},
+        {"text": "El reductor y su lubricación.", "correct": false, "why": "El reductor es mecánico y no participa en el mando eléctrico de los relés."}
+      ],
+      "explanation": "Evalúa el diagnóstico por síntomas y la rama de 12 V: la PDU alimenta el DC/DC y sin esos 12 V no hay encendido.",
+      "source": "[F30·s13] [F30·s48]"
+    },
+    {
+      "id": "q4-5",
+      "kind": "mc",
+      "module": 4,
+      "conceptIds": ["c4-4", "c4-5"],
+      "prompt": "En un descenso largo el paquete está al 92 % de SOC y la recuperación aparece cancelada. ¿Cuál es la causa?",
+      "options": [
+        {"text": "Por encima de 0,80 la batería no absorbe más carga.", "correct": true, "why": "El BMS cancela la recuperación porque el paquete ya está demasiado lleno para recibir corriente."},
+        {"text": "A esa velocidad el motor no puede generar.", "correct": false, "why": "El motor genera mientras gire; el problema es la aceptación de carga, no la generación."},
+        {"text": "El freno hidráulico anula el regenerativo.", "correct": false, "why": "Los dos frenos conviven coordinados; el hidráulico no cancela la recuperación por sí solo."},
+        {"text": "La PDU desconecta el motor para proteger los IGBT.", "correct": false, "why": "La PDU no desconecta el motor por SOC alto; la limitación la fija el BMS."}
+      ],
+      "explanation": "Evalúa la tabla de recuperación según SOC: con el paquete lleno la energía de frenado no tiene destino y se cancela.",
+      "source": "[F30·s32] [F30·s31]"
+    },
+    {
+      "id": "q4-6",
+      "kind": "case",
+      "module": 4,
+      "conceptIds": ["c4-6", "c4-1"],
+      "prompt": "Un cliente reclama que su BEV, declarado con 232 km de autonomía, rinde mucho menos en autopista a 120 km/h que en recorridos a 60 km/h. ¿Qué factor explica mejor esa caída?",
+      "options": [
+        {"text": "La resistencia aerodinámica, que a 120 km/h cuesta unas cuatro veces más que a 60.", "correct": true, "why": "La aerodinámica crece con el cuadrado de la velocidad y domina el consumo en autopista."},
+        {"text": "El OBC, que entrega menos potencia cuando el auto circula.", "correct": false, "why": "El OBC solo carga desde la red; durante la marcha no alimenta el motor."},
+        {"text": "El BMS, que reduce el SOC disponible a velocidades altas.", "correct": false, "why": "El BMS limita corriente por protección, pero no explica la diferencia entre 60 y 120 km/h."},
+        {"text": "El reductor, que pierde eficiencia proporcional a la velocidad.", "correct": false, "why": "El reductor tiene rendimiento prácticamente estable; la caída la produce la aerodinámica."}
+      ],
+      "explanation": "Evalúa el análisis de las fuerzas de resistencia: la cifra declarada sale de un ciclo y la aerodinámica castiga la autopista.",
+      "source": "[F30·s23] [F30·s24]"
+    }
+  ]
+}

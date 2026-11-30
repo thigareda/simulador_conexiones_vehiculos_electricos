@@ -35,10 +35,11 @@ if (mode === "landing") {
   check("HUD de 5 estadísticas", count(/class="hud-stat"/g) === 5, `${count(/class="hud-stat"/g)}`);
   check("10+ tarjetas de módulo", count(/class="mcard reveal"/g) >= 10, `${count(/class="mcard reveal"/g)}`);
   check("citas en tarjetas", count(/class="cite-chip"/g) >= 10, `${count(/class="cite-chip"/g)}`);
-  check("sección plataforma", /id="plataforma"/.test(html));
-  check("árbol FHS", /class="tree"/.test(html) && /var\//.test(html));
+  check("sección de curso", /id="curso"/.test(html));
   check("wiki teaser", /class="wiki-teaser"/.test(html));
   check("footer con autor", /Higareda/.test(html));
+  check("sin información de servidor",
+    !/(nginx|apache|servidor de producción|árbol fhs|proxy inverso|virtual host|despliegue)/i.test(html));
   check("3 botones de idioma", count(/class="lang-btn/g) === 3, `${count(/class="lang-btn/g)}`);
   check("mascota cargada", /mascota-robot/.test(html));
 }

@@ -129,6 +129,13 @@ try {
   await cdp.shot("05b-wiki-mobile", false);
   await cdp.viewport(1440, 1000);
 
+  await cdp.viewport(1440, 1000);
+  await cdp.go(BASE + "eval/index.html", 1400);
+  await cdp.shot("08-eval-intro");
+  await cdp.evaluate("document.getElementById('eval_start').click()");
+  await sleep(600);
+  await cdp.shot("09-eval-exam", false);
+
   await cdp.go(BASE + "web/index.html?view=simulator&module=bevWiring", 1800);
   await cdp.shot("06-spa-cableado", false);
 

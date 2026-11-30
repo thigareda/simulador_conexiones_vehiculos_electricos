@@ -5,8 +5,8 @@
 
 ## 1 · Resumen
 
-El sitio es **100 % estático**: no hay backend, ni base de datos, ni API de sesión. La landing y
-el wiki son públicos; **toda ruta de simulador o demo exige una sesión local activa**.
+La landing y el wiki son públicos; **toda ruta de simulador o demo exige una sesión local activa**.
+La validación de credenciales y el estado de sesión se gestionan en el navegador.
 
 | Elemento | Valor |
 |---|---|
@@ -25,10 +25,11 @@ demostración del flujo, no como control de acceso a recursos sensibles.
 
 | Ruta | Estado | Función |
 |---|---|---|
-| `index.html` | Pública | Landing: seminario, módulos, plataforma/servidor, acceso al wiki y CTA |
+| `index.html` | Pública | Landing: seminario, módulos, acceso al wiki y CTA |
 | `login.html` | Pública | Formulario local `didaktiko` / `demo` y acceso alternativo con Google |
 | `wiki/index.html` | Pública | Wiki de conocimientos (12 artículos) |
-| `hub.html` | **Protegida** | Hub con las ocho demos y los dos documentos |
+| `hub.html` | **Protegida** | Hub con las ocho demos, la evaluación y los dos documentos |
+| `eval/index.html` | **Protegida** | Evaluación de conceptos con banco aleatorio y límite de 2:45 |
 | `web/index.html` | **Protegida** | SPA: BEV, HEV, Lab de Baterías, Autonomía, Anotaciones y E-Prix |
 | `web/eprix/eprix.html` | **Protegida** | E-Prix a pantalla completa |
 
@@ -73,40 +74,27 @@ abiertas.
 ## 5 · Google como acceso alternativo (opcional)
 
 `login.html` conserva un botón **Continuar con Google**. Google Identity Services se carga **solo al
-hacer clic** (no en la carga inicial) para que el sitio siga funcionando sin red y desde `file://`.
+hacer clic** (no en la carga inicial) para que el sitio siga funcionando sin red.
 
 - Si GIS responde, el JWT se decodifica en el navegador (sin verificar firma, igual que antes) y se
   crea la **misma** sesión local con `loginWithProfile()`.
-- Si no hay red, el protocolo es `file://` o GIS falla, se muestra un aviso traducido y se ofrece la
-  cuenta de demostración.
+- Si no hay red o GIS falla, se muestra un aviso traducido y se ofrece la cuenta de demostración.
 - El botón de Google **nunca** se salta la puerta: sigue creando `didaktikos.session` y las demos
   siguen comprobándola.
 
-## 6 · Cómo probar localmente
+## 6 · Cómo probar el acceso
 
-### Opción A · `file://`
+1. Abre la landing y verifica que carga sin errores de JavaScript.
+2. Entra a `login.html`, escribe `didaktiko` / `demo` y comprueba que abre `hub.html`.
+3. Abre `web/index.html` en otra pestaña: debe conservar la sesión.
+4. Cierra sesión y comprueba que cualquier demo vuelve al login.
+5. Intenta abrir `web/index.html` y `web/eprix/eprix.html` sin sesión: deben redirigir al login.
 
-1. Abre `index.html` con doble clic.
-2. Verifica que la landing carga sin errores de JavaScript.
-3. Entra a `login.html`, escribe `didaktiko` / `demo` y comprueba que abre `hub.html`.
-4. Abre `web/index.html` en otra pestaña: debe conservar la sesión del mismo origen.
-5. Cierra sesión y comprueba que cualquier demo vuelve al login.
-
-> Google OAuth no emite credenciales para orígenes `file://`; usa la cuenta de demostración.
-
-### Opción B · servidor estático
-
-```bash
-cd Simulador
-python -m http.server 8000
-# abrir http://localhost:8000/
-```
-
-También puedes usar `iniciar_simulador.bat`, que abre la landing con el navegador predeterminado.
+> Google OAuth necesita un origen HTTP/HTTPS autorizado; sin él, usa la cuenta de demostración.
 
 ## 7 · Limitación de seguridad (explícita)
 
-- El sitio es estático: no hay verificación en servidor de ninguna credencial.
+- No hay verificación de credenciales fuera del navegador.
 - `didaktikos.session` es legible y editable desde el navegador.
 - La contraseña `demo` está escrita en `site/js/session.js`; es una credencial pública de
   demostración.
@@ -123,10 +111,8 @@ También puedes usar `iniciar_simulador.bat`, que abre la landing con el navegad
 ## 8 · Pruebas automáticas incluidas
 
 ```bash
-cd Simulador
-node tools/verify-site.mjs                      # i18n, referencias, gating, wiki
-node tools/browser-test.mjs http://localhost:8000/   # navegador real (CDP)
-node tools/browser-test.mjs "file:///ruta/Simulador/"
+node tools/verify-site.mjs
+node tools/browser-test.mjs <url-del-sitio>
 ```
 
 `browser-test.mjs` recorre landing, login, hub, SPA, E-Prix y wiki; comprueba credenciales

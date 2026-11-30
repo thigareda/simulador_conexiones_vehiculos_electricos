@@ -3,4 +3,5 @@ Allow: /
 Disallow: /.git/
 Disallow: /login.html
 Disallow: /hub.html
+Disallow: /eval/
 Disallow: /web/

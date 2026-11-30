@@ -20,7 +20,6 @@
       site_brand_sub: "Electromovilidad",
       nav_home: "Inicio",
       nav_course: "Curso",
-      nav_platform: "Plataforma",
       nav_wiki: "Wiki",
       nav_demos: "Demos",
       nav_login: "Entrar",
@@ -34,7 +33,6 @@
       theme_intermedio: "Intermedio (Coral)",
       theme_avanzado: "Avanzado (Aquamarine)",
       theme_experto: "Experto (Purple)",
-      cmd_copy: "Copiar",
       mode_dark: "🌙 Oscuro",
       mode_light: "☀️ Claro",
       cite_confidence:
@@ -44,7 +42,7 @@
       land_hero_badge: "Seminario de Electromovilidad · Puebla 2026",
       land_hero_title: "La electromovilidad se aprende simulando",
       land_hero_lead:
-        "Landing del seminario, wiki del curso y plataforma Didaktikos: ocho demos interactivas de cableado BEV y HEV, diseño de baterías, autonomía, BMS y E-Prix. Teoría con fuentes y práctica que se toca.",
+        "Landing del seminario, wiki del curso y simuladores Didaktikos: ocho demos interactivas de cableado BEV y HEV, diseño de baterías, autonomía, BMS y E-Prix. Teoría con fuentes y práctica que se toca.",
       land_hero_cta: "Entrar a los simuladores",
       land_hero_cta_sub: "Explorar el wiki del curso",
       land_hero_note: "Acceso de demostración: usuario didaktiko · contraseña demo",
@@ -91,45 +89,6 @@
       land_m10_desc:
         "Los instrumentos chinos y mexicanos, el vacío energético de la norma y las cuatro brechas curriculares.",
 
-      land_platform_badge: "Plataforma Didaktikos",
-      land_platform_title: "El servidor que sirve el curso",
-      land_platform_desc:
-        "Aplicación web 100 % frontend estática (HTML5 + SVG/Canvas + CSS3 + JavaScript ES6+), sin backend y sin frameworks pesados. Funciona por file://, en http://localhost y en producción (didaktikos.com.mx).",
-      land_pf_1_title: "Arquitectura estática",
-      land_pf_1_desc:
-        "Todo se ejecuta en el navegador: sin base de datos, sin API y sin instalar nada. SVG para el cableado, Canvas para el E-Prix y CSS3 para el HUD gamificado.",
-      land_pf_2_title: "Ejecución local",
-      land_pf_2_desc:
-        "Dos caminos equivalentes: el lanzador de Windows o un servidor estático de Python. El sitio también abre directo desde el explorador de archivos.",
-      land_pf_3_title: "Árbol FHS de despliegue",
-      land_pf_3_desc:
-        "Dónde vive el software en un Linux de producción: contenido en /var/www, configuración en /etc/nginx y registros en /var/log.",
-      land_pf_4_title: "Mapa de sitio",
-      land_pf_4_desc:
-        "Qué ve el usuario, pantalla por pantalla: portada, centro de simulación, módulos didácticos y documentación.",
-      land_pf_5_title: "Servidor de producción",
-      land_pf_5_desc:
-        "Nginx o Apache con virtual host, proxy inverso, certificados y registros. Contenido estático, sin procesos de aplicación.",
-      land_pf_6_title: "Créditos y licencia",
-      land_pf_6_desc:
-        "Autor: Tomás Emmanuel Higareda Pliego · Instituto Tecnológico de Zacatepec. Licencia híbrida GPL v3 + HEUL v1.0.",
-      land_pf_run_title: "Cómo ejecutarla en local",
-      land_pf_run_desc:
-        "No requiere instalación ni dependencias. El lanzador abre el navegador predeterminado; el servidor estático sirve el sitio para probar el login de Google.",
-      land_pf_stack: "HTML5 · SVG/Canvas · CSS3 · JavaScript ES6+ · sin backend",
-      land_pf_fhs_title: "Árbol FHS del servidor",
-      land_pf_fhs_desc: "Basado en §23.1 del conocimiento acumulado.",
-      land_pf_map_title: "Mapa de sitio",
-      land_pf_map_desc: "Basado en §23.2 del conocimiento acumulado.",
-      land_pf_nginx_title: "Servidor de producción",
-      land_pf_nginx_desc:
-        "Virtual host, proxy inverso, /var/www y /var/log. El mismo contenido estático que se prueba en local.",
-      land_pf_credit_title: "Créditos y licencia",
-      land_pf_credit_desc:
-        "Sitio estático original del seminario. GPL v3 + HEUL v1.0: se puede estudiar, modificar y redistribuir conservando la autoría.",
-      land_pf_license_cta: "Leer la licencia",
-      land_pf_docs_cta: "Guía de autenticación",
-
       land_wiki_badge: "Wiki del curso",
       land_wiki_title: "Doce artículos, cada cifra con su fuente",
       land_wiki_desc:
@@ -147,12 +106,12 @@
       land_cta_btn: "Entrar al hub de demos",
 
       foot_author: "Autor",
+      foot_credits: "Créditos y licencia",
       foot_author_name: "Tomás Emmanuel Higareda Pliego",
       foot_license: "Licencia",
       foot_license_name: "GPL v3 + HEUL v1.0",
       foot_place: "Instituto Tecnológico de Zacatepec · Seminario de Electromovilidad",
-      foot_rights:
-        "Sitio estático sin backend. La sesión local es una puerta de acceso didáctica, no seguridad real.",
+      foot_rights: "Material didáctico de uso académico.",
 
       login_doc_title: "Entrar · Didaktikos Electromovilidad",
       login_badge: "Acceso al hub de demos",
@@ -171,11 +130,11 @@
       login_hint_body: "Usuario didaktiko · contraseña demo",
       login_security_title: "Aviso de seguridad",
       login_security_body:
-        "Este sitio es 100 % estático y valida las credenciales en el navegador. La sesión vive en localStorage: no es seguridad real y no protege recursos frente a quien tenga acceso al equipo.",
+        "La validación de credenciales se realiza en el navegador y la sesión se guarda localmente. No es seguridad real y no protege los recursos frente a quien tenga acceso al equipo.",
       login_or: "o",
       login_google: "Continuar con Google",
       login_google_unavailable:
-        "Google no está disponible sin conexión o desde file://. Usa la cuenta de demostración.",
+        "Google no está disponible sin conexión. Usa la cuenta de demostración.",
       login_back: "Volver al sitio",
       login_next_notice: "Al entrar irás a la ruta solicitada.",
 
@@ -183,7 +142,13 @@
       hub_badge: "Sesión activa",
       hub_title: "Hub de demos",
       hub_desc:
-        "Ocho simuladores y dos documentos. Todo funciona sin conexión; el motor de simulación es el mismo de siempre.",
+        "Ocho simuladores, una evaluación y dos documentos. Todo funciona sin conexión; el motor de simulación es el mismo de siempre.",
+      hub_group_eval: "Evaluación",
+      hub_group_eval_desc: "Comprueba lo aprendido con un examen nuevo en cada intento.",
+      hub_open_eval: "Comenzar evaluación",
+      demo_eval: "Evaluación de conceptos",
+      demo_eval_desc:
+        "10 preguntas aleatorias, 2:45 y retroalimentación al cierre. Banco de 60 conceptos y 60 preguntas más plantillas dinámicas.",
       hub_welcome: "Hola,",
       hub_session_note:
         "La sesión se guarda en este navegador. Cerrar sesión la revoca de inmediato.",
@@ -253,14 +218,81 @@
       wiki_cite_legend:
         "Cada cifra lleva su cita: [F#·s##] diapositiva, [F#·n##] notas del orador, [F#·p##] página.",
       wiki_not_found: "Ese artículo no existe. Vuelve al índice.",
-      wiki_back_index: "Volver al índice"
+      wiki_back_index: "Volver al índice",
+
+      eval_doc_title: "Evaluación de conceptos · Didaktikos Electromovilidad",
+      eval_badge: "Validación de conocimiento",
+      eval_title: "Evaluación de conceptos",
+      eval_desc:
+        "Cada intento genera un examen nuevo con preguntas y opciones en orden aleatorio. Diez preguntas, una a la vez, sin retroceder y en menos de tres minutos.",
+      eval_stat_concepts: "Conceptos",
+      eval_stat_questions: "Preguntas",
+      eval_stat_time: "Duración",
+      eval_stat_length: "Por intento",
+      eval_start: "Comenzar evaluación",
+      eval_back_hub: "Volver al hub",
+      eval_release_note: "Calificación y respuestas correctas disponibles a partir del {0}.",
+      eval_security_title: "Seguridad académica",
+      eval_security_body:
+        "Copiar, pegar y el menú contextual están bloqueados; el cambio de pestaña se registra y dos infracciones anulan el intento. Al ser una evaluación local, estas medidas disuaden pero no pueden impedir la inspección del código.",
+      eval_attempts_title: "Tus intentos",
+      eval_attempts_count: "Tienes {0} intento(s) guardado(s) en este navegador.",
+      eval_view_results: "Ver resultados",
+      eval_no_attempts: "Aún no has realizado esta evaluación.",
+      eval_concepts_title: "Banco de conceptos",
+      eval_concepts_desc:
+        "Los conceptos evaluados se agrupan por módulo. Puedes repasarlos antes de comenzar; durante el examen esta lista no está disponible.",
+      eval_bank_toggle: "Ver los {0} conceptos evaluados",
+      eval_lang_notice: "El contenido del banco está en español canónico para preservar la terminología del curso.",
+      eval_rule_length: "10 preguntas: 6 de opción múltiple, 2 de caso y 2 dinámicas.",
+      eval_rule_time: "16 segundos por pregunta y un tope total de 2:45.",
+      eval_rule_oneway: "Una pregunta a la vez, sin retroceder.",
+      eval_rule_copy: "Copiar, pegar y menú contextual deshabilitados.",
+      eval_rule_tabs: "Cambio de pestaña detectado; dos infracciones anulan el intento.",
+      eval_question_of: "Pregunta {0} de {1}",
+      eval_question_time: "Pregunta",
+      eval_total_left: "Tiempo total",
+      eval_infractions: "{0}/{1} infracciones",
+      eval_no_back: "No puedes volver a una pregunta anterior.",
+      eval_next: "Siguiente pregunta",
+      eval_finish: "Enviar evaluación",
+      eval_kind_mc: "Opción múltiple",
+      eval_kind_case: "Caso práctico",
+      eval_kind_dynamic: "Pregunta dinámica",
+      eval_submitted: "Evaluación enviada",
+      eval_submitted_title: "Respuestas registradas",
+      eval_submitted_body:
+        "Tu intento quedó guardado en este navegador. La calificación y la revisión se habilitan en la fecha de liberación.",
+      eval_invalidated_title: "Intento anulado",
+      eval_invalidated_body:
+        "Se detectaron cambios de pestaña por encima del límite permitido. El intento quedó registrado como no válido.",
+      eval_receipt_id: "Folio",
+      eval_receipt_date: "Fecha",
+      eval_receipt_time: "Tiempo",
+      eval_receipt_questions: "Preguntas",
+      eval_receipt_infractions: "Infracciones",
+      eval_receipt_score: "Calificación",
+      eval_review: "Revisar respuestas",
+      eval_again: "Nuevo intento",
+      eval_locked_note: "La calificación y las respuestas correctas se mostrarán a partir del {0}.",
+      eval_back: "Volver",
+      eval_review_title: "Revisión del intento",
+      eval_review_desc:
+        "Folio {0}. Cada pregunta muestra tu respuesta, la correcta y por qué cada opción es válida o no.",
+      eval_correct_answer: "Correcta",
+      eval_your_answer: "Tu respuesta",
+      eval_unanswered: "Sin respuesta",
+      eval_explanation: "Explicación",
+      eval_results_title: "Resultados",
+      eval_results_desc: "Intentos guardados en este navegador. Abre uno para revisar sus respuestas.",
+      eval_invalidated_short: "Anulado",
+      eval_copy_blocked: "Copiar y pegar están deshabilitados durante la evaluación."
     },
 
     en: {
       site_brand_sub: "Electromobility",
       nav_home: "Home",
       nav_course: "Course",
-      nav_platform: "Platform",
       nav_wiki: "Wiki",
       nav_demos: "Demos",
       nav_login: "Sign in",
@@ -274,7 +306,6 @@
       theme_intermedio: "Intermediate (Coral)",
       theme_avanzado: "Advanced (Aquamarine)",
       theme_experto: "Expert (Purple)",
-      cmd_copy: "Copy",
       mode_dark: "🌙 Dark",
       mode_light: "☀️ Light",
       cite_confidence:
@@ -284,7 +315,7 @@
       land_hero_badge: "Electromobility Seminar · Puebla 2026",
       land_hero_title: "Electromobility is learned by simulating",
       land_hero_lead:
-        "Seminar landing page, course wiki and the Didaktikos platform: eight interactive demos on BEV and HEV wiring, battery design, range, BMS and E-Prix. Sourced theory and hands-on practice.",
+        "Seminar landing page, course wiki and Didaktikos simulators: eight interactive demos on BEV and HEV wiring, battery design, range, BMS and E-Prix. Sourced theory and hands-on practice.",
       land_hero_cta: "Enter the simulators",
       land_hero_cta_sub: "Explore the course wiki",
       land_hero_note: "Demo access: user didaktiko · password demo",
@@ -331,45 +362,6 @@
       land_m10_desc:
         "Chinese and Mexican instruments, the energy gap in regulation and the four curricular gaps.",
 
-      land_platform_badge: "Didaktikos platform",
-      land_platform_title: "The server that delivers the course",
-      land_platform_desc:
-        "A 100% static frontend web application (HTML5 + SVG/Canvas + CSS3 + JavaScript ES6+), with no backend and no heavy frameworks. It runs over file://, on http://localhost and in production (didaktikos.com.mx).",
-      land_pf_1_title: "Static architecture",
-      land_pf_1_desc:
-        "Everything runs in the browser: no database, no API, nothing to install. SVG for wiring, Canvas for E-Prix and CSS3 for the gamified HUD.",
-      land_pf_2_title: "Local execution",
-      land_pf_2_desc:
-        "Two equivalent paths: the Windows launcher or a Python static server. The site also opens straight from the file explorer.",
-      land_pf_3_title: "FHS deployment tree",
-      land_pf_3_desc:
-        "Where the software lives on a production Linux host: content in /var/www, configuration in /etc/nginx and logs in /var/log.",
-      land_pf_4_title: "Site map",
-      land_pf_4_desc:
-        "What the user sees, screen by screen: landing, simulation centre, teaching modules and documentation.",
-      land_pf_5_title: "Production server",
-      land_pf_5_desc:
-        "Nginx or Apache with a virtual host, reverse proxy, certificates and logs. Static content, no application processes.",
-      land_pf_6_title: "Credits and licence",
-      land_pf_6_desc:
-        "Author: Tomás Emmanuel Higareda Pliego · Instituto Tecnológico de Zacatepec. Hybrid licence GPL v3 + HEUL v1.0.",
-      land_pf_run_title: "How to run it locally",
-      land_pf_run_desc:
-        "No installation or dependencies. The launcher opens the default browser; the static server serves the site so Google sign-in can be tested.",
-      land_pf_stack: "HTML5 · SVG/Canvas · CSS3 · JavaScript ES6+ · no backend",
-      land_pf_fhs_title: "Server FHS tree",
-      land_pf_fhs_desc: "Based on §23.1 of the accumulated knowledge.",
-      land_pf_map_title: "Site map",
-      land_pf_map_desc: "Based on §23.2 of the accumulated knowledge.",
-      land_pf_nginx_title: "Production server",
-      land_pf_nginx_desc:
-        "Virtual host, reverse proxy, /var/www and /var/log. The same static content you test locally.",
-      land_pf_credit_title: "Credits and licence",
-      land_pf_credit_desc:
-        "Original static site of the seminar. GPL v3 + HEUL v1.0: it may be studied, modified and redistributed while preserving authorship.",
-      land_pf_license_cta: "Read the licence",
-      land_pf_docs_cta: "Authentication guide",
-
       land_wiki_badge: "Course wiki",
       land_wiki_title: "Twelve articles, every figure with its source",
       land_wiki_desc:
@@ -387,12 +379,12 @@
       land_cta_btn: "Enter the demo hub",
 
       foot_author: "Author",
+      foot_credits: "Credits and licence",
       foot_author_name: "Tomás Emmanuel Higareda Pliego",
       foot_license: "Licence",
       foot_license_name: "GPL v3 + HEUL v1.0",
       foot_place: "Instituto Tecnológico de Zacatepec · Electromobility Seminar",
-      foot_rights:
-        "Static site with no backend. The local session is a teaching access gate, not real security.",
+      foot_rights: "Teaching material for academic use.",
 
       login_doc_title: "Sign in · Didaktikos Electromobility",
       login_badge: "Access to the demo hub",
@@ -410,11 +402,11 @@
       login_hint_body: "User didaktiko · password demo",
       login_security_title: "Security notice",
       login_security_body:
-        "This site is 100% static and validates credentials in the browser. The session lives in localStorage: it is not real security and does not protect resources from anyone with access to the machine.",
+        "Credentials are validated in the browser and the session is stored locally. This is not real security and does not protect resources from anyone with access to the machine.",
       login_or: "or",
       login_google: "Continue with Google",
       login_google_unavailable:
-        "Google is unavailable offline or from file://. Use the demo account.",
+        "Google is unavailable offline. Use the demo account.",
       login_back: "Back to the site",
       login_next_notice: "After signing in you will go to the requested route.",
 
@@ -422,7 +414,13 @@
       hub_badge: "Active session",
       hub_title: "Demo hub",
       hub_desc:
-        "Eight simulators and two documents. Everything works offline; the simulation engine is the same as always.",
+        "Eight simulators, one assessment and two documents. Everything works offline; the simulation engine is the same as always.",
+      hub_group_eval: "Assessment",
+      hub_group_eval_desc: "Check what you learned with a new exam on every attempt.",
+      hub_open_eval: "Start assessment",
+      demo_eval: "Concept assessment",
+      demo_eval_desc:
+        "10 random questions, 2:45 and feedback at release. A bank of 60 concepts and 60 questions plus dynamic templates.",
       hub_welcome: "Hello,",
       hub_session_note: "The session is stored in this browser. Signing out revokes it immediately.",
       hub_group_bev: "BEV traction",
@@ -491,14 +489,81 @@
       wiki_cite_legend:
         "Every figure carries its citation: [F#·s##] slide, [F#·n##] speaker notes, [F#·p##] page.",
       wiki_not_found: "That article does not exist. Go back to the index.",
-      wiki_back_index: "Back to the index"
+      wiki_back_index: "Back to the index",
+
+      eval_doc_title: "Concept assessment · Didaktikos Electromobility",
+      eval_badge: "Knowledge check",
+      eval_title: "Concept assessment",
+      eval_desc:
+        "Every attempt builds a new exam with randomly ordered questions and options. Ten questions, one at a time, no going back, in under three minutes.",
+      eval_stat_concepts: "Concepts",
+      eval_stat_questions: "Questions",
+      eval_stat_time: "Duration",
+      eval_stat_length: "Per attempt",
+      eval_start: "Start assessment",
+      eval_back_hub: "Back to the hub",
+      eval_release_note: "Score and correct answers available from {0}.",
+      eval_security_title: "Academic security",
+      eval_security_body:
+        "Copy, paste and the context menu are blocked; tab changes are recorded and two infractions void the attempt. Because the assessment runs locally, these measures deter copying but cannot prevent inspecting the code.",
+      eval_attempts_title: "Your attempts",
+      eval_attempts_count: "You have {0} attempt(s) saved in this browser.",
+      eval_view_results: "View results",
+      eval_no_attempts: "You have not taken this assessment yet.",
+      eval_concepts_title: "Concept bank",
+      eval_concepts_desc:
+        "The assessed concepts are grouped by module. Review them before starting; during the exam this list is unavailable.",
+      eval_bank_toggle: "See the {0} assessed concepts",
+      eval_lang_notice: "Bank content is in canonical Spanish to preserve the course terminology.",
+      eval_rule_length: "10 questions: 6 multiple choice, 2 case and 2 dynamic.",
+      eval_rule_time: "16 seconds per question and a 2:45 hard limit.",
+      eval_rule_oneway: "One question at a time, no going back.",
+      eval_rule_copy: "Copy, paste and context menu disabled.",
+      eval_rule_tabs: "Tab changes are detected; two infractions void the attempt.",
+      eval_question_of: "Question {0} of {1}",
+      eval_question_time: "Question",
+      eval_total_left: "Total time",
+      eval_infractions: "{0}/{1} infractions",
+      eval_no_back: "You cannot return to a previous question.",
+      eval_next: "Next question",
+      eval_finish: "Submit assessment",
+      eval_kind_mc: "Multiple choice",
+      eval_kind_case: "Case study",
+      eval_kind_dynamic: "Dynamic question",
+      eval_submitted: "Assessment submitted",
+      eval_submitted_title: "Answers recorded",
+      eval_submitted_body:
+        "Your attempt was saved in this browser. The score and review unlock on the release date.",
+      eval_invalidated_title: "Attempt voided",
+      eval_invalidated_body:
+        "Tab changes exceeded the allowed limit. The attempt was recorded as invalid.",
+      eval_receipt_id: "Receipt",
+      eval_receipt_date: "Date",
+      eval_receipt_time: "Time",
+      eval_receipt_questions: "Questions",
+      eval_receipt_infractions: "Infractions",
+      eval_receipt_score: "Score",
+      eval_review: "Review answers",
+      eval_again: "New attempt",
+      eval_locked_note: "The score and correct answers are shown from {0}.",
+      eval_back: "Back",
+      eval_review_title: "Attempt review",
+      eval_review_desc:
+        "Receipt {0}. Each question shows your answer, the correct one and why every option is valid or not.",
+      eval_correct_answer: "Correct",
+      eval_your_answer: "Your answer",
+      eval_unanswered: "Unanswered",
+      eval_explanation: "Explanation",
+      eval_results_title: "Results",
+      eval_results_desc: "Attempts saved in this browser. Open one to review its answers.",
+      eval_invalidated_short: "Voided",
+      eval_copy_blocked: "Copy and paste are disabled during the assessment."
     },
 
     zh: {
       site_brand_sub: "电动出行",
       nav_home: "首页",
       nav_course: "课程",
-      nav_platform: "平台",
       nav_wiki: "知识库",
       nav_demos: "演示",
       nav_login: "登录",
@@ -512,7 +577,6 @@
       theme_intermedio: "中级（Coral）",
       theme_avanzado: "高级（Aquamarine）",
       theme_experto: "专家（Purple）",
-      cmd_copy: "复制",
       mode_dark: "🌙 深色",
       mode_light: "☀️ 浅色",
       cite_confidence: "引用置信度：A = 原文明确 · B = 直接推断 · C = 解释或计算。",
@@ -521,7 +585,7 @@
       land_hero_badge: "电动出行研讨会 · 普埃布拉 2026",
       land_hero_title: "在仿真中学会电动出行",
       land_hero_lead:
-        "研讨会主页、课程知识库与 Didaktikos 平台：八个交互演示，涵盖纯电动与混合动力接线、电池设计、续航、BMS 与 E-Prix。理论有出处，实践可动手。",
+        "研讨会主页、课程知识库与 Didaktikos 仿真器：八个交互演示，涵盖纯电动与混合动力接线、电池设计、续航、BMS 与 E-Prix。理论有出处，实践可动手。",
       land_hero_cta: "进入仿真器",
       land_hero_cta_sub: "浏览课程知识库",
       land_hero_note: "演示账号：用户名 didaktiko · 密码 demo",
@@ -558,43 +622,6 @@
       land_m10_title: "市场、政策与人才培养",
       land_m10_desc: "中墨两国的政策工具、法规中的能源空白，以及四大课程缺口。",
 
-      land_platform_badge: "Didaktikos 平台",
-      land_platform_title: "承载课程的服务器",
-      land_platform_desc:
-        "百分之百静态前端应用（HTML5 + SVG/Canvas + CSS3 + JavaScript ES6+），没有后端，也没有重型框架。可通过 file://、http://localhost 以及生产环境（didaktikos.com.mx）运行。",
-      land_pf_1_title: "静态架构",
-      land_pf_1_desc:
-        "一切都在浏览器中运行：没有数据库、没有 API、无需安装。接线用 SVG，E-Prix 用 Canvas，游戏化 HUD 用 CSS3。",
-      land_pf_2_title: "本地运行",
-      land_pf_2_desc:
-        "两条等效路径：Windows 启动器或 Python 静态服务器。也可以直接从文件资源管理器打开。",
-      land_pf_3_title: "FHS 部署树",
-      land_pf_3_desc:
-        "生产 Linux 上软件的存放位置：内容在 /var/www，配置在 /etc/nginx，日志在 /var/log。",
-      land_pf_4_title: "站点地图",
-      land_pf_4_desc: "用户逐屏看到的内容：门户、仿真中心、教学模块与文档。",
-      land_pf_5_title: "生产服务器",
-      land_pf_5_desc:
-        "Nginx 或 Apache，配合虚拟主机、反向代理、证书与日志。纯静态内容，无应用进程。",
-      land_pf_6_title: "版权与许可",
-      land_pf_6_desc:
-        "作者：Tomás Emmanuel Higareda Pliego · 萨卡特佩克理工学院。混合许可 GPL v3 + HEUL v1.0。",
-      land_pf_run_title: "如何在本地运行",
-      land_pf_run_desc:
-        "无需安装与依赖。启动器会打开默认浏览器；静态服务器用于测试 Google 登录。",
-      land_pf_stack: "HTML5 · SVG/Canvas · CSS3 · JavaScript ES6+ · 无后端",
-      land_pf_fhs_title: "服务器 FHS 树",
-      land_pf_fhs_desc: "依据知识文档第 23.1 节。",
-      land_pf_map_title: "站点地图",
-      land_pf_map_desc: "依据知识文档第 23.2 节。",
-      land_pf_nginx_title: "生产服务器",
-      land_pf_nginx_desc: "虚拟主机、反向代理、/var/www 与 /var/log。与本地测试的是同一份静态内容。",
-      land_pf_credit_title: "版权与许可",
-      land_pf_credit_desc:
-        "研讨会原始静态站点。GPL v3 + HEUL v1.0：可学习、修改与再分发，但须保留署名。",
-      land_pf_license_cta: "阅读许可",
-      land_pf_docs_cta: "身份验证指南",
-
       land_wiki_badge: "课程知识库",
       land_wiki_title: "十二篇文章，每个数字都有出处",
       land_wiki_desc:
@@ -612,11 +639,12 @@
       land_cta_btn: "进入演示中心",
 
       foot_author: "作者",
+      foot_credits: "版权与许可",
       foot_author_name: "Tomás Emmanuel Higareda Pliego",
       foot_license: "许可",
       foot_license_name: "GPL v3 + HEUL v1.0",
       foot_place: "萨卡特佩克理工学院 · 电动出行研讨会",
-      foot_rights: "静态站点，无后端。本地会话是教学用途的入口，并非真正的安全机制。",
+      foot_rights: "教学用学术材料。",
 
       login_doc_title: "登录 · Didaktikos 电动出行",
       login_badge: "进入演示中心",
@@ -634,17 +662,22 @@
       login_hint_body: "用户名 didaktiko · 密码 demo",
       login_security_title: "安全提示",
       login_security_body:
-        "本站百分之百静态，凭据在浏览器中校验。会话保存在 localStorage 中：这不是真正的安全机制，也无法阻止能访问本机的人。",
+        "凭据在浏览器中校验，会话保存在本地。这不是真正的安全机制，也无法阻止能访问本机的人。",
       login_or: "或",
       login_google: "使用 Google 继续",
-      login_google_unavailable: "离线或通过 file:// 打开时无法使用 Google，请使用演示账号。",
+      login_google_unavailable: "离线时无法使用 Google，请使用演示账号。",
       login_back: "返回站点",
       login_next_notice: "登录后你将被带到所请求的页面。",
 
       hub_doc_title: "演示中心 · Didaktikos 电动出行",
       hub_badge: "会话有效",
       hub_title: "演示中心",
-      hub_desc: "八个仿真器和两份文档。全部可离线运行；仿真引擎保持原样。",
+      hub_desc: "八个仿真器、一项测评和两份文档。全部可离线运行；仿真引擎保持原样。",
+      hub_group_eval: "测评",
+      hub_group_eval_desc: "每次尝试都用一份新试卷检验所学内容。",
+      hub_open_eval: "开始测评",
+      demo_eval: "概念测评",
+      demo_eval_desc: "10 道随机题、2:45 以及开放后的反馈。题库含 60 个概念、60 道题和动态模板。",
       hub_welcome: "你好，",
       hub_session_note: "会话保存在本浏览器中，退出登录立即撤销。",
       hub_group_bev: "纯电牵引",
@@ -705,7 +738,70 @@
       wiki_a12_desc: "附录 A 的速查表，附出处。",
       wiki_cite_legend: "每个数字都带引用：[F#·s##] 幻灯片，[F#·n##] 讲者备注，[F#·p##] 页面。",
       wiki_not_found: "该文章不存在，请返回索引。",
-      wiki_back_index: "返回索引"
+      wiki_back_index: "返回索引",
+
+      eval_doc_title: "概念测评 · Didaktikos 电动出行",
+      eval_badge: "知识检测",
+      eval_title: "概念测评",
+      eval_desc: "每次尝试都会生成一份新试卷，题目与选项顺序随机。共十题，逐题作答，不可返回，三分钟内完成。",
+      eval_stat_concepts: "概念",
+      eval_stat_questions: "题目",
+      eval_stat_time: "时长",
+      eval_stat_length: "每次",
+      eval_start: "开始测评",
+      eval_back_hub: "返回演示中心",
+      eval_release_note: "成绩与正确答案将于 {0} 起开放。",
+      eval_security_title: "学术安全",
+      eval_security_body:
+        "复制、粘贴和右键菜单已禁用；切换标签页会被记录，两次违规即作废本次尝试。由于测评在本地运行，这些措施只能增加难度，无法阻止查看代码。",
+      eval_attempts_title: "你的尝试",
+      eval_attempts_count: "本浏览器已保存 {0} 次尝试。",
+      eval_view_results: "查看结果",
+      eval_no_attempts: "你还没有参加本次测评。",
+      eval_concepts_title: "概念库",
+      eval_concepts_desc: "被测评的概念按模块分组。开始前可以复习；测评期间此列表不可用。",
+      eval_bank_toggle: "查看 {0} 个被测评概念",
+      eval_lang_notice: "概念库正文保留西班牙语规范版本，以确保课程术语一致。",
+      eval_rule_length: "共 10 题：6 道选择、2 道案例、2 道动态题。",
+      eval_rule_time: "每题 16 秒，总时限 2:45。",
+      eval_rule_oneway: "逐题作答，不可返回。",
+      eval_rule_copy: "复制、粘贴和右键菜单已禁用。",
+      eval_rule_tabs: "检测标签页切换；两次违规作废本次尝试。",
+      eval_question_of: "第 {0} 题，共 {1} 题",
+      eval_question_time: "本题",
+      eval_total_left: "总时间",
+      eval_infractions: "{0}/{1} 次违规",
+      eval_no_back: "不能返回上一题。",
+      eval_next: "下一题",
+      eval_finish: "提交测评",
+      eval_kind_mc: "选择题",
+      eval_kind_case: "案例题",
+      eval_kind_dynamic: "动态题",
+      eval_submitted: "测评已提交",
+      eval_submitted_title: "答案已记录",
+      eval_submitted_body: "本次尝试已保存在本浏览器。成绩与解析将在开放日期显示。",
+      eval_invalidated_title: "尝试作废",
+      eval_invalidated_body: "检测到超过允许次数的标签页切换，本次尝试被记录为无效。",
+      eval_receipt_id: "编号",
+      eval_receipt_date: "日期",
+      eval_receipt_time: "用时",
+      eval_receipt_questions: "题数",
+      eval_receipt_infractions: "违规",
+      eval_receipt_score: "成绩",
+      eval_review: "查看解析",
+      eval_again: "再次尝试",
+      eval_locked_note: "成绩与正确答案将于 {0} 起显示。",
+      eval_back: "返回",
+      eval_review_title: "尝试解析",
+      eval_review_desc: "编号 {0}。每题显示你的答案、正确答案，以及每个选项正确或错误的原因。",
+      eval_correct_answer: "正确答案",
+      eval_your_answer: "你的答案",
+      eval_unanswered: "未作答",
+      eval_explanation: "解析",
+      eval_results_title: "结果",
+      eval_results_desc: "本浏览器保存的尝试。打开一条即可查看解析。",
+      eval_invalidated_short: "作废",
+      eval_copy_blocked: "测评期间禁止复制和粘贴。"
     }
   });
 })();

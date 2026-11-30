@@ -1,0 +1,139 @@
+{
+  "module": 9,
+  "concepts": [
+    {
+      "id": "c9-1",
+      "module": 9,
+      "term": "LSEV",
+      "definition": "Vehículo eléctrico de baja velocidad que agrupa triciclos, cuadriciclos, carritos de golf, pickups agrícolas, vehículos mineros, maquinaria agrícola y barredoras.",
+      "source": "[F39·s16]"
+    },
+    {
+      "id": "c9-2",
+      "module": 9,
+      "term": "VEMEPE",
+      "definition": "Categoría del reglamento de la CDMX para motorizados de más de 25 km/h y 35 kg, hasta 350 kg, con placa tipo B.",
+      "source": "[F18·p01]"
+    },
+    {
+      "id": "c9-3",
+      "module": 9,
+      "term": "NOM-194-SE-2021",
+      "definition": "Norma mexicana de seguridad para vehículos ligeros nuevos cuyo peso bruto vehicular va de 400 a 3 857 kg.",
+      "source": "[F20·p01]"
+    },
+    {
+      "id": "c9-4",
+      "module": 9,
+      "term": "Umbral de motorización",
+      "definition": "Frontera de 25 km/h y 35 kg con la que la LGMSV separa un vehículo no motorizado de uno motorizado.",
+      "source": "[F19·p21]"
+    },
+    {
+      "id": "c9-5",
+      "module": 9,
+      "term": "Franja sin norma",
+      "definition": "Intervalo de 350 a 400 kg de peso vehicular donde el VEMEPE ya no aplica y la NOM-194 todavía no empieza.",
+      "source": "[F18·p01] [F20·p01]"
+    },
+    {
+      "id": "c9-6",
+      "module": 9,
+      "term": "Cuota de mercado",
+      "definition": "Porcentaje de ventas que un fabricante concentra en el segmento; Zhidou superó el 60 % y tocó 87 % en 2015.",
+      "source": "[F39·s07]"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q9-1",
+      "kind": "mc",
+      "module": 9,
+      "conceptIds": ["c9-2"],
+      "prompt": "Una empresa de la CDMX registra un cuadriciclo eléctrico de 200 kg que alcanza 45 km/h. ¿Qué instrumento y distintivo le corresponden según el reglamento capitalino?",
+      "options": [
+        {"text": "VEMEPE con placa tipo B, porque supera 25 km/h y 35 kg sin pasar de 350 kg.", "correct": true, "why": "El VEMEPE cubre motorizados de más de 25 km/h y 35 kg, y la placa tipo B va de 35 a 350 kg."},
+        {"text": "Placa tipo A, porque todo cuadriciclo ligero se registra con esa categoría.", "correct": false, "why": "La placa tipo A corresponde a menos de 35 kg y este vehículo pesa 200 kg, así que no aplica."},
+        {"text": "NOM-194-SE-2021, porque la norma cubre vehículos ligeros nuevos desde 200 kg.", "correct": false, "why": "La NOM-194 empieza en 400 kg de peso bruto vehicular, umbral que este cuadriciclo de 200 kg no alcanza."},
+        {"text": "Ningún registro, porque los LSEV no tienen categoría vehicular en la CDMX.", "correct": false, "why": "El reglamento capitalino sí clasifica a estos motorizados como VEMEPE, con placas tipo A o tipo B."}
+      ],
+      "explanation": "Evalúa el reparto de instrumentos por peso y velocidad. El vehículo supera los umbrales del VEMEPE y cae en el rango de placa tipo B, de 35 a 350 kg.",
+      "source": "[F18·p01]"
+    },
+    {
+      "id": "q9-2",
+      "kind": "mc",
+      "module": 9,
+      "conceptIds": ["c9-4"],
+      "prompt": "Un funcionario presenta la LGMSV como la base legal de la electromovilidad en México. ¿Cómo se rebate esa afirmación con lo que dice el artículo?",
+      "options": [
+        {"text": "La ley es de seguridad vial y el término electromovilidad no aparece en su texto.", "correct": true, "why": "La LGMSV se ordena por seguridad vial y solo usa eléctrico como calificativo, sin regular la electromovilidad."},
+        {"text": "La ley menciona la electromovilidad solo en sus definiciones, sin obligaciones.", "correct": false, "why": "El artículo precisa que el término no aparece en el texto; eléctrico solo califica definiciones, no es lo mismo."},
+        {"text": "La ley fija el umbral de 350 kg del VEMEPE y por eso regula al LSEV.", "correct": false, "why": "El umbral de 350 kg pertenece al reglamento de la CDMX, no a la LGMSV, que usa 25 km/h y 35 kg."},
+        {"text": "La ley excluye a los vehículos de más de 25 km/h, que quedan sin regulación.", "correct": false, "why": "La LGMSV usa 25 km/h y 35 kg como frontera de motorización, no como exclusión de vehículos rápidos."}
+      ],
+      "explanation": "Distingue el alcance real de la LGMSV frente a la electromovilidad. La ley regula seguridad vial, no menciona el término y se ordena por el umbral de 25 km/h y 35 kg.",
+      "source": "[F19·p08] [F19·p21]"
+    },
+    {
+      "id": "q9-3",
+      "kind": "mc",
+      "module": 9,
+      "conceptIds": ["c9-4", "c9-2"],
+      "prompt": "Un triciclo eléctrico de reparto alcanza 20 km/h y pesa 30 kg. Frente al umbral de la LGMSV, ¿cómo debe clasificarse?",
+      "options": [
+        {"text": "Vehículo no motorizado, porque no supera los 25 km/h ni los 35 kg del umbral.", "correct": true, "why": "La frontera exige superar ambos valores; con 20 km/h y 30 kg el triciclo queda del lado no motorizado."},
+        {"text": "Vehículo motorizado, porque cualquier triciclo con motor eléctrico lo es.", "correct": false, "why": "El criterio es el umbral de velocidad y peso, no la presencia de un motor eléctrico ni el tipo de carrocería."},
+        {"text": "VEMEPE, porque todo vehículo eléctrico ligero entra en esa categoría.", "correct": false, "why": "El VEMEPE exige superar 25 km/h y 35 kg, y además es una regla local de la CDMX, no de todo el país."},
+        {"text": "Vehículo motorizado, porque sus 30 kg ya superan el límite de 35 kg.", "correct": false, "why": "Confunde la comparación: 30 kg está por debajo de 35 kg, así que no cruza el umbral de peso."}
+      ],
+      "explanation": "Comprueba el umbral de motorización que fija la LGMSV. El triciclo no supera ni 25 km/h ni 35 kg, así que no cruza la frontera hacia lo motorizado.",
+      "source": "[F19·p21]"
+    },
+    {
+      "id": "q9-4",
+      "kind": "mc",
+      "module": 9,
+      "conceptIds": ["c9-6"],
+      "prompt": "Zhidou alcanzó 87 % de cuota en 2015 y quebró en 2019, cuando el subsidio dejó de cubrir a los vehículos de menos de 150 km. ¿Qué lectura conviene a un fabricante de LSEV?",
+      "options": [
+        {"text": "La cuota alta no protege si el producto no evoluciona y la regla de subsidio cambia.", "correct": true, "why": "El caso muestra que el apoyo externo sostiene la venta solo mientras dura y no financia la siguiente generación."},
+        {"text": "Una cuota superior al 60 % basta para conservar el mercado tras retirar el subsidio.", "correct": false, "why": "La cuota de Zhidou era alta y aun así quebró; el artículo atribuye el fracaso al descuido tecnológico."},
+        {"text": "La quiebra se explica porque el subsidio se retiró a los vehículos de más de 150 km.", "correct": false, "why": "Invierte la regla: en 2018 se retiró el subsidio a los vehículos con autonomía inferior a 150 km."},
+        {"text": "El segmento se hundió por falta de infraestructura de carga, no por el producto.", "correct": false, "why": "El artículo atribuye el desenlace al descuido de la actualización tecnológica y al cambio de la regla de subsidio."}
+      ],
+      "explanation": "Evalúa la lección del caso Zhidou sobre cuota y subsidio. La respuesta correcta vincula la cuota alta con el descuido de la actualización tecnológica.",
+      "source": "[F39·s07]"
+    },
+    {
+      "id": "q9-5",
+      "kind": "mc",
+      "module": 9,
+      "conceptIds": ["c9-1"],
+      "prompt": "Un estudiante describe el LSEV como un auto urbano pequeño de dos plazas. ¿Qué conjunto de vehículos del artículo contradice mejor esa idea?",
+      "options": [
+        {"text": "Triciclos, carritos de golf, pickups agrícolas, vehículos mineros y barredoras.", "correct": true, "why": "El segmento se define por el uso y abarca reparto urbano, turismo, campo y mina, no solo autos pequeños."},
+        {"text": "Solo cuadriciclos de baja velocidad de 400 a 3 857 kg de peso bruto.", "correct": false, "why": "Ese rango es el alcance de la NOM-194 y deja fuera triciclos, carritos de golf y barredoras."},
+        {"text": "Únicamente vehículos turísticos y autos de dos plazas con placa tipo B.", "correct": false, "why": "La placa tipo B es un distintivo de la CDMX; el segmento incluye además campo, mina y barredoras."},
+        {"text": "Vehículos no motorizados de menos de 25 km/h y 35 kg de peso.", "correct": false, "why": "Ese es el umbral de la LGMSV para lo no motorizado, no la lista de vehículos que forman el LSEV."}
+      ],
+      "explanation": "Verifica que el LSEV se define por el uso y no por el tamaño. La lista correcta reúne triciclos, carritos de golf, pickups agrícolas, vehículos mineros y barredoras.",
+      "source": "[F39·s16]"
+    },
+    {
+      "id": "q9-6",
+      "kind": "case",
+      "module": 9,
+      "conceptIds": ["c9-2", "c9-5"],
+      "prompt": "Una empresa de Puebla compra una pickup agrícola eléctrica de 380 kg de peso bruto vehicular y sin placas de la CDMX. Antes de matricularla, pregunta qué norma de seguridad vehicular le aplica.",
+      "options": [
+        {"text": "Queda en la franja sin norma, porque el VEMEPE termina en 350 kg y la NOM-194 empieza en 400 kg.", "correct": true, "why": "Los 380 kg caen en la franja de 350 a 400 kg que ningún instrumento cubre técnicamente."},
+        {"text": "El reglamento de la CDMX, porque el VEMEPE admite vehículos de hasta 350 kg.", "correct": false, "why": "El VEMEPE es una regla local de la CDMX y además su tope de 350 kg queda por debajo de 380 kg."},
+        {"text": "La NOM-194-SE-2021, porque toda pickup agrícola nueva entra en su alcance desde 350 kg.", "correct": false, "why": "La NOM-194 arranca en 400 kg de peso bruto vehicular, así que no alcanza a un vehículo de 380 kg."},
+        {"text": "La LGMSV, porque fija el umbral de 25 km/h y 35 kg para clasificar el vehículo.", "correct": false, "why": "La LGMSV regula seguridad vial y su umbral de motorización no sustituye una norma de seguridad vehicular."}
+      ],
+      "explanation": "Aplica la lectura conjunta de los dos instrumentos por peso. Con 380 kg el vehículo queda en la franja que ninguno cubre, entre 350 y 400 kg.",
+      "source": "[F18·p01] [F20·p01]"
+    }
+  ]
+}

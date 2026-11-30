@@ -1,14 +1,13 @@
 /**
- * Didaktikos · Sesión local del sitio (100 % frontend)
+ * Didaktikos · Sesión local del sitio
  * ---------------------------------------------------------------------------
  * Fuente única de verdad del acceso a las demos.
  *
- * AVISO DE SEGURIDAD: este sitio es estático, sin backend. La validación de
- * credenciales ocurre en el navegador y la "sesión" es un objeto en
- * localStorage. No protege recursos de una persona con acceso al equipo ni
- * sustituye a una autenticación real; solo separa la landing/wikI públicas del
- * hub de demos, igual que el login de Google actual (que decodifica el JWT sin
- * verificar la firma).
+ * AVISO DE SEGURIDAD: la validación de credenciales ocurre en el navegador y
+ * la "sesión" es un objeto en localStorage. No protege recursos de una persona
+ * con acceso al equipo ni sustituye a una autenticación real; solo separa la
+ * landing y el wiki de las demos, igual que el login de Google (que decodifica
+ * el JWT sin verificar la firma).
  *
  * Contrato:
  *   clave      didaktikos.session

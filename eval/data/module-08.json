@@ -1,0 +1,139 @@
+{
+  "module": 8,
+  "concepts": [
+    {
+      "id": "c8-1",
+      "module": 8,
+      "term": "Grupo en serie (S)",
+      "definition": "Conjunto de celdas encadenadas que suman tensión; es la unidad que el BMS mide y ecualiza y la que fija el número de resistencias.",
+      "source": "[F40·s01]"
+    },
+    {
+      "id": "c8-2",
+      "module": 8,
+      "term": "Paralelo (P)",
+      "definition": "Celdas unidas al mismo nodo que comparten corriente y se autoequilibran, por lo que no necesitan resistencia de balanceo propia.",
+      "source": "[F40·s01]"
+    },
+    {
+      "id": "c8-3",
+      "module": 8,
+      "term": "Balanceo pasivo",
+      "definition": "Disipa en calor el exceso del grupo más cargado mediante resistencias; solo descarga y por eso es fail-safe, nunca inyecta energía.",
+      "source": "[F40·s02]"
+    },
+    {
+      "id": "c8-4",
+      "module": 8,
+      "term": "Balanceo activo",
+      "definition": "Transfiere energía entre grupos con convertidores, alcanza 80-90 % de eficiencia y cuesta de 3 a 10 veces más que el pasivo.",
+      "source": "[F40·s02]"
+    },
+    {
+      "id": "c8-5",
+      "module": 8,
+      "term": "ΔV entre grupos",
+      "definition": "Diferencia entre el grupo más alto y el más bajo del pack; si no baja tras la ventana, el balanceo no está actuando.",
+      "source": "[F40·s02]"
+    },
+    {
+      "id": "c8-6",
+      "module": 8,
+      "term": "AFE",
+      "definition": "Circuito analógico de adquisición que entrega al BMS la tensión de cada grupo; cada uno cubre entre 12 y 16 grupos.",
+      "source": "[F40·s02]"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q8-1",
+      "kind": "mc",
+      "module": 8,
+      "conceptIds": ["c8-1", "c8-2"],
+      "prompt": "Un módulo Audi e-tron es 3S4P y el pack encadena 36 módulos iguales. Al dimensionar el balanceo, ¿cuántas resistencias debe prever el técnico en total y por qué?",
+      "options": [
+        {"text": "108, porque hay 36 módulos de 3 grupos en serie y los paralelos no se cuentan.", "correct": true, "why": "Tres grupos en serie por módulo por 36 módulos dan 108 ramas; el 4P solo comparte nodo."},
+        {"text": "432, porque se multiplican los 36 módulos por 3 series y por 4 paralelos.", "correct": false, "why": "Multiplicar por los paralelos infla la cuenta: los grupos 4P se autoequilibran y no llevan rama."},
+        {"text": "144, tomando una rama por cada celda paralela de los 36 módulos.", "correct": false, "why": "Una rama por celda paralela duplica trabajo inútil; el 4P se equilibra solo en su nodo."},
+        {"text": "36, porque se instala una resistencia por módulo del pack.", "correct": false, "why": "Una por módulo ignora que cada módulo tiene tres grupos en serie que se ecualizan por separado."}
+      ],
+      "explanation": "Evalúa la regla S: el número de resistencias iguala los grupos en serie, aquí 3 por módulo por 36 módulos, sin contar los paralelos.",
+      "source": "[F40·s01] [F40·s02]"
+    },
+    {
+      "id": "q8-2",
+      "kind": "mc",
+      "module": 8,
+      "conceptIds": ["c8-3", "c8-4"],
+      "prompt": "Un taller debe igualar 1 Ah de desequilibrio en un pack de 108 grupos y dispone de minutos, no de una noche entera. ¿Qué solución encaja con los datos del módulo?",
+      "options": [
+        {"text": "Balanceo activo, con 1-10 A y resolución en minutos entre los grupos.", "correct": true, "why": "Con corrientes de 1 a 10 A el activo resuelve en minutos lo que el pasivo tarda horas."},
+        {"text": "Balanceo pasivo con 47 mA, que iguala 1 Ah en unas 21 h.", "correct": false, "why": "Es justo lo contrario: 21 h de espera incumplen el requisito de minutos del taller."},
+        {"text": "Balanceo pasivo con 50-200 mA y más resistencias en paralelo.", "correct": false, "why": "Más ramas descargan más rápido pero siguen solo descargando, sin transferir energía entre grupos."},
+        {"text": "Balanceo activo, que cuesta de 3 a 10 veces menos que el pasivo.", "correct": false, "why": "El activo cuesta de 3 a 10 veces más, no menos; el dato está invertido en la opción."}
+      ],
+      "explanation": "Evalúa la elección entre pasivo y activo por corriente y tiempo: el activo opera en amperios y resuelve en minutos.",
+      "source": "[F40·s02]"
+    },
+    {
+      "id": "q8-3",
+      "kind": "mc",
+      "module": 8,
+      "conceptIds": ["c8-3"],
+      "prompt": "Con 100 mA por rama sobre 68 Ω cada resistencia disipa 0,68 W, y el pack tiene 108 ramas activas a la vez sin ventilación propia. ¿Qué consecuencia debe anticipar el técnico?",
+      "options": [
+        {"text": "Cerca de 73 W de calor dentro del pack, que no tiene ventilación propia.", "correct": true, "why": "Sumar 0,68 W en 108 ramas da unos 73 W que calientan el pack sin disipación adicional."},
+        {"text": "0,68 W en total, porque las ramas comparten la misma corriente.", "correct": false, "why": "El cálculo por rama no se reparte: cada una disipa su propia potencia y el total se suma."},
+        {"text": "Ningún calor relevante, porque el pasivo tiene 80-90 % de eficiencia.", "correct": false, "why": "Esa eficiencia es del activo; el pasivo convierte todo el exceso en calor, con eficiencia del 0 %."},
+        {"text": "Unos 73 W que el BMS disipa abriendo los MOS de cada rama.", "correct": false, "why": "Abrir los MOS corta la descarga, pero no evacua el calor ya generado dentro del pack."}
+      ],
+      "explanation": "Evalúa el cálculo de potencia disipada y su efecto térmico: el pasivo convierte el exceso en calor acumulado.",
+      "source": "[F40·s02]"
+    },
+    {
+      "id": "q8-4",
+      "kind": "mc",
+      "module": 8,
+      "conceptIds": ["c8-6"],
+      "prompt": "En un pack LFP el BMS muestra diferencias de 8 mV entre grupos. ¿Por qué el módulo exige una precisión de ±1-2 mV en la adquisición?",
+      "options": [
+        {"text": "Porque en la meseta plana del LFP un 10 % de SOC cabe en 10-20 mV y 5 mV ya confunden.", "correct": true, "why": "Con la meseta plana, un error de 5 mV puede ocultar un desequilibrio real o inventar uno."},
+        {"text": "Porque el AFE debe medir también la corriente de 1-10 A del balanceo activo.", "correct": false, "why": "El AFE mide tensión de grupo, no corriente; la cifra de amperios pertenece al balanceo activo."},
+        {"text": "Porque el aislamiento galvánico de 2,5 kV introduce ese error de lectura.", "correct": false, "why": "El aislamiento protege entre alta y baja tensión; la precisión depende del canal de medición."},
+        {"text": "Porque el muestreo de 1 a 10 Hz obliga a promediar y perder resolución.", "correct": false, "why": "El muestreo fija la frecuencia de lectura; la precisión exigida es un requisito aparte del AFE."}
+      ],
+      "explanation": "Evalúa por qué importa la precisión del AFE: en LFP la curva es plana y pocos milivoltios cambian el diagnóstico.",
+      "source": "[F40·s02]"
+    },
+    {
+      "id": "q8-5",
+      "kind": "mc",
+      "module": 8,
+      "conceptIds": ["c8-5", "c8-6"],
+      "prompt": "Un grupo reporta siempre el mismo valor fijo, incluso al cargar, mientras el resto cambia con normalidad. ¿Qué falla describe el módulo para ese síntoma?",
+      "options": [
+        {"text": "Un canal de medición muerto, que entrega valor fijo o 0 V al BMS.", "correct": true, "why": "El módulo describe esa firma como medición muerta: el canal no sigue la tensión real del grupo."},
+        {"text": "Una celda agotada del grupo, que ya no acepta carga.", "correct": false, "why": "Una celda agotada baja su tensión y varía; un valor fijo apunta al canal, no a la celda."},
+        {"text": "Una resistencia de balanceo abierta en ese grupo.", "correct": false, "why": "La resistencia abierta deja de descargar y el grupo queda alto, pero la lectura seguiría variando."},
+        {"text": "Un MOS en corto, que descarga el grupo de forma permanente.", "correct": false, "why": "El MOS en corto descarga sin control y el grupo baja de verdad, no se congela en un valor."}
+      ],
+      "explanation": "Evalúa el diagnóstico diferencial: una lectura fija identifica el canal de medición, no una celda deteriorada.",
+      "source": "[F40·s02]"
+    },
+    {
+      "id": "q8-6",
+      "kind": "case",
+      "module": 8,
+      "conceptIds": ["c8-5", "c8-3"],
+      "prompt": "Un pack de 36 módulos 3S4P queda 12 h enchufado al 100 %. Al volver a medir, el ΔV sigue alto y un solo grupo aparece más bajo que los demás, con su rama caliente. ¿Qué conclusión y acción corresponden?",
+      "options": [
+        {"text": "Hay una rama en corto en ese grupo; se revisa esa rama antes de culpar a la celda.", "correct": true, "why": "El módulo asocia un grupo que baja solo durante la ventana con una rama en corto."},
+        {"text": "El balanceo no está actuando, porque el ΔV no bajó tras la ventana.", "correct": false, "why": "Un grupo que baja solo sí indica actuación; el ΔV alto se debe al desequilibrio que esa rama provoca."},
+        {"text": "La celda de ese grupo está agotada y hay que sustituir el módulo completo.", "correct": false, "why": "Sin prueba de capacidad no se declara celda agotada; el dato de la rama caliente apunta al corto."},
+        {"text": "El pasivo inyectó energía de más en ese grupo y lo desequilibró.", "correct": false, "why": "El pasivo solo descarga; no puede inyectar energía a un grupo ni desequilibrarlo por exceso."}
+      ],
+      "explanation": "Evalúa el protocolo de 12 h y la lectura del ΔV: un grupo que baja solo delata una rama en corto, no una celda agotada.",
+      "source": "[F40·s02]"
+    }
+  ]
+}

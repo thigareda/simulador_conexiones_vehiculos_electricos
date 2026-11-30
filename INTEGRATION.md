@@ -9,9 +9,14 @@
 
 ```text
 Simulador/
-├── index.html              LANDING pública (hero, módulos, plataforma, wiki, CTA)
+├── index.html              LANDING pública (hero, módulos, wiki, CTA)
 ├── login.html              LOGIN local (didaktiko / demo) + Google opcional
 ├── hub.html                HUB de demos — PROTEGIDO
+├── eval/                   EVALUACIÓN — PROTEGIDA
+│   ├── index.html          interfaz del examen
+│   ├── config.js           composición, tiempos y liberación de resultados
+│   ├── data/               banco (module-*.json, bank.js, dynamic.js)
+│   └── BANCO_*.md          conceptos y preguntas con justificaciones
 ├── wiki/
 │   ├── index.html          LECTURA del wiki (público)
 │   ├── wiki.js             índice, rutas por hash y render
@@ -32,8 +37,8 @@ Simulador/
 └── CHANGELOG.md            rutas y claves i18n de esta versión
 ```
 
-**Regla única.** Landing, login y wiki son públicos. **Toda** ruta que monte un simulador exige
-sesión. No hay excepciones ni enlaces directos sin gate.
+**Regla única.** Landing, login y wiki son públicos. **Toda** ruta que monte un simulador o una
+evaluación exige sesión. No hay excepciones ni enlaces directos sin gate.
 
 ---
 
@@ -177,19 +182,40 @@ ya está protegida.
 | Wiki con citas verificables | `verify-site`: 12 artículos, citas mínimas; `browser-test`: render y TOC |
 | Estilo Didaktikos | tokens vendored, HUD, botones, modo oscuro, 5 temas |
 | Motor intacto | `simulator.js`, `battery_*`, `autonomy.js` y `eprix/` sin cambios funcionales |
+| Evaluación con banco y <3 min | `browser-test`: bloque «eval:» (banco, composición, tiempo, gate, infracciones y revisión) |
 
 Comandos:
 
 ```bash
-cd Simulador
 node tools/verify-site.mjs
-node tools/browser-test.mjs http://localhost:8000/
-node tools/browser-test.mjs "file:///ruta/absoluta/Simulador/"
+node tools/browser-test.mjs <url-del-sitio>
 ```
 
 ---
 
-## 8 · Notas de mantenimiento
+## 8 · Evaluación de conceptos
+
+El hub enlaza `eval/index.html`, una ruta protegida como cualquier simulador.
+
+- **Banco:** 60 conceptos (6 por módulo), 60 preguntas fijas (50 `mc` + 10 `case`) y 10 plantillas
+  dinámicas. Los documentos `eval/BANCO_CONCEPTOS.md` y `eval/BANCO_PREGUNTAS.md` incluyen
+  definiciones, respuestas correctas y justificación de cada distractor.
+- **Intento:** 10 preguntas (6 opción múltiple, 2 caso, 2 dinámica), orden y opciones barajados con
+  una semilla nueva. Recargar a mitad reanuda el intento; no lo reinicia.
+- **Tiempo:** 16 s por pregunta y tope de 2:45 (`eval/config.js`), siempre por debajo de 3 minutos.
+- **Seguridad:** copiar/pegar y menú contextual bloqueados; cambio de pestaña detectado; dos
+  infracciones anulan el intento; calificación y respuestas solo desde `releaseAt`.
+- **Persistencia:** `didaktikos.eval.current` y `didaktikos.eval.attempts` en `localStorage`.
+
+Para editar preguntas: modifica `eval/data/module-XX.json`, ejecuta
+`node eval/tools/build-bank.mjs` y vuelve a pasar las pruebas. El validador exige 6 conceptos y 6
+preguntas por módulo, 4 opciones, una correcta y justificación en cada opción.
+
+Detalle completo en [`eval/README.md`](eval/README.md).
+
+---
+
+## 9 · Notas de mantenimiento
 
 - `wiki/wiki-data.js` es **generado**. Edita los `.md` y vuelve a ejecutar el empaquetador.
 - `site/css/site.css` y `web/css/didaktikos-theme-bridge.css` comparten el chip de sesión: si cambias

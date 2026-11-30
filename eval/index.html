@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="sky" data-mode="dark" data-doc-title="eval_doc_title" data-site-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Evaluación de conceptos · Didaktikos Electromovilidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-tokens.css">
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-components.css">
+  <link rel="stylesheet" href="../site/css/site.css">
+  <link rel="stylesheet" href="eval.css">
+  <link rel="icon" type="image/svg+xml" href="../web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
+  <script src="../site/js/session.js"></script>
+  <script>
+    (function () {
+      if (!window.DidakSession) {
+        document.documentElement.style.visibility = "hidden";
+        window.location.replace("../login.html");
+        return;
+      }
+      DidakSession.requireSession({ loginPath: "../login.html" });
+    })();
+  </script>
+</head>
+<body class="site eval-page">
+  <a class="skip-link" href="#eval_app">Saltar a la evaluación</a>
+
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="site-brand" href="../index.html">
+        <img src="../web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-coral.svg" alt="Didaktikos Super Creativos">
+        <span class="site-brand-text">
+          <span class="site-brand-title">DIDAKTIKOS</span>
+          <span class="site-brand-sub" data-i18n="site_brand_sub">Electromovilidad</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="../index.html" data-i18n="nav_home">Inicio</a>
+        <a href="../hub.html" data-i18n="nav_hub">Hub de demos</a>
+        <a href="../wiki/index.html" data-i18n="nav_wiki">Wiki</a>
+      </nav>
+
+      <div class="site-theme" role="group" aria-label="Tema Didaktikos">
+        <div class="ddk-theme-dots">
+          <button class="ddk-dot-btn" data-ddk-theme="sky" title="Novato (Sky)" data-i18n-title="theme_novato" aria-pressed="true" style="background:#7CDBD5;"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="golden" title="Principiante (Golden)" data-i18n-title="theme_principiante" aria-pressed="false" style="background:#F9BE02;"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="coral" title="Intermedio (Coral)" data-i18n-title="theme_intermedio" aria-pressed="false" style="background:#F53240;"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" data-i18n-title="theme_avanzado" aria-pressed="false" style="background:#02C8A7;"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="purple" title="Experto (Purple)" data-i18n-title="theme_experto" aria-pressed="false" style="background:#914499;"></button>
+        </div>
+        <button class="ddk-mode-btn" id="ddk_mode_toggle" aria-pressed="true" data-i18n="mode_dark">🌙 Oscuro</button>
+      </div>
+
+      <div class="site-lang" role="group" aria-label="Language selector">
+        <button class="lang-btn active" data-lang="es" title="Español" aria-pressed="true">ES</button>
+        <button class="lang-btn" data-lang="en" title="English" aria-pressed="false">EN</button>
+        <button class="lang-btn" data-lang="zh" title="中文 (普通话)" aria-pressed="false">中文</button>
+      </div>
+
+      <div class="session-chip">
+        <span class="session-initials" data-session-initials aria-hidden="true"></span>
+        <span class="session-name" data-session-user></span>
+        <button type="button" class="session-logout" data-session-logout="../login.html" data-i18n="nav_logout">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="eval-main">
+    <div class="eval-page-head">
+      <a href="../hub.html" data-i18n="nav_hub">Hub de demos</a>
+      <span aria-hidden="true">/</span>
+      <span data-i18n="eval_title">Evaluación de conceptos</span>
+    </div>
+    <div id="eval_app"></div>
+  </main>
+
+  <footer class="site-footer eval-footer">
+    <div class="site-footer-bottom" style="margin-top:0;border-top:none;padding-top:0;">
+      <span>© <span id="site_year">2026</span> Didaktikos · <span data-i18n="site_brand_sub">Electromovilidad</span></span>
+      <span data-i18n="foot_rights">Material didáctico de uso académico.</span>
+    </div>
+  </footer>
+
+  <script src="../web/js/i18n.js"></script>
+  <script src="../site/js/site-i18n.js"></script>
+  <script src="../web/js/theme.js"></script>
+  <script src="../site/js/site.js"></script>
+  <script src="config.js"></script>
+  <script src="data/bank.js"></script>
+  <script src="data/dynamic.js"></script>
+  <script src="eval.js"></script>
+</body>
+</html>

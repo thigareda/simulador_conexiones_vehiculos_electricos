@@ -908,7 +908,7 @@ html[lang="zh-CN"] .auth-title { font-size: clamp(1.5rem, 2.8vw, 1.85rem); }
 
 .cmd-block pre .cmt { color: #8b9bb4; }
 
-/* Árboles FHS / mapa de sitio */
+/* Bloques de código y utilidades */
 .tree {
   margin: 0;
   padding: 16px 18px;
@@ -1460,6 +1460,17 @@ html[lang="zh-CN"] .auth-title { font-size: clamp(1.5rem, 2.8vw, 1.85rem); }
 }
 
 .demo-card:hover .demo-open { color: var(--ddk-coral); }
+
+/* La evaluación es una sola tarjeta: se alinea con el ancho de las demás. */
+.demo-grid--eval { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 900px) {
+  .demo-grid--eval { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .demo-grid--eval { grid-template-columns: 1fr; }
+}
 
 /* ------------------------------------------------------------------ wiki */
 

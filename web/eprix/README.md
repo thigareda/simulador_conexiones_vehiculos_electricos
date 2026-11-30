@@ -17,19 +17,13 @@ El objetivo de **E-Prix Didaktikos** es permitir al estudiante comprender de for
 ## 2. Cómo Ejecutar
 
 ### Modo Standalone Autónomo (Recomendado)
-El módulo no requiere ningún paso de compilación, empaquetador ni servidor backend.
+El módulo no requiere ningún paso de compilación ni empaquetador.
 
-1. Abrir directamente en cualquier navegador web moderno:
-   - Doble clic en `web/eprix/eprix.html` (protocolo `file://`).
-   - O usando cualquier servidor HTTP local:
-     ```bash
-     python3 -m http.server 8000
-     # Navegar a: http://localhost:8000/web/eprix/eprix.html
-     ```
+1. Abrir `web/eprix/eprix.html` en un navegador web moderno.
 
 2. Reproducibilidad determinista por URL:
    - Puede fijarse la semilla PRNG mediante el parámetro `?seed=`:
-     `http://localhost:8000/web/eprix/eprix.html?seed=1234`
+     `?seed=1234`
 
 ---
 

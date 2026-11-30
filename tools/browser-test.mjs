@@ -153,6 +153,14 @@ try {
     (await cdp.evaluate("document.querySelectorAll('.hud-stat').length")) === 5);
   check("landing: sin usuario (Entrar visible)",
     (await cdp.evaluate("!!(document.querySelector('[data-session-guest]') && !document.querySelector('[data-session-guest]').hidden)")));
+  check("landing: sin sección de servidor",
+    !(await cdp.evaluate("!!document.getElementById('plataforma')")));
+  check("landing: sin enlace de plataforma",
+    !/Plataforma/i.test(await cdp.evaluate("[...document.querySelectorAll('.site-nav a')].map(function(a){return a.textContent;}).join('|')")));
+  const landingText = await cdp.evaluate("document.body.innerText");
+  check("landing: sin datos de despliegue",
+    !/(nginx|apache|servidor de producción|árbol fhs|proxy inverso|virtual host|despliegue)/i.test(landingText),
+    (landingText.match(/(nginx|apache|servidor de producción|árbol fhs|proxy inverso|virtual host|despliegue)/i) || [""])[0]);
   check("landing: sin errores JS", cdp.errors.length === 0, cdp.errors.join(" | "));
 
   /* 2 · IDIOMAS EN LANDING */
@@ -270,6 +278,167 @@ try {
     await cdp.evaluate("(document.getElementById('eprix_app_root')||{}).childElementCount||0"));
   check("eprix: sin errores JS", cdp.errors.length === 0, cdp.errors.join(" | "));
 
+  /* 6b · EVALUACIÓN DE CONCEPTOS */
+  await cdp.navigate(BASE + "eval/index.html");
+  await sleep(600);
+  check("eval: acceso con sesión", /eval\/index\.html$/.test(await cdp.evaluate("location.pathname")),
+    await cdp.evaluate("location.pathname"));
+  const evalCfg = await cdp.evaluate("({q:EVAL_CONFIG.questionCount,s:EVAL_CONFIG.secondsPerQuestion,t:EVAL_CONFIG.totalSeconds,c:EVAL_CONFIG.composition})");
+  check("eval: 10 preguntas por intento", evalCfg && evalCfg.q === 10, JSON.stringify(evalCfg));
+  check("eval: menos de 3 minutos", evalCfg && evalCfg.t < 180 && evalCfg.s * evalCfg.q <= evalCfg.t,
+    evalCfg && `${evalCfg.s}s × ${evalCfg.q} = ${evalCfg.s * evalCfg.q}s, tope ${evalCfg.t}s`);
+  check("eval: composición 6/2/2",
+    evalCfg && evalCfg.c && evalCfg.c.mc === 6 && evalCfg.c.case === 2 && evalCfg.c.dynamic === 2,
+    JSON.stringify(evalCfg && evalCfg.c));
+  check("eval: banco de 60 conceptos",
+    (await cdp.evaluate("EVAL_CONCEPTS.length")) === 60,
+    await cdp.evaluate("EVAL_CONCEPTS.length"));
+  check("eval: banco de 60 preguntas",
+    (await cdp.evaluate("EVAL_QUESTIONS.length")) === 60,
+    await cdp.evaluate("EVAL_QUESTIONS.length"));
+  check("eval: 10 plantillas dinámicas",
+    (await cdp.evaluate("EVAL_DYNAMIC.length")) === 10,
+    await cdp.evaluate("EVAL_DYNAMIC.length"));
+  check("eval: portada con botón de inicio",
+    (await cdp.evaluate("!!document.getElementById('eval_start')")));
+  check("eval: banco de conceptos desplegable",
+    (await cdp.evaluate("document.querySelectorAll('.eval-bank-module').length")) >= 10,
+    await cdp.evaluate("document.querySelectorAll('.eval-bank-module').length"));
+
+  await cdp.evaluate("window.I18N.setLang('en')");
+  await sleep(300);
+  check("eval EN: título traducido",
+    /Concept assessment/i.test(await cdp.evaluate("document.querySelector('.eval-title').textContent")),
+    await cdp.evaluate("document.querySelector('.eval-title').textContent"));
+  check("eval EN: botón traducido",
+    /Start assessment/i.test(await cdp.evaluate("document.getElementById('eval_start').textContent")),
+    await cdp.evaluate("document.getElementById('eval_start').textContent"));
+  await cdp.evaluate("window.I18N.setLang('es')");
+  await sleep(250);
+
+  await cdp.evaluate("document.getElementById('eval_start').click()");
+  await sleep(500);
+  await cdp.evaluate("window.I18N.setLang('zh')");
+  await sleep(300);
+  check("eval ZH: contador traducido",
+    /第 1 题/.test(await cdp.evaluate("document.querySelector('.exam-counter').textContent")),
+    await cdp.evaluate("document.querySelector('.exam-counter').textContent"));
+  check("eval ZH: opciones intactas",
+    (await cdp.evaluate("document.querySelectorAll('.exam-option').length")) === 4);
+  await cdp.evaluate("window.I18N.setLang('es')");
+  await sleep(250);
+  const firstAttempt = await cdp.evaluate("JSON.parse(localStorage.getItem('didaktikos.eval.current'))");
+  check("eval: intento con 10 preguntas", firstAttempt && firstAttempt.questions.length === 10,
+    firstAttempt && firstAttempt.questions.length);
+  const kinds = firstAttempt ? firstAttempt.questions.reduce((acc, q) => {
+    acc[q.kind] = (acc[q.kind] || 0) + 1;
+    return acc;
+  }, {}) : {};
+  check("eval: 6 mc + 2 caso + 2 dinámicas",
+    kinds.mc === 6 && kinds.case === 2 && kinds.dynamic === 2, JSON.stringify(kinds));
+  check("eval: 4 opciones por pregunta",
+    firstAttempt && firstAttempt.questions.every((q) => q.options.length === 4));
+  check("eval: una pregunta a la vez y sin retroceso",
+    (await cdp.evaluate("document.querySelectorAll('.exam-card').length")) === 1 &&
+    (await cdp.evaluate("!!document.getElementById('eval_prev')")) === false);
+  check("eval: cuerpo bloqueado para selección",
+    (await cdp.evaluate("document.body.classList.contains('eval-locked')")));
+  check("eval: temporizador visible",
+    /^\d\d:\d\d$/.test(await cdp.evaluate("document.getElementById('eval_qtime').textContent")),
+    await cdp.evaluate("document.getElementById('eval_qtime').textContent"));
+
+  const copyPrevented = await cdp.evaluate(
+    "(function(){var e=new Event('copy',{cancelable:true,bubbles:true});document.dispatchEvent(e);return e.defaultPrevented;})()"
+  );
+  check("eval: copiar bloqueado", copyPrevented === true);
+  check("eval: aviso de copia", (await cdp.evaluate("!!document.querySelector('.eval-toast')")) === true);
+
+  await cdp.evaluate("document.querySelector('.exam-option').click()");
+  await sleep(150);
+  check("eval: siguiente se habilita al responder",
+    (await cdp.evaluate("document.getElementById('eval_next').disabled")) === false);
+  await cdp.evaluate("document.getElementById('eval_next').click()");
+  await sleep(250);
+  check("eval: avanza a la pregunta 2",
+    /2 de 10/.test(await cdp.evaluate("document.querySelector('.exam-counter').textContent")),
+    await cdp.evaluate("document.querySelector('.exam-counter').textContent"));
+
+  /* Infracción de pestaña: primera advertencia, segunda anulación */
+  await cdp.evaluate(`
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: function () { return 'hidden'; } });
+    document.dispatchEvent(new Event('visibilitychange'));
+  `);
+  await sleep(150);
+  check("eval: registra cambio de pestaña",
+    (await cdp.evaluate("JSON.parse(localStorage.getItem('didaktikos.eval.current')).infractions")) === 1,
+    await cdp.evaluate("JSON.parse(localStorage.getItem('didaktikos.eval.current')).infractions"));
+  await cdp.evaluate(`
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: function () { return 'visible'; } });
+    document.dispatchEvent(new Event('visibilitychange'));
+  `);
+  await sleep(200);
+  await cdp.evaluate(`
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: function () { return 'hidden'; } });
+    document.dispatchEvent(new Event('visibilitychange'));
+  `);
+  await sleep(300);
+  const invalidRecord = await cdp.evaluate("(JSON.parse(localStorage.getItem('didaktikos.eval.attempts'))||[])[0]");
+  check("eval: dos infracciones anulan el intento",
+    invalidRecord && invalidRecord.invalidated === true,
+    invalidRecord && invalidRecord.invalidated);
+  check("eval: recibo de intento anulado",
+    /anulado/i.test(await cdp.evaluate("document.querySelector('.eval-title').textContent")),
+    await cdp.evaluate("document.querySelector('.eval-title').textContent"));
+
+  /* Segundo intento: responder las 10 preguntas y comprobar el bloqueo de resultados */
+  await cdp.evaluate("document.getElementById('eval_again').click()");
+  await sleep(250);
+  await cdp.evaluate("document.getElementById('eval_start').click()");
+  await sleep(350);
+  const secondAttempt = await cdp.evaluate("JSON.parse(localStorage.getItem('didaktikos.eval.current'))");
+  check("eval: nuevo intento con semilla distinta",
+    firstAttempt && secondAttempt && firstAttempt.id !== secondAttempt.id,
+    firstAttempt && secondAttempt && `${firstAttempt.id} vs ${secondAttempt.id}`);
+
+  for (let i = 0; i < 10; i++) {
+    await cdp.evaluate("document.querySelector('.exam-option').click()");
+    await sleep(60);
+    const hasNext = await cdp.evaluate("!!document.getElementById('eval_next')");
+    if (!hasNext) break;
+    await cdp.evaluate("document.getElementById('eval_next').click()");
+    await sleep(90);
+  }
+  await sleep(350);
+  check("eval: recibo tras responder",
+    (await cdp.evaluate("!!document.querySelector('.eval-receipt')")));
+  check("eval: resultados bloqueados antes de la fecha",
+    (await cdp.evaluate("!!document.querySelector('.eval-locked-note')")) &&
+    (await cdp.evaluate("document.querySelectorAll('.eval-receipt-list dt').length")) >= 5);
+  check("eval: sin calificación antes de la fecha",
+    (await cdp.evaluate("[...document.querySelectorAll('.eval-receipt-list dt')].map(function(d){return d.textContent;}).join('|')")).indexOf("Calificación") === -1);
+
+  /* Liberación simulada: adelantar el reloj para revisar */
+  await cdp.evaluate("Date.now = function () { return 1800000000000; };");
+  await cdp.evaluate("document.getElementById('eval_again').click()");
+  await sleep(250);
+  await cdp.evaluate("document.getElementById('eval_results').click()");
+  await sleep(350);
+  check("eval: resultados liberados muestran calificación",
+    (await cdp.evaluate("document.querySelectorAll('.eval-result-row').length")) >= 2,
+    await cdp.evaluate("document.querySelectorAll('.eval-result-row').length"));
+  await cdp.evaluate("document.querySelector('.eval-result-row').click()");
+  await sleep(350);
+  check("eval: revisión con 10 preguntas",
+    (await cdp.evaluate("document.querySelectorAll('.review-item').length")) === 10,
+    await cdp.evaluate("document.querySelectorAll('.review-item').length"));
+  check("eval: justificación de cada opción",
+    (await cdp.evaluate("document.querySelectorAll('.review-options small').length")) >= 30,
+    await cdp.evaluate("document.querySelectorAll('.review-options small').length"));
+  check("eval: marca la respuesta correcta",
+    (await cdp.evaluate("document.querySelectorAll('.review-tag').length")) >= 10,
+    await cdp.evaluate("document.querySelectorAll('.review-tag').length"));
+  check("eval: sin errores JS", cdp.errors.length === 0, cdp.errors.join(" | "));
+
   /* 7 · WIKI PÚBLICA */
   await cdp.navigate(BASE + "wiki/index.html#f05");
   await sleep(400);
@@ -324,6 +493,10 @@ try {
 
   await cdp.navigate(BASE + "web/eprix/eprix.html");
   check("gate: E-Prix redirige al login", /login\.html$/.test(await cdp.evaluate("location.pathname")),
+    await cdp.evaluate("location.pathname"));
+
+  await cdp.navigate(BASE + "eval/index.html");
+  check("gate: evaluación redirige al login", /login\.html$/.test(await cdp.evaluate("location.pathname")),
     await cdp.evaluate("location.pathname"));
 
   await cdp.navigate(BASE + "hub.html");

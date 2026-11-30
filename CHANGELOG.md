@@ -1,5 +1,102 @@
 # CHANGELOG · Didaktikos Electromovilidad
 
+## v2.2.0 — 30 de noviembre de 2026 · Evaluación de conceptos
+
+Nueva sección de validación de conocimiento dentro del hub de demos. Cada intento genera un examen
+nuevo con banco grande, opciones y preguntas aleatorias, y un límite duro de 2:45 (menos de tres
+minutos).
+
+### Rutas nuevas
+
+| Ruta | Qué es |
+|---|---|
+| `eval/index.html` | Evaluación de conceptos — **protegida** por sesión |
+| `eval/eval.css` | Estilos del examen, recibo y revisión |
+| `eval/eval.js` | Motor: selección, barajado, temporizadores, seguridad y calificación |
+| `eval/config.js` | Composición 6/2/2, 16 s por pregunta, tope 165 s y fecha de liberación |
+| `eval/data/module-01.json` … `module-10.json` | Banco fuente: 60 conceptos y 60 preguntas |
+| `eval/data/bank.js` | Banco empaquetado (generado) |
+| `eval/data/dynamic.js` | 10 plantillas de preguntas con datos variables |
+| `eval/tools/build-bank.mjs` | Validación y empaquetado del banco |
+| `eval/BANCO_CONCEPTOS.md` | 60 conceptos con definición y cita |
+| `eval/BANCO_PREGUNTAS.md` | 60 preguntas con respuesta correcta y justificación de cada distractor |
+| `eval/README.md` | Diseño, reglas, seguridad y mantenimiento |
+
+### Funcionamiento
+
+- **Banco:** 60 conceptos (6 por módulo), 50 preguntas de opción múltiple, 10 de caso y 10 plantillas
+  dinámicas (C-rate, tensión de pack, energía, autonomía, balanceo, shunt, SOC, celdas, guantes y
+  aislamiento).
+- **Cada intento:** 10 preguntas — 6 de opción múltiple (60 %), 2 de caso (20 %) y 2 dinámicas
+  (20 %) — con orden de preguntas y de opciones barajado por semilla. Un intento en curso se
+  reanuda al recargar; no se reinicia.
+- **Tiempo:** 16 s por pregunta y tope total de 165 s (2:45). Una pregunta a la vez, sin retroceder;
+  al agotarse el tiempo se avanza o se envía.
+- **Seguridad:** copiar, cortar, pegar, arrastrar, menú contextual y selección bloqueados; atajos
+  interceptados; cambio de pestaña detectado; dos infracciones anulan el intento. Calificación y
+  respuestas correctas solo desde `releaseAt` (17 dic 2026, 23:59).
+- **Persistencia local:** `didaktikos.eval.current` y `didaktikos.eval.attempts`.
+
+### Integración
+
+- `hub.html`: nuevo grupo **Evaluación** con tarjeta a `eval/index.html`; descripción del hub
+  actualizada a «ocho simuladores, una evaluación y dos documentos».
+- `robots.txt`: `Disallow: /eval/`.
+- `README_AUTH.md` e `INTEGRATION.md`: ruta, gate, composición y mantenimiento del banco.
+- `tools/verify-site.mjs`: incluye `eval/index.html`, comprueba el gate y las 51 claves usadas por
+  el motor.
+- `tools/browser-test.mjs`: 36 comprobaciones nuevas del flujo de evaluación.
+- `tools/screenshots.mjs`: capturas de portada y examen.
+
+### Claves i18n nuevas (66, en `es` · `en` · `zh`)
+
+Grupo `eval_*` (61) para portada, reglas, examen, recibos, revisión, resultados, seguridad y
+avisos; más 5 claves del hub (`hub_group_eval`, `hub_group_eval_desc`, `hub_open_eval`,
+`demo_eval`, `demo_eval_desc`). Total del sitio: 223 claves.
+
+### Verificación
+
+```text
+node tools/verify-site.mjs   → 223 claves × 3 idiomas, 0 referencias rotas
+node tools/browser-test.mjs  → 96/96 (HTTP y file://)
+```
+
+Las pruebas cubren: banco de 60/60/10, composición 6/2/2, tiempo menor a 180 s, cuatro opciones por
+pregunta, bloqueo de copia, avance sin retroceso, infracciones de pestaña, intento anulado, recibo
+sin calificación antes de la fecha, liberación simulada, revisión con justificaciones y gate de la
+ruta.
+
+---
+
+## v2.1.0 — 30 de noviembre de 2026 · Retiro de la información de servidor
+
+Por indicación de seguridad, la landing dejó de exponer cualquier dato del servidor que sirve el
+curso. La información **no se publica en ninguna página ni en el paquete de idiomas**.
+
+### Cambios
+
+| Ruta | Cambio |
+|---|---|
+| `index.html` | Eliminada la sección completa **Plataforma / Servidor**: arquitectura, comandos de ejecución, árbol de despliegue, mapa de sitio, configuración del servidor web, rutas del sistema y dominio de producción. Eliminado el enlace de navegación «Plataforma» y los enlaces a `README_AUTH.md` e `INTEGRATION.md`. Pie de página neutralizado. |
+| `wiki/index.html` | Eliminado el enlace de navegación a la sección retirada. |
+| `site/js/site-i18n.js` | Eliminadas 30 claves × 3 idiomas del bloque de plataforma (`land_platform_*`, `land_pf_*`, `nav_platform`, `cmd_copy`) para que las cadenas no viajen al cliente. Añadida `foot_credits`: 157 claves finales. |
+| `site/js/session.js` | Comentario de cabecera sin referencias a la arquitectura del sitio. |
+| `login.html` · `site/js/site-i18n.js` | Aviso de seguridad redactado sin describir la arquitectura; conserva la advertencia de que no es seguridad real. |
+| `hub.html` · `wiki/index.html` | Pie de página neutralizado. |
+| `web/eprix/eprix.html` | Comentario técnico sin referencias a protocolos de ejecución. |
+| `README_AUTH.md` · `INTEGRATION.md` | Retirados comandos y rutas de despliegue; quedan como documentación técnica del repositorio. |
+| `docs/capturas/*.png` | Regeneradas sin la sección retirada. |
+| `tools/browser-test.mjs` · `tools/smoke-check.mjs` | Nuevas comprobaciones de ausencia de información de servidor en la landing. |
+
+### Verificación
+
+```text
+node tools/verify-site.mjs   → 157 claves × 3 idiomas, 0 referencias rotas
+node tools/browser-test.mjs  → 60/60 (HTTP y file://)
+```
+
+---
+
 ## v2.0.0 — 29 de noviembre de 2026
 
 Reestructuración de `Simulador/` como sitio completo: landing pública, wiki del curso con citas

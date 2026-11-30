@@ -12,9 +12,9 @@
 - **Archivos de configuración / Build:**
   - `package.json`: No existe en la raíz del repositorio.
   - `vite.config.*`, `webpack.config.*`: No existen.
-  - Scripts disponibles en raíz: `iniciar_simulador.bat` (lanzador local con servidor Python `http.server 8000`), `rea.cmd`.
+  - Scripts disponibles en raíz: `iniciar_simulador.bat` (lanzador local), `rea.cmd`.
 - **Estrategia de ejecución y pruebas:**
-  - Ejecución en navegador: Compatible directamente vía `file://` o mediante cualquier servidor HTTP estático (`python3 -m http.server`, `npx serve`).
+  - Ejecución en navegador: abrir la página del módulo en un navegador moderno.
   - Suite de pruebas automatizadas: Se ejecutan directamente con `node --test` utilizando Node.js nativo (v22+) y módulos ESM (`.mjs` o `type: module`).
 
 ---

@@ -1,0 +1,139 @@
+{
+  "module": 10,
+  "concepts": [
+    {
+      "id": "c10-1",
+      "module": 10,
+      "term": "Penetración",
+      "definition": "Porcentaje de electrificados sobre el total vendido; el mercado global pasó de menos de 1 % a más de 15 % entre 2015 y 2023.",
+      "source": "[F1·s31]"
+    },
+    {
+      "id": "c10-2",
+      "module": 10,
+      "term": "HEV",
+      "definition": "Híbrido no enchufable que en México sumó 112,400 unidades en 2025, el 76.5 % de las ventas electrificadas, y no se conecta a la red.",
+      "source": "[F1·s39]"
+    },
+    {
+      "id": "c10-3",
+      "module": 10,
+      "term": "LGMSV",
+      "definition": "Ley de seguridad vial cuyo eje es el tránsito: separa el vehículo no motorizado del motorizado con umbrales de 25 km/h y 35 kg, sin mencionar la electromovilidad.",
+      "source": "[F19·p08]"
+    },
+    {
+      "id": "c10-4",
+      "module": 10,
+      "term": "NOM-194-SE-2021",
+      "definition": "Norma de dispositivos de seguridad para vehículos ligeros nuevos de 400 a 3 857 kg; remite a UNECE y FMVSS y no toca batería, carga ni reciclaje.",
+      "source": "[F20·p01]"
+    },
+    {
+      "id": "c10-5",
+      "module": 10,
+      "term": "VEMEPE",
+      "definition": "Vehículo motorizado del reglamento de la CDMX: lleva placas tipo A y B, licencias A1 y A2 y paga 709 pesos de emplacado; no rige en Puebla.",
+      "source": "[F18·p01]"
+    },
+    {
+      "id": "c10-6",
+      "module": 10,
+      "term": "Módulo NEV transversal",
+      "definition": "Especialidad transversal de 26 créditos entre octavo y noveno semestre que forma especialistas NEV y cabe en el rango oficial de 25 a 35.",
+      "source": "[F21·p14]"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q10-1",
+      "kind": "mc",
+      "module": 10,
+      "conceptIds": ["c10-1", "c10-2"],
+      "prompt": "En 2025 México vendió 147,000 vehículos electrificados con 9.4 % de penetración y 21,000 unidades BEV. Una agencia afirma que la electrificación mexicana es mayoritariamente eléctrica pura. ¿Qué muestra la mezcla?",
+      "options": [
+        {"text": "Que el 76.5 % fueron HEV: la penetración crece por la puerta híbrida, no por el BEV.", "correct": true, "why": "El 76.5 % de las ventas electrificadas de 2025 fueron HEV frente a 14.3 % de BEV."},
+        {"text": "Que el BEV domina, con el 76.5 % de las ventas electrificadas del año.", "correct": false, "why": "Invierte la mezcla: el 14.3 % corresponde al BEV y el 76.5 % al HEV."},
+        {"text": "Que la penetración de 9.4 % ya iguala el nivel global del mercado.", "correct": false, "why": "Confunde escalas: 9.4 % local queda por debajo del más de 15 % global de 2023."},
+        {"text": "Que los 13,700 PHEV superan en volumen a los híbridos no enchufables.", "correct": false, "why": "Compara mal: los PHEV son 13,700 unidades, muy por debajo de las 112,400 HEV."}
+      ],
+      "explanation": "Evalúa la lectura de la mezcla: en 2025 el mercado mexicano creció por el HEV y no por el BEV, aunque todo se contabilice como electrificado.",
+      "source": "[F1·s39]"
+    },
+    {
+      "id": "q10-2",
+      "kind": "mc",
+      "module": 10,
+      "conceptIds": ["c10-1"],
+      "prompt": "Un reporte de 2025 afirma cerca de 80,000 NEV de BYD y 70 % de cuota BEV, mientras el mismo año el mercado registra 21,000 BEV. ¿Cómo procede el analista?",
+      "options": [
+        {"text": "Registrar el dato y marcarlo como no verificable, porque no cierra con las 21,000 unidades BEV.", "correct": true, "why": "El artículo pide registrar y marcar como no verificable la cifra que contradice el total BEV reportado."},
+        {"text": "Publicarlo como cuota oficial, ya que el reporte lo atribuye al año 2025.", "correct": false, "why": "Reportar no equivale a verificar: la cifra contradice las 21,000 unidades BEV del mercado."},
+        {"text": "Sumar las 80,000 a las 21,000 para estimar el parque BEV nacional.", "correct": false, "why": "Sumar cifras incompatibles infla el parque; una es de marca y otra del mercado total."},
+        {"text": "Descartar las 21,000 unidades porque proceden del reporte de mercado.", "correct": false, "why": "Descarta el dato consistente y conserva el inconsistente, justo lo contrario de lo indicado."}
+      ],
+      "explanation": "Evalúa el control de calidad del dato: una cifra que no cierra contra el total del mercado se registra y se advierte, no se usa como firme.",
+      "source": "[F1·s39]"
+    },
+    {
+      "id": "q10-3",
+      "kind": "mc",
+      "module": 10,
+      "conceptIds": ["c10-3"],
+      "prompt": "Un vehículo urbano de 30 km/h y 40 kg se ofrece como no motorizado para evitar el registro. Con los umbrales de la ley de seguridad vial, ¿cómo se clasifica y qué exige?",
+      "options": [
+        {"text": "Motorizado: supera los 25 km/h y los 35 kg, aunque la ley no exija nada de batería.", "correct": true, "why": "Rebasa ambos umbrales de la ley; su eje es de tránsito y no toca la batería."},
+        {"text": "No motorizado, porque sus 40 kg quedan por debajo del límite de peso.", "correct": false, "why": "El límite es 35 kg: con 40 kg ya supera el umbral que separa ambos regímenes."},
+        {"text": "No motorizado, porque circular a 30 km/h es una velocidad baja.", "correct": false, "why": "El umbral es 25 km/h; circular a 30 km/h lo coloca del lado motorizado."},
+        {"text": "Motorizado, y la ley lo obliga a certificar batería y reciclaje.", "correct": false, "why": "Acierta la clasificación pero inventa obligaciones: la ley no regula batería ni reciclaje."}
+      ],
+      "explanation": "Evalúa el uso de los umbrales de 25 km/h y 35 kg y el límite material de la ley: ordena el tránsito, no la seguridad del producto.",
+      "source": "[F19·p21] [F19·p08]"
+    },
+    {
+      "id": "q10-4",
+      "kind": "mc",
+      "module": 10,
+      "conceptIds": ["c10-4"],
+      "prompt": "Un comprador exige el certificado de batería de la NOM-194-SE-2021 antes de importar un vehículo ligero nuevo de 2,000 kg. ¿Qué responde el técnico?",
+      "options": [
+        {"text": "Que la NOM cubre dispositivos de seguridad de 400 a 3 857 kg y no regula batería, carga ni reciclaje.", "correct": true, "why": "La norma remite a UNECE y FMVSS y deja fuera batería, carga, autonomía y reciclaje."},
+        {"text": "Que la NOM certifica la batería, porque el vehículo entra en su rango de peso.", "correct": false, "why": "Confunde el rango de peso con el alcance: entrar en peso no añade batería a la norma."},
+        {"text": "Que la NOM mide la autonomía y el consumo del vehículo en ciclo oficial.", "correct": false, "why": "La autonomía queda explícitamente fuera del alcance de la NOM-194."},
+        {"text": "Que la NOM solo aplica a vehículos de menos de 400 kg de peso bruto.", "correct": false, "why": "Invierte el rango: la norma aplica desde 400 kg, no por debajo de ese peso."}
+      ],
+      "explanation": "Evalúa el alcance real de la NOM-194: su universo va de 400 a 3 857 kg y su materia son dispositivos de seguridad, no el sistema de energía.",
+      "source": "[F20·p01]"
+    },
+    {
+      "id": "q10-5",
+      "kind": "mc",
+      "module": 10,
+      "conceptIds": ["c10-6"],
+      "prompt": "El comité del ITZ propone un módulo NEV de 26 créditos en octavo y noveno semestre y anuncia que sus egresados podrán homologar vehículos. ¿Qué debe corregir el diseñador curricular?",
+      "options": [
+        {"text": "El alcance: el módulo forma especialistas y entrega prototipo a escala o banco de pruebas, no homologa.", "correct": true, "why": "Los 26 créditos caben en el rango de 25 a 35, pero el alcance no incluye homologar."},
+        {"text": "El número de créditos: 26 excede el rango oficial de 25 a 35 de la especialidad.", "correct": false, "why": "26 sí cae dentro del rango: el error está en el alcance, no en los créditos."},
+        {"text": "El semestre: el módulo debe ubicarse antes del octavo para ser transversal.", "correct": false, "why": "El artículo lo sitúa entre octavo y noveno; el problema declarado es otro."},
+        {"text": "La idea de especialidad: las tres carreras del ITZ ya son especialidades NEV.", "correct": false, "why": "Son habilitadoras, no especialidades: ninguna estudia el vehículo eléctrico como objeto."}
+      ],
+      "explanation": "Evalúa la distinción entre formar especialistas y homologar un vehículo, y el encaje del módulo en el rango oficial de créditos.",
+      "source": "[F21·p14] [F22·p01]"
+    },
+    {
+      "id": "q10-6",
+      "kind": "case",
+      "module": 10,
+      "conceptIds": ["c10-4", "c10-5"],
+      "prompt": "Un distribuidor de Puebla quiere vender un vehículo ligero nuevo de 380 kg de peso bruto, pero duda entre la NOM y el reglamento capitalino para revisar su seguridad. ¿Qué instrumento lo cubre y qué responde el técnico?",
+      "options": [
+        {"text": "Ninguno: queda entre los 350 kg del reglamento capitalino y los 400 kg de la NOM, sin norma técnica de seguridad.", "correct": true, "why": "Entre 350 y 400 kg no hay norma técnica; además el reglamento es solo de la CDMX."},
+        {"text": "La NOM-194, porque aplica a todo vehículo ligero nuevo que se comercialice.", "correct": false, "why": "La NOM arranca en 400 kg y este vehículo queda por debajo de ese umbral."},
+        {"text": "El reglamento VEMEPE, con placa tipo A y licencia A1 para circular.", "correct": false, "why": "Ese reglamento rige en la CDMX y su universo llega a 350 kg, no a 380 kg."},
+        {"text": "La ley de seguridad vial, que exige revisión de batería antes de la venta.", "correct": false, "why": "La ley ordena tránsito y no exige inspección ni certificación de batería."}
+      ],
+      "explanation": "Evalúa el hueco normativo entre 350 y 400 kg y el alcance territorial del reglamento capitalino, que no rige en Puebla.",
+      "source": "[F18·p01] [F20·p01]"
+    }
+  ]
+}

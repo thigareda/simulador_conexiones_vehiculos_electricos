@@ -1,0 +1,139 @@
+{
+  "module": 5,
+  "concepts": [
+    {
+      "id": "c5-1",
+      "module": 5,
+      "term": "Capacidad y energía",
+      "definition": "La capacidad mide carga disponible en amperios-hora; la energía en kWh resulta de multiplicarla por el voltaje nominal, así que no son sinónimos.",
+      "source": "[F31·s15]"
+    },
+    {
+      "id": "c5-2",
+      "module": 5,
+      "term": "C-rate",
+      "definition": "Corriente referida a la capacidad nominal, con unidad de 1/hora; equivale a cuántas baterías completas se consumen por hora.",
+      "source": "[F31·s19]"
+    },
+    {
+      "id": "c5-3",
+      "module": 5,
+      "term": "Serie y paralelo",
+      "definition": "La serie sube tensión sin tocar la capacidad y el paralelo sube capacidad y corriente en la misma proporción, así que el C-rate no cambia.",
+      "source": "[F31·s22]"
+    },
+    {
+      "id": "c5-4",
+      "module": 5,
+      "term": "Fuga térmica",
+      "definition": "Una celda genera calor más rápido de lo que lo disipa; puede contagiar a las celdas vecinas y exige barreras térmicas.",
+      "source": "[F31·s27]"
+    },
+    {
+      "id": "c5-5",
+      "module": 5,
+      "term": "Vida de ciclo",
+      "definition": "Cantidad de ciclos admisibles de una batería; la cifra solo significa algo junto con la profundidad de descarga empleada.",
+      "source": "[F31·s26]"
+    },
+    {
+      "id": "c5-6",
+      "module": 5,
+      "term": "Selección por tarea",
+      "definition": "Elegir la química según el uso real, porque la tarea decide si se necesita energía, potencia o vida.",
+      "source": "[F31·s65]"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q5-1",
+      "kind": "mc",
+      "module": 5,
+      "conceptIds": ["c5-1"],
+      "prompt": "Un banco de pruebas compara dos packs con la misma capacidad de 100 Ah: uno a 355 V y otro a 12 V. ¿Qué conclusión sobre su energía es correcta?",
+      "options": [
+        {"text": "El de 355 V guarda 35,5 kWh y el de 12 V solo 1,2 kWh, porque la energía depende también del voltaje.", "correct": true, "why": "Acierta: 100 Ah por 355 V dan 35,5 kWh, y la misma carga a 12 V rinde apenas 1,2 kWh."},
+        {"text": "Ambos guardan la misma energía, porque los 100 Ah ya la definen por completo.", "correct": false, "why": "Error: confunde capacidad con energía; los Ah miden carga y la energía exige multiplicar por el voltaje."},
+        {"text": "El de 12 V guarda más energía, porque su menor tensión permite entregar corriente durante más tiempo.", "correct": false, "why": "Error: a igual carga, bajar la tensión reduce la energía; la duración no aumenta por sí sola."},
+        {"text": "No pueden compararse sin conocer el C-rate máximo de cada pack.", "correct": false, "why": "Error: el C-rate describe el régimen de corriente, no el contenido energético del pack."}
+      ],
+      "explanation": "Evalúa la distinción entre capacidad y energía: la misma carga rinde 35,5 kWh a 355 V pero solo 1,2 kWh a 12 V.",
+      "source": "[F31·s15]"
+    },
+    {
+      "id": "q5-2",
+      "kind": "mc",
+      "module": 5,
+      "conceptIds": ["c5-2"],
+      "prompt": "Un pack de 50 Ah se descarga a 2C. ¿Qué corriente entrega y cuánto tarda teóricamente en vaciarse?",
+      "options": [
+        {"text": "100 A durante 30 minutos, porque 2C duplica la corriente nominal y reduce el tiempo a la mitad.", "correct": true, "why": "Acierta: la corriente es C-rate por capacidad, 2 por 50 igual a 100 A, y el tiempo es media hora."},
+        {"text": "50 A durante 2 horas, porque el C-rate indica las horas que dura la descarga.", "correct": false, "why": "Error: invierte la relación; 2C no son dos horas, sino media hora con el doble de corriente."},
+        {"text": "25 A durante 2 horas, porque 2C equivale a la mitad de la capacidad nominal.", "correct": false, "why": "Error: divide la capacidad en vez de multiplicarla; 25 A corresponden a 0,5C, no a 2C."},
+        {"text": "100 A durante 1 hora, porque la carga del pack se conserva aunque suba la corriente.", "correct": false, "why": "Error: la carga se agota antes; a 100 A los 50 Ah duran media hora, no una hora."}
+      ],
+      "explanation": "Evalúa el uso operativo del C-rate: corriente igual a régimen por capacidad y tiempo igual al inverso del régimen.",
+      "source": "[F31·s19]"
+    },
+    {
+      "id": "q5-3",
+      "kind": "mc",
+      "module": 5,
+      "conceptIds": ["c5-3", "c5-2"],
+      "prompt": "Se pide un pack de 350 V y 50 Ah con celdas de 3,7 V y 25 Ah. ¿Qué configuración cumple y por qué?",
+      "options": [
+        {"text": "95S2P, con 190 celdas, porque la serie se redondea hacia arriba y el paralelo completa la capacidad.", "correct": true, "why": "Acierta: 350 entre 3,7 da 94,6 y sube a 95; las dos ramas en paralelo llevan la capacidad a 50 Ah."},
+        {"text": "94S2P, con 188 celdas, porque 94,6 se trunca al entero inferior en el cálculo de la serie.", "correct": false, "why": "Error: truncar deja el pack por debajo de la tensión pedida; la serie siempre se redondea hacia arriba."},
+        {"text": "95S1P, con 95 celdas, porque la capacidad faltante se compensa subiendo el C-rate del pack.", "correct": false, "why": "Error: el C-rate no añade capacidad; sin la segunda rama el pack se queda en 25 Ah."},
+        {"text": "48S2P, con 96 celdas, porque cada rama en paralelo reparte la mitad de la tensión total.", "correct": false, "why": "Error: confunde los papeles; el paralelo no divide tensión, la serie es la que suma tensión."}
+      ],
+      "explanation": "Evalúa el cálculo de Ns y Np: la serie se redondea hacia arriba para alcanzar la tensión y el paralelo fija la capacidad.",
+      "source": "[F31·s34]"
+    },
+    {
+      "id": "q5-4",
+      "kind": "mc",
+      "module": 5,
+      "conceptIds": ["c5-4"],
+      "prompt": "Una celda del pack se calienta más rápido de lo que puede disipar y amenaza con contagiar a las vecinas. ¿Qué fenómeno es y cómo se contiene?",
+      "options": [
+        {"text": "Fuga térmica con propagación; se contiene con BMS, separadores y barreras térmicas entre celdas.", "correct": true, "why": "Acierta: identifica la fuga y su propagación, y las limita con gestión, separadores y barreras térmicas."},
+        {"text": "Autodescarga acelerada; se corrige equilibrando la capacidad de las ramas en paralelo.", "correct": false, "why": "Error: la autodescarga es una pérdida lenta de carga, no calor autosostenido que contagia celdas."},
+        {"text": "Efecto Peukert; se corrige bajando el C-rate hasta recuperar la capacidad útil.", "correct": false, "why": "Error: Peukert reduce la capacidad útil a alto régimen y no describe un calentamiento que se propaga."},
+        {"text": "Caída de tensión por resistencia interna; se corrige aumentando la sección del cableado de potencia.", "correct": false, "why": "Error: esa caída explica la tensión terminal, no un calor que se propaga entre celdas vecinas."}
+      ],
+      "explanation": "Evalúa el diagnóstico de seguridad: la fuga térmica se contiene con BMS, separadores y barreras, no con ajustes de capacidad.",
+      "source": "[F31·s27]"
+    },
+    {
+      "id": "q5-5",
+      "kind": "mc",
+      "module": 5,
+      "conceptIds": ["c5-5"],
+      "prompt": "Un proveedor ofrece 400 ciclos al 100 % de profundidad de descarga y otro 1 000 ciclos al 50 %. ¿Cómo se lee la comparación?",
+      "options": [
+        {"text": "Ambas cifras pueden describir la misma batería, porque la vida de ciclo solo se interpreta con su profundidad de descarga.", "correct": true, "why": "Acierta: el número de ciclos aislado no informa; debe leerse junto con la profundidad de descarga usada."},
+        {"text": "El de 1 000 ciclos es mejor sin discusión, porque más ciclos siempre equivalen a más duración.", "correct": false, "why": "Error: compara cifras obtenidas con profundidades distintas, así que el número mayor no prueba más vida."},
+        {"text": "El de 400 ciclos es mejor, porque descargar por completo aprovecha toda la capacidad instalada.", "correct": false, "why": "Error: aprovechar la capacidad no alarga la vida; la cifra debe juzgarse con su profundidad de descarga."},
+        {"text": "Son equivalentes solo si ambos packs declaran la misma capacidad nominal en Ah.", "correct": false, "why": "Error: igualar los Ah no iguala el régimen de descarga; la comparación exige la misma profundidad."}
+      ],
+      "explanation": "Evalúa que la vida de ciclo no se cite sin DOD: 400 ciclos al 100 % puede equivaler a 1 000 al 50 %.",
+      "source": "[F31·s26]"
+    },
+    {
+      "id": "q5-6",
+      "kind": "case",
+      "module": 5,
+      "conceptIds": ["c5-6", "c5-5"],
+      "prompt": "Una flota define dos vehículos: un turismo urbano que prioriza seguridad, costo y vida larga, y una berlina de largo alcance que necesita máxima energía por kilo. ¿Qué pareja de químicas conviene?",
+      "options": [
+        {"text": "LFP para el turismo urbano y NCM/NCA para la berlina de largo alcance.", "correct": true, "why": "Acierta: el LFP es seguro, barato y longevo, y el NCM/NCA aporta la máxima energía a costa de seguridad."},
+        {"text": "LCO para el turismo urbano y LFP para la berlina, porque el LFP es el de mayor energía por kilo.", "correct": false, "why": "Error: el LCO es caro y poco seguro, y el LFP es justamente el de menor energía por kilo."},
+        {"text": "NCM/NCA para el turismo urbano y LFP para la berlina, porque el níquel abarata el pack.", "correct": false, "why": "Error: la carrera del níquel gana energía pero exige más BMS; no prioriza costo ni vida larga."},
+        {"text": "LMO para ambos, porque su tensión de 3 a 4 V cubre los dos usos sin degradarse.", "correct": false, "why": "Error: el LMO se degrada y no es la referencia para ninguno de los dos usos descritos."}
+      ],
+      "explanation": "Evalúa la decisión por tarea: el uso manda sobre el catálogo, con LFP para seguridad y vida y NCM/NCA para energía.",
+      "source": "[F31·s65] [F31·s43]"
+    }
+  ]
+}

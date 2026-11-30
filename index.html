@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Seminario de Electromovilidad Puebla 2026: landing del curso, wiki con fuentes citadas y plataforma Didaktikos de simuladores BEV, HEV, baterías y E-Prix.">
+  <meta name="description" content="Seminario de Electromovilidad Puebla 2026: landing del curso, wiki con fuentes citadas y simuladores Didaktikos BEV, HEV, baterías y E-Prix.">
   <meta name="theme-color" content="#1A132B">
   <title>Didaktikos Electromovilidad · Seminario, wiki y simuladores</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,6 @@
       <nav class="site-nav" aria-label="Navegación principal">
         <a href="#inicio" data-nav="home" data-i18n="nav_home">Inicio</a>
         <a href="#curso" data-i18n="nav_course">Curso</a>
-        <a href="#plataforma" data-i18n="nav_platform">Plataforma</a>
         <a href="wiki/index.html" data-i18n="nav_wiki">Wiki</a>
         <a href="login.html" data-session-guest data-i18n="nav_login">Entrar</a>
         <a href="hub.html" data-session-member data-i18n="nav_hub" hidden>Hub de demos</a>
@@ -71,7 +70,7 @@
           <span class="hero-badge" data-i18n="land_hero_badge">Seminario de Electromovilidad · Puebla 2026</span>
           <h1 class="hero-title" data-i18n="land_hero_title">La electromovilidad se aprende simulando</h1>
           <p class="hero-lead" data-i18n="land_hero_lead">
-            Landing del seminario, wiki del curso y plataforma Didaktikos: ocho demos interactivas de cableado BEV y HEV, diseño de baterías, autonomía, BMS y E-Prix. Teoría con fuentes y práctica que se toca.
+            Landing del seminario, wiki del curso y simuladores Didaktikos: ocho demos interactivas de cableado BEV y HEV, diseño de baterías, autonomía, BMS y E-Prix. Teoría con fuentes y práctica que se toca.
           </p>
           <div class="hero-actions">
             <a class="site-btn site-btn--play" href="login.html?next=hub.html" data-i18n="land_hero_cta">Entrar a los simuladores</a>
@@ -247,169 +246,6 @@
       </div>
     </section>
 
-    <!-- ======================================================= PLATAFORMA -->
-    <section class="section" id="plataforma">
-      <div class="section-inner">
-        <div class="section-head reveal">
-          <span class="section-badge" data-i18n="land_platform_badge">Plataforma Didaktikos</span>
-          <h2 class="section-title" data-i18n="land_platform_title">El servidor que sirve el curso</h2>
-          <p class="section-desc" data-i18n="land_platform_desc">
-            Aplicación web 100 % frontend estática (HTML5 + SVG/Canvas + CSS3 + JavaScript ES6+), sin backend y sin frameworks pesados. Funciona por file://, en http://localhost y en producción (didaktikos.com.mx).
-          </p>
-        </div>
-
-        <div class="platform-grid">
-          <div class="panel reveal">
-            <h3 class="panel-title" data-i18n="land_pf_1_title">Arquitectura estática</h3>
-            <p class="panel-sub" data-i18n="land_pf_1_desc">
-              Todo se ejecuta en el navegador: sin base de datos, sin API y sin instalar nada. SVG para el cableado, Canvas para el E-Prix y CSS3 para el HUD gamificado.
-            </p>
-            <p class="panel-sub" data-i18n="land_pf_stack">HTML5 · SVG/Canvas · CSS3 · JavaScript ES6+ · sin backend</p>
-            <div class="cmd-block">
-              <div class="cmd-head">
-                <span>iniciar_simulador.bat</span>
-                <button type="button" class="cmd-copy" data-copy="#cmd_lanzador" data-i18n="cmd_copy">Copiar</button>
-              </div>
-              <pre id="cmd_lanzador">Simulador\iniciar_simulador.bat</pre>
-            </div>
-            <div class="cmd-block">
-              <div class="cmd-head">
-                <span>python -m http.server</span>
-                <button type="button" class="cmd-copy" data-copy="#cmd_servidor" data-i18n="cmd_copy">Copiar</button>
-              </div>
-              <pre id="cmd_servidor">cd Simulador
-python -m http.server 8000
-<span class="cmt"># abrir http://localhost:8000/</span></pre>
-            </div>
-          </div>
-
-          <div class="panel reveal">
-            <h3 class="panel-title" data-i18n="land_pf_fhs_title">Árbol FHS del servidor</h3>
-            <p class="panel-sub" data-i18n="land_pf_fhs_desc">Basado en §23.1 del conocimiento acumulado.</p>
-            <pre class="tree"><span class="k">/</span>
-├── <span class="k">var/</span>
-│   ├── <span class="k">www/</span>                <span class="c">&lt;-- código web servido</span>
-│   └── <span class="k">log/</span>                <span class="c">&lt;-- nginx/, auth.log, syslog</span>
-├── <span class="k">etc/</span>
-│   ├── <span class="k">nginx/</span>              <span class="c">&lt;-- virtual hosts y proxy inverso</span>
-│   └── <span class="k">systemd/system/</span>     <span class="c">&lt;-- servicios propios</span>
-├── <span class="k">opt/</span>                   <span class="c">&lt;-- apps autónomas</span>
-├── <span class="k">home/</span> &lt;usuario&gt;/      <span class="c">&lt;-- .ssh/authorized_keys</span>
-├── <span class="k">root/</span>                  <span class="c">&lt;-- .ssh/authorized_keys</span>
-├── <span class="k">usr/</span>
-│   ├── <span class="k">bin/</span>                <span class="c">&lt;-- python3, node, git</span>
-│   └── <span class="k">local/</span>              <span class="c">&lt;-- software compilado</span>
-└── <span class="k">tmp/</span>                   <span class="c">&lt;-- temporales</span></pre>
-          </div>
-        </div>
-
-        <div class="platform-grid" style="margin-top:20px;">
-          <div class="panel reveal">
-            <h3 class="panel-title" data-i18n="land_pf_map_title">Mapa de sitio</h3>
-            <p class="panel-sub" data-i18n="land_pf_map_desc">Basado en §23.2 del conocimiento acumulado.</p>
-            <ul class="feature-list">
-              <li>
-                <span class="fi" aria-hidden="true">🏠</span>
-                <div>
-                  <h3><code>index.html</code> · <span data-i18n="nav_home">Inicio</span></h3>
-                  <p data-i18n="land_pf_4_desc">Qué ve el usuario, pantalla por pantalla: portada, centro de simulación, módulos didácticos y documentación.</p>
-                </div>
-              </li>
-              <li>
-                <span class="fi" aria-hidden="true">🔐</span>
-                <div>
-                  <h3><code>login.html</code> · <code>hub.html</code></h3>
-                  <p data-i18n="hub_locked_note">Todas las demos exigen sesión activa.</p>
-                </div>
-              </li>
-              <li>
-                <span class="fi" aria-hidden="true">🧪</span>
-                <div>
-                  <h3><code>web/</code> · <code>web/eprix/</code></h3>
-                  <p data-i18n="land_pf_1_desc">Todo se ejecuta en el navegador: sin base de datos, sin API y sin instalar nada. SVG para el cableado, Canvas para el E-Prix y CSS3 para el HUD gamificado.</p>
-                </div>
-              </li>
-              <li>
-                <span class="fi" aria-hidden="true">📚</span>
-                <div>
-                  <h3><code>wiki/</code> · <code>ANOTACIONES_APRENDIZAJE.md</code></h3>
-                  <p data-i18n="land_wiki_desc">El conocimiento del seminario convertido en artículos navegables: diez temas, glosario y tabla de cifras clave. Cada dato lleva su cita [F#·s##] para poder auditarlo.</p>
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          <div class="panel reveal">
-            <h3 class="panel-title" data-i18n="land_pf_5_title">Servidor de producción</h3>
-            <p class="panel-sub" data-i18n="land_pf_5_desc">
-              Nginx o Apache con virtual host, proxy inverso, certificados y registros. Contenido estático, sin procesos de aplicación.
-            </p>
-            <div class="cmd-block">
-              <div class="cmd-head">
-                <span>/etc/nginx/sites-enabled/didaktikos</span>
-                <button type="button" class="cmd-copy" data-copy="#cmd_nginx" data-i18n="cmd_copy">Copiar</button>
-              </div>
-              <pre id="cmd_nginx">server {
-  listen 443 ssl;
-  server_name didaktikos.com.mx;
-  root /var/www/didaktikos;
-  index index.html;
-
-  location / {
-    try_files $uri $uri/ /index.html;
-  }
-
-  access_log /var/log/nginx/didaktikos.access.log;
-  error_log  /var/log/nginx/didaktikos.error.log;
-}</pre>
-            </div>
-            <p class="panel-sub" style="margin-top:14px;" data-i18n="land_pf_nginx_desc">
-              Virtual host, proxy inverso, /var/www y /var/log. El mismo contenido estático que se prueba en local.
-            </p>
-          </div>
-        </div>
-
-        <div class="module-grid" style="margin-top:20px;">
-          <article class="mcard reveal">
-            <div class="mcard-top">
-              <span class="mcard-num">§</span>
-              <span class="mcard-tag" data-i18n="nav_platform">Plataforma</span>
-            </div>
-            <h3 class="mcard-title" data-i18n="land_pf_run_title">Cómo ejecutarla en local</h3>
-            <p class="mcard-desc" data-i18n="land_pf_run_desc">No requiere instalación ni dependencias. El lanzador abre el navegador predeterminado; el servidor estático sirve el sitio para probar el login de Google.</p>
-            <div class="mcard-foot">
-              <span class="cite-chip">file:// · localhost</span>
-            </div>
-          </article>
-
-          <article class="mcard reveal">
-            <div class="mcard-top">
-              <span class="mcard-num">©</span>
-              <span class="mcard-tag" data-i18n="foot_author">Autor</span>
-            </div>
-            <h3 class="mcard-title" data-i18n="land_pf_6_title">Créditos y licencia</h3>
-            <p class="mcard-desc" data-i18n="land_pf_6_desc">Autor: Tomás Emmanuel Higareda Pliego · Instituto Tecnológico de Zacatepec. Licencia híbrida GPL v3 + HEUL v1.0.</p>
-            <div class="mcard-foot">
-              <a class="mcard-link" href="LICENSE.md" data-i18n="land_pf_license_cta">Leer la licencia</a>
-              <a class="mcard-link" href="README_AUTH.md" data-i18n="land_pf_docs_cta">Guía de autenticación</a>
-            </div>
-          </article>
-
-          <article class="mcard reveal">
-            <div class="mcard-top">
-              <span class="mcard-num">↗</span>
-              <span class="mcard-tag" data-i18n="nav_demos">Demos</span>
-            </div>
-            <h3 class="mcard-title" data-i18n="land_cta_btn">Entrar al hub de demos</h3>
-            <p class="mcard-desc" data-i18n="land_cta_desc">Entra con la cuenta de demostración y recorre las ocho demos. La sesión se guarda en este navegador y se revoca al cerrar sesión.</p>
-            <div class="mcard-foot">
-              <a class="site-btn site-btn--golden site-btn--sm" href="login.html?next=hub.html" data-i18n="nav_demos">Demos</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- ============================================================= WIKI -->
     <section class="section section--tight" id="wiki">
       <div class="section-inner">
@@ -487,7 +323,7 @@ python -m http.server 8000
       <div>
         <img src="web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-golden.svg" alt="Didaktikos Super Creativos" style="height:44px;margin-bottom:12px;">
         <p data-i18n="foot_place">Instituto Tecnológico de Zacatepec · Seminario de Electromovilidad</p>
-        <p data-i18n="foot_rights">Sitio estático sin backend. La sesión local es una puerta de acceso didáctica, no seguridad real.</p>
+        <p data-i18n="foot_rights">Material didáctico de uso académico.</p>
       </div>
       <div>
         <h3 data-i18n="nav_course">Curso</h3>
@@ -499,12 +335,10 @@ python -m http.server 8000
         </ul>
       </div>
       <div>
-        <h3 data-i18n="land_pf_6_title">Créditos y licencia</h3>
+        <h3 data-i18n="foot_credits">Créditos y licencia</h3>
         <ul>
           <li><span data-i18n="foot_author">Autor</span>: <strong data-i18n="foot_author_name">Tomás Emmanuel Higareda Pliego</strong></li>
           <li><span data-i18n="foot_license">Licencia</span>: <a href="LICENSE.md" data-i18n="foot_license_name">GPL v3 + HEUL v1.0</a></li>
-          <li><a href="README_AUTH.md" data-i18n="land_pf_docs_cta">Guía de autenticación</a></li>
-          <li><a href="INTEGRATION.md">INTEGRATION.md</a></li>
         </ul>
       </div>
     </div>

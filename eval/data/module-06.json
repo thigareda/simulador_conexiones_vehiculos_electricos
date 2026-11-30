@@ -1,0 +1,139 @@
+{
+  "module": 6,
+  "concepts": [
+    {
+      "id": "c6-1",
+      "module": 6,
+      "term": "BMS",
+      "definition": "Sistema que monitorea tensión, corriente, temperatura y SOC, y que protege, ecualiza y controla la carga y la descarga.",
+      "source": "[F35·s03]"
+    },
+    {
+      "id": "c6-2",
+      "module": 6,
+      "term": "AFE",
+      "definition": "Chip dedicado a leer la tensión de cada celda; se adoptó como estándar de la industria por su integración y precisión.",
+      "source": "[F35·s13]"
+    },
+    {
+      "id": "c6-3",
+      "module": 6,
+      "term": "Shunt",
+      "definition": "Resistencia de 0,1 mΩ que mide la corriente por la caída I·R y que entrega poca señal con disipación de calor.",
+      "source": "[F35·s18]"
+    },
+    {
+      "id": "c6-4",
+      "module": 6,
+      "term": "Coulomb counting",
+      "definition": "Integración de la corriente en el tiempo para contar amperios-hora; su deriva se corrige con OCV en reposo.",
+      "source": "[F36·s53]"
+    },
+    {
+      "id": "c6-5",
+      "module": 6,
+      "term": "Ecualización pasiva",
+      "definition": "Balanceo que disipa en una resistencia el exceso de las celdas más cargadas, sin transferir energía entre ellas.",
+      "source": "[F35·s34]"
+    },
+    {
+      "id": "c6-6",
+      "module": 6,
+      "term": "Tres relojes",
+      "definition": "Regla de escalas del BMS: proteger en milisegundos, controlar en segundos y estimar en minutos u horas.",
+      "source": "[F36·s03]"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q6-1",
+      "kind": "mc",
+      "module": 6,
+      "conceptIds": ["c6-2", "c6-1"],
+      "prompt": "Un pack de tracción debe medir la tensión de cada celda con precisión, en una placa compacta y a costo razonable. ¿Qué método conviene adoptar?",
+      "options": [
+        {"text": "Un AFE por grupo de celdas, el estándar de la industria.", "correct": true, "why": "Integra la lectura de tensión por celda con precisión y ocupa poco, por eso es el estándar."},
+        {"text": "Un ADC dedicado por celda, por ser la opción más económica.", "correct": false, "why": "El ADC por celda es preciso pero caro; el artículo lo describe como la alternativa costosa."},
+        {"text": "Lectura en modo común, que mantiene el error constante.", "correct": false, "why": "El modo común es barato, pero su error crece y no se mantiene constante."},
+        {"text": "Lectura diferencial con relés, que reduce el tamaño de placa.", "correct": false, "why": "La lectura diferencial con relés es precisa, pero exige una placa grande, no pequeña."}
+      ],
+      "explanation": "Evalúa la selección del método de lectura de tensión: el AFE es el estándar por su precisión integrada y su placa compacta.",
+      "source": "[F35·s13] [F35·s17]"
+    },
+    {
+      "id": "q6-2",
+      "kind": "mc",
+      "module": 6,
+      "conceptIds": ["c6-3", "c6-1"],
+      "prompt": "Con 100 A de descarga, el shunt de 0,1 mΩ del pack entrega 10 mV y se calienta. ¿Qué conclusión técnica es correcta?",
+      "options": [
+        {"text": "La señal es pequeña y hay 1 W que evacuar; hace falta amplificar y refrigerar.", "correct": true, "why": "Con 100 A el shunt da solo 10 mV y disipa 1 W, así que se amplifica y se enfría."},
+        {"text": "Con 100 A la caída debería ser 100 mV, así que el shunt está abierto.", "correct": false, "why": "Confunde la corriente con la caída: 0,1 mΩ por 100 A son 10 mV, no 100 mV."},
+        {"text": "El shunt no disipa potencia porque solo mide tensión.", "correct": false, "why": "El shunt disipa 1 W por efecto Joule; su función es medir, no evitar la pérdida."},
+        {"text": "Ese calor indica que el shunt está midiendo el SOC y no la corriente.", "correct": false, "why": "El shunt mide corriente por la caída I·R; el SOC se estima, no se mide con él."}
+      ],
+      "explanation": "Evalúa la interpretación de la medición por shunt: poca señal y disipación son consecuencias normales de su baja resistencia.",
+      "source": "[F35·s18] [F35·s19]"
+    },
+    {
+      "id": "q6-3",
+      "kind": "mc",
+      "module": 6,
+      "conceptIds": ["c6-4", "c6-1"],
+      "prompt": "Tras varias horas de marcha, el SOC calculado por integración de corriente empieza a desviarse. El pack queda en reposo. ¿Qué corrección aplica el BMS?",
+      "options": [
+        {"text": "Recalcular con la tensión de circuito abierto, medida en reposo.", "correct": true, "why": "El OCV corrige la deriva del conteo de amperios-hora cuando el pack está en reposo."},
+        {"text": "Repetir la integración de corriente con un intervalo más corto.", "correct": false, "why": "Integrar más seguido no elimina el desfase de la corriente ni la deriva acumulada."},
+        {"text": "Leer la tensión de carga mientras el pack sigue entregando corriente.", "correct": false, "why": "La tensión de carga incluye la caída interna y no sustituye al OCV en reposo."},
+        {"text": "Ajustar el SOC con la temperatura de los sensores NTC.", "correct": false, "why": "La temperatura influye en la celda, pero no es el método que corrige el SOC."}
+      ],
+      "explanation": "Evalúa el límite del coulomb counting: la deriva se corrige con OCV en reposo, no repitiendo la integral.",
+      "source": "[F35·s44] [F35·s39]"
+    },
+    {
+      "id": "q6-4",
+      "kind": "mc",
+      "module": 6,
+      "conceptIds": ["c6-5", "c6-1"],
+      "prompt": "La flota nueva usa packs de producción. El jefe de taller propone añadir ecualización activa con capacitores para que el balanceo no desperdicie energía. ¿Qué le respondes?",
+      "options": [
+        {"text": "En producción domina la pasiva; la activa se reserva a reparación y gama alta.", "correct": true, "why": "La ecualización pasiva es la norma de producción y la activa queda para reparación o gama alta."},
+        {"text": "La activa es la norma actual y la pasiva solo se usa en prototipos.", "correct": false, "why": "Invierte el dato: en producción domina la pasiva y la activa es la excepción."},
+        {"text": "La pasiva transfiere energía entre celdas con capacitores e inductores.", "correct": false, "why": "La pasiva disipa el exceso en una resistencia; la que transfiere con capacitores es la activa."},
+        {"text": "El balanceo elimina las diferencias de fábrica y las que causa la temperatura.", "correct": false, "why": "El balanceo compensa el desbalance, pero las diferencias nacen en fábrica y se amplifican con la temperatura."}
+      ],
+      "explanation": "Evalúa el criterio de selección entre balanceo pasivo y activo: en producción la pasiva es la norma y la activa se justifica solo en casos concretos.",
+      "source": "[F35·s41] [F35·s34]"
+    },
+    {
+      "id": "q6-5",
+      "kind": "mc",
+      "module": 6,
+      "conceptIds": ["c6-6"],
+      "prompt": "Un técnico propone corregir el SOC cada milisegundo y abrir el contactor cuando el shunt marca una variación de 10 mV con 100 A. ¿Qué error comete?",
+      "options": [
+        {"text": "Confunde las escalas: el SOC se estima en horas y 10 mV es la señal normal del shunt.", "correct": true, "why": "Aplica la escala de protección a la estimación y toma como falla una caída normal del shunt."},
+        {"text": "Ninguno: la protección y la estimación del SOC deben resolverse en milisegundos.", "correct": false, "why": "La estimación pertenece a la escala de horas; solo la protección trabaja en milisegundos."},
+        {"text": "Solo falla en el SOC; abrir el contactor por 10 mV es una protección correcta.", "correct": false, "why": "Diez milivoltios es la lectura esperada del shunt a 100 A, no una falla que justifique abrir."},
+        {"text": "Debe mover ambas decisiones a la escala de segundos, que es la del control.", "correct": false, "why": "La escala de segundos sirve para controlar; ni la protección ni la estimación viven ahí."}
+      ],
+      "explanation": "Evalúa el uso de los tres relojes: proteger, controlar y estimar tienen escalas distintas y mezclarlas produce decisiones erróneas.",
+      "source": "[F36·s03] [F35·s19]"
+    },
+    {
+      "id": "q6-6",
+      "kind": "case",
+      "module": 6,
+      "conceptIds": ["c6-1", "c6-2"],
+      "prompt": "En un Prius, un técnico cuenta 14 puntos de tensión, dos módulos por punto y 3 sensores de temperatura. Al no hallar un sensor por celda, concluye que el BMS no puede vigilar el pack. ¿Cómo se interpreta el arreglo?",
+      "options": [
+        {"text": "El BMS mide por módulo y deduce el estado de las celdas; no requiere un sensor por celda.", "correct": true, "why": "El Prius mide por módulo con 14 puntos de tensión y el BMS infiere el resto de las celdas."},
+        {"text": "Los 14 puntos son de temperatura y la tensión se toma con un solo sensor de corriente.", "correct": false, "why": "Confunde magnitudes: los 14 puntos son de tensión y la temperatura usa 3 sensores."},
+        {"text": "Cada punto de tensión cubre una sola celda y las demás quedan sin vigilancia.", "correct": false, "why": "Cada punto cubre dos módulos, no una celda; por eso el conteo no coincide con las celdas."},
+        {"text": "El AFE mide temperatura por celda y sustituye a los sensores del pack.", "correct": false, "why": "El AFE lee tensión por celda; la temperatura se toma con NTC u otros sensores dedicados."}
+      ],
+      "explanation": "Evalúa la inferencia del sensado por módulo: el BMS del Prius no tiene un sensor por celda y aun así vigila el pack.",
+      "source": "[F35·s25] [F35·s22]"
+    }
+  ]
+}

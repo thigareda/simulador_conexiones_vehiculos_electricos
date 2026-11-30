@@ -1,0 +1,235 @@
+{
+  "module": 2,
+  "concepts": [
+    {
+      "id": "c2-1",
+      "module": 2,
+      "term": "Diodo",
+      "definition": "Unión P-N que conduce en un solo sentido, del ánodo al cátodo, y bloquea la corriente en sentido inverso; en silicio cae 0,7 V.",
+      "source": "[F2·s04]"
+    },
+    {
+      "id": "c2-2",
+      "module": 2,
+      "term": "LED",
+      "definition": "Diodo que emite luz y se opera entre 3 y 20 mA, por lo que siempre lleva una resistencia limitadora en serie.",
+      "source": "[F2·s11]"
+    },
+    {
+      "id": "c2-3",
+      "module": 2,
+      "term": "MOSFET",
+      "definition": "Interruptor mandado por tensión cuya puerta queda aislada del canal por una capa de SiO2, sin contacto eléctrico con fuente ni drenador.",
+      "source": "[F2·s18]"
+    },
+    {
+      "id": "c2-4",
+      "module": 2,
+      "term": "Inversión",
+      "definition": "Conversión de corriente continua en corriente alterna; el circuito que la ejecuta se denomina inversor.",
+      "source": "[F2·s21]"
+    },
+    {
+      "id": "c2-5",
+      "module": 2,
+      "term": "Contactor",
+      "definition": "Relé de alta tensión que abre o cierra el circuito por mando eléctrico y se rotula con H final, como KH.",
+      "source": "[F2·s23]"
+    },
+    {
+      "id": "c2-6",
+      "module": 2,
+      "term": "Megóhmetro",
+      "definition": "Medidor de aislamiento con terminales L, E y G y tensiones nominales de 500 V, 1000 V o 2500 V.",
+      "source": "[F2·s25]"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q2-1",
+      "kind": "mc",
+      "module": 2,
+      "conceptIds": ["c2-1"],
+      "prompt": "Un técnico comprueba con el multímetro el sentido de conducción de un diodo del mazo. ¿Qué escala debe usar y por qué?",
+      "options": [
+        {
+          "text": "R×100 o R×1K, porque la escala R×10K aplica una tensión que puede dañar el diodo",
+          "correct": true,
+          "why": "Correcta: la escala R×10K entrega una tensión que puede dañar el componente, mientras R×100 y R×1K son seguras."
+        },
+        {
+          "text": "R×10K, porque su tensión más alta permite apreciar mejor la caída de 0,7 V",
+          "correct": false,
+          "why": "Error: R×10K no aporta precisión útil; su tensión es justamente la que daña el diodo en la prueba."
+        },
+        {
+          "text": "La escala de diodo con la polaridad invertida, porque así se mide la caída directa real",
+          "correct": false,
+          "why": "Error: con la polaridad invertida el diodo bloquea y la lectura no muestra la caída directa de 0,7 V."
+        },
+        {
+          "text": "La escala de volts de corriente continua con el mazo energizado, porque el diodo debe medirse trabajando",
+          "correct": false,
+          "why": "Error: la regla del módulo es no tocar nada energizado; además la lectura en volts no informa el sentido de conducción."
+        }
+      ],
+      "explanation": "Evalúa la prueba correcta del diodo con el multímetro: escala R×100 o R×1K y nunca R×10K, cuya tensión daña el componente.",
+      "source": "[F2·s10]"
+    },
+    {
+      "id": "q2-2",
+      "kind": "mc",
+      "module": 2,
+      "conceptIds": ["c2-2"],
+      "prompt": "Para encender un LED rojo de 1,8 V desde una fuente de 5 V se propone una resistencia de 300 Ω. ¿Qué se concluye del cálculo?",
+      "options": [
+        {
+          "text": "La resistencia absorbe los 3,2 V restantes y deja pasar unos 10 mA, dentro del rango del LED",
+          "correct": true,
+          "why": "Correcta: 300 Ω toman 3,2 V y limitan la corriente cerca de 10 mA, valor adecuado para el LED."
+        },
+        {
+          "text": "No hace falta resistencia, porque el LED ya limita su propia corriente a 5 mA",
+          "correct": false,
+          "why": "Error: el LED no se autolimita; sin resistencia la corriente se dispara y el diodo se quema."
+        },
+        {
+          "text": "El LED se quemará, porque 10 mA superan el máximo de 20 mA que admite",
+          "correct": false,
+          "why": "Error: 10 mA está dentro del rango de 3 a 20 mA; el daño aparece solo por encima de 20 mA."
+        },
+        {
+          "text": "Hay que bajar la resistencia a 3,2 Ω para que toda la tensión caiga en el LED",
+          "correct": false,
+          "why": "Error: confunde la caída del LED con la de la resistencia; 3,2 V es lo que debe absorber la resistencia."
+        }
+      ],
+      "explanation": "Evalúa el cálculo de la resistencia limitadora de un LED con los datos del artículo: 3,2 V en la resistencia y unos 10 mA de corriente.",
+      "source": "[F2·s13]"
+    },
+    {
+      "id": "q2-3",
+      "kind": "mc",
+      "module": 2,
+      "conceptIds": ["c2-3"],
+      "prompt": "Un convertidor debe conmutar a 150 kHz con una tensión de entrada de 200 V. ¿Qué semiconductor conviene y por qué?",
+      "options": [
+        {
+          "text": "Un MOSFET, porque conmuta por encima de 100 kHz y su tensión de entrada queda bajo 250 V",
+          "correct": true,
+          "why": "Correcta: el MOSFET es la regla para menos de 250 V con conmutación rápida, superior a 100 kHz."
+        },
+        {
+          "text": "Un IGBT, porque su tensión de entrada superior a 400 V lo hace más seguro en cualquier caso",
+          "correct": false,
+          "why": "Error: el IGBT se reserva para más de 400 V; aquí solo hay 200 V y se desaprovecha su ventaja en tensión."
+        },
+        {
+          "text": "Un IGBT, porque conmuta más rápido que el MOSFET y alcanza los 150 kHz exigidos",
+          "correct": false,
+          "why": "Error: el IGBT conmuta por debajo de 25 kHz; es más lento que el MOSFET, no más rápido."
+        },
+        {
+          "text": "Un MOSFET, porque su puerta aislada por SiO2 le permite bloquear tensiones de 400 V o más",
+          "correct": false,
+          "why": "Error: el aislamiento de puerta no fija la tensión de trabajo; para más de 400 V corresponde el IGBT."
+        }
+      ],
+      "explanation": "Evalúa la regla de selección entre MOSFET e IGBT por frecuencia y tensión de entrada, aplicada a un caso con 150 kHz y 200 V.",
+      "source": "[F2·s20]"
+    },
+    {
+      "id": "q2-4",
+      "kind": "mc",
+      "module": 2,
+      "conceptIds": ["c2-4"],
+      "prompt": "En el diagrama de un BEV, un bloque recibe corriente continua del pack y entrega corriente alterna al motor. ¿Qué etapa es y cómo se llama su circuito?",
+      "options": [
+        {
+          "text": "Inversión, y el circuito se denomina inversor",
+          "correct": true,
+          "why": "Correcta: pasar de CC a CA es inversión, y el bloque que la ejecuta es el inversor."
+        },
+        {
+          "text": "Rectificación, y el circuito se denomina rectificador",
+          "correct": false,
+          "why": "Error: el rectificador hace lo contrario, pasa CA a CC; aquí la entrada ya es continua."
+        },
+        {
+          "text": "Troceado, y el circuito se denomina troceador",
+          "correct": false,
+          "why": "Error: el troceado es una conversión CC a CC; no cambia el tipo de corriente a la salida."
+        },
+        {
+          "text": "Conversión de frecuencia, y el circuito se denomina convertidor de frecuencia",
+          "correct": false,
+          "why": "Error: la conversión de frecuencia trabaja CA contra CA, con alterna también en la entrada."
+        }
+      ],
+      "explanation": "Evalúa el vocabulario de las cuatro conversiones: reconocer la inversión de CC a CA por lo que entra y sale del bloque.",
+      "source": "[F2·s21]"
+    },
+    {
+      "id": "q2-5",
+      "kind": "mc",
+      "module": 2,
+      "conceptIds": ["c2-5"],
+      "prompt": "En la caja de un BEV aparece un relé rotulado KH y su cable de control llega del BMS. ¿Qué indica esa designación y qué función cumple?",
+      "options": [
+        {
+          "text": "Es un contactor de alta tensión, porque la H final señala AT y su mando llega del BMS",
+          "correct": true,
+          "why": "Correcta: la H de KH identifica alta tensión, y el contactor abre o cierra por mando eléctrico del BMS."
+        },
+        {
+          "text": "Es un relé común de baja tensión, porque todos los relés del vehículo se rotulan con H",
+          "correct": false,
+          "why": "Error: la H no es genérica; justamente distingue el relé de alta tensión del relé común."
+        },
+        {
+          "text": "Es un fusible de alta tensión, porque la H indica que su hilo se funde en la línea naranja",
+          "correct": false,
+          "why": "Error: el fusible se identifica por su hilo fusible, no por la letra H; KH designa un contactor."
+        },
+        {
+          "text": "Es un relé de alta frecuencia, porque la H indica el régimen de conmutación del inversor",
+          "correct": false,
+          "why": "Error: la H se refiere a alta tensión, no a alta frecuencia ni al régimen de conmutación del inversor."
+        }
+      ],
+      "explanation": "Evalúa la lectura de la designación de un relé de AT y la función del contactor, incluido el origen de su mando.",
+      "source": "[F2·s23]"
+    },
+    {
+      "id": "q2-6",
+      "kind": "case",
+      "module": 2,
+      "conceptIds": ["c2-6"],
+      "prompt": "Tras medir el aislamiento del inversor, un técnico deja de girar la manivela del megóhmetro y, al cabo de un minuto, toma los terminales L y E con la mano para desconectarlos. ¿Cuál es la decisión correcta?",
+      "options": [
+        {
+          "text": "Esperar a completar la descarga de 2 a 3 minutos antes de tocar los terminales",
+          "correct": true,
+          "why": "Correcta: el equipo conserva carga después de medir y la descarga tarda de 2 a 3 minutos."
+        },
+        {
+          "text": "Desconectar de inmediato, porque al detener la manivela el megóhmetro queda sin tensión",
+          "correct": false,
+          "why": "Error: detener la manivela no descarga el equipo; la carga sigue presente en los terminales."
+        },
+        {
+          "text": "Tocar los terminales solo con una mano, porque así la corriente no atraviesa el cuerpo",
+          "correct": false,
+          "why": "Error: el módulo prohíbe tocar antes de la descarga; la precaución de una sola mano no elimina el riesgo."
+        },
+        {
+          "text": "Medir de nuevo el aislamiento con el equipo energizado para confirmar la lectura anterior",
+          "correct": false,
+          "why": "Error: el aislamiento se mide con equipo y línea desconectados; energizado no se toca ni se mide."
+        }
+      ],
+      "explanation": "Evalúa la secuencia de seguridad al terminar una medición de aislamiento: no tocar hasta completar la descarga de 2 a 3 minutos.",
+      "source": "[F2·s29]"
+    }
+  ]
+}

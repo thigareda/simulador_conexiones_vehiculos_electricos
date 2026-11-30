@@ -1,0 +1,235 @@
+{
+  "module": 1,
+  "concepts": [
+    {
+      "id": "c1-1",
+      "module": 1,
+      "term": "NEV",
+      "definition": "Vehículo que emplea combustibles no convencionales como fuente de energía e integra control avanzado de potencia y tracción.",
+      "source": "[F1·s04]"
+    },
+    {
+      "id": "c1-2",
+      "module": 1,
+      "term": "HEV",
+      "definition": "Híbrido que combina motor de combustión y motor eléctrico, recupera energía y no admite carga externa.",
+      "source": "[F1·s08]"
+    },
+    {
+      "id": "c1-3",
+      "module": 1,
+      "term": "EREV",
+      "definition": "Híbrido con carga externa en el que el motor de combustión solo genera electricidad y el motor eléctrico impulsa siempre las ruedas.",
+      "source": "[F1·s10]"
+    },
+    {
+      "id": "c1-4",
+      "module": 1,
+      "term": "Tres Eléctricos",
+      "definition": "Batería, motor de tracción y control electrónico: definen autonomía, potencia y gestión del vehículo.",
+      "source": "[F1·s17]"
+    },
+    {
+      "id": "c1-5",
+      "module": 1,
+      "term": "Plataforma de 800 V",
+      "definition": "Arquitectura que eleva considerablemente la velocidad de carga y constituye la base física de la carga rápida.",
+      "source": "[F1·s21]"
+    },
+    {
+      "id": "c1-6",
+      "module": 1,
+      "term": "Penetración",
+      "definition": "Proporción de NEV en las ventas de vehículos nuevos; en China llegó a 35,7 % en 2023.",
+      "source": "[F1·s36]"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1-1",
+      "kind": "mc",
+      "module": 1,
+      "conceptIds": ["c1-1"],
+      "prompt": "En la ficha de recepción de un taller se escribe NEV como sinónimo de auto eléctrico a batería. ¿Qué corrección deja la clasificación correcta?",
+      "options": [
+        {
+          "text": "El NEV integra cinco rutas principales y el BEV es solo una de ellas.",
+          "correct": true,
+          "why": "Acierta: el NEV abarca BEV, HEV, PHEV, EREV y FCEV, y reducir NEV a batería es el error frecuente."
+        },
+        {
+          "text": "El NEV se limita a los híbridos con carga externa, como PHEV y EREV.",
+          "correct": false,
+          "why": "Confunde el alcance: el NEV incluye también rutas sin carga externa, como HEV y FCEV."
+        },
+        {
+          "text": "El NEV designa solo a los vehículos que se repostan con hidrógeno.",
+          "correct": false,
+          "why": "Toma una sola ruta, el FCEV, como si definiera a todo el conjunto NEV."
+        },
+        {
+          "text": "El NEV exige motor de combustión, por lo que el BEV queda fuera.",
+          "correct": false,
+          "why": "Invierte la definición: el BEV carece de motor de combustión y sí es un NEV."
+        }
+      ],
+      "explanation": "Evalúa el alcance del término NEV. La respuesta correcta lo identifica como categoría de cinco rutas y no como sinónimo de BEV.",
+      "source": "[F1·s04] [F1·s05]"
+    },
+    {
+      "id": "q1-2",
+      "kind": "mc",
+      "module": 1,
+      "conceptIds": ["c1-2"],
+      "prompt": "Un conductor quiere un vehículo de nueva energía que conserve el hábito de repostar gasolina y que nunca dependa de un enchufe. ¿Qué ruta cumple esa condición?",
+      "options": [
+        {
+          "text": "HEV, que combina combustión y electricidad y recupera energía sin carga externa.",
+          "correct": true,
+          "why": "Acierta: el HEV combina ambos motores, recupera energía y no admite conexión a la red eléctrica."
+        },
+        {
+          "text": "PHEV, porque alterna modo eléctrico puro e híbrido según el trayecto.",
+          "correct": false,
+          "why": "Omite que el PHEV exige carga externa, precisamente lo que el conductor quiere evitar."
+        },
+        {
+          "text": "BEV, porque su única fuente es la batería y no quema gasolina.",
+          "correct": false,
+          "why": "Contradice la condición: el BEV depende de la infraestructura de carga y no conserva el repostaje."
+        },
+        {
+          "text": "EREV, porque su motor de combustión genera la electricidad que necesita.",
+          "correct": false,
+          "why": "El EREV también se carga de la red, así que sí depende de un enchufe."
+        }
+      ],
+      "explanation": "Evalúa distinguir las rutas por su necesidad de carga externa. El HEV es la única que combina combustión y electricidad sin enchufe.",
+      "source": "[F1·s08] [F1·s09]"
+    },
+    {
+      "id": "q1-3",
+      "kind": "mc",
+      "module": 1,
+      "conceptIds": ["c1-3"],
+      "prompt": "Un técnico sostiene que en un EREV el motor de combustión mueve las ruedas en autopista y el eléctrico solo lo apoya. ¿Cuál es el diagnóstico correcto?",
+      "options": [
+        {
+          "text": "Confunde el EREV con un híbrido paralelo: en el EREV el motor de combustión solo genera electricidad.",
+          "correct": true,
+          "why": "Acierta: en el EREV el motor eléctrico impulsa siempre las ruedas y el de combustión solo carga la batería."
+        },
+        {
+          "text": "Acierta, porque el EREV usa ambos motores para impulsar según la velocidad.",
+          "correct": false,
+          "why": "Describe un PHEV o un HEV, donde ambos motores pueden impulsar; el EREV no funciona así."
+        },
+        {
+          "text": "Acierta, porque el motor de combustión entrega el par máximo en carretera.",
+          "correct": false,
+          "why": "Atribuye la tracción al motor equivocado; el de combustión nunca mueve las ruedas en un EREV."
+        },
+        {
+          "text": "Confunde el EREV con un BEV, que tampoco tiene motor de combustión.",
+          "correct": false,
+          "why": "El error no es ese: el EREV sí lleva motor de combustión, pero solo como generador."
+        }
+      ],
+      "explanation": "Evalúa la arquitectura del EREV: la tracción es siempre eléctrica y el motor de combustión actúa como generador.",
+      "source": "[F1·s10]"
+    },
+    {
+      "id": "q1-4",
+      "kind": "mc",
+      "module": 1,
+      "conceptIds": ["c1-4"],
+      "prompt": "Dos vehículos comparten la misma batería de tracción, pero uno alcanza mayor velocidad punta. Según los Tres Eléctricos, ¿qué componente fija ese límite superior de potencia?",
+      "options": [
+        {
+          "text": "El motor de tracción, que fija el límite superior de potencia del vehículo.",
+          "correct": true,
+          "why": "Acierta: la batería determina autonomía y el motor de tracción fija el límite superior de potencia."
+        },
+        {
+          "text": "La capacidad de la batería, porque almacena toda la energía disponible.",
+          "correct": false,
+          "why": "Confunde capacidad con potencia: la batería define autonomía, seguridad y costo, no el techo de potencia."
+        },
+        {
+          "text": "El control electrónico, porque gestiona par, energía y protección de alta tensión.",
+          "correct": false,
+          "why": "Gestiona par, energía y protección, pero el límite superior de potencia lo fija el motor de tracción."
+        },
+        {
+          "text": "La plataforma de 800 V, porque acelera la carga y entrega más corriente.",
+          "correct": false,
+          "why": "La plataforma de 800 V explica la velocidad de carga, no el límite superior de potencia."
+        }
+      ],
+      "explanation": "Evalúa la función de cada componente de los Tres Eléctricos. El motor es el que acota la potencia máxima.",
+      "source": "[F1·s17]"
+    },
+    {
+      "id": "q1-5",
+      "kind": "mc",
+      "module": 1,
+      "conceptIds": ["c1-5"],
+      "prompt": "Un fabricante anuncia que su nuevo modelo carga del 10 al 80 % en pocos minutos gracias a una plataforma de 800 V. ¿Qué explica esa mejora?",
+      "options": [
+        {
+          "text": "La plataforma de 800 V eleva la velocidad de carga y es la base física de la carga rápida.",
+          "correct": true,
+          "why": "Acierta: la arquitectura de 800 V es la base física que permite cargar mucho más rápido."
+        },
+        {
+          "text": "Una batería de mayor capacidad, que guarda más energía para el trayecto.",
+          "correct": false,
+          "why": "Confunde capacidad con velocidad de carga: más energía almacenada no implica cargar más rápido."
+        },
+        {
+          "text": "Un motor eléctrico más potente, que admite corriente elevada durante la carga.",
+          "correct": false,
+          "why": "El motor fija potencia de tracción; no interviene en la velocidad de carga de la batería."
+        },
+        {
+          "text": "Un control electrónico que sustituye la carga rápida por intercambio de batería.",
+          "correct": false,
+          "why": "Mezcla dos soluciones distintas: el intercambio de batería no es lo que habilita la plataforma de 800 V."
+        }
+      ],
+      "explanation": "Evalúa la relación entre arquitectura de 800 V y velocidad de carga, frente a confundirla con capacidad o potencia.",
+      "source": "[F1·s21]"
+    },
+    {
+      "id": "q1-6",
+      "kind": "case",
+      "module": 1,
+      "conceptIds": ["c1-6", "c1-2"],
+      "prompt": "En México se vendieron cerca de 147 000 electrificados en 2025, el 9,4 % de los vehículos nuevos: 112 400 HEV, 13 700 PHEV y 21 000 BEV. Una armadora debe elegir en qué ruta concentrar su volumen para 2026, ¿qué decisión se sostiene con esos datos?",
+      "options": [
+        {
+          "text": "Concentrarse en el HEV, que sigue siendo la opción principal del mercado mexicano.",
+          "correct": true,
+          "why": "Acierta: el híbrido convencional reúne la mayor parte de los electrificados vendidos en México en 2025."
+        },
+        {
+          "text": "Priorizar el BEV, porque ya supera en ventas al híbrido convencional.",
+          "correct": false,
+          "why": "Lee mal el mix: el BEV queda muy por debajo del HEV en las cifras de 2025."
+        },
+        {
+          "text": "Apostar por el PHEV, porque es la ruta electrificada más vendida del país.",
+          "correct": false,
+          "why": "Invierte el orden: el PHEV es la menor de las tres rutas reportadas en México."
+        },
+        {
+          "text": "Descartar el HEV, porque el 9,4 % mide solo a los vehículos eléctricos a batería.",
+          "correct": false,
+          "why": "Confunde el alcance: el 9,4 % es la participación de todos los electrificados, no solo del BEV."
+        }
+      ],
+      "explanation": "Evalúa leer un mix de ventas y decidir con él. El HEV concentra la mayor parte de los electrificados mexicanos, así que sostiene la apuesta por esa ruta.",
+      "source": "[F1·s39]"
+    }
+  ]
+}

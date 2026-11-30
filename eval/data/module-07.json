@@ -1,0 +1,139 @@
+{
+  "module": 7,
+  "concepts": [
+    {
+      "id": "c7-1",
+      "module": 7,
+      "term": "Alta tensión (AT)",
+      "definition": "Circuito de tracción que opera entre 300 V y 800 V, con modelos que superan los 800 V y exigen protocolo propio.",
+      "source": "[F38·s10]"
+    },
+    {
+      "id": "c7-2",
+      "module": 7,
+      "term": "Plataforma de 800 V",
+      "definition": "Arquitectura cuyo valor nominal engaña: el rango real de trabajo va de 550 a 930 V y alcanza 950 V.",
+      "source": "[F38·s03]"
+    },
+    {
+      "id": "c7-3",
+      "module": 7,
+      "term": "HVIL",
+      "definition": "Interbloqueo de baja tensión que vigila la integridad del circuito de AT y corta la alimentación si se desconecta un conector.",
+      "source": "[F38·s14]"
+    },
+    {
+      "id": "c7-4",
+      "module": 7,
+      "term": "Monitoreo de aislamiento",
+      "definition": "Vigila la resistencia entre la alta tensión y la masa del chasis y alarma cuando ese valor baja de 100 Ω/V.",
+      "source": "[F38·s15]"
+    },
+    {
+      "id": "c7-5",
+      "module": 7,
+      "term": "MSD",
+      "definition": "Interruptor de mantenimiento colocado en serie dentro del pack; se retira para dejar el sistema seguro y se guarda en el bolsillo.",
+      "source": "[F38·s06]"
+    },
+    {
+      "id": "c7-6",
+      "module": 7,
+      "term": "Margen de 1,5×",
+      "definition": "Criterio de selección del guante aislante: su resistencia debe superar 1,5 veces el voltaje de trabajo del vehículo.",
+      "source": "[F38·s18]"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q7-1",
+      "kind": "mc",
+      "module": 7,
+      "conceptIds": ["c7-2"],
+      "prompt": "En un BEV de plataforma de 800 V el multímetro marca 880 V en el bus de tracción. El alumno esperaba 800 V exactos. ¿Cómo se interpreta esa lectura?",
+      "options": [
+        {"text": "Como normal: el rango real va de 550 a 930 V y llega a 950 V.", "correct": true, "why": "La lectura cae dentro del rango real de trabajo; el valor nominal es un promedio, no una constante."},
+        {"text": "Como falla del paquete, porque supera el nominal de 800 V.", "correct": false, "why": "Confunde el valor nominal con un límite: el rango real admite hasta 930 V y 950 V."},
+        {"text": "Como error del multímetro, porque la AT nunca pasa de 800 V.", "correct": false, "why": "La alta tensión se define hasta 800 V, pero hay modelos que la superan con holgura."},
+        {"text": "Como efecto de la carga rápida, que eleva el bus por encima de su diseño.", "correct": false, "why": "La carga rápida no eleva el bus fuera de rango; la lectura corresponde al nivel real de operación."}
+      ],
+      "explanation": "Evalúa la diferencia entre valor nominal y rango de operación: en la plataforma de 800 V la lectura de trabajo llega hasta 950 V.",
+      "source": "[F38·s03] [F38·s10]"
+    },
+    {
+      "id": "q7-2",
+      "kind": "mc",
+      "module": 7,
+      "conceptIds": ["c7-6"],
+      "prompt": "Un técnico va a intervenir una plataforma de 800 V y solo dispone de guantes dieléctricos de 1000 V. ¿Qué decisión es correcta?",
+      "options": [
+        {"text": "Conseguir guantes de 1500 V, porque el margen exigido es de 1,5× el voltaje de trabajo.", "correct": true, "why": "El criterio de 1,5× aplicado a 800 V obliga a 1500 V, no a 1000 V."},
+        {"text": "Usar los de 1000 V, porque ya superan los 800 V nominales del vehículo.", "correct": false, "why": "Superar el nominal no basta: el margen de 1,5× exige 1500 V para 800 V."},
+        {"text": "Usar los de 1000 V y añadir una alfombra aislante de al menos 5 mm.", "correct": false, "why": "La alfombra complementa el PPE, pero no corrige un guante por debajo del margen."},
+        {"text": "Trabajar sin guantes si el MSD ya fue retirado del pack.", "correct": false, "why": "El MSD no sustituye al PPE: pueden quedar condensadores cargados en MCU, OBC y PFC."}
+      ],
+      "explanation": "Evalúa la selección de PPE por margen: 400 V exige guantes de 1000 V y 800 V exige 1500 V, no el nominal del vehículo.",
+      "source": "[F38·s18] [F38·s31]"
+    },
+    {
+      "id": "q7-3",
+      "kind": "mc",
+      "module": 7,
+      "conceptIds": ["c7-3"],
+      "prompt": "Tras sustituir un conector del mazo de AT, el vehículo no cierra los contactores y no aparece alarma de aislamiento. ¿Qué se revisa primero?",
+      "options": [
+        {"text": "El lazo de HVIL del conector, que corta la AT si no está íntegro.", "correct": true, "why": "El HVIL vigila la integridad del lazo y corta la alimentación cuando un conector queda desconectado."},
+        {"text": "El monitoreo de aislamiento, que alarma por debajo de 100 Ω/V.", "correct": false, "why": "No hay alarma de aislamiento: ese sistema mide resistencia a masa, no la continuidad del lazo."},
+        {"text": "El MSD, que debe retirarse para que los contactores cierren.", "correct": false, "why": "El MSD se retira para dejar el sistema seguro; con él fuera no hay cierre de AT."},
+        {"text": "La batería de 12 V, que alimenta el motor de tracción.", "correct": false, "why": "La red de 12 V alimenta auxiliares y relés; no es la causa de un lazo HVIL abierto."}
+      ],
+      "explanation": "Evalúa la primera barrera del sistema: un conector mal encajado abre el lazo de HVIL y la AT no se energiza aunque no haya fuga.",
+      "source": "[F38·s14] [F38·s15]"
+    },
+    {
+      "id": "q7-4",
+      "kind": "mc",
+      "module": 7,
+      "conceptIds": ["c7-4"],
+      "prompt": "Un BEV alerta por aislamiento después de una reparación, pero el mazo no muestra daño a la vista. ¿Cuál es la acción correcta?",
+      "options": [
+        {"text": "Medir la resistencia entre la alta tensión y la masa, porque el monitor alarma bajo 100 Ω/V.", "correct": true, "why": "El fallo de aislamiento no se ve: se cuantifica midiendo la resistencia entre AT y chasis."},
+        {"text": "Sustituir el mazo completo, ya que la alarma descarta cualquier otra causa.", "correct": false, "why": "Cambiar piezas sin medir es azar: la alarma señala resistencia baja, no un mazo dañado."},
+        {"text": "Ignorar la alerta si desaparece al reiniciar el vehículo.", "correct": false, "why": "Reiniciar no borra una fuga real; el monitor volverá a alarmar al repetir la medición."},
+        {"text": "Revisar solo el HVIL, que es el sistema encargado de las fugas a masa.", "correct": false, "why": "El HVIL vigila la continuidad del lazo; las fugas a masa las vigila el monitoreo de aislamiento."}
+      ],
+      "explanation": "Evalúa el diagnóstico de aislamiento: la alarma por debajo de 100 Ω/V se confirma midiendo resistencia AT-masa, no observando el mazo.",
+      "source": "[F38·s15]"
+    },
+    {
+      "id": "q7-5",
+      "kind": "mc",
+      "module": 7,
+      "conceptIds": ["c7-5"],
+      "prompt": "Un técnico retira el MSD, espera dos minutos y mide 150 V de CC en el bus. ¿Qué hace antes de tocar cualquier punto de AT?",
+      "options": [
+        {"text": "Esperar entre 5 y 10 min y verificar de nuevo por debajo de 60 V.", "correct": true, "why": "Los condensadores de MCU, OBC y PFC tardan ese tiempo en descargarse; 150 V sigue siendo peligroso."},
+        {"text": "Tocar el bus, porque sin MSD ya no queda tensión peligrosa.", "correct": false, "why": "El MSD aísla el pack, pero los condensadores conservan carga y la medición lo demuestra."},
+        {"text": "Reconectar el MSD para que el bus se descargue solo.", "correct": false, "why": "Reconectar el MSD devuelve energía al bus en lugar de descargarlo y agrava el riesgo."},
+        {"text": "Esperar otros 30 segundos y medir únicamente entre positivo y negativo.", "correct": false, "why": "El tiempo es insuficiente y falta medir de cada polo a chasis antes de dar por seguro."}
+      ],
+      "explanation": "Evalúa la espera de descarga tras el corte: retirar el MSD no basta si el bus conserva carga por encima de 60 V CC.",
+      "source": "[F38·s32] [F38·s31]"
+    },
+    {
+      "id": "q7-6",
+      "kind": "case",
+      "module": 7,
+      "conceptIds": ["c7-2", "c7-1"],
+      "prompt": "Un BEV carga a 800 V y su batería trabaja en ese nivel, pero el motor de tracción, el compresor de A/C y el DC/DC siguen en 400 V. El jefe de taller pide clasificar la arquitectura. ¿Cuál es?",
+      "options": [
+        {"text": "Solo batería a 800 V: la carga rápida va en AT y el resto de los componentes queda en 400 V.", "correct": true, "why": "La arquitectura de solo batería reserva los 800 V al pack y mantiene motor y auxiliares en 400 V."},
+        {"text": "800 V global, porque la batería y el motor comparten el nivel de tracción.", "correct": false, "why": "La global lleva motor, A/C y DC/DC a 800 V; aquí esos tres siguen en 400 V."},
+        {"text": "Medio 800 V, porque solo los componentes clave subieron de nivel.", "correct": false, "why": "En la medio 800 V el motor y el control también suben; aquí el motor sigue en 400 V."},
+        {"text": "Plataforma de 400 V, porque el motor y los auxiliares trabajan en 400 V.", "correct": false, "why": "La batería de 800 V con carga rápida descarta clasificarla como plataforma de 400 V."}
+      ],
+      "explanation": "Evalúa la clasificación de arquitecturas: la variante se define por qué componentes suben a 800 V y cuáles permanecen en 400 V.",
+      "source": "[F38·s04] [F38·s03]"
+    }
+  ]
+}

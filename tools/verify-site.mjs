@@ -97,6 +97,7 @@ const HTML_PAGES = [
   "login.html",
   "hub.html",
   "wiki/index.html",
+  "eval/index.html",
   "web/index.html",
   "web/eprix/eprix.html"
 ];
@@ -128,6 +129,27 @@ for (const lang of ["es", "en", "zh"]) {
 I18N.setLang("es");
 ok(`HTML: ${usedKeys.size} claves i18n distintas en ${HTML_PAGES.length} páginas`);
 
+/* ------------------------------------------- 2b. claves usadas desde eval.js */
+
+const evalEngine = read("eval/eval.js");
+const engineKeys = new Set(
+  [...evalEngine.matchAll(/\bt\("([a-z0-9_]+)"/g)].map((match) => match[1])
+);
+for (const lang of ["es", "en", "zh"]) {
+  I18N.setLang(lang);
+  for (const key of engineKeys) {
+    if (I18N.t(key) === key) fail(`eval.js: clave sin traducir en ${lang}: "${key}"`);
+  }
+}
+I18N.setLang("es");
+ok(`eval.js: ${engineKeys.size} claves i18n presentes en es/en/zh`);
+
+/* ------------------------------------------- 2c. banco de evaluación */
+
+for (const file of ["eval/data/bank.js", "eval/data/dynamic.js", "eval/BANCO_CONCEPTOS.md", "eval/BANCO_PREGUNTAS.md"]) {
+  if (!fs.existsSync(path.join(root, file))) fail(`falta ${file}`);
+}
+
 /* ----------------------------------------------- 3. referencias locales */
 
 const REFERENCE_ATTR = /(?:src|href)="([^"]+)"/g;
@@ -155,7 +177,8 @@ ok("Referencias locales verificadas");
 
 const GATED = [
   ["web/index.html", "DidakSession.requireSession"],
-  ["web/eprix/eprix.html", "DidakSession.requireSession"]
+  ["web/eprix/eprix.html", "DidakSession.requireSession"],
+  ["eval/index.html", "DidakSession.requireSession"]
 ];
 
 for (const [page, needle] of GATED) {

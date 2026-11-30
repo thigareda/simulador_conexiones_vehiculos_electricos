@@ -1,0 +1,235 @@
+{
+  "module": 3,
+  "concepts": [
+    {
+      "id": "c3-1",
+      "module": 3,
+      "term": "NEV",
+      "definition": "Etiqueta comercial que agrupa a los eléctricos puros y a los híbridos enchufables bajo un mismo rótulo de mercado, sin distinguir su arquitectura.",
+      "source": "[F3·s14] [F3·s15]"
+    },
+    {
+      "id": "c3-2",
+      "module": 3,
+      "term": "BEV",
+      "definition": "Vehículo que funciona únicamente con batería y no lleva motor de combustión; Tesla fabrica exclusivamente este tipo.",
+      "source": "[F3·s02]"
+    },
+    {
+      "id": "c3-3",
+      "module": 3,
+      "term": "PHEV",
+      "definition": "Híbrido enchufable que combina motor de combustión con batería recargable; el BMW 530e declara unos 110 km en modo eléctrico.",
+      "source": "[F3·s15]"
+    },
+    {
+      "id": "c3-4",
+      "module": 3,
+      "term": "EREV",
+      "definition": "Eléctrico de autonomía extendida que declara unos 200 km eléctricos y cerca de 1,000 km totales, como el L8 y el M9.",
+      "source": "[F30·s43]"
+    },
+    {
+      "id": "c3-5",
+      "module": 3,
+      "term": "Autonomía CLTC",
+      "definition": "Alcance que reportan las fichas chinas bajo el ciclo CLTC; el bZ3X declara 430, 520 y 610 km según su versión.",
+      "source": "[F3·s11]"
+    },
+    {
+      "id": "c3-6",
+      "module": 3,
+      "term": "Precio de entrada",
+      "definition": "Cifra de la versión más barata de una gama, no del modelo completo; el Seagull parte de 69,800 CNY en su variante de 305 km.",
+      "source": "[F3·s06]"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q3-1",
+      "kind": "mc",
+      "module": 3,
+      "conceptIds": ["c3-6"],
+      "prompt": "Un asesor cita el MINIEV desde 28,800 CNY, pero la lista actual ronda 50,000 CNY. ¿Cuál lectura explica mejor la diferencia?",
+      "options": [
+        {
+          "text": "Los 28,800 corresponden al Seagull de 305 km, que es el piso real del escalón urbano.",
+          "correct": false,
+          "why": "Confunde modelos: el Seagull parte de 69,800 CNY y los 28,800 son del MINIEV."
+        },
+        {
+          "text": "El precio de entrada describe la gama completa, así que la unidad nueva cuesta 28,800 CNY.",
+          "correct": false,
+          "why": "Toma el precio de entrada por precio de lista y niega la subida documentada del MINIEV."
+        },
+        {
+          "text": "28,800 fue el precio de lanzamiento y hoy ronda 50,000; la versión de entrada no describe toda la gama.",
+          "correct": true,
+          "why": "Acierta: el artículo registra el lanzamiento en 28,800 CNY y la subida a cerca de 50,000 CNY."
+        },
+        {
+          "text": "La diferencia se debe a que el MINIEV pasó de híbrido enchufable a eléctrico puro.",
+          "correct": false,
+          "why": "Atribuye la subida a un cambio de química que el artículo no registra para el MINIEV."
+        }
+      ],
+      "explanation": "Evalúa distinguir precio de entrada de precio de lista y reconocer su evolución. La respuesta correcta usa las tres versiones del MINIEV y su precio actual.",
+      "source": "[F3·s17]"
+    },
+    {
+      "id": "q3-2",
+      "kind": "mc",
+      "module": 3,
+      "conceptIds": ["c3-4", "c3-1"],
+      "prompt": "Un cliente describe un L8 con unos 200 km eléctricos y cerca de 1,000 km totales. ¿En qué categoría del módulo se clasifica?",
+      "options": [
+        {
+          "text": "BEV puro, porque sus 200 km eléctricos son la única fuente de tracción.",
+          "correct": false,
+          "why": "Confunde BEV con EREV: un BEV no declara 1,000 km totales con otro sistema de apoyo."
+        },
+        {
+          "text": "PHEV, porque todo vehículo con 1,000 km totales es un híbrido enchufable.",
+          "correct": false,
+          "why": "Equipara PHEV con EREV e ignora que el 530e, PHEV de referencia, declara unos 110 km eléctricos."
+        },
+        {
+          "text": "NEV, porque la etiqueta NEV designa exclusivamente a los eléctricos de autonomía extendida.",
+          "correct": false,
+          "why": "Reduce NEV a una sola química cuando la etiqueta agrupa BEV y PHEV."
+        },
+        {
+          "text": "EREV, el eléctrico de autonomía extendida que declara ese par de cifras.",
+          "correct": true,
+          "why": "Acierta: el L8 y el M9 son EREV con unos 200 km eléctricos y 1,000 km totales."
+        }
+      ],
+      "explanation": "Evalúa clasificar una arquitectura por sus cifras declaradas. El par 200 y 1,000 km corresponde al EREV del artículo.",
+      "source": "[F30·s43] [F3·s15]"
+    },
+    {
+      "id": "q3-3",
+      "kind": "mc",
+      "module": 3,
+      "conceptIds": ["c3-5"],
+      "prompt": "Una ficha china declara 610 km y otra marca anuncia 500 km. Antes de concluir cuál ofrece más alcance, ¿qué dato hay que revisar?",
+      "options": [
+        {
+          "text": "El ciclo de homologación declarado, porque las fichas chinas reportan autonomía CLTC.",
+          "correct": true,
+          "why": "Acierta: comparar cifras sin verificar el ciclo declarado es el error que el módulo advierte."
+        },
+        {
+          "text": "La potencia del motor, porque define por sí sola la autonomía real del vehículo.",
+          "correct": false,
+          "why": "Confunde prestaciones con consumo: la potencia no sustituye el dato del ciclo de homologación."
+        },
+        {
+          "text": "El precio de entrada, porque a mayor precio corresponde siempre mayor autonomía.",
+          "correct": false,
+          "why": "Supone una regla entre precio y autonomía que el artículo no sostiene en ningún escalón."
+        },
+        {
+          "text": "El tiempo de carga de 6.5 h, porque ese valor fija los kilómetros disponibles.",
+          "correct": false,
+          "why": "Mezcla tiempo de carga con autonomía: son datos distintos de la ficha del MINIEV."
+        }
+      ],
+      "explanation": "Evalúa comparar autonomías bajo el mismo ciclo. Las cifras del bZ3X son CLTC, así que exigir ese dato evita una comparación inválida.",
+      "source": "[F3·s11]"
+    },
+    {
+      "id": "q3-4",
+      "kind": "mc",
+      "module": 3,
+      "conceptIds": ["c3-3", "c3-2"],
+      "prompt": "Un taller recibe un BMW 530e para servicio. El jefe pregunta si debe programar mantenimiento de motor de combustión. ¿Qué procede?",
+      "options": [
+        {
+          "text": "No, porque sus 110 km eléctricos lo convierten en un BEV y los BEV no llevan motor térmico.",
+          "correct": false,
+          "why": "Confunde PHEV con BEV: la autonomía eléctrica parcial no elimina el motor de combustión."
+        },
+        {
+          "text": "Sí, porque es un híbrido enchufable con motor de combustión, a diferencia de un BEV puro.",
+          "correct": true,
+          "why": "Acierta: el 530e es PHEV, así que conserva motor térmico además de sus 110 km eléctricos."
+        },
+        {
+          "text": "No, porque un EREV solo usa generador y nunca requiere mantenimiento de combustión.",
+          "correct": false,
+          "why": "Mezcla EREV con BEV y añade una regla de servicio que el módulo no sostiene."
+        },
+        {
+          "text": "Sí, pero solo si el cliente confirma que el auto es NEV y no un eléctrico.",
+          "correct": false,
+          "why": "Confunde la etiqueta NEV, que incluye al PHEV, con una condición de servicio inexistente."
+        }
+      ],
+      "explanation": "Evalúa distinguir PHEV de BEV en la práctica del taller. El 530e conserva motor de combustión pese a declarar 110 km eléctricos.",
+      "source": "[F3·s15] [F3·s02]"
+    },
+    {
+      "id": "q3-5",
+      "kind": "mc",
+      "module": 3,
+      "conceptIds": ["c3-1"],
+      "prompt": "En México, de 147,000 electrificados vendidos en 2025, el 76.5 % fueron HEV. ¿Qué conclusión se sostiene?",
+      "options": [
+        {
+          "text": "El mercado mexicano ya es mayoritariamente BEV, porque 147,000 unidades son eléctricos puros.",
+          "correct": false,
+          "why": "Lee la electrificación como fenómeno BEV e ignora que el 76.5 % fueron HEV."
+        },
+        {
+          "text": "La penetración de 9.4 % iguala a la china de 35.7 %, por el volumen de electrificados.",
+          "correct": false,
+          "why": "Confunde penetración con volumen: 9.4 % y 35.7 % son proporciones de mercado distintas."
+        },
+        {
+          "text": "El país se electrifica por la puerta del híbrido, con el BEV en minoría dentro de ese total.",
+          "correct": true,
+          "why": "Acierta: el 76.5 % de HEV muestra que la electrificación mexicana no es un fenómeno BEV."
+        },
+        {
+          "text": "Los 147,000 vehículos son NEV, porque la etiqueta NEV abarca todo vehículo electrificado.",
+          "correct": false,
+          "why": "Amplía NEV a todo electrificado, cuando la etiqueta agrupa BEV y PHEV."
+        }
+      ],
+      "explanation": "Evalúa interpretar una proporción de mezcla tecnológica. El 76.5 % de HEV desmiente la lectura del mercado mexicano como fenómeno BEV.",
+      "source": "[F1·s39]"
+    },
+    {
+      "id": "q3-6",
+      "kind": "case",
+      "module": 3,
+      "conceptIds": ["c3-6"],
+      "prompt": "Una mensajería de Puebla cubre rutas urbanas de 100 km diarios con recarga nocturna de 6.5 h y no requiere más de 100 km/h. Debe elegir la unidad de menor precio de entrada entre MINIEV, Seagull y Model Y.",
+      "options": [
+        {
+          "text": "El Seagull, porque su precio de entrada de 69,800 CNY es menor que el del MINIEV.",
+          "correct": false,
+          "why": "Invierte la escalera: el MINIEV ronda hoy 50,000 CNY, por debajo del Seagull."
+        },
+        {
+          "text": "El Model Y, porque sus 260,000 CNY garantizan que la ruta de 100 km se cubra sin recargar.",
+          "correct": false,
+          "why": "Paga capacidad y presupuesto que la ruta diaria no exige, sin mejorar la decisión de entrada."
+        },
+        {
+          "text": "Un EREV como el L8, porque sus 1,000 km totales eliminan la necesidad de recargar cada noche.",
+          "correct": false,
+          "why": "Resuelve un problema que la flota no tiene y paga autonomía extendida innecesaria."
+        },
+        {
+          "text": "El MINIEV, porque sus 120 a 170 km y su velocidad máxima de 100 km/h cubren la ruta y su entrada es la más barata.",
+          "correct": true,
+          "why": "Acierta: el uso urbano delimitado coincide con la autonomía y la velocidad máxima declaradas del MINIEV."
+        }
+      ],
+      "explanation": "Evalúa decidir por uso y costo de entrada, no por prestaciones aisladas. La ruta urbana queda cubierta por el escalón más barato de la escalera.",
+      "source": "[F3·s17] [F3·s06]"
+    }
+  ]
+}
