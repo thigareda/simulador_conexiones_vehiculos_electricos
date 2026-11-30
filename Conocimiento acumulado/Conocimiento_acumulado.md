@@ -1,10 +1,10 @@
 ---
 titulo: "Conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.3"
+version: "2.4"
 fecha: "2026-11-30"
 sede: "Instituto Tecnológico de Zacatepec (ITZ) · Seminario en Instituto Tecnológico de Puebla (ITP)"
-alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, proyecto de software y sistema de grafos"
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50]
+alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, proyecto de software, arquitectura de base de datos MariaDB y sistema de grafos"
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51]
 estado: "Síntesis de estudio e investigación; cifras fieles al corpus, no verificadas con fuente primaria"
 documento_hermano: "Conocimiento_acumulado_grafos.md"
 consolida: "conocimientos_acumulados.md + conocimiento_acumulado.md + conocimiento_acumulado + Conocimientos_generales_en_baterías.md + patron_presentaciones_didacticas.md + Mapas.md"
@@ -112,6 +112,7 @@ La carpeta tiene **tres capas de conocimiento** y conviene no confundirlas:
 | **F48** | **17-18b. Desmontaje y montaje del paquete de batería y seguridad — versión didáctica** | **48 diapositivas + PDF** | **Rediseño en 4 bloques de F45: 5 reglas de hierro, preparación <36 V, 6 pasos desmontaje, 6 montaje con patrón diagonal, 4 verificaciones, 7 líneas rojas y checklist 16 pts** |
 | **F49** | **1. Tecnología de motor de tracción y control de VNE (original complementario)** | **55 diapositivas** | **Original completo del temario del título: historia del motor, ventajas frente a combustión, entorno y requisitos, estructura del sistema de propulsión, tipos de motor (DC, asíncrono, PMSM, SRM), tendencias (multimotor/hub motor, 3/4/6/7 en uno), indicadores de desempeño y coincidencia (matching) del motor. Complementa a F43 (refrigeración y norma 2025)** |
 | **F50** | **8c. Tecnología de motor de tracción y control de VNE — versión didáctica completa** | **35 diapositivas + PDF** | **Rediseño didáctico construido desde F49: 5 bloques (historia/ventajas, entorno/requisitos, estructura, tipos/tendencias, indicadores/matching), notas en las 35 láminas, ejercicio guiado y checklist** |
+| **F51** | **Arquitectura e implementación de base de datos relacional MariaDB (`BDD Design/`)** | **7 archivos (478,9 KB) + BD `simulador` en vivo** | **Nuevo: matriz de trazabilidad Sitio→BD, 9 diagramas ER, DDL de 87 tablas y 5 vistas en MariaDB 12.3.4 (`simulador_vehiculos_nuevas_energias`), catálogos reales (50 fuentes, 12 artículos wiki, 60 conceptos, 60 preguntas, 240 opciones, 10 dinámicas, Anexo D), datos congruentes (1 058 filas), 10 consultas de validación y plan de transición API offline-compatible (§27)** |
 
 > **Nota de nomenclatura.** Los materiales originales no traían los IDs F30–F40; se asignaron en este documento para conservar la trazabilidad. Quedan integrados al sistema sin renumerar los F1–F29.
 
@@ -154,7 +155,7 @@ La carpeta fecha sus materiales principales el 19 de noviembre de 2026 (primer d
 - Vocabulario cerrado de 20 relaciones: `ES_UN`, `PARTE_DE`, `USA`, `REQUIERE`, `HABILITA`, `LIMITA`, `COMPITE_CON`, `PRODUCE`, `REGULA`, `DEPENDE_DE`, `ANTECEDE_A`, `EVIDENCIA`, `CONTRADICE`, `BENEFICIA_A`, `ENCARECE_A`, `UBICA_EN`, `FORMACION_PARA`, `COLABORA_CON`, `ABORDA`, `GENERA`.
 - **Regla de oro:** lo que no está en el catálogo de aristas, con cita, no forma parte del grafo.
 
-El grafo consolidado de esta carpeta es [Conocimiento_acumulado_grafos.md](Conocimiento_acumulado_grafos.md) (G14): **300 nodos y 431 aristas**, validado con 0 errores.
+El grafo consolidado de esta carpeta es [Conocimiento_acumulado_grafos.md](Conocimiento_acumulado_grafos.md) (G14): **353 nodos y 511 aristas**, validado con 0 errores.
 
 ### 3.3 Validación
 
@@ -1014,7 +1015,9 @@ Estos aprendizajes no están en las diapositivas: son el resultado de extraer, g
 | **Planos 3D** | 42 piezas SolidWorks + ensamblajes | Fabricación y réplica del banco ([F34]) |
 | **Versiones didácticas 4b, 9b y 12-14b** | 50, 69 y 59 diapositivas con guion | Docencia inmediata ([F30] [F31] [F36]) |
 | **Patrón didáctico** | 7 fases, 18 tipos de lámina, checklist y plantilla de notas | Producir nuevas versiones sin empezar de cero |
-| **Sistema de grafos** | 392 nodos y 534 aristas en G00–G13; 300 y 431 en G14 | Investigación y actualización ([G00]–[G14]) |
+| **Sistema de grafos** | 392 nodos y 534 aristas en G00–G13; 353 y 511 en G14 | Investigación y actualización ([G00]–[G14]) |
+| **Suite web v2 (Wiki + Evaluación + Hub)** | 12 artículos wiki citados, banco de 60 conceptos / 60 reactivos / 10 dinámicas, 3 idiomas (`es`/`en`/`zh`) y 5 temas Didaktikos | Evaluación cronometrada (<165 s) y consulta verificable ([F42·§21.8]) |
+| **Base de datos MariaDB (`simulador`)** | 87 tablas `InnoDB`, 5 vistas analíticas, 304 índices, 146 FK, 39 `CHECK` y 1 058 registros en `simulador_vehiculos_nuevas_energias` (MariaDB 12.3.4) | Persistencia multi-rol, CMS versionado, telemetría particionada, licencias y actas ([F51]) |
 | **DOCX de integración** | 28 páginas, formato institucional | Trámite de la especialidad ([09_integracion]) |
 
 ### 14.2 Oportunidades para el ITZ
@@ -1076,9 +1079,10 @@ Estos aprendizajes no están en las diapositivas: son el resultado de extraer, g
 | Dar clase de alta tensión y balanceo | `5-8b. Balanceo de celdas y sistema de alta tension (version didactica).pptx` (F41) |
 | Replicar el estilo didáctico | §17 (patrón completo, checklist y antipatrones) |
 | Ver la estructura formal del conocimiento | [`Conocimiento_acumulado_grafos.md`](Conocimiento_acumulado_grafos.md) |
-| Entender el software del proyecto | §21 (Didaktikos, E-Prix, Battery Lab, REA) |
+| Entender el software del proyecto | §21 (Didaktikos, E-Prix, Battery Lab, REA, Wiki, Evaluación) |
 | Revisar el licenciamiento | §22 |
 | Ubicar el despliegue del servidor | §23 |
+| Auditar o desplegar la base de datos MariaDB | §27 y carpeta `BDD Design/` (`01_trazabilidad_y_arquitectura.md` a `06_plan_transicion_api.md`) |
 | Configurar el simulador de baterías | Anexo D |
 | Revisar los grafos originales | `Analisis_NEV/grafos/00_ontologia.md` |
 | Reextraer el corpus | `python Analisis_NEV/_trabajo/extraer_corpus.py` |
@@ -1549,6 +1553,22 @@ El corpus dice **qué es** un vehículo de nueva energía; la plataforma demuest
 con él**: convierte las ecuaciones en algo que se toca, y obliga a que cada cifra esté citada para poder
 auditarla. Es la prueba de consistencia del resto del documento.
 
+### 21.8 Reestructuración v2: Landing, puerta de sesión, Wiki de 12 artículos, Evaluación de 60 conceptos e identidad Didaktikos
+
+La versión v2 del sitio ([`INTEGRATION.md`](../INTEGRATION.md) y [`README_AUTH.md`](../README_AUTH.md)) organiza la aplicación en rutas públicas y protegidas con soporte completo en **tres idiomas (`es`, `en`, `zh`)** y **cinco temas visuales asociados a los rangos oficiales Didaktikos**:
+
+1. **Contrato de acceso y sesión (`site/js/session.js`):**
+   - **Rutas públicas:** `index.html` (landing del seminario), `login.html` (acceso local `didaktiko`/`demo` + Google Identity Services bajo demanda) y `wiki/index.html` (lector del wiki).
+   - **Rutas protegidas:** `hub.html` (hub de demos), `eval/index.html` (evaluación cronometrada), `web/index.html` (SPA de simuladores con enlaces profundos `?view=...&module=...`) y `web/eprix/eprix.html`. Toda ruta protegida invoca `DidakSession.requireSession()` en el `<head>` antes de cargar el motor y sanea redirecciones con `safeNext()`.
+2. **Wiki de conocimientos verificable (`wiki/wiki.js` y `wiki/articles/01..12.md`):**
+   - **12 artículos canónicos (`f01..f12`):** cubren los 10 módulos del seminario más el glosario (`11-glosario.md`) y las cifras clave (`12-cifras-clave.md`).
+   - Cada artículo exige resumen didáctico, conceptos clave, desarrollo con tablas GFM, cifras citadas con anclas `[F#·s##]`/`[F#·n##]`/`[F#·p##]`, errores frecuentes y enlace directo a la demo interactiva relacionada. El empaquetador genera `wiki/wiki-data.js` para lectura offline por `file://` y se audita con `node tools/audit-citations.mjs`.
+3. **Motor de evaluación de conceptos (`eval/config.js`, `eval/eval.js`, `eval/data/`):**
+   - **Banco:** **60 conceptos** (`c1-1..c10-6`, 6 por módulo), **60 preguntas fijas** (50 de opción múltiple `mc` + 10 estudios de caso `case`) con **240 opciones justificadas** (cada opción incluye por qué acierta o por qué es un distractor en `why`), y **10 plantillas dinámicas** (`dyn-crate`, `dyn-pack-voltage`, `dyn-energy`, `dyn-range`, `dyn-balance`, `dyn-shunt`, `dyn-gloves`, `dyn-coulomb`, `dyn-isolation`, `dyn-wan`).
+   - **Reglas del intento:** 10 preguntas por intento (`6 mc + 2 case + 2 dynamic`) barajadas con PRNG **Mulberry32** sembrado; límite de **16 s por pregunta** y tope duro de **165 s (2:45)**; sin retroceso; bloqueo de copiar/pegar y menú contextual; detección de cambio de pestaña (`visibilitychange`/`blur`) donde **2 infracciones (`maxInfractions = 2`) anulan automáticamente el intento**; y liberación diferida de calificación y respuestas a partir de `releaseAt` (`2026-12-17T23:59:59-06:00`).
+4. **Identidad gamificada Didaktikos vendored (`web/vendor/didaktikos/`):**
+   - Cinco temas oficiales sincronizados con los 5 rangos y sus escudos SVG (`escudo-novato.svg` → `escudo-experto.svg`): **Novato (`sky`, `#7CDBD5`)**, **Principiante (`golden`, `#F9BE02`)**, **Intermedio (`coral`, `#F53240`)**, **Avanzado (`aquamarine`, `#02C8A7`)** y **Experto (`purple`, `#914499`)**, más el modo oscuro espacial (`data-mode="dark"`, `#1A132B`).
+
 ---
 
 ## 22 · Marco legal y licenciamiento
@@ -1661,6 +1681,11 @@ civil y acción penal si hay lucro; protección internacional por el Convenio de
 
 **Lectura.** El árbol FHS dice **dónde vive** el software; el mapa de sitio dice **qué ve** el usuario.
 Juntos convierten la arquitectura de §21 en algo desplegable y navegable.
+
+### 23.3 Infraestructura de base de datos y seguridad Nginx en el servidor activo
+
+- **Servidor web (`/etc/nginx/sites-enabled/simulador`):** sirve `didaktikos.com.mx` desde `/var/www/simulador` con HTTP/2, TLS (Let's Encrypt), cabeceras HSTS/CSP estrictas y reglas que bloquean el acceso HTTP público a directorios internos (`tests`, `docs`, `web/eprix/tests`, `web/eprix/tools`), archivos ocultos (`.git`, `.env`) y extensiones de código o datos (`.sql`, `.md`, `.mjs`, `.sh`, `.bat`, `.cmd`, `.yml`).
+- **Contenedor de base de datos:** contenedor Docker **`simulador_vehiculos_nuevas_energias`** (`dhi.io/mariadb:12`, versión en vivo **`12.3.4-MariaDB`**), expuesto únicamente en loopback (`127.0.0.1:3306->3306/tcp`) para impedir conexiones directas desde Internet y exigir acceso local o túnel SSH (`ssh -L 3306:127.0.0.1:3306`).
 
 ---
 
@@ -1783,6 +1808,53 @@ Aplicable a **BEV** y **PHEV (incluyendo EREV)**; fija cuatro límites de temper
 - **Siete líneas rojas (prohibiciones absolutas):** (1) sin corte ni verificación de tensión; (2) golpes/caídas/compresión/perforación; (3) apretar sin orden diagonal; (4) entregar sin purgar ni detectar fugas; (5) forzar encendido con aislamiento no conforme; (6) desmontaje/montaje brusco sin supervisión ni dispositivo de izaje; (7) instalar pack inundado o accidentado sin inspección exhaustiva ([F45·s29]).
 - **Responsabilidad institucional:** proyecto de mayor nivel de riesgo controlado en sitio por supervisor; **responsabilidad conjunta** de operador y supervisor; archivo obligatorio de fotografías y registros ([F45·s30]).
 
+---
+
+## 27 · Arquitectura de base de datos relacional en MariaDB (`BDD Design/` · F51)
+
+> **Propósito.** Unificar en un esquema relacional normalizado (**3FN**, con columnas `JSON` validadas mediante `CHECK (JSON_VALID(...))` únicamente para estructuras variables controladas) el ecosistema educativo gamificado **Didaktikos** y el **Simulador de Electromovilidad**, desplegado y verificado en vivo sobre el contenedor activo **`simulador_vehiculos_nuevas_energias`** (**`12.3.4-MariaDB`**, base `simulador`, motor `InnoDB`, `utf8mb4_unicode_ci`) ([F51]).
+
+### 27.1 Entregables y cumplimiento técnico (`BDD Design/`)
+
+Todos los artefactos se conservan en [`BDD Design/`](../BDD%20Design) en **UTF-8 estricto sin BOM**, con cabecera legal `SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0` y sin credenciales ni IPs sensibles incrustadas:
+
+| # | Archivo | Tamaño | Función en la arquitectura |
+|---|---|---:|---|
+| 1 | `01_trazabilidad_y_arquitectura.md` | 28,3 KB | Matriz Sitio/Corpus → Base de Datos y 9 diagramas Mermaid (`flowchart` macro + 8 subdiagramas `erDiagram`) |
+| 2 | `02_ddl_schema_didaktikos_mariadb.sql` | 124,4 KB | Creación de `simulador`, **87 tablas base** en orden topológico, **5 vistas analíticas**, **304 índices**, **146 FK**, **39 `CHECK`** y particionamiento temporal |
+| 3 | `03_inserts_catalogos.sql` | 245,5 KB | Poblado íntegro de catálogos reales: RBAC, rangos/logros Didaktikos, 50 fuentes `F1..F50`, químicas/celdas/cargas/fallas/casos `V1..V7`, 16 presets y 4 pistas E-Prix, universidades (`ITZ`/`ITP`/`UTS`), carreras, 12 artículos completos de `wiki/articles/` y banco real de `eval/data/` (60 conceptos, 60 preguntas, 240 opciones con `why` y 10 plantillas dinámicas) |
+| 4 | `04_inserts_datos_congruentes.sql` | 59,2 KB | Datos transaccionales congruentes poblando el 100 % de las 87 tablas (1 058 registros en total) |
+| 5 | `05_queries_verificacion.sql` | 10,7 KB | 10 consultas SQL reales que auditan boletas, linaje editorial, asientos universitarios, infracciones de examen, telemetría `V1–V7`, ranking E-Prix y CFDI |
+| 6 | `06_plan_transicion_api.md` | 8,6 KB | Plan de transición progresiva Frontend → API REST (`/api/v1/*`) manteniendo intacto el modo offline (`file://`) |
+| 7 | `.env.example` | 2,3 KB | Plantilla de variables de entorno separando `simulador_app` (mínimos privilegios) del usuario administrativo de migraciones |
+
+### 27.2 Los ocho dominios funcionales y métricas en vivo (`12.3.4-MariaDB`)
+
+| # | Dominio funcional | Tablas | Filas semilla | Entidades y capacidades clave |
+|---|---|---:|---:|---|
+| **1** | Identidad, autenticación y RBAC granular | 13 | 198 | `users` (Argon2id/bcrypt), `user_profiles`, `user_sensitive_data` (`CURP`/`RFC` segregados), `user_preferences` (`es`/`en`/`zh` + 5 temas), `roles` (8 roles), `permissions` (26), `role_permissions` (65), `user_roles` (alcance global o por universidad), `user_oauth_identities` (Google `sub`), `user_sessions`, `auth_access_logs`, `notifications`, `direct_messages` |
+| **2** | Universidades, organización académica y grupos | 8 | 36 | `institutions` (`ITZ`, `ITP`, `UTS`), `campuses`, `academic_programs` (`IIND-2010-227`, `ISIC-2010-224`, `IEME-2010-210`, `ISIE-SEM-2026-02`), `curricula_subjects` (módulo NEV de 26 créditos), `academic_terms`, `course_groups`, `enrollments`, `student_tutor_links` |
+| **3** | CMS educativo versionado y Wiki verificable | 11 | 134 | `citation_sources` (`F1..F50`), `subject_areas` (6 áreas Didaktikos), `courses`, `course_versions` (`draft` → `in_review` → `approved` → `published` → `archived`), `course_modules` (10), `lessons`, `lesson_versions`, `learning_resources`, `wiki_articles` (12), `wiki_article_versions` (con citas `[F#·s##]` y confianza `A/B/C`), `content_reviews` |
+| **4** | Evaluaciones, banco de reactivos y actas | 13 | 415 | `eval_concepts` (60), `eval_questions` (50 `mc` + 10 `case`), `eval_question_options` (240 opciones con `why`), `eval_dynamic_templates` (10), `eval_exams` (`165 s`, `max_infractions = 2`, `release_at`), `eval_attempts` (`Mulberry32`), `eval_attempt_answers`, `eval_attempt_infractions`, `rubrics`, `rubric_criteria`, `lab_submissions`, `lab_rubric_scores`, `final_grade_records` |
+| **5** | Motor de simulaciones, Anexo D y telemetría | 16 | 140 | `sim_catalog` (8 simuladores), `sim_chemistries` (9), `sim_cells` (12), `sim_cell_chemistry_map` (20), `sim_electrical_loads` (14: 6 HV + 8 de 12 V), `sim_fault_definitions` (19 en 4 niveles), `sim_validation_cases` (`V1..V7`), `eprix_platforms` (4), `eprix_circuits` (4), `eprix_car_presets` (16), `simulation_runs`, 4 tablas de detalle por motor y `simulation_telemetry_samples` (particionada) |
+| **6** | Gamificación Didaktikos | 9 | 62 | `gamification_ranks` (5 rangos oficiales + escudos SVG), `user_gamification_state` (`LEVEL`, `PUNTOS`, monedas), `gamification_xp_ledger`, `achievements` (12 logros en 3 niveles), `user_achievements`, `timed_challenges`, `challenge_participations`, `saved_game_sessions` (`nueva`/`continuar`), `leaderboard_snapshots` |
+| **7** | Planes de pago, licencias y facturación CFDI | 11 | 57 | `subscription_plans` (`FREE_GUEST`, `STUDENT_PRO`, `COURSE_PASS`, `INST_TECNM`), `plan_module_entitlements`, `discount_coupons`, `subscriptions`, `institutional_license_seats` (control de asientos por universidad), `store_items` (`COMPRAS`), `purchase_orders`, `purchase_order_items`, `payments` (tokenizados sin PAN/CVV), `invoices` (CFDI 4.0), `license_agreements_log` (`GPL-3.0-only AND LicenseRef-HEUL-1.0` y Art. 109 LFDA) |
+| **8** | Operación, mantenimiento y auditoría | 6 | 24 | `audit_logs` (inmutable antes/después), `maintenance_tickets`, `maintenance_windows`, `system_health_checks`, `feature_flags`, `schema_migrations_log` |
+| | **Total verificado en `simulador`** | **87** | **1 058** | **+ 5 vistas analíticas, 304 índices, 146 llaves foráneas y 39 restricciones `CHECK`** |
+
+### 27.3 Cinco vistas analíticas y decisiones clave de ingeniería de datos
+
+1. **Vistas analíticas en producción:**
+   - `vw_student_consolidated_report_card`: boleta integral del alumno cruzando mejor examen, promedio de prácticas evaluadas con rúbrica por un **Profesor Evaluador** (`RFC` verificado) y acta final (`final_grade_records`).
+   - `vw_eprix_global_leaderboard`: clasificación oficial E-Prix que filtra automáticamente corridas con DNF (`is_dnf = 0`) o desviación en el *ledger* energético superior a `±2 %`.
+   - `vw_university_license_utilization`: monitoreo en tiempo real de asientos contratados, ocupados y disponibles para alumnos y docentes por universidad (`ITZ`, `ITP`).
+   - `vw_cms_editorial_lineage`: historial unificado de revisiones de cursos y artículos del Wiki creadas por **Usuarios Mayores / Aportadores** y aprobadas para publicación.
+   - `vw_exam_integrity_alerts`: detección y auditoría de intentos con infracciones anti-copia (`visibility_hidden`, `window_blur`, `copy_cut_paste`) o anulados automáticamente (`voided_by_infractions`).
+2. **Estrategia de telemetría frente a pasos `dt = 1/120 s`:**
+   - Mientras los motores físicos de E-Prix y Battery Lab integran a `120 Hz`, la persistencia separa el resumen de KPIs (`simulation_runs` + tablas `sim_run_*_details`) de las series temporales en `simulation_telemetry_samples`, almacenando muestras submuestreadas a `1–2 Hz` más eventos críticos del BMS (`fault_injected`, `derating_active`, `bms_warning`, `lap_cross`, `thermal_cutoff`) sobre particiones trimestrales `PARTITION BY RANGE (TO_DAYS(recorded_at))` (`p2026_q4`, `p2027_q1`, `p2027_q2`, `p_future`).
+3. **Transición híbrida *Offline-First* (`06_plan_transicion_api.md`):**
+   - El frontend conserva un `LocalStorageAdapter` cuando se abre por `file://` y conmuta a `/api/v1/*` en `https://didaktikos.com.mx` (con sesiones `HttpOnly` en `user_sessions` y ocultamiento en servidor de `correct_option_index`/`why` hasta `release_at`). Al publicar una versión en el CMS de MariaDB, un *publish hook* regenera `wiki/wiki-data.js` y `eval/data/bank.js` para mantener sincronizado el paquete offline.
+
 ## Anexo A · Cifras clave para consulta rápida
 
 | Tema | Cifra | Fuente |
@@ -1837,6 +1909,11 @@ Aplicable a **BEV** y **PHEV (incluyendo EREV)**; fija cuatro límites de temper
 | Caso E-Prix | 4 plataformas × 4 químicas = 16 combinaciones | [F42·§21] |
 | Ledger de energía del E-Prix | margen de auditoría ±2 % | [F42·§21] |
 | Suite de validación del Battery Lab | 7 casos (V1-V7) | [F42·§21] |
+| Banco de evaluación de conceptos (`eval/`) | 60 conceptos · 50 `mc` + 10 `case` (240 opciones con `why`) · 10 plantillas dinámicas | [F42·§21.8] [F51] |
+| Reglas del intento de evaluación | 10 preguntas (6+2+2) · 16 s/preg · tope 165 s (2:45) · `maxInfractions = 2` | [F42·§21.8] [F51] |
+| Wiki del curso (`wiki/`) | 12 artículos (`f01..f12`) con citas `[F#·s##]` y confianza A/B/C | [F42·§21.8] [F51] |
+| Rangos y temas oficiales Didaktikos | 5 rangos (*Novato/Sky, Principiante/Golden, Intermedio/Coral, Avanzado/Aquamarine, Experto/Purple*) · 3 idiomas (`es`/`en`/`zh`) | [F42·§21.8] [F51] |
+| Base de datos MariaDB (`simulador`) | MariaDB 12.3.4 (`InnoDB`) · 87 tablas base · 5 vistas · 304 índices · 146 FK · 39 `CHECK` · 1 058 registros iniciales | [F51·§27] |
 
 ## Anexo B · Glosario esencial
 
@@ -1895,9 +1972,10 @@ Aplicable a **BEV** y **PHEV (incluyendo EREV)**; fija cuatro límites de temper
 | §21 | G14 (**K**) | Plataforma Didaktikos, E-Prix, Battery Lab, REA e ingeniería inversa (F42) |
 | §22 | G14 (**K**) | LFDA y licencia híbrida GPL v3 + HEUL v1.0 (F42) |
 | §23 | G14 (**K**) | Árbol FHS y mapa de sitio (F42) |
-| §24 | G14 (L) | Motor de tracción: historia, tipos, tendencias, refrigeración y matching (F43, F49, F46) |
+| §24 | G14 (L) | Motor de tracción: historia, tipos, tendencias, refrigeración y matching (F43, F49, F46, F50) |
 | §25 | G14 (L) | Enfriamiento, inspección y mantenimiento de la batería (F44, F47) |
 | §26 | G14 (L) | Desmontaje y montaje del pack y seguridad (F45, F48) |
+| §27 | G14 (K) | Arquitectura de base de datos relacional MariaDB (`simulador`), Wiki, Evaluación y transición API (F51) |
 | §8 | G05, G06 | Mercado y producto |
 | §9 | G07, G12 | Política y normatividad |
 | §10 | G11, G13 | Formación y propuesta ISIC |
@@ -1905,12 +1983,12 @@ Aplicable a **BEV** y **PHEV (incluyendo EREV)**; fija cuatro límites de temper
 | §14 | G08, G09 | México, capacidades y activos |
 | Anexo D | G14 (C, K) | Motor de simulación, parámetros y casos de validación |
 
-**Estado del grafo hermano:** G14 v2.3, **341 nodos y 493 aristas**, 12 clústeres (A-L) y 8 vistas
+**Estado del grafo hermano:** G14 v2.4, **353 nodos y 511 aristas**, 12 clústeres (A-L) y 8 vistas
 Mermaid. Cualquier cambio en las tablas de este documento debe reflejarse allí y viceversa; los conteos
 se recalculan, no se copian.
 
 > **Cómo citar este documento:** «Conocimiento acumulado del Seminario de Electromovilidad ITZ 2026,
-> v2.3, 30-11-2026», con la cita de la fuente original que corresponda. No sustituye a la fuente ni a
+> v2.4, 30-11-2026», con la cita de la fuente original que corresponda. No sustituye a la fuente ni a
 > la verificación primaria.
 
 ---

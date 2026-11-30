@@ -1,12 +1,12 @@
 ---
 id: G14
 titulo: "Grafo de conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.3"
+version: "2.4"
 tipo: grafo
 cluster: integrador
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50]
-n_nodos: 341
-n_aristas: 493
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51]
+n_nodos: 353
+n_aristas: 511
 actualizado: 2026-11-30
 documento_hermano: "Conocimiento_acumulado.md"
 ---
@@ -60,6 +60,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](Analisis_NEV/gr
 | **F48** | 17-18b. Desmontaje y montaje del paquete de batería y seguridad — versión didáctica (48 diapositivas + PDF) | `[F48·s01]`…`[F48·s48]` |
 | **F49** | 1. Tecnología de motor de tracción y control de VNE — original complementario (55 diapositivas) | `[F49·s01]`…`[F49·s55]` |
 | **F50** | 8c. Tecnología de motor de tracción y control de VNE — versión didáctica completa desde F49 (35 diapositivas + PDF) | `[F50·s01]`…`[F50·s35]` |
+| **F51** | Arquitectura e implementación de base de datos relacional MariaDB (`BDD Design/`, 7 archivos + BD `simulador` en vivo en MariaDB 12.3.4) | `[F51·§1]`…`[F51·§6]` |
 
 ### 0.2 Los once clústeres
 
@@ -442,6 +443,18 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](Analisis_NEV/gr
 | POL-GPL-HEUL | Licencia híbrida GPL v3 + HEUL v1.0 | Política | SPDX `GPL-3.0-only AND LicenseRef-HEUL-1.0`; uso educativo exclusivo | [F42·§22] |
 | CMP-MSD | Interruptor de mantenimiento (MSD) | Componente | abre la serie del pack; se guarda en el bolsillo del técnico | [F41·s21] |
 | DAT-AUDI-ETRON-108 | Módulo Audi e-tron 3S4P | Dato | 11,1 V por módulo; 36 módulos en serie; 108 resistencias de balanceo | [F40·s02] |
+| PRY-BDD-MARIADB | Arquitectura de base de datos MariaDB (`simulador`) | Proyecto | 87 tablas `InnoDB`, 5 vistas analíticas, 304 índices, 146 FK, 39 `CHECK` y 1 058 registros en `simulador_vehiculos_nuevas_energias` | [F51·§2] [F42·§27] |
+| PRY-EVAL-CONCEPTOS | Módulo de evaluación cronometrada de conceptos (`eval/`) | Proyecto | 60 conceptos, 60 preguntas fijas (50 `mc` + 10 `case`), 240 opciones con `why`, 10 plantillas dinámicas, tope 165 s y `maxInfractions = 2` | [F42·§21.8] [F51·§3] |
+| PRY-WIKI-NEV | Wiki verificable del curso (`wiki/`) | Proyecto | 12 artículos (`f01..f12`) con citas `[F#·s##]` auditadas y payload offline `wiki-data.js` | [F42·§21.8] [F51·§3] |
+| TEC-MARIADB-INNODB | Motor relacional MariaDB 12.3.4 con particionamiento temporal | Tecnología | contenedor `simulador_vehiculos_nuevas_energias` (`127.0.0.1:3306`), `utf8mb4_unicode_ci` y particiones trimestrales de telemetría | [F51·§2] [F42·§23.3] |
+| CON-RBAC-MULTIROL | Control de acceso multi-rol (RBAC) y segregación sensible | Concepto | 8 roles, 26 permisos, alcance global o por universidad y tabla segregada `user_sensitive_data` (`CURP`/`RFC`) | [F51·§1] [F42·§27.2] |
+| PROC-VERSIONADO-CMS | Flujo editorial versionado por Usuarios Mayores | Procedimiento | `draft → in_review → approved → published → archived` en cursos, lecciones y wiki con control de citas y licencias | [F51·§1] [F42·§27.2] |
+| PROC-SUBMUESTREO-TELEMETRIA | Submuestreo controlado de telemetría (`1–2 Hz` + eventos BMS) | Procedimiento | separa resumen (`simulation_runs`) de muestras temporales particionadas frente al paso físico `dt = 1/120 s` | [F51·§2] [F42·§27.3] |
+| PROC-TRANSICION-OFFLINE-API | Transición progresiva Frontend → API REST sin romper `file://` | Procedimiento | adaptador dual (`LocalStorageAdapter` offline vs. `/api/v1/*` con cookie `HttpOnly` y usuario `simulador_app`) | [F51·§6] [F42·§27.3] |
+| DAT-BDD-87-TABLAS | Métricas verificadas en vivo de la base `simulador` | Dato | 87 tablas base, 5 vistas, 304 índices, 146 FK, 39 `CHECK` (`JSON_VALID`) y 1 058 filas (100 % tablas pobladas) | [F51·§5] [F42·§27.2] |
+| DAT-BANCO-60-240 | Cobertura del banco de evaluación en base de datos | Dato | 60 conceptos, 50 `mc`, 10 `case`, 240 opciones justificadas con `why`, 10 plantillas dinámicas y 50 fuentes `F1..F50` | [F51·§3] [F42·§21.8] |
+| DAT-DIDAKTIKOS-5RANGOS | Sistema gamificado Didaktikos de 5 rangos y 3 idiomas | Dato | *Novato (Sky), Principiante (Golden), Intermedio (Coral), Avanzado (Aquamarine), Experto (Purple)*; idiomas `es`/`en`/`zh` | [F42·§21.8] [F51·§3] |
+| INSG-PERSISTENCIA-HIBRIDA | La base de datos audita el aprendizaje sin sacrificar el modo offline | Insight | MariaDB es la fuente de verdad editorial y transaccional, mientras un *publish hook* regenera los paquetes estáticos `file://` | [F51·§6] [F42·§27.3] |
 
 
 ### 1.12 Clúster L · Motor/control, gestión térmica y SOP de desmontaje
@@ -1059,6 +1072,24 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](Analisis_NEV/gr
 | E14-N02 | PRY-DECK-MOTOR-8C | ABORDA | CON-PROPULSION-MOTOR | A | [F50·s15] | cubre motor, convertidor, controlador, sensores y batería |
 | E14-N03 | PRY-DECK-MOTOR-8C | ABORDA | RIE-TRUNCAMIENTO-F43 | A | [F50·s01] | el original completo F49 cierra el recorte |
 | E14-N04 | PRY-DECK-MOTOR-8C | EVIDENCIA | INSG-MOTOR-VENTAJA | B | [F50·s06] | la historia y las ventajas se enseñan con datos |
+| E14-P01 | PRY-BDD-MARIADB | PARTE_DE | PRY-DIDAKTIKOS | A | [F51·§1] | capa de persistencia relacional unificada |
+| E14-P02 | PRY-EVAL-CONCEPTOS | PARTE_DE | PRY-DIDAKTIKOS | A | [F42·§21.8] | ruta protegida `eval/index.html` |
+| E14-P03 | PRY-WIKI-NEV | PARTE_DE | PRY-DIDAKTIKOS | A | [F42·§21.8] | ruta pública `wiki/index.html` con 12 artículos |
+| E14-P04 | TEC-MARIADB-INNODB | HABILITA | PRY-BDD-MARIADB | A | [F51·§2] | motor 12.3.4 en contenedor `simulador_vehiculos_nuevas_energias` |
+| E14-P05 | PRY-BDD-MARIADB | USA | CON-RBAC-MULTIROL | A | [F51·§1] | 8 roles, 26 permisos y segregación `CURP`/`RFC` |
+| E14-P06 | PRY-BDD-MARIADB | HABILITA | PROC-VERSIONADO-CMS | A | [F51·§2] | versionado de cursos, lecciones y artículos wiki |
+| E14-P07 | PROC-VERSIONADO-CMS | HABILITA | PRY-WIKI-NEV | A | [F51·§3] | revisiones con citas `[F#·s##]` y confianza A/B/C |
+| E14-P08 | PRY-EVAL-CONCEPTOS | USA | TEC-MULBERRY32 | A | [F42·§21.8] | semilla de 32 bits para barajar y parametrizar reactivos dinámicos |
+| E14-P09 | DAT-BANCO-60-240 | EVIDENCIA | PRY-EVAL-CONCEPTOS | A | [F51·§3] | 60 conceptos, 60 preguntas, 240 opciones con `why` y 10 dinámicas |
+| E14-P10 | DAT-BDD-87-TABLAS | EVIDENCIA | PRY-BDD-MARIADB | A | [F51·§5] | 87 tablas, 5 vistas, 304 índices y 1 058 filas verificadas en vivo |
+| E14-P11 | PROC-SUBMUESTREO-TELEMETRIA | HABILITA | PRY-BDD-MARIADB | A | [F51·§2] | particionamiento trimestral a 1–2 Hz frente a `dt = 1/120 s` |
+| E14-P12 | PROC-SUBMUESTREO-TELEMETRIA | DEPENDE_DE | PROC-DT-FIJO | A | [F51·§2] | el motor físico corre a 120 Hz y la BD persiste muestras controladas |
+| E14-P13 | DAT-DIDAKTIKOS-5RANGOS | EVIDENCIA | PRY-DIDAKTIKOS | A | [F42·§21.8] | 5 rangos oficiales (*Novato→Experto*) y 3 idiomas (`es`/`en`/`zh`) |
+| E14-P14 | POL-GPL-HEUL | REGULA | PRY-BDD-MARIADB | A | [F51·§2] | cabecera SPDX en todo `.sql` y bitácora `license_agreements_log` |
+| E14-P15 | PROC-TRANSICION-OFFLINE-API | HABILITA | INSG-PERSISTENCIA-HIBRIDA | A | [F51·§6] | une API MariaDB con regeneración de paquetes estáticos `file://` |
+| E14-P16 | INSG-PERSISTENCIA-HIBRIDA | ABORDA | PRY-DIDAKTIKOS | B | [F51·§6] | resuelve la transición a servidor sin romper el modo offline |
+| E14-P17 | PRY-BDD-MARIADB | BENEFICIA_A | ORG-ITZ | A | [F51·§4] | control de cohortes, boletas, rúbricas y 150 asientos institucionales |
+| E14-P18 | PRY-BDD-MARIADB | BENEFICIA_A | ORG-ITP | A | [F51·§4] | gestión de cohorte y evaluación del seminario en sede Puebla |
 
 ## 3 · Vistas Mermaid
 
@@ -1282,18 +1313,30 @@ flowchart TB
 
 ---
 
-### 3.7 Plataforma y proyecto
+### 3.7 Plataforma, evaluación y base de datos MariaDB
 
 ```mermaid
 flowchart TD
   DID[PRY-DIDAKTIKOS] --> EPX[PRY-EPRIX]
   DID --> LAB[PRY-MODULO-BATTERY-LAB]
+  DID --> EVL[PRY-EVAL-CONCEPTOS]
+  DID --> WIK[PRY-WIKI-NEV]
+  DID --> BDD[PRY-BDD-MARIADB]
   DID --> PAT[PROC-PATRON-DIDACTICO]
   REA[PRY-REA] --> INV[PROC-INGENIERIA-INVERSA]
   INV --> LEG[PRY-LEGACY-CS]
   LEG -.antecede.-> DID
   PATCH[PROC-REA-PARCHE] --> REA
   WEB[TEC-WEB-ESTATICA] --> DID
+  MDB[TEC-MARIADB-INNODB] --> BDD
+  BDD --> RBAC[CON-RBAC-MULTIROL]
+  BDD --> CMS[PROC-VERSIONADO-CMS]
+  CMS --> WIK
+  SUB[PROC-SUBMUESTREO-TELEMETRIA] --> BDD
+  API[PROC-TRANSICION-OFFLINE-API] --> HYB[INSG-PERSISTENCIA-HIBRIDA]
+  D87[DAT-BDD-87-TABLAS] -.evidencia.-> BDD
+  D60[DAT-BANCO-60-240] -.evidencia.-> EVL
+  D5R[DAT-DIDAKTIKOS-5RANGOS] -.evidencia.-> DID
   EPX --> C16[DAT-EPRIX-16-COMBOS]
   EPX --> P4[DAT-EPRIX-4-PISTAS]
   LAB --> V7[DAT-VALIDACION-7-CASOS]
@@ -1302,13 +1345,16 @@ flowchart TD
   LFDA[POL-LFDA] --> DID
   GH[PROC-PUBLICACION-GITHUB] --> DID
   HEUL[POL-GPL-HEUL] --> DID
+  HEUL --> BDD
   FHS[DAT-FHS-SERVIDOR] -.evidencia.-> GH
   SITEMAP[DAT-SITEMAP-SIMULADOR] --> DID
 ```
 
 **Lectura.** La plataforma es la traducción operativa del corpus: el simulador antiguo define el
-alcance, REA permite leerlo, el patrón didáctico ordena los módulos y el licenciamiento fija sus
-límites de uso.
+alcance, REA permite leerlo, el patrón didáctico ordena los módulos, el wiki y el motor de evaluación
+verifican los 60 conceptos con citas `[F#·s##]`, la base de datos MariaDB (`simulador`, 87 tablas y 5
+vistas) persiste la operación multi-rol sin romper el modo offline `file://`, y el licenciamiento
+híbrido fija sus límites legales.
 
 ### 3.8 Tracción, gestión térmica y desmontaje seguro (Clúster L)
 
@@ -1481,7 +1527,7 @@ V7 = 142 kJ), el modelo se corrige antes de publicar.
 
 ### 7.3 Cómo citarlo
 
-> «Grafo de conocimiento acumulado del Seminario de Electromovilidad ITZ 2026 (G14), v2.0, 29-11-2026», con la cita de la fuente original que corresponda.
+> «Grafo de conocimiento acumulado del Seminario de Electromovilidad ITZ 2026 (G14), v2.4, 30-11-2026», con la cita de la fuente original que corresponda.
 
 ---
 
