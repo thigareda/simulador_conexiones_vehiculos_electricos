@@ -672,7 +672,7 @@ const server = http.createServer(async (req, res) => {
       const markdownBody = String(body.markdownBody || "").trim();
       const changelogNote = String(body.changelogNote || "").trim();
       const confidence = ["A", "B", "C"].includes(body.confidence) ? body.confidence : "A";
-      const publishNow = Boolean(body.publishNow) && hasPermission(authUser, "cms.courses.approve_publish") || hasRole(authUser, "usuario_mayor", "admin_global");
+      const publishNow = Boolean(body.publishNow) && (hasPermission(authUser, "cms.courses.approve_publish") || hasRole(authUser, "usuario_mayor", "admin_global"));
 
       if (!/^f\d{2}$/.test(articleCode) || !versionLabel || !title || !markdownBody || !changelogNote) {
         return sendJson(res, 400, { ok: false, error: "missing_required_fields" });
@@ -764,8 +764,11 @@ const server = http.createServer(async (req, res) => {
       if (!exam) return sendJson(res, 404, { ok: false, error: "exam_not_found" });
 
       const enrollment = await db.queryOne("SELECT id FROM enrollments WHERE student_user_id = ? AND deleted_at IS NULL ORDER BY id ASC LIMIT 1", [authUser.userId]);
-      const existing = await db.queryOne("SELECT id, attempt_code FROM eval_attempts WHERE attempt_code = ?", [attemptCode]);
+      const existing = await db.queryOne("SELECT id, attempt_code, student_user_id FROM eval_attempts WHERE attempt_code = ?", [attemptCode]);
       if (existing) {
+        if (existing.student_user_id !== authUser.userId) {
+          return sendJson(res, 409, { ok: false, error: "attempt_code_conflict" });
+        }
         return sendJson(res, 200, { ok: true, attemptCode: existing.attempt_code, alreadyExists: true });
       }
 
@@ -834,7 +837,7 @@ const server = http.createServer(async (req, res) => {
       const attemptCode = submitMatch[1];
       const body = await readJsonBody(req);
       const attempt = await db.queryOne(
-        `SELECT ea.id, ea.student_user_id, ea.status, ex.max_infractions, ex.release_at
+        `SELECT ea.id, ea.student_user_id, ea.status, ea.infractions_count, ex.max_infractions, ex.release_at
          FROM eval_attempts ea JOIN eval_exams ex ON ex.id = ea.exam_id
          WHERE ea.attempt_code = ?`,
         [attemptCode]
@@ -842,10 +845,14 @@ const server = http.createServer(async (req, res) => {
       if (!attempt || attempt.student_user_id !== authUser.userId) {
         return sendJson(res, 404, { ok: false, error: "attempt_not_found" });
       }
+      if (attempt.status === "submitted" || attempt.status === "timed_out") {
+        return sendJson(res, 409, { ok: false, error: "attempt_already_submitted" });
+      }
       const questions = Array.isArray(body.questions) ? body.questions : [];
       const answers = Array.isArray(body.answers) ? body.answers : [];
-      const infractions = Number(body.infractions || 0);
-      const invalidated = Boolean(body.invalidated) || infractions >= attempt.max_infractions;
+      const parsedInf = Number(body.infractions || 0);
+      const infractions = Math.max(attempt.infractions_count || 0, Number.isFinite(parsedInf) ? parsedInf : 0);
+      const invalidated = attempt.status === "voided_by_infractions" || Boolean(body.invalidated) || infractions >= attempt.max_infractions;
       let correctCount = 0;
       for (let i = 0; i < questions.length; i++) {
         if (answers[i] === questions[i].correctIndex) correctCount++;
@@ -968,9 +975,12 @@ const server = http.createServer(async (req, res) => {
       if (!sim) return sendJson(res, 400, { ok: false, error: "invalid_sim_code" });
 
       const runUuid = crypto.randomUUID();
-      const scorePct = body.scorePct !== undefined && body.scorePct !== null ? Number(body.scorePct) : 100;
-      const xpAwarded = Math.max(0, Math.min(500, Number(body.xpAwarded ?? 50)));
-      const durationMs = Math.max(0, Math.min(86_400_000, Math.round(Number(body.durationMs || 0))));
+      const rawScore = body.scorePct !== undefined && body.scorePct !== null ? Number(body.scorePct) : 100;
+      const scorePct = Number.isFinite(rawScore) ? Math.max(0, Math.min(100, rawScore)) : 100;
+      const rawXp = Number(body.xpAwarded ?? 50);
+      const xpAwarded = Number.isFinite(rawXp) ? Math.max(0, Math.min(500, Math.round(rawXp))) : 0;
+      const rawDuration = Number(body.durationMs || 0);
+      const durationMs = Number.isFinite(rawDuration) ? Math.max(0, Math.min(86_400_000, Math.round(rawDuration))) : 0;
       const status = ["completed", "dnf_thermal", "dnf_soc", "aborted", "failed_validation"].includes(body.completionStatus)
         ? body.completionStatus
         : "completed";

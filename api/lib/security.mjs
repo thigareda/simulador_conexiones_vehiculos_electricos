@@ -97,15 +97,20 @@ export function clearSessionCookie(cookieName, isSecure) {
 }
 
 export function getClientIp(req) {
-  const fwd = req.headers["x-forwarded-for"];
-  if (typeof fwd === "string" && fwd.trim()) {
-    return fwd.split(",")[0].trim().slice(0, 45);
-  }
+  // Priorizar X-Real-IP establecido por Nginx ($remote_addr), no falsificable por el cliente.
   const realIp = req.headers["x-real-ip"];
   if (typeof realIp === "string" && realIp.trim()) {
     return realIp.trim().slice(0, 45);
   }
-  return (req.socket?.remoteAddress || "127.0.0.1").slice(0, 45);
+  const remoteAddr = req.socket?.remoteAddress || "127.0.0.1";
+  const fwd = req.headers["x-forwarded-for"];
+  if ((remoteAddr === "127.0.0.1" || remoteAddr === "::1") && typeof fwd === "string" && fwd.trim()) {
+    const parts = fwd.split(",").map((s) => s.trim()).filter(Boolean);
+    if (parts.length > 0) {
+      return parts[parts.length - 1].slice(0, 45);
+    }
+  }
+  return remoteAddr.slice(0, 45);
 }
 
 export function verifyCsrfAndOrigin(req, allowedOrigins = []) {
@@ -120,14 +125,34 @@ export function verifyCsrfAndOrigin(req, allowedOrigins = []) {
 }
 
 export class RateLimiter {
-  constructor(maxRequests = 15, windowMs = 60_000) {
+  constructor(maxRequests = 15, windowMs = 60_000, maxEntries = 10_000) {
     this.maxRequests = maxRequests;
     this.windowMs = windowMs;
+    this.maxEntries = maxEntries;
     this.hits = new Map();
+    this.lastPruneAt = Date.now();
+  }
+
+  #prune(now) {
+    if (now - this.lastPruneAt < this.windowMs && this.hits.size < this.maxEntries) {
+      return;
+    }
+    this.lastPruneAt = now;
+    for (const [k, entry] of this.hits) {
+      if (now > entry.resetAt) {
+        this.hits.delete(k);
+      }
+    }
+    while (this.hits.size >= this.maxEntries) {
+      const oldestKey = this.hits.keys().next().value;
+      if (oldestKey === undefined) break;
+      this.hits.delete(oldestKey);
+    }
   }
 
   check(key) {
     const now = Date.now();
+    this.#prune(now);
     let entry = this.hits.get(key);
     if (!entry || now > entry.resetAt) {
       entry = { count: 1, resetAt: now + this.windowMs };
