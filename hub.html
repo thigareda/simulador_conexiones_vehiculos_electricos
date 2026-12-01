@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-components.css">
   <link rel="stylesheet" href="site/css/site.css">
   <link rel="icon" type="image/svg+xml" href="web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
+  <script src="site/js/api.js"></script>
   <script src="site/js/session.js"></script>
   <script>
     (function () {
@@ -82,6 +83,7 @@
       </div>
     </div>
     <p style="margin:14px 0 0;font-size:.82rem;color:var(--ddk-text-secondary);" data-i18n="hub_session_note">La sesión se guarda en este navegador. Cerrar sesión la revoca de inmediato.</p>
+    <div id="ddk_live_hud" hidden></div>
   </div>
 
   <div class="hub-groups" id="demos">
@@ -201,6 +203,8 @@
         </a>
       </div>
     </section>
+
+    <section id="ddk_dynamic_dashboard" class="ddk-dynamic-dashboard" hidden></section>
   </div>
 
   <footer class="site-footer">
@@ -214,5 +218,6 @@
   <script src="site/js/site-i18n.js"></script>
   <script src="web/js/theme.js"></script>
   <script src="site/js/site.js"></script>
+  <script src="site/js/hub-dashboard.js"></script>
 </body>
 </html>

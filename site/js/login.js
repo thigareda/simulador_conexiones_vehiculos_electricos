@@ -154,22 +154,42 @@
       form.addEventListener("submit", function (event) {
         event.preventDefault();
         clearError();
-        var result = window.DidakSession.login(
-          userInput ? userInput.value : "",
-          passInput ? passInput.value : ""
-        );
-        if (!result.ok) {
-          var map = {
-            empty: "login_error_empty",
-            credentials: "login_error_credentials",
-            storage: "login_error_storage"
-          };
-          showError(map[result.code] || "login_error_credentials");
-          return;
-        }
-        window.DidakSession.redirectAfterLogin(HUB);
+        var submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+        var uVal = userInput ? userInput.value : "";
+        var pVal = passInput ? passInput.value : "";
+        var loginPromise = window.DidakSession.loginAsync
+          ? window.DidakSession.loginAsync(uVal, pVal)
+          : Promise.resolve(window.DidakSession.login(uVal, pVal));
+
+        loginPromise.then(function (result) {
+          if (submitBtn) submitBtn.disabled = false;
+          if (!result.ok) {
+            var map = {
+              empty: "login_error_empty",
+              credentials: "login_error_credentials",
+              storage: "login_error_storage"
+            };
+            showError(map[result.code] || "login_error_credentials");
+            return;
+          }
+          window.DidakSession.redirectAfterLogin(HUB);
+        });
       });
     }
+
+    document.querySelectorAll("[data-demo-role-user]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        clearError();
+        var uname = btn.getAttribute("data-demo-role-user") || "";
+        var upass = btn.getAttribute("data-demo-role-pass") || "";
+        if (userInput) userInput.value = uname;
+        if (passInput) {
+          passInput.value = upass;
+          if (!upass) passInput.focus();
+        }
+      });
+    });
 
     if (userInput) userInput.focus();
 

@@ -1,0 +1,925 @@
+// SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0
+/**
+ * Didaktikos & Simulador de Electromovilidad — Servidor API REST (/api/v1/*)
+ * Conectado a MariaDB 12.3.4 (base `simulador`) con Node.js 22 Zero-Dependency.
+ */
+import http from "node:http";
+import crypto from "node:crypto";
+import { MariaPool } from "./lib/mariadb-client.mjs";
+import {
+  verifyPassword,
+  sha256Hex,
+  randomTokenHex,
+  serializeSessionCookie,
+  clearSessionCookie,
+  getClientIp,
+  verifyCsrfAndOrigin,
+  RateLimiter,
+  authenticateRequest,
+  hasPermission,
+  hasRole,
+  safeNextPath,
+} from "./lib/security.mjs";
+
+const PORT = Number(process.env.APP_PORT || 4000);
+const HOST = process.env.APP_HOST || "127.0.0.1";
+const COOKIE_NAME = process.env.SESSION_COOKIE_NAME || "ddk_sid";
+const SESSION_TTL = Number(process.env.SESSION_TTL_SECONDS || 86400);
+const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || "https://didaktikos.com.mx,https://www.didaktikos.com.mx,http://127.0.0.1:4000,http://localhost:4000")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
+
+const db = new MariaPool({
+  host: process.env.DB_HOST || "127.0.0.1",
+  port: Number(process.env.DB_PORT || 3306),
+  user: process.env.DB_USER || "simulador_app",
+  password: process.env.DB_PASSWORD || "",
+  database: process.env.DB_NAME || "simulador",
+  poolMax: Number(process.env.DB_POOL_MAX || 12),
+});
+
+const loginLimiter = new RateLimiter(12, 60_000);
+const apiLimiter = new RateLimiter(120, 60_000);
+
+function sendJson(res, statusCode, payload, extraHeaders = {}) {
+  const body = JSON.stringify(payload);
+  res.writeHead(statusCode, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+    ...extraHeaders,
+  });
+  res.end(body);
+}
+
+function readJsonBody(req, maxBytes = 1048576) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let total = 0;
+    req.on("data", (chunk) => {
+      total += chunk.length;
+      if (total > maxBytes) {
+        reject(Object.assign(new Error("Payload too large"), { statusCode: 413 }));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on("end", () => {
+      if (chunks.length === 0) return resolve({});
+      try {
+        const parsed = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+        resolve(parsed && typeof parsed === "object" ? parsed : {});
+      } catch {
+        reject(Object.assign(new Error("Invalid JSON body"), { statusCode: 400 }));
+      }
+    });
+    req.on("error", (err) => reject(err));
+  });
+}
+
+function isHttpsRequest(req) {
+  return req.headers["x-forwarded-proto"] === "https" || process.env.NODE_ENV === "production";
+}
+
+async function writeAuditLog(conn, { actorUserId, actorRoleCode, actionCode, targetTable, targetRecordId, beforeState, afterState, req }) {
+  await conn.query(
+    `INSERT INTO audit_logs (actor_user_id, actor_role_code, action_code, target_table, target_record_id, before_state_json, after_state_json, ip_address, user_agent)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [
+      actorUserId || null,
+      actorRoleCode || null,
+      actionCode,
+      targetTable,
+      String(targetRecordId),
+      beforeState ? JSON.stringify(beforeState) : null,
+      afterState ? JSON.stringify(afterState) : null,
+      getClientIp(req),
+      String(req.headers["user-agent"] || "").slice(0, 255),
+    ]
+  );
+}
+
+async function buildUserEnvelope(user) {
+  const gam = await db.queryOne(
+    `SELECT ugs.current_level, ugs.total_xp_points, ugs.spendable_coins, ugs.current_streak_days,
+            gr.rank_code, gr.name_es AS rank_name_es, gr.name_en AS rank_name_en, gr.name_zh AS rank_name_zh,
+            gr.theme_code, gr.accent_hex, gr.shield_svg_path
+     FROM user_gamification_state ugs
+     JOIN gamification_ranks gr ON gr.id = ugs.current_rank_id
+     WHERE ugs.user_id = ?`,
+    [user.userId]
+  );
+  return {
+    publicId: user.publicId,
+    username: user.username,
+    displayName: user.displayName,
+    email: user.email,
+    avatarUrl: user.avatarUrl,
+    matricula: user.matricula,
+    academicTitle: user.academicTitle,
+    primaryRole: user.primaryRole,
+    roles: user.roles,
+    permissions: user.permissions,
+    preferences: user.preferences,
+    gamification: gam || {
+      current_level: 1,
+      total_xp_points: 0,
+      spendable_coins: 0,
+      current_streak_days: 1,
+      rank_code: "novato",
+      rank_name_es: "Novato",
+      theme_code: "sky",
+      accent_hex: "#7CDBD5",
+      shield_svg_path: "web/vendor/didaktikos/assets/svg/simbolos/escudo-novato.svg",
+    },
+  };
+}
+
+// =============================================================================
+// ROUTER PRINCIPAL
+// =============================================================================
+const server = http.createServer(async (req, res) => {
+  const ip = getClientIp(req);
+  if (!apiLimiter.check(ip)) {
+    return sendJson(res, 429, { ok: false, error: "rate_limited" });
+  }
+
+  const reqUrl = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
+  const path = reqUrl.pathname;
+  const method = (req.method || "GET").toUpperCase();
+
+  if (method === "OPTIONS") {
+    res.writeHead(204, {
+      "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type, X-Didaktikos-CSRF",
+    });
+    return res.end();
+  }
+
+  if (!verifyCsrfAndOrigin(req, ALLOWED_ORIGINS)) {
+    return sendJson(res, 403, { ok: false, error: "csrf_or_origin_rejected" });
+  }
+
+  try {
+    // -------------------------------------------------------------------------
+    // 1. HEALTH & BOOTSTRAP
+    // -------------------------------------------------------------------------
+    if (method === "GET" && path === "/api/v1/health") {
+      const dbVer = await db.queryOne("SELECT VERSION() AS version");
+      const flags = await db.query("SELECT flag_key, is_enabled FROM feature_flags ORDER BY flag_key");
+      return sendJson(res, 200, {
+        ok: true,
+        service: "didaktikos-api",
+        mariadb: dbVer?.version || "unknown",
+        timestampUtc: new Date().toISOString(),
+        featureFlags: Object.fromEntries(flags.map((f) => [f.flag_key, Boolean(f.is_enabled)])),
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. AUTENTICACIÓN Y SESIONES (Módulo 1)
+    // -------------------------------------------------------------------------
+    if (method === "POST" && path === "/api/v1/auth/login") {
+      if (!loginLimiter.check(`login:${ip}`)) {
+        return sendJson(res, 429, { ok: false, code: "rate_limited", error: "Demasiados intentos; espera un minuto." });
+      }
+      const body = await readJsonBody(req);
+      const usernameInput = String(body.username || body.user || "").trim().toLowerCase();
+      const passwordInput = String(body.password || "");
+      const nextPath = safeNextPath(body.next);
+
+      if (!usernameInput || !passwordInput) {
+        return sendJson(res, 400, { ok: false, code: "empty" });
+      }
+
+      const userRow = await db.queryOne(
+        `SELECT id, public_id, username, email, password_hash, password_algo, account_status,
+                failed_login_attempts, locked_until
+         FROM users
+         WHERE (LOWER(username) = ? OR LOWER(email) = ?) AND deleted_at IS NULL
+         LIMIT 1`,
+        [usernameInput, usernameInput]
+      );
+
+      if (!userRow || userRow.account_status !== "active") {
+        await db.query(
+          `INSERT INTO auth_access_logs (user_id, attempted_username, event_type, auth_provider, requested_path, ip_address, user_agent, failure_code)
+           VALUES (?, ?, 'login_failed', 'local', ?, ?, ?, 'unknown_or_inactive')`,
+          [userRow?.id || null, usernameInput, nextPath, ip, String(req.headers["user-agent"] || "").slice(0, 255)]
+        );
+        return sendJson(res, 401, { ok: false, code: "credentials" });
+      }
+
+      if (userRow.locked_until && new Date(userRow.locked_until).getTime() > Date.now()) {
+        return sendJson(res, 423, { ok: false, code: "locked" });
+      }
+
+      if (!verifyPassword(passwordInput, userRow.password_hash)) {
+        const nextFails = (userRow.failed_login_attempts || 0) + 1;
+        const lockSql = nextFails >= 8 ? "DATE_ADD(UTC_TIMESTAMP(3), INTERVAL 10 MINUTE)" : "NULL";
+        await db.query(
+          `UPDATE users SET failed_login_attempts = ?, locked_until = ${lockSql} WHERE id = ?`,
+          [nextFails, userRow.id]
+        );
+        await db.query(
+          `INSERT INTO auth_access_logs (user_id, attempted_username, event_type, auth_provider, requested_path, ip_address, user_agent, failure_code)
+           VALUES (?, ?, 'login_failed', 'local', ?, ?, ?, 'invalid_password')`,
+          [userRow.id, usernameInput, nextPath, ip, String(req.headers["user-agent"] || "").slice(0, 255)]
+        );
+        return sendJson(res, 401, { ok: false, code: "credentials" });
+      }
+
+      const rawToken = randomTokenHex(32);
+      const tokenHash = sha256Hex(rawToken);
+      const sessionUuid = crypto.randomUUID();
+      const authMethod = userRow.username === "didaktiko" ? "demo_token" : "local_password";
+
+      await db.withTransaction(async (tx) => {
+        await tx.query(
+          `UPDATE users SET failed_login_attempts = 0, locked_until = NULL, last_login_at = UTC_TIMESTAMP(3) WHERE id = ?`,
+          [userRow.id]
+        );
+        await tx.query(
+          `INSERT INTO user_sessions (session_token_id, user_id, token_sha256, auth_method, ip_address, user_agent, next_redirect_path, expires_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, DATE_ADD(UTC_TIMESTAMP(3), INTERVAL ? SECOND))`,
+          [sessionUuid, userRow.id, tokenHash, authMethod, ip, String(req.headers["user-agent"] || "").slice(0, 255), nextPath, SESSION_TTL]
+        );
+        await tx.query(
+          `INSERT INTO auth_access_logs (user_id, attempted_username, event_type, auth_provider, requested_path, ip_address, user_agent)
+           VALUES (?, ?, 'login_success', 'local', ?, ?, ?)`,
+          [userRow.id, userRow.username, nextPath, ip, String(req.headers["user-agent"] || "").slice(0, 255)]
+        );
+      });
+
+      const fakeReq = { headers: { cookie: `${COOKIE_NAME}=${rawToken}` } };
+      const authUser = await authenticateRequest(fakeReq, db, COOKIE_NAME);
+      const envelope = await buildUserEnvelope(authUser);
+
+      return sendJson(
+        res,
+        200,
+        { ok: true, user: envelope },
+        { "Set-Cookie": serializeSessionCookie(COOKIE_NAME, rawToken, SESSION_TTL, isHttpsRequest(req)) }
+      );
+    }
+
+    if (method === "POST" && path === "/api/v1/auth/logout") {
+      const authUser = await authenticateRequest(req, db, COOKIE_NAME);
+      if (authUser) {
+        await db.query(
+          `UPDATE user_sessions SET revoked_at = UTC_TIMESTAMP(3), revoked_reason = 'user_logout' WHERE id = ?`,
+          [authUser.sessionId]
+        );
+        await db.query(
+          `INSERT INTO auth_access_logs (user_id, attempted_username, event_type, auth_provider, ip_address, user_agent)
+           VALUES (?, ?, 'logout', 'local', ?, ?)`,
+          [authUser.userId, authUser.username, ip, String(req.headers["user-agent"] || "").slice(0, 255)]
+        );
+      }
+      return sendJson(
+        res,
+        200,
+        { ok: true },
+        { "Set-Cookie": clearSessionCookie(COOKIE_NAME, isHttpsRequest(req)) }
+      );
+    }
+
+    if (method === "GET" && path === "/api/v1/auth/me") {
+      const authUser = await authenticateRequest(req, db, COOKIE_NAME);
+      if (!authUser) return sendJson(res, 401, { ok: false, error: "unauthorized" });
+      return sendJson(res, 200, { ok: true, user: await buildUserEnvelope(authUser) });
+    }
+
+    if (method === "PATCH" && path === "/api/v1/user/preferences") {
+      const authUser = await authenticateRequest(req, db, COOKIE_NAME);
+      if (!authUser) return sendJson(res, 401, { ok: false, error: "unauthorized" });
+      const body = await readJsonBody(req);
+      const validLangs = new Set(["es", "en", "zh"]);
+      const validThemes = new Set(["sky", "golden", "coral", "aquamarine", "purple"]);
+      const lang = validLangs.has(body.lang) ? body.lang : authUser.preferences.lang;
+      const theme = validThemes.has(body.theme) ? body.theme : authUser.preferences.theme;
+      const darkMode = body.darkMode !== undefined ? (body.darkMode ? 1 : 0) : (authUser.preferences.darkMode ? 1 : 0);
+      const soundEnabled = body.soundEnabled !== undefined ? (body.soundEnabled ? 1 : 0) : (authUser.preferences.soundEnabled ? 1 : 0);
+
+      await db.query(
+        `INSERT INTO user_preferences (user_id, lang_code, theme_code, dark_mode, sound_enabled)
+         VALUES (?, ?, ?, ?, ?)
+         ON DUPLICATE KEY UPDATE lang_code = VALUES(lang_code), theme_code = VALUES(theme_code),
+           dark_mode = VALUES(dark_mode), sound_enabled = VALUES(sound_enabled)`,
+        [authUser.userId, lang, theme, darkMode, soundEnabled]
+      );
+      return sendJson(res, 200, {
+        ok: true,
+        preferences: { lang, theme, darkMode: Boolean(darkMode), soundEnabled: Boolean(soundEnabled) },
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. DASHBOARD DINÁMICO MULTI-ROL (Módulos 1, 2, 3, 4, 5, 6, 7, 8)
+    // -------------------------------------------------------------------------
+    if (method === "GET" && path === "/api/v1/dashboard") {
+      const authUser = await authenticateRequest(req, db, COOKIE_NAME);
+      if (!authUser) return sendJson(res, 401, { ok: false, error: "unauthorized" });
+
+      const userEnvelope = await buildUserEnvelope(authUser);
+
+      // Logros, retos, partidas guardadas y cuadro de honor
+      const achievements = await db.query(
+        `SELECT a.achievement_code, a.tier_level, a.title_es, a.xp_reward, a.badge_svg_path, ua.unlocked_at
+         FROM user_achievements ua
+         JOIN achievements a ON a.id = ua.achievement_id
+         WHERE ua.user_id = ?
+         ORDER BY ua.unlocked_at DESC`,
+        [authUser.userId]
+      );
+      const savedGames = await db.query(
+        `SELECT sgs.id, sc.sim_code, sc.title_es AS sim_title, sc.route_url, sgs.slot_number, sgs.slot_title, sgs.session_state, sgs.progress_pct, sgs.last_played_at
+         FROM saved_game_sessions sgs
+         JOIN sim_catalog sc ON sc.id = sgs.simulator_id
+         WHERE sgs.user_id = ?
+         ORDER BY sgs.last_played_at DESC`,
+        [authUser.userId]
+      );
+      const challenges = await db.query(
+        `SELECT tc.challenge_code, tc.title_es, tc.xp_reward, tc.ends_at, cp.status AS user_status, cp.achieved_score
+         FROM timed_challenges tc
+         LEFT JOIN challenge_participations cp ON cp.challenge_id = tc.id AND cp.user_id = ?
+         WHERE tc.is_active = 1
+         ORDER BY tc.ends_at ASC`,
+        [authUser.userId]
+      );
+      const leaderboard = await db.query(
+        `SELECT ls.rank_position, u.username, up.display_name, ls.xp_points, ls.medals_count, i.code AS institution_code
+         FROM leaderboard_snapshots ls
+         JOIN users u ON u.id = ls.user_id
+         JOIN user_profiles up ON up.user_id = u.id
+         LEFT JOIN institutions i ON i.id = ls.institution_id
+         WHERE ls.period_type = 'monthly'
+         ORDER BY ls.xp_points DESC
+         LIMIT 10`
+      );
+      const notifications = await db.query(
+        `SELECT id, notification_type, title, message, action_url, is_read, created_at
+         FROM notifications
+         WHERE user_id = ?
+         ORDER BY created_at DESC LIMIT 8`,
+        [authUser.userId]
+      );
+      const reportCards = await db.query(
+        `SELECT * FROM vw_student_consolidated_report_card WHERE student_username = ?`,
+        [authUser.username]
+      );
+      const eprixLeaderboard = await db.query(
+        `SELECT circuit_code, circuit_name, car_name, driver_name, prng_seed, total_race_time_s, finish_position, final_soc_pct, max_temp_c, energy_ledger_error_pct
+         FROM vw_eprix_global_leaderboard
+         ORDER BY total_race_time_ms ASC
+         LIMIT 10`
+      );
+      const recentRuns = await db.query(
+        `SELECT sr.run_uuid, sc.sim_code, sc.title_es AS sim_title, sr.run_mode, sr.completion_status, sr.score_pct, sr.xp_awarded, sr.duration_ms, sr.started_at
+         FROM simulation_runs sr
+         JOIN sim_catalog sc ON sc.id = sr.simulator_id
+         WHERE sr.user_id = ?
+         ORDER BY sr.started_at DESC LIMIT 10`,
+        [authUser.userId]
+      );
+
+      // Paneles condicionales por rol RBAC
+      const rolePanels = {};
+
+      if (hasRole(authUser, "usuario_mayor", "admin_global")) {
+        rolePanels.editorialLineage = await db.query(
+          `SELECT * FROM vw_cms_editorial_lineage ORDER BY created_at DESC LIMIT 20`
+        );
+        rolePanels.wikiArticlesMeta = await db.query(
+          `SELECT wa.article_code, wa.article_number, wav.version_label, wav.title, wav.predominant_confidence
+           FROM wiki_articles wa
+           JOIN wiki_article_versions wav ON wav.id = wa.published_version_id
+           ORDER BY wa.article_number ASC`
+        );
+      }
+
+      if (hasRole(authUser, "profesor_evaluador", "admin_global", "admin_institucional")) {
+        rolePanels.examIntegrityAlerts = await db.query(
+          `SELECT * FROM vw_exam_integrity_alerts ORDER BY started_at DESC LIMIT 15`
+        );
+        rolePanels.labSubmissions = await db.query(
+          `SELECT ls.id AS submission_id, e.id AS enrollment_id, u.username AS student_username, up.display_name AS student_name,
+                  r.id AS rubric_id, r.rubric_code, r.title AS rubric_title, ls.submission_status, ls.total_rubric_score,
+                  ls.student_notes, ls.teacher_general_feedback, ls.submitted_at
+           FROM lab_submissions ls
+           JOIN enrollments e ON e.id = ls.enrollment_id
+           JOIN users u ON u.id = e.student_user_id
+           JOIN user_profiles up ON up.user_id = u.id
+           JOIN rubrics r ON r.id = ls.rubric_id
+           ORDER BY ls.submitted_at DESC LIMIT 20`
+        );
+        rolePanels.rubricCriteria = await db.query(
+          `SELECT rc.id AS criterion_id, rc.rubric_id, rc.criterion_order, rc.criterion_code, rc.title, rc.weight_points
+           FROM rubric_criteria rc
+           ORDER BY rc.rubric_id, rc.criterion_order`
+        );
+        rolePanels.cohortReportCards = await db.query(
+          `SELECT * FROM vw_student_consolidated_report_card ORDER BY final_weighted_grade DESC LIMIT 25`
+        );
+      }
+
+      if (hasRole(authUser, "tutor")) {
+        rolePanels.tutorStudents = await db.query(
+          `SELECT rc.*
+           FROM student_tutor_links stl
+           JOIN users su ON su.id = stl.student_user_id
+           JOIN vw_student_consolidated_report_card rc ON rc.student_username = su.username
+           WHERE stl.tutor_user_id = ? AND stl.is_active = 1`,
+          [authUser.userId]
+        );
+      }
+
+      if (hasRole(authUser, "admin_global", "admin_institucional", "mantenimiento")) {
+        rolePanels.licenseUtilization = await db.query(`SELECT * FROM vw_university_license_utilization`);
+        rolePanels.maintenanceTickets = await db.query(
+          `SELECT mt.ticket_code, mt.category, mt.priority, mt.status, mt.subject, mt.created_at, up.display_name AS reporter_name
+           FROM maintenance_tickets mt
+           JOIN user_profiles up ON up.user_id = mt.reported_by_user_id
+           ORDER BY mt.created_at DESC LIMIT 12`
+        );
+        rolePanels.healthChecks = await db.query(
+          `SELECT check_suite, health_status, assertions_passed, assertions_failed, latency_ms, checked_at
+           FROM system_health_checks ORDER BY checked_at DESC LIMIT 10`
+        );
+        rolePanels.featureFlags = await db.query(
+          `SELECT flag_key, description, is_enabled, updated_at FROM feature_flags ORDER BY flag_key`
+        );
+        rolePanels.auditLogs = await db.query(
+          `SELECT al.id, u.username AS actor_username, al.actor_role_code, al.action_code, al.target_table, al.target_record_id, al.ip_address, al.created_at
+           FROM audit_logs al
+           LEFT JOIN users u ON u.id = al.actor_user_id
+           ORDER BY al.created_at DESC LIMIT 15`
+        );
+      }
+
+      return sendJson(res, 200, {
+        ok: true,
+        user: userEnvelope,
+        achievements,
+        savedGames,
+        challenges,
+        leaderboard,
+        notifications,
+        reportCards,
+        eprixLeaderboard,
+        recentRuns,
+        rolePanels,
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. CURSOS Y WIKI VERSIONADA (Módulo 3 — Público lectura, RBAC escritura)
+    // -------------------------------------------------------------------------
+    if (method === "GET" && path === "/api/v1/courses") {
+      const areas = await db.query("SELECT id, slug, name_es, name_en, name_zh, icon_emoji, accent_color_hex FROM subject_areas WHERE is_active = 1 ORDER BY display_order");
+      const courses = await db.query(
+        `SELECT c.code, c.slug, c.title_es, c.title_en, c.title_zh, c.difficulty_rank_code, c.estimated_hours,
+                sa.slug AS area_slug, cv.version_label, cv.summary_es, cv.published_at
+         FROM courses c
+         JOIN subject_areas sa ON sa.id = c.subject_area_id
+         LEFT JOIN course_versions cv ON cv.id = c.published_version_id
+         WHERE c.deleted_at IS NULL
+         ORDER BY c.id`
+      );
+      return sendJson(res, 200, { ok: true, areas, courses });
+    }
+
+    if (method === "GET" && path === "/api/v1/wiki/articles") {
+      const lang = reqUrl.searchParams.get("lang") || "es";
+      const rows = await db.query(
+        `SELECT wa.article_code, wa.article_number, wa.slug, wa.icon_emoji, wa.demo_route_url,
+                wav.version_label, wav.lang_code, wav.title, wav.didactic_summary, wav.citations_json,
+                wav.predominant_confidence, wav.published_at, up.display_name AS author_name,
+                ROUND(COALESCE(AVG(cr.rating_stars), 5.0), 1) AS avg_rating,
+                COUNT(cr.id) AS reviews_count
+         FROM wiki_articles wa
+         JOIN wiki_article_versions wav ON wav.id = wa.published_version_id
+         JOIN user_profiles up ON up.user_id = wav.author_user_id
+         LEFT JOIN content_reviews cr ON cr.wiki_article_id = wa.id AND cr.target_type = 'wiki_article'
+         WHERE wa.is_public = 1
+         GROUP BY wa.id, wa.article_code, wa.article_number, wa.slug, wa.icon_emoji, wa.demo_route_url,
+                  wav.version_label, wav.lang_code, wav.title, wav.didactic_summary, wav.citations_json,
+                  wav.predominant_confidence, wav.published_at, up.display_name
+         ORDER BY wa.article_number ASC`
+      );
+      return sendJson(res, 200, { ok: true, requestedLang: lang, articles: rows });
+    }
+
+    const wikiMatch = path.match(/^\/api\/v1\/wiki\/articles\/(f\d{2})$/);
+    if (method === "GET" && wikiMatch) {
+      const code = wikiMatch[1];
+      const article = await db.queryOne(
+        `SELECT wa.id, wa.article_code, wa.article_number, wa.slug, wa.icon_emoji, wa.demo_route_url,
+                wav.id AS version_id, wav.version_label, wav.title, wav.didactic_summary, wav.markdown_body,
+                wav.citations_json, wav.predominant_confidence, wav.changelog_note, wav.published_at,
+                up.display_name AS author_name, u.username AS author_username
+         FROM wiki_articles wa
+         JOIN wiki_article_versions wav ON wav.id = wa.published_version_id
+         JOIN users u ON u.id = wav.author_user_id
+         JOIN user_profiles up ON up.user_id = u.id
+         WHERE wa.article_code = ? AND wa.is_public = 1
+         LIMIT 1`,
+        [code]
+      );
+      if (!article) return sendJson(res, 404, { ok: false, error: "article_not_found" });
+      return sendJson(res, 200, { ok: true, article });
+    }
+
+    if (method === "POST" && path === "/api/v1/cms/wiki-versions") {
+      const authUser = await authenticateRequest(req, db, COOKIE_NAME);
+      if (!authUser) return sendJson(res, 401, { ok: false, error: "unauthorized" });
+      if (!hasPermission(authUser, "cms.wiki.edit_version")) {
+        return sendJson(res, 403, { ok: false, error: "forbidden_requires_usuario_mayor" });
+      }
+      const body = await readJsonBody(req);
+      const articleCode = String(body.articleCode || "").trim();
+      const versionLabel = String(body.versionLabel || "").trim();
+      const title = String(body.title || "").trim();
+      const summary = String(body.didacticSummary || "").trim();
+      const markdownBody = String(body.markdownBody || "").trim();
+      const changelogNote = String(body.changelogNote || "").trim();
+      const confidence = ["A", "B", "C"].includes(body.confidence) ? body.confidence : "A";
+      const publishNow = Boolean(body.publishNow) && hasPermission(authUser, "cms.courses.approve_publish") || hasRole(authUser, "usuario_mayor", "admin_global");
+
+      if (!/^f\d{2}$/.test(articleCode) || !versionLabel || !title || !markdownBody || !changelogNote) {
+        return sendJson(res, 400, { ok: false, error: "missing_required_fields" });
+      }
+      const citations = Array.from(new Set(markdownBody.match(/\[F\d+·[snp]\d+\]/g) || []));
+      if (citations.length === 0) {
+        return sendJson(res, 400, { ok: false, error: "citations_required_F_anchor" });
+      }
+
+      const article = await db.queryOne("SELECT id, published_version_id FROM wiki_articles WHERE article_code = ?", [articleCode]);
+      if (!article) return sendJson(res, 404, { ok: false, error: "article_not_found" });
+
+      const status = publishNow ? "published" : "in_review";
+      const result = await db.withTransaction(async (tx) => {
+        const ins = await tx.query(
+          `INSERT INTO wiki_article_versions (wiki_article_id, version_label, editorial_status, lang_code, title, didactic_summary, markdown_body, citations_json, predominant_confidence, author_user_id, reviewer_user_id, changelog_note, published_at)
+           VALUES (?, ?, ?, 'es', ?, ?, ?, ?, ?, ?, ?, ?, ${publishNow ? "UTC_TIMESTAMP(3)" : "NULL"})`,
+          [article.id, versionLabel, status, title, summary || title, markdownBody, JSON.stringify(citations), confidence, authUser.userId, publishNow ? authUser.userId : null, changelogNote]
+        );
+        if (publishNow) {
+          await tx.query(`UPDATE wiki_articles SET published_version_id = ? WHERE id = ?`, [ins.insertId, article.id]);
+        }
+        await tx.query(
+          `INSERT INTO license_agreements_log (user_id, spdx_identifier, agreement_type, related_wiki_version_id, agreement_text_sha256, ip_address)
+           VALUES (?, 'GPL-3.0-only AND LicenseRef-HEUL-1.0', 'contributor_public_domain_lfda_art109', ?, ?, ?)`,
+          [authUser.userId, ins.insertId, sha256Hex(markdownBody), ip]
+        );
+        await writeAuditLog(tx, {
+          actorUserId: authUser.userId,
+          actorRoleCode: authUser.primaryRole,
+          actionCode: publishNow ? "WIKI_VERSION_PUBLISHED" : "WIKI_VERSION_SUBMITTED",
+          targetTable: "wiki_article_versions",
+          targetRecordId: ins.insertId,
+          beforeState: { previous_published_version_id: article.published_version_id },
+          afterState: { articleCode, versionLabel, status, citationsCount: citations.length },
+          req,
+        });
+        return ins.insertId;
+      });
+
+      return sendJson(res, 201, { ok: true, versionId: result, status, citations });
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. EVALUACIONES, INTEGRIDAD Y RÚBRICAS (Módulo 4)
+    // -------------------------------------------------------------------------
+    if (method === "GET" && path === "/api/v1/eval/bootstrap") {
+      const authUser = await authenticateRequest(req, db, COOKIE_NAME);
+      if (!authUser) return sendJson(res, 401, { ok: false, error: "unauthorized" });
+
+      const exam = await db.queryOne(
+        `SELECT id, exam_code, title, question_count, seconds_per_question, total_seconds, composition_json, max_infractions, release_at
+         FROM eval_exams WHERE is_active = 1 ORDER BY id ASC LIMIT 1`
+      );
+      const isReleased = exam ? new Date(exam.release_at).getTime() <= Date.now() : false;
+      const canSeeScores = isReleased || hasRole(authUser, "profesor_evaluador", "admin_global");
+
+      const attempts = await db.query(
+        `SELECT attempt_code, status, total_questions, correct_count, infractions_count,
+                auto_score_pct, teacher_override_score_pct, started_at, finished_at
+         FROM eval_attempts
+         WHERE student_user_id = ?
+         ORDER BY started_at DESC LIMIT 30`,
+        [authUser.userId]
+      );
+
+      const safeAttempts = attempts.map((a) => ({
+        attemptCode: a.attempt_code,
+        status: a.status,
+        totalQuestions: a.total_questions,
+        infractionsCount: a.infractions_count,
+        startedAt: a.started_at,
+        finishedAt: a.finished_at,
+        released: canSeeScores,
+        correctCount: canSeeScores ? a.correct_count : null,
+        scorePct: canSeeScores ? (a.teacher_override_score_pct ?? a.auto_score_pct) : null,
+      }));
+
+      return sendJson(res, 200, { ok: true, exam, isReleased: canSeeScores, attempts: safeAttempts });
+    }
+
+    if (method === "POST" && path === "/api/v1/eval/attempts") {
+      const authUser = await authenticateRequest(req, db, COOKIE_NAME);
+      if (!authUser) return sendJson(res, 401, { ok: false, error: "unauthorized" });
+      const body = await readJsonBody(req);
+      const attemptCode = String(body.attemptCode || `EV-${randomTokenHex(4).toUpperCase()}`).slice(0, 30);
+      const seed = Number(body.seed >>> 0) || (crypto.randomBytes(4).readUInt32BE(0) >>> 0);
+      const exam = await db.queryOne("SELECT id, total_seconds, total_questions FROM (SELECT id, total_seconds, question_count AS total_questions FROM eval_exams WHERE is_active = 1 ORDER BY id ASC LIMIT 1) t");
+      if (!exam) return sendJson(res, 404, { ok: false, error: "exam_not_found" });
+
+      const enrollment = await db.queryOne("SELECT id FROM enrollments WHERE student_user_id = ? AND deleted_at IS NULL ORDER BY id ASC LIMIT 1", [authUser.userId]);
+      const existing = await db.queryOne("SELECT id, attempt_code FROM eval_attempts WHERE attempt_code = ?", [attemptCode]);
+      if (existing) {
+        return sendJson(res, 200, { ok: true, attemptCode: existing.attempt_code, alreadyExists: true });
+      }
+
+      await db.query(
+        `INSERT INTO eval_attempts (attempt_code, exam_id, student_user_id, enrollment_id, prng_seed, status, total_questions, deadline_at, client_ip)
+         VALUES (?, ?, ?, ?, ?, 'in_progress', ?, DATE_ADD(UTC_TIMESTAMP(3), INTERVAL ? SECOND), ?)`,
+        [attemptCode, exam.id, authUser.userId, enrollment?.id || null, seed, exam.total_questions, exam.total_seconds, ip]
+      );
+      return sendJson(res, 201, { ok: true, attemptCode, seed });
+    }
+
+    const infMatch = path.match(/^\/api\/v1\/eval\/attempts\/([A-Za-z0-9\-_]+)\/infraction$/);
+    if (method === "POST" && infMatch) {
+      const authUser = await authenticateRequest(req, db, COOKIE_NAME);
+      if (!authUser) return sendJson(res, 401, { ok: false, error: "unauthorized" });
+      const attemptCode = infMatch[1];
+      const body = await readJsonBody(req);
+      const attempt = await db.queryOne(
+        `SELECT ea.id, ea.student_user_id, ea.infractions_count, ex.max_infractions
+         FROM eval_attempts ea JOIN eval_exams ex ON ex.id = ea.exam_id
+         WHERE ea.attempt_code = ?`,
+        [attemptCode]
+      );
+      if (!attempt || attempt.student_user_id !== authUser.userId) {
+        return sendJson(res, 404, { ok: false, error: "attempt_not_found" });
+      }
+      const nextCount = attempt.infractions_count + 1;
+      const validTypes = new Set(["visibility_hidden", "window_blur", "copy_cut_paste", "context_menu", "devtools_shortcut"]);
+      const infType = validTypes.has(body.type) ? body.type : "visibility_hidden";
+      const voided = nextCount >= attempt.max_infractions;
+
+      await db.withTransaction(async (tx) => {
+        await tx.query(
+          `INSERT INTO eval_attempt_infractions (attempt_id, infraction_number, infraction_type, question_order, event_details)
+           VALUES (?, ?, ?, ?, ?)`,
+          [attempt.id, nextCount, infType, Number(body.questionOrder || 0), String(body.details || "").slice(0, 255)]
+        );
+        await tx.query(
+          `UPDATE eval_attempts
+           SET infractions_count = ?,
+               status = IF(?, 'voided_by_infractions', status),
+               finished_at = IF(?, UTC_TIMESTAMP(3), finished_at)
+           WHERE id = ?`,
+          [nextCount, voided ? 1 : 0, voided ? 1 : 0, attempt.id]
+        );
+        if (voided) {
+          await writeAuditLog(tx, {
+            actorUserId: authUser.userId,
+            actorRoleCode: authUser.primaryRole,
+            actionCode: "EXAM_ATTEMPT_VOIDED",
+            targetTable: "eval_attempts",
+            targetRecordId: attempt.id,
+            beforeState: { infractions_count: attempt.infractions_count },
+            afterState: { status: "voided_by_infractions", infractions_count: nextCount },
+            req,
+          });
+        }
+      });
+      return sendJson(res, 200, { ok: true, infractionsCount: nextCount, voided });
+    }
+
+    const submitMatch = path.match(/^\/api\/v1\/eval\/attempts\/([A-Za-z0-9\-_]+)\/submit$/);
+    if (method === "POST" && submitMatch) {
+      const authUser = await authenticateRequest(req, db, COOKIE_NAME);
+      if (!authUser) return sendJson(res, 401, { ok: false, error: "unauthorized" });
+      const attemptCode = submitMatch[1];
+      const body = await readJsonBody(req);
+      const attempt = await db.queryOne(
+        `SELECT ea.id, ea.student_user_id, ea.status, ex.max_infractions, ex.release_at
+         FROM eval_attempts ea JOIN eval_exams ex ON ex.id = ea.exam_id
+         WHERE ea.attempt_code = ?`,
+        [attemptCode]
+      );
+      if (!attempt || attempt.student_user_id !== authUser.userId) {
+        return sendJson(res, 404, { ok: false, error: "attempt_not_found" });
+      }
+      const questions = Array.isArray(body.questions) ? body.questions : [];
+      const answers = Array.isArray(body.answers) ? body.answers : [];
+      const infractions = Number(body.infractions || 0);
+      const invalidated = Boolean(body.invalidated) || infractions >= attempt.max_infractions;
+      let correctCount = 0;
+      for (let i = 0; i < questions.length; i++) {
+        if (answers[i] === questions[i].correctIndex) correctCount++;
+      }
+      const totalQ = questions.length || 10;
+      const autoScorePct = invalidated ? 0 : Number(((correctCount / totalQ) * 100).toFixed(2));
+      const finalStatus = invalidated ? "voided_by_infractions" : (body.reason === "timeout" ? "timed_out" : "submitted");
+
+      await db.withTransaction(async (tx) => {
+        await tx.query(
+          `UPDATE eval_attempts
+           SET status = ?, current_question_index = ?, total_questions = ?, correct_count = ?,
+               infractions_count = GREATEST(infractions_count, ?), auto_score_pct = ?, finished_at = UTC_TIMESTAMP(3)
+           WHERE id = ?`,
+          [finalStatus, totalQ, totalQ, correctCount, infractions, autoScorePct, attempt.id]
+        );
+        for (let i = 0; i < questions.length; i++) {
+          const q = questions[i];
+          const chosen = answers[i] === null || answers[i] === undefined ? null : Number(answers[i]);
+          const isCorr = chosen !== null && chosen === Number(q.correctIndex) ? 1 : 0;
+          await tx.query(
+            `INSERT INTO eval_attempt_answers (attempt_id, question_order, item_kind, frozen_prompt_es, frozen_options_json, correct_option_index, selected_option_index, is_correct, answered_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP(3))
+             ON DUPLICATE KEY UPDATE selected_option_index = VALUES(selected_option_index), is_correct = VALUES(is_correct)`,
+            [attempt.id, i, ["mc", "case", "dynamic"].includes(q.kind) ? q.kind : "mc", q.prompt || "", JSON.stringify(q.options || []), Number(q.correctIndex || 0), chosen, isCorr]
+          );
+        }
+        if (!invalidated && autoScorePct >= 70) {
+          const xp = Math.round(autoScorePct * 3);
+          await tx.query(
+            `INSERT INTO gamification_xp_ledger (user_id, source_type, reference_id, xp_delta, coins_delta, reason_es)
+             VALUES (?, 'exam_completed', ?, ?, ?, ?)`,
+            [authUser.userId, attempt.id, xp, Math.round(xp / 5), `Evaluación ${attemptCode} completada (${autoScorePct}%)`]
+          );
+          await tx.query(
+            `UPDATE user_gamification_state SET total_xp_points = total_xp_points + ?, spendable_coins = spendable_coins + ? WHERE user_id = ?`,
+            [xp, Math.round(xp / 5), authUser.userId]
+          );
+        }
+      });
+
+      const isReleased = new Date(attempt.release_at).getTime() <= Date.now() || hasRole(authUser, "profesor_evaluador", "admin_global");
+      return sendJson(res, 200, {
+        ok: true,
+        attemptCode,
+        status: finalStatus,
+        released: isReleased,
+        scorePct: isReleased ? autoScorePct : null,
+      });
+    }
+
+    if (method === "POST" && path === "/api/v1/eval/rubrics/grade") {
+      const authUser = await authenticateRequest(req, db, COOKIE_NAME);
+      if (!authUser) return sendJson(res, 401, { ok: false, error: "unauthorized" });
+      if (!hasPermission(authUser, "eval.grades.rubric_score")) {
+        return sendJson(res, 403, { ok: false, error: "forbidden_requires_profesor_evaluador" });
+      }
+      const body = await readJsonBody(req);
+      const submissionId = Number(body.submissionId);
+      const scores = Array.isArray(body.criteriaScores) ? body.criteriaScores : [];
+      const feedback = String(body.feedback || "").trim();
+      if (!submissionId || scores.length === 0) {
+        return sendJson(res, 400, { ok: false, error: "invalid_rubric_payload" });
+      }
+
+      const sub = await db.queryOne("SELECT id, enrollment_id, total_rubric_score FROM lab_submissions WHERE id = ?", [submissionId]);
+      if (!sub) return sendJson(res, 404, { ok: false, error: "submission_not_found" });
+
+      const totalScore = scores.reduce((acc, s) => acc + Number(s.points || 0), 0);
+      await db.withTransaction(async (tx) => {
+        for (const item of scores) {
+          await tx.query(
+            `INSERT INTO lab_rubric_scores (lab_submission_id, criterion_id, awarded_points, teacher_comment)
+             VALUES (?, ?, ?, ?)
+             ON DUPLICATE KEY UPDATE awarded_points = VALUES(awarded_points), teacher_comment = VALUES(teacher_comment)`,
+            [submissionId, Number(item.criterionId), Number(item.points || 0), String(item.comment || "").slice(0, 255)]
+          );
+        }
+        await tx.query(
+          `UPDATE lab_submissions
+           SET submission_status = 'graded', total_rubric_score = ?, evaluator_teacher_id = ?,
+               teacher_general_feedback = ?, graded_at = UTC_TIMESTAMP(3)
+           WHERE id = ?`,
+          [totalScore, authUser.userId, feedback, submissionId]
+        );
+        await writeAuditLog(tx, {
+          actorUserId: authUser.userId,
+          actorRoleCode: authUser.primaryRole,
+          actionCode: "RUBRIC_GRADED_BY_TEACHER",
+          targetTable: "lab_submissions",
+          targetRecordId: submissionId,
+          beforeState: { total_rubric_score: sub.total_rubric_score },
+          afterState: { total_rubric_score: totalScore, feedback },
+          req,
+        });
+      });
+
+      return sendJson(res, 200, { ok: true, submissionId, totalScore });
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. SIMULADORES, TELEMETRÍA Y PARTIDAS GUARDADAS (Módulos 5 y 6)
+    // -------------------------------------------------------------------------
+    if (method === "GET" && path === "/api/v1/simulators/catalog") {
+      const simulators = await db.query("SELECT * FROM sim_catalog WHERE is_active = 1 ORDER BY id");
+      const validationCases = await db.query("SELECT case_code, title_es, verified_phenomenon_es, expected_summary_es FROM sim_validation_cases ORDER BY case_code");
+      const eprixLeaderboard = await db.query("SELECT * FROM vw_eprix_global_leaderboard ORDER BY total_race_time_ms ASC LIMIT 15");
+      return sendJson(res, 200, { ok: true, simulators, validationCases, eprixLeaderboard });
+    }
+
+    if (method === "POST" && path === "/api/v1/simulations/runs") {
+      const authUser = await authenticateRequest(req, db, COOKIE_NAME);
+      if (!authUser) return sendJson(res, 401, { ok: false, error: "unauthorized" });
+      const body = await readJsonBody(req);
+      const simCode = String(body.simCode || "");
+      const sim = await db.queryOne("SELECT id FROM sim_catalog WHERE sim_code = ?", [simCode]);
+      if (!sim) return sendJson(res, 400, { ok: false, error: "invalid_sim_code" });
+
+      const runUuid = crypto.randomUUID();
+      const scorePct = body.scorePct !== undefined ? Number(body.scorePct) : 100;
+      const xpAwarded = Math.max(0, Math.min(500, Number(body.xpAwarded || 100)));
+      const durationMs = Math.max(0, Number(body.durationMs || 0));
+      const status = ["completed", "dnf_thermal", "dnf_soc", "aborted", "failed_validation"].includes(body.completionStatus)
+        ? body.completionStatus
+        : "completed";
+
+      const runId = await db.withTransaction(async (tx) => {
+        const ins = await tx.query(
+          `INSERT INTO simulation_runs (run_uuid, simulator_id, user_id, run_mode, completion_status, score_pct, xp_awarded, duration_ms, finished_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP(3))`,
+          [runUuid, sim.id, authUser.userId, body.runMode || "practice", status, scorePct, xpAwarded, durationMs]
+        );
+        if (Array.isArray(body.telemetrySamples)) {
+          for (let i = 0; i < Math.min(body.telemetrySamples.length, 300); i++) {
+            const s = body.telemetrySamples[i];
+            await tx.query(
+              `INSERT INTO simulation_telemetry_samples (simulation_run_id, sample_seq, elapsed_ms, voltage_v, current_a, soc_pct, temp_c, speed_kmh, power_kw, derating_factor, event_flag)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+              [ins.insertId, i, Number(s.elapsedMs || 0), Number(s.voltageV || 0), Number(s.currentA || 0), Number(s.socPct || 0), Number(s.tempC || 25), s.speedKmh ?? null, Number(s.powerKw || 0), Number(s.deratingFactor ?? 1), s.eventFlag || "periodic_sample"]
+            );
+          }
+        }
+        if (xpAwarded > 0) {
+          await tx.query(
+            `INSERT INTO gamification_xp_ledger (user_id, source_type, reference_id, xp_delta, coins_delta, reason_es)
+             VALUES (?, 'simulation_run', ?, ?, ?, ?)`,
+            [authUser.userId, ins.insertId, xpAwarded, Math.round(xpAwarded / 5), `Simulación ${simCode} (${status})`]
+          );
+          await tx.query(
+            `UPDATE user_gamification_state SET total_xp_points = total_xp_points + ?, spendable_coins = spendable_coins + ? WHERE user_id = ?`,
+            [xpAwarded, Math.round(xpAwarded / 5), authUser.userId]
+          );
+        }
+        return ins.insertId;
+      });
+
+      return sendJson(res, 201, { ok: true, runId, runUuid, xpAwarded });
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. OPERACIÓN Y FEATURE FLAGS (Módulo 8)
+    // -------------------------------------------------------------------------
+    const flagMatch = path.match(/^\/api\/v1\/ops\/feature-flags\/([A-Za-z0-9._-]+)$/);
+    if (method === "PATCH" && flagMatch) {
+      const authUser = await authenticateRequest(req, db, COOKIE_NAME);
+      if (!authUser) return sendJson(res, 401, { ok: false, error: "unauthorized" });
+      if (!hasPermission(authUser, "ops.maintenance.manage")) {
+        return sendJson(res, 403, { ok: false, error: "forbidden_requires_mantenimiento" });
+      }
+      const flagKey = flagMatch[1];
+      const body = await readJsonBody(req);
+      const isEnabled = body.isEnabled ? 1 : 0;
+      const existing = await db.queryOne("SELECT is_enabled FROM feature_flags WHERE flag_key = ?", [flagKey]);
+      if (!existing) return sendJson(res, 404, { ok: false, error: "flag_not_found" });
+
+      await db.withTransaction(async (tx) => {
+        await tx.query("UPDATE feature_flags SET is_enabled = ?, updated_by_user_id = ? WHERE flag_key = ?", [isEnabled, authUser.userId, flagKey]);
+        await writeAuditLog(tx, {
+          actorUserId: authUser.userId,
+          actorRoleCode: authUser.primaryRole,
+          actionCode: "FEATURE_FLAG_TOGGLED",
+          targetTable: "feature_flags",
+          targetRecordId: flagKey,
+          beforeState: { is_enabled: existing.is_enabled },
+          afterState: { is_enabled: isEnabled },
+          req,
+        });
+      });
+      return sendJson(res, 200, { ok: true, flagKey, isEnabled: Boolean(isEnabled) });
+    }
+
+    return sendJson(res, 404, { ok: false, error: "endpoint_not_found" });
+  } catch (err) {
+    const status = err.statusCode || 500;
+    console.error(`[API ERROR] ${method} ${path}:`, err.message);
+    return sendJson(res, status, { ok: false, error: status === 500 ? "internal_server_error" : err.message });
+  }
+});
+
+server.listen(PORT, HOST, () => {
+  console.log(`[didaktikos-api] Listening on http://${HOST}:${PORT}`);
+});

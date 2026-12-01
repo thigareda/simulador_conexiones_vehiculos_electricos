@@ -286,7 +286,10 @@
       eval_results_title: "Resultados",
       eval_results_desc: "Intentos guardados en este navegador. Abre uno para revisar sus respuestas.",
       eval_invalidated_short: "Anulado",
-      eval_copy_blocked: "Copiar y pegar están deshabilitados durante la evaluación."
+      eval_copy_blocked: "Copiar y pegar están deshabilitados durante la evaluación.",
+      login_roles_quick: "Cuentas por rol (MariaDB):",
+      hub_live_title: "Ecosistema Dinámico Conectado a MariaDB",
+      hub_live_desc: "Datos en vivo de gamificación, boletas, rúbricas, CMS editorial y telemetría."
     },
 
     en: {
@@ -557,7 +560,10 @@
       eval_results_title: "Results",
       eval_results_desc: "Attempts saved in this browser. Open one to review its answers.",
       eval_invalidated_short: "Voided",
-      eval_copy_blocked: "Copy and paste are disabled during the assessment."
+      eval_copy_blocked: "Copy and paste are disabled during the assessment.",
+      login_roles_quick: "Role accounts (MariaDB):",
+      hub_live_title: "Dynamic Ecosystem Connected to MariaDB",
+      hub_live_desc: "Live gamification HUD, report cards, rubrics, editorial CMS, and telemetry."
     },
 
     zh: {
@@ -801,7 +807,10 @@
       eval_results_title: "结果",
       eval_results_desc: "本浏览器保存的尝试。打开一条即可查看解析。",
       eval_invalidated_short: "作废",
-      eval_copy_blocked: "测评期间禁止复制和粘贴。"
+      eval_copy_blocked: "测评期间禁止复制和粘贴。",
+      login_roles_quick: "按角色登录 (MariaDB):",
+      hub_live_title: "连接 MariaDB 的动态教学中心",
+      hub_live_desc: "实时同步游戏化等级、成绩单、量规评分、版本化百科与仿真遥测。"
     }
   });
 })();

@@ -365,6 +365,9 @@
       return;
     }
     saveCurrent();
+    if (window.DidakApi && window.DidakApi.isHttpOrigin()) {
+      window.DidakApi.post("eval/attempts", { attemptCode: current.id, seed: current.seed });
+    }
     VIEW = "exam";
     renderExam();
     ensureTimer();
@@ -527,6 +530,15 @@
       answers: a.answers
     };
     storeAttempt(record);
+    if (window.DidakApi && window.DidakApi.isHttpOrigin()) {
+      window.DidakApi.post("eval/attempts/" + encodeURIComponent(record.id) + "/submit", {
+        questions: record.questions,
+        answers: record.answers,
+        infractions: record.infractions,
+        invalidated: record.invalidated,
+        reason: reason
+      });
+    }
     clearCurrent();
     lastRecord = record;
     current = null;
@@ -681,6 +693,13 @@
       if (document.visibilityState === "hidden") {
         current.infractions += 1;
         saveCurrent();
+        if (window.DidakApi && window.DidakApi.isHttpOrigin()) {
+          window.DidakApi.post("eval/attempts/" + encodeURIComponent(current.id) + "/infraction", {
+            type: "visibility_hidden",
+            questionOrder: current.index,
+            details: "document.visibilityState === hidden"
+          });
+        }
         if (current.infractions >= (C.maxInfractions || 2)) {
           current.invalidated = true;
           saveCurrent();

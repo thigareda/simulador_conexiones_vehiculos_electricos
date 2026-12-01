@@ -48,6 +48,9 @@
         savedTheme = btn.getAttribute("data-ddk-theme") || "sky";
         try { localStorage.setItem(THEME_KEY, savedTheme); } catch (_) {}
         applyPreferences(savedTheme, savedMode);
+        if (window.DidakApi && typeof window.DidakApi.syncPreferences === "function") {
+          window.DidakApi.syncPreferences({ theme: savedTheme });
+        }
       });
     });
 
@@ -57,6 +60,9 @@
         savedMode = savedMode === "dark" ? "light" : "dark";
         try { localStorage.setItem(MODE_KEY, savedMode); } catch (_) {}
         applyPreferences(savedTheme, savedMode);
+        if (window.DidakApi && typeof window.DidakApi.syncPreferences === "function") {
+          window.DidakApi.syncPreferences({ darkMode: savedMode === "dark" });
+        }
       });
     }
 

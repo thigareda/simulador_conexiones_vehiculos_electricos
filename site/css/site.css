@@ -1920,3 +1920,253 @@ html[lang="zh-CN"] .auth-title { font-size: clamp(1.5rem, 2.8vw, 1.85rem); }
   .wiki-layout { display: block; }
   .wiki-content { border: none; box-shadow: none; }
 }
+
+
+/* ==========================================================================
+   DIDAKTIKOS · Panel Dinámico Multi-Rol, HUD en Vivo y Selector de Roles
+   ========================================================================== */
+.auth-roles-quick {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--ddk-radius-md);
+  background: var(--ddk-bg-surface-soft);
+  border: 1px solid var(--ddk-border-subtle);
+}
+.auth-roles-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--ddk-text-secondary);
+  margin-bottom: 8px;
+}
+.auth-roles-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.auth-role-pill {
+  border: 1px solid var(--ddk-border-subtle);
+  background: var(--ddk-bg-surface);
+  color: var(--ddk-text-primary);
+  font-family: var(--ddk-font-body);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--ddk-radius-pill);
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.auth-role-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--ddk-accent-strong);
+}
+
+.ddk-hud-live-bar {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: var(--ddk-radius-md);
+  background: var(--ddk-bg-surface);
+  border: 1.5px solid var(--ddk-border-subtle);
+  box-shadow: var(--ddk-shadow-card);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ddk-hud-rank {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ddk-hud-kicker {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ddk-text-secondary);
+}
+.ddk-hud-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ddk-metric-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--ddk-radius-pill);
+  background: var(--ddk-bg-surface-soft);
+  border: 1px solid var(--ddk-border-subtle);
+  font-size: 0.82rem;
+}
+.ddk-hud-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ddk-role-badge {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--ddk-radius-pill);
+  background: var(--ddk-accent-strong);
+  color: #1a132b;
+}
+
+.ddk-dynamic-dashboard {
+  margin-top: 28px;
+}
+.ddk-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.ddk-tab-btn {
+  border: 1.5px solid var(--ddk-border-subtle);
+  background: var(--ddk-bg-surface);
+  color: var(--ddk-text-primary);
+  font-family: var(--ddk-font-body);
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 9px 16px;
+  border-radius: var(--ddk-radius-pill);
+  cursor: pointer;
+}
+.ddk-tab-btn.is-active {
+  background: var(--ddk-accent-strong);
+  color: #1a132b;
+  border-color: transparent;
+}
+.ddk-dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+.ddk-dash-card {
+  background: var(--ddk-bg-surface);
+  border: 1px solid var(--ddk-border-subtle);
+  border-radius: var(--ddk-radius-md);
+  box-shadow: var(--ddk-shadow-card);
+  padding: 18px;
+}
+.ddk-dash-card--wide {
+  grid-column: 1 / -1;
+}
+.ddk-dash-card h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+.ddk-table-wrap {
+  overflow-x: auto;
+}
+.ddk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.ddk-table th, .ddk-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ddk-border-subtle);
+}
+.ddk-table th {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ddk-text-secondary);
+}
+.ddk-status-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--ddk-radius-pill);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.ddk-status-pill.is-ok { background: rgba(34, 197, 94, 0.2); color: #22c55e; }
+.ddk-status-pill.is-warn { background: rgba(245, 50, 64, 0.2); color: #f53240; }
+.ddk-status-pill.is-info { background: rgba(124, 219, 213, 0.2); color: var(--ddk-accent); }
+
+.ddk-saved-list, .ddk-ach-list, .ddk-flags-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ddk-saved-card, .ddk-ach-chip, .ddk-flag-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--ddk-radius-sm);
+  background: var(--ddk-bg-surface-soft);
+  border: 1px solid var(--ddk-border-subtle);
+  text-decoration: none;
+  font-size: 0.82rem;
+}
+.ddk-saved-card {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+.ddk-flag-row small {
+  display: block;
+  color: var(--ddk-text-secondary);
+  font-size: 0.75rem;
+}
+.ddk-flag-btn {
+  border: none;
+  border-radius: var(--ddk-radius-pill);
+  padding: 5px 14px;
+  font-weight: 800;
+  cursor: pointer;
+  background: #64748b;
+  color: #fff;
+}
+.ddk-flag-btn.is-on {
+  background: #22c55e;
+  color: #0f172a;
+}
+.ddk-inline-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ddk-inline-form select, .ddk-inline-form input, .ddk-inline-form textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--ddk-radius-sm);
+  border: 1px solid var(--ddk-border-subtle);
+  background: var(--ddk-bg-surface-soft);
+  color: var(--ddk-text-primary);
+  font-family: inherit;
+}
+.ddk-criteria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+.ddk-check-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+.ddk-form-msg {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.ddk-wiki-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border-radius: var(--ddk-radius-sm);
+  background: var(--ddk-bg-surface-soft);
+  border: 1px solid var(--ddk-border-subtle);
+  font-size: 0.78rem;
+}

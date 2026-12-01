@@ -155,11 +155,69 @@
     return { ok: true, user: user };
   }
 
+  function loginAsync(username, password, nextPath) {
+    var user = String(username == null ? "" : username).trim();
+    var pass = String(password == null ? "" : password);
+    if (!user || !pass) {
+      return Promise.resolve({ ok: false, code: "empty" });
+    }
+    if (!window.DidakApi || !window.DidakApi.isHttpOrigin()) {
+      return Promise.resolve(login(user, pass));
+    }
+    return window.DidakApi.post("auth/login", {
+      username: user,
+      password: pass,
+      next: nextPath || readNextParam() || ""
+    }).then(function (res) {
+      if (res.offline) {
+        return login(user, pass);
+      }
+      if (!res.ok || !res.data || !res.data.ok || !res.data.user) {
+        var code = (res.data && res.data.code) || "credentials";
+        return { ok: false, code: code };
+      }
+      var u = res.data.user;
+      var profile = {
+        name: u.username,
+        displayName: u.displayName || u.username,
+        email: u.email || "",
+        picture: u.avatarUrl || "",
+        provider: "mariadb",
+        role: u.primaryRole || "alumno",
+        roles: u.roles || [],
+        matricula: u.matricula || null,
+        preferences: u.preferences || null,
+        gamification: u.gamification || null
+      };
+      if (!save(profile)) {
+        return { ok: false, code: "storage" };
+      }
+      if (u.preferences) {
+        try {
+          if (u.preferences.theme) localStorage.setItem("ddk_theme", u.preferences.theme);
+          localStorage.setItem("ddk_mode", u.preferences.darkMode ? "dark" : "light");
+          if (u.preferences.lang && window.I18N && typeof window.I18N.setLang === "function") {
+            window.I18N.setLang(u.preferences.lang);
+          }
+        } catch (_) {}
+      }
+      announce(profile);
+      return { ok: true, user: profile };
+    });
+  }
+
   function logout(redirectTo) {
     clear();
     window.dispatchEvent(new CustomEvent("didaktikos:session", { detail: { user: null } }));
-    if (typeof redirectTo === "string" && redirectTo) {
-      window.location.replace(redirectTo);
+    var finishRedirect = function () {
+      if (typeof redirectTo === "string" && redirectTo) {
+        window.location.replace(redirectTo);
+      }
+    };
+    if (window.DidakApi && window.DidakApi.isHttpOrigin()) {
+      window.DidakApi.post("auth/logout", {}).then(finishRedirect, finishRedirect);
+    } else {
+      finishRedirect();
     }
   }
 
@@ -289,6 +347,7 @@
     save: save,
     clear: clear,
     login: login,
+    loginAsync: loginAsync,
     loginWithProfile: loginWithProfile,
     logout: logout,
     requireSession: requireSession,

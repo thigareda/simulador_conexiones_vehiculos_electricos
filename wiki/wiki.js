@@ -170,24 +170,9 @@
       escapeHtml(t("wiki_demo_cta")) + "</a>";
   }
 
-  function render(id, opts) {
-    var article = byId(id) || byId(DEFAULT_ID);
-    var md = window.WIKI_ARTICLES ? window.WIKI_ARTICLES[article.mdKey] : "";
-    var titleEl = document.getElementById("wiki_title");
-    var descEl = document.getElementById("wiki_desc");
-    var badgeEl = document.getElementById("wiki_article_num");
+  function renderMarkdownPayload(article, md, dbMeta) {
     var contentEl = document.getElementById("wiki_content");
     var tocEl = document.getElementById("wiki_toc");
-
-    if (titleEl) titleEl.textContent = t(article.titleKey);
-    if (descEl) descEl.textContent = t(article.descKey);
-    if (badgeEl) badgeEl.textContent = t("wiki_article") + " " + article.num;
-    document.title = t(article.titleKey) + " · Didaktikos";
-
-    buildNav(article.id);
-    buildDemoBox(article);
-    buildPager(article);
-
     if (!contentEl) return;
     if (!md) {
       contentEl.innerHTML = '<p class="wiki-empty">' + escapeHtml(t("wiki_not_found")) + "</p>";
@@ -202,6 +187,47 @@
       decorateCitations(tocEl);
     } else {
       contentEl.textContent = stripLeadingH1(md);
+    }
+
+    if (dbMeta && dbMeta.version_label) {
+      var metaBar = document.createElement("div");
+      metaBar.className = "ddk-wiki-meta-bar";
+      metaBar.innerHTML =
+        "<span><strong>MariaDB CMS</strong> · v" + escapeHtml(dbMeta.version_label) + "</span>" +
+        "<span>✍️ " + escapeHtml(dbMeta.author_name || "Equipo Didaktikos") + "</span>" +
+        "<span>🎯 Confianza: <strong>" + escapeHtml(dbMeta.predominant_confidence || "A") + "</strong></span>";
+      contentEl.insertBefore(metaBar, contentEl.firstChild);
+    }
+  }
+
+  function render(id, opts) {
+    var article = byId(id) || byId(DEFAULT_ID);
+    var md = window.WIKI_ARTICLES ? window.WIKI_ARTICLES[article.mdKey] : "";
+    var titleEl = document.getElementById("wiki_title");
+    var descEl = document.getElementById("wiki_desc");
+    var badgeEl = document.getElementById("wiki_article_num");
+    var contentEl = document.getElementById("wiki_content");
+
+    if (titleEl) titleEl.textContent = t(article.titleKey);
+    if (descEl) descEl.textContent = t(article.descKey);
+    if (badgeEl) badgeEl.textContent = t("wiki_article") + " " + article.num;
+    document.title = t(article.titleKey) + " · Didaktikos";
+
+    buildNav(article.id);
+    buildDemoBox(article);
+    buildPager(article);
+
+    renderMarkdownPayload(article, md, null);
+
+    if (window.DidakApi && window.DidakApi.isHttpOrigin()) {
+      window.DidakApi.get("wiki/articles/" + encodeURIComponent(article.id)).then(function (res) {
+        if (res.ok && res.data && res.data.ok && res.data.article && res.data.article.markdown_body) {
+          if (currentIdFromHash() === article.id) {
+            renderMarkdownPayload(article, res.data.article.markdown_body, res.data.article);
+            window.dispatchEvent(new CustomEvent("wiki:rendered", { detail: { id: article.id, source: "mariadb" } }));
+          }
+        }
+      });
     }
 
     if (!opts || !opts.keepScroll) {
