@@ -2170,3 +2170,84 @@ html[lang="zh-CN"] .auth-title { font-size: clamp(1.5rem, 2.8vw, 1.85rem); }
   border: 1px solid var(--ddk-border-subtle);
   font-size: 0.78rem;
 }
+
+/* Auth tabs (Sign In / Sign Up) */
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 4px;
+  border-radius: var(--ddk-radius-sm);
+  background: var(--ddk-bg-surface-soft);
+  border: 1px solid var(--ddk-border-subtle);
+}
+.auth-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ddk-text-secondary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 9px 12px;
+  border-radius: calc(var(--ddk-radius-sm) - 2px);
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.auth-tab.is-active {
+  background: var(--ddk-accent);
+  color: #0b1220;
+}
+
+/* Progress & Analytics Panel */
+.ddk-progress-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.ddk-kpi-box {
+  padding: 12px 14px;
+  border-radius: var(--ddk-radius-sm);
+  background: var(--ddk-bg-surface-soft);
+  border: 1px solid var(--ddk-border-subtle);
+}
+.ddk-kpi-box span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ddk-text-secondary);
+  margin-bottom: 4px;
+}
+.ddk-kpi-box strong {
+  font-size: 1.25rem;
+  color: var(--ddk-text-primary);
+}
+.ddk-topic-bars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.ddk-topic-bar-item {
+  padding: 10px 12px;
+  border-radius: var(--ddk-radius-sm);
+  background: var(--ddk-bg-surface-soft);
+  border: 1px solid var(--ddk-border-subtle);
+}
+.ddk-topic-bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+.ddk-progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.ddk-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ddk-accent);
+}

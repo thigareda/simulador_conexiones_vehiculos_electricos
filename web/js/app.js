@@ -59,6 +59,10 @@ document.addEventListener("DOMContentLoaded", () => {
       views[viewName].classList.add("active");
     }
 
+    if (window.DidakSimTracker && ["batteryLab", "autonomy", "eprix"].includes(viewName)) {
+      window.DidakSimTracker.start(viewName, { runMode: viewName === "eprix" ? "competition" : "practice" });
+    }
+
     // Inicializar módulo E-Prix Didaktikos en su primer acceso
     if (viewName === "eprix" && !eprixInitialized) {
       const initRoot = document.getElementById("eprix_integrated_root");
@@ -163,6 +167,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function openModule(moduleKey) {
     simulator.loadModule(moduleKey);
+    if (window.DidakSimTracker) {
+      window.DidakSimTracker.start(moduleKey, { runMode: "practice" });
+    }
 
     // Actualizar textos del header del simulador y lista de cables
     updateSimulatorHeaderAndCables(moduleKey);

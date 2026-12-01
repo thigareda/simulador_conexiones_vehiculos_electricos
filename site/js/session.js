@@ -155,6 +155,35 @@
     return { ok: true, user: user };
   }
 
+  function applyServerUserEnvelope(u) {
+    var profile = {
+      name: u.username,
+      displayName: u.displayName || u.username,
+      email: u.email || "",
+      picture: u.avatarUrl || "",
+      provider: "mariadb",
+      role: u.primaryRole || "alumno",
+      roles: u.roles || [],
+      matricula: u.matricula || null,
+      preferences: u.preferences || null,
+      gamification: u.gamification || null
+    };
+    if (!save(profile)) {
+      return { ok: false, code: "storage" };
+    }
+    if (u.preferences) {
+      try {
+        if (u.preferences.theme) localStorage.setItem("ddk_theme", u.preferences.theme);
+        localStorage.setItem("ddk_mode", u.preferences.darkMode ? "dark" : "light");
+        if (u.preferences.lang && window.I18N && typeof window.I18N.setLang === "function") {
+          window.I18N.setLang(u.preferences.lang);
+        }
+      } catch (_) {}
+    }
+    announce(profile);
+    return { ok: true, user: profile };
+  }
+
   function loginAsync(username, password, nextPath) {
     var user = String(username == null ? "" : username).trim();
     var pass = String(password == null ? "" : password);
@@ -174,35 +203,36 @@
       }
       if (!res.ok || !res.data || !res.data.ok || !res.data.user) {
         var code = (res.data && res.data.code) || "credentials";
-        return { ok: false, code: code };
+        return { ok: false, code: code, error: res.data && res.data.error };
       }
-      var u = res.data.user;
-      var profile = {
-        name: u.username,
-        displayName: u.displayName || u.username,
-        email: u.email || "",
-        picture: u.avatarUrl || "",
-        provider: "mariadb",
-        role: u.primaryRole || "alumno",
-        roles: u.roles || [],
-        matricula: u.matricula || null,
-        preferences: u.preferences || null,
-        gamification: u.gamification || null
-      };
-      if (!save(profile)) {
-        return { ok: false, code: "storage" };
+      return applyServerUserEnvelope(res.data.user);
+    });
+  }
+
+  function registerAsync(payload) {
+    var data = payload || {};
+    if (!window.DidakApi || !window.DidakApi.isHttpOrigin()) {
+      return Promise.resolve({ ok: false, code: "offline", error: "El registro requiere conexión al servidor." });
+    }
+    return window.DidakApi.post("auth/register", {
+      fullName: String(data.fullName || "").trim(),
+      username: String(data.username || "").trim(),
+      email: String(data.email || "").trim(),
+      password: String(data.password || ""),
+      passwordConfirm: String(data.passwordConfirm || ""),
+      next: data.next || readNextParam() || ""
+    }).then(function (res) {
+      if (res.offline) {
+        return { ok: false, code: "offline", error: "No hay conexión con el servidor." };
       }
-      if (u.preferences) {
-        try {
-          if (u.preferences.theme) localStorage.setItem("ddk_theme", u.preferences.theme);
-          localStorage.setItem("ddk_mode", u.preferences.darkMode ? "dark" : "light");
-          if (u.preferences.lang && window.I18N && typeof window.I18N.setLang === "function") {
-            window.I18N.setLang(u.preferences.lang);
-          }
-        } catch (_) {}
+      if (!res.ok || !res.data || !res.data.ok || !res.data.user) {
+        return {
+          ok: false,
+          code: (res.data && res.data.code) || "register_error",
+          error: (res.data && res.data.error) || "No se pudo completar el registro."
+        };
       }
-      announce(profile);
-      return { ok: true, user: profile };
+      return applyServerUserEnvelope(res.data.user);
     });
   }
 
@@ -267,13 +297,26 @@
   function requireSession(options) {
     var opts = options || {};
     var user = currentUser();
-    if (user) return user;
     var loginPath = opts.loginPath || "login.html";
     var next = opts.next || currentRelativePath();
-    // Evita el destello del contenido protegido mientras el navegador navega.
-    document.documentElement.style.visibility = "hidden";
-    window.location.replace(loginUrl(loginPath, next));
-    return null;
+    if (!user) {
+      // Evita el destello del contenido protegido mientras el navegador navega.
+      document.documentElement.style.visibility = "hidden";
+      window.location.replace(loginUrl(loginPath, next));
+      return null;
+    }
+    // Verifica la cookie HttpOnly en MariaDB cuando corre bajo HTTP/HTTPS
+    if (user.provider === "mariadb" && window.DidakApi && window.DidakApi.isHttpOrigin()) {
+      window.DidakApi.get("auth/me").then(function (res) {
+        if (!res.offline && res.status === 401) {
+          clear();
+          window.location.replace(loginUrl(loginPath, next));
+        } else if (res.ok && res.data && res.data.ok && res.data.user) {
+          applyServerUserEnvelope(res.data.user);
+        }
+      });
+    }
+    return user;
   }
 
   function readNextParam() {
@@ -348,6 +391,7 @@
     clear: clear,
     login: login,
     loginAsync: loginAsync,
+    registerAsync: registerAsync,
     loginWithProfile: loginWithProfile,
     logout: logout,
     requireSession: requireSession,

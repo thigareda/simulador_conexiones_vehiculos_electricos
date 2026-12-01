@@ -44,23 +44,62 @@
   <main class="auth-main" id="acceso">
     <div class="auth-card reveal">
       <span class="hero-badge" data-i18n="login_badge">Acceso al hub de demos</span>
-      <h1 class="auth-title" data-i18n="login_title">Entrar a los simuladores</h1>
-      <p class="auth-desc" data-i18n="login_desc">Usa la cuenta de demostración del seminario. La sesión se guarda en este navegador.</p>
+      <div class="auth-tabs" role="tablist" aria-label="Modo de acceso">
+        <button type="button" class="auth-tab is-active" id="tab_signin" role="tab" aria-selected="true" aria-controls="panel_signin" data-i18n="auth_tab_signin">Iniciar sesión</button>
+        <button type="button" class="auth-tab" id="tab_signup" role="tab" aria-selected="false" aria-controls="panel_signup" data-i18n="auth_tab_signup">Crear cuenta</button>
+      </div>
 
-      <p class="form-error" id="login_error" role="alert" hidden></p>
       <p id="login_next_info" style="margin:0 0 14px;font-size:.78rem;color:var(--ddk-text-secondary);" hidden data-i18n="login_next_notice">Al entrar irás a la ruta solicitada.</p>
 
-      <form id="login_form" novalidate>
-        <div class="field">
-          <label for="login_user" data-i18n="login_user">Usuario</label>
-          <input id="login_user" name="user" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="didaktiko" data-i18n-title="login_user">
-        </div>
-        <div class="field">
-          <label for="login_pass" data-i18n="login_pass">Contraseña</label>
-          <input id="login_pass" name="password" type="password" autocomplete="current-password" placeholder="demo">
-        </div>
-        <button type="submit" class="site-btn site-btn--play" data-i18n="login_submit">Entrar</button>
-      </form>
+      <div id="panel_signin" role="tabpanel" aria-labelledby="tab_signin">
+        <h1 class="auth-title" data-i18n="login_title">Entrar a los simuladores</h1>
+        <p class="auth-desc" data-i18n="login_desc">Usa tu cuenta registrada o la cuenta de demostración del seminario.</p>
+
+        <p class="form-error" id="login_error" role="alert" hidden></p>
+
+        <form id="login_form" novalidate>
+          <div class="field">
+            <label for="login_user" data-i18n="login_user">Usuario o correo</label>
+            <input id="login_user" name="user" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="didaktiko" data-i18n-title="login_user">
+          </div>
+          <div class="field">
+            <label for="login_pass" data-i18n="login_pass">Contraseña</label>
+            <input id="login_pass" name="password" type="password" autocomplete="current-password" placeholder="demo">
+          </div>
+          <button type="submit" class="site-btn site-btn--play" data-i18n="login_submit">Entrar</button>
+        </form>
+      </div>
+
+      <div id="panel_signup" role="tabpanel" aria-labelledby="tab_signup" hidden>
+        <h1 class="auth-title" data-i18n="signup_title">Crear cuenta de estudiante</h1>
+        <p class="auth-desc" data-i18n="signup_desc">Regístrate para guardar tu uso de simuladores, evaluaciones y avance en MariaDB.</p>
+
+        <p class="form-error" id="signup_error" role="alert" hidden></p>
+
+        <form id="signup_form" novalidate>
+          <div class="field">
+            <label for="signup_fullname" data-i18n="signup_fullname">Nombre completo</label>
+            <input id="signup_fullname" name="fullName" type="text" autocomplete="name" placeholder="Ana Sofía Mendoza" maxlength="120" required>
+          </div>
+          <div class="field">
+            <label for="signup_username" data-i18n="signup_username">Usuario</label>
+            <input id="signup_username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="ana.mendoza" maxlength="32" required>
+          </div>
+          <div class="field">
+            <label for="signup_email" data-i18n="signup_email">Correo electrónico</label>
+            <input id="signup_email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="ana.mendoza@ejemplo.edu.mx" maxlength="190" required>
+          </div>
+          <div class="field">
+            <label for="signup_password" data-i18n="signup_password">Contraseña</label>
+            <input id="signup_password" name="password" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres (letras y números)" required>
+          </div>
+          <div class="field">
+            <label for="signup_confirm" data-i18n="signup_confirm">Confirmar contraseña</label>
+            <input id="signup_confirm" name="passwordConfirm" type="password" autocomplete="new-password" placeholder="Repite tu contraseña" required>
+          </div>
+          <button type="submit" class="site-btn site-btn--play" data-i18n="signup_submit">Registrarme y entrar</button>
+        </form>
+      </div>
 
       <div class="auth-alt"><span data-i18n="login_or">o</span></div>
 

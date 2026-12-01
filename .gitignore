@@ -1,0 +1,9 @@
+# Variables de entorno y secretos (nunca subir al repositorio)
+.env
+.env.*
+!.env.example
+*.env
+
+# Dependencias y logs locales
+node_modules/
+*.log

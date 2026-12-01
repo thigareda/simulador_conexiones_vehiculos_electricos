@@ -7,6 +7,7 @@ import http from "node:http";
 import crypto from "node:crypto";
 import { MariaPool } from "./lib/mariadb-client.mjs";
 import {
+  hashPassword,
   verifyPassword,
   sha256Hex,
   randomTokenHex,
@@ -40,6 +41,7 @@ const db = new MariaPool({
 });
 
 const loginLimiter = new RateLimiter(12, 60_000);
+const registerLimiter = new RateLimiter(8, 60_000);
 const apiLimiter = new RateLimiter(120, 60_000);
 
 function sendJson(res, statusCode, payload, extraHeaders = {}) {
@@ -260,6 +262,129 @@ const server = http.createServer(async (req, res) => {
       return sendJson(
         res,
         200,
+        { ok: true, user: envelope },
+        { "Set-Cookie": serializeSessionCookie(COOKIE_NAME, rawToken, SESSION_TTL, isHttpsRequest(req)) }
+      );
+    }
+
+    if (method === "POST" && path === "/api/v1/auth/register") {
+      if (!registerLimiter.check(`register:${ip}`)) {
+        return sendJson(res, 429, { ok: false, code: "rate_limited", error: "Demasiados registros desde esta IP; espera un minuto." });
+      }
+      const body = await readJsonBody(req);
+      const fullName = String(body.fullName || body.displayName || "").trim().replace(/\s+/g, " ");
+      const usernameInput = String(body.username || "").trim().toLowerCase();
+      const emailInput = String(body.email || "").trim().toLowerCase();
+      const passwordInput = String(body.password || "");
+      const passwordConfirm = String(body.passwordConfirm || "");
+      const nextPath = safeNextPath(body.next);
+
+      if (!fullName || !usernameInput || !emailInput || !passwordInput || !passwordConfirm) {
+        return sendJson(res, 400, { ok: false, code: "empty", error: "Todos los campos son obligatorios." });
+      }
+      if (fullName.length < 3 || fullName.length > 120) {
+        return sendJson(res, 400, { ok: false, code: "invalid_name", error: "El nombre completo debe tener entre 3 y 120 caracteres." });
+      }
+      if (!/^[a-z0-9._-]{3,32}$/.test(usernameInput)) {
+        return sendJson(res, 400, { ok: false, code: "invalid_username", error: "El usuario debe tener 3 a 32 caracteres (letras, números, ., _ o -)." });
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailInput) || emailInput.length > 190) {
+        return sendJson(res, 400, { ok: false, code: "invalid_email", error: "Ingresa un correo electrónico válido." });
+      }
+      if (passwordInput.length < 8 || !/[A-Za-z]/.test(passwordInput) || !/\d/.test(passwordInput)) {
+        return sendJson(res, 400, { ok: false, code: "weak_password", error: "La contraseña debe tener al menos 8 caracteres, una letra y un número." });
+      }
+      if (passwordInput !== passwordConfirm) {
+        return sendJson(res, 400, { ok: false, code: "password_mismatch", error: "Las contraseñas no coinciden." });
+      }
+
+      const existing = await db.queryOne(
+        `SELECT id, username, email FROM users WHERE LOWER(username) = ? OR LOWER(email) = ? LIMIT 1`,
+        [usernameInput, emailInput]
+      );
+      if (existing) {
+        const isEmailDup = existing.email && existing.email.toLowerCase() === emailInput;
+        return sendJson(res, 409, {
+          ok: false,
+          code: isEmailDup ? "email_taken" : "username_taken",
+          error: isEmailDup ? "Este correo electrónico ya está registrado." : "Este nombre de usuario ya está en uso.",
+        });
+      }
+
+      const nameParts = fullName.split(" ");
+      const firstName = nameParts[0].slice(0, 120);
+      const lastName = (nameParts[1] || nameParts[0]).slice(0, 120);
+      const secondLastName = nameParts.length > 2 ? nameParts.slice(2).join(" ").slice(0, 120) : null;
+      const passwordHash = hashPassword(passwordInput);
+      const publicId = crypto.randomUUID();
+      const rawToken = randomTokenHex(32);
+      const tokenHash = sha256Hex(rawToken);
+      const sessionUuid = crypto.randomUUID();
+
+      await db.withTransaction(async (tx) => {
+        const studentRole = await tx.queryOne("SELECT id FROM roles WHERE code = 'alumno' LIMIT 1");
+        const noviceRank = await tx.queryOne("SELECT id FROM gamification_ranks WHERE rank_code = 'novato' LIMIT 1");
+
+        const insUser = await tx.query(
+          `INSERT INTO users (public_id, username, email, password_hash, password_algo, primary_role_hint, account_status, last_login_at)
+           VALUES (?, ?, ?, ?, 'scrypt', 'alumno', 'active', UTC_TIMESTAMP(3))`,
+          [publicId, usernameInput, emailInput, passwordHash]
+        );
+        const newUserId = insUser.insertId;
+
+        await tx.query(
+          `INSERT INTO user_profiles (user_id, display_name, first_name, last_name, second_last_name)
+           VALUES (?, ?, ?, ?, ?)`,
+          [newUserId, fullName.slice(0, 120), firstName, lastName, secondLastName]
+        );
+        await tx.query(
+          `INSERT INTO user_preferences (user_id, lang_code, theme_code, dark_mode, sound_enabled)
+           VALUES (?, 'es', 'sky', 1, 1)`,
+          [newUserId]
+        );
+        if (studentRole) {
+          await tx.query(
+            `INSERT INTO user_roles (user_id, role_id, assignment_note, is_active)
+             VALUES (?, ?, 'Auto-registro web (Sign Up)', 1)`,
+            [newUserId, studentRole.id]
+          );
+        }
+        if (noviceRank) {
+          await tx.query(
+            `INSERT INTO user_gamification_state (user_id, current_rank_id, current_level, total_xp_points, spendable_coins, current_streak_days, best_streak_days, last_activity_date)
+             VALUES (?, ?, 1, 0, 0, 1, 1, UTC_DATE())`,
+            [newUserId, noviceRank.id]
+          );
+        }
+        await tx.query(
+          `INSERT INTO user_sessions (session_token_id, user_id, token_sha256, auth_method, ip_address, user_agent, next_redirect_path, expires_at)
+           VALUES (?, ?, ?, 'local_password', ?, ?, ?, DATE_ADD(UTC_TIMESTAMP(3), INTERVAL ? SECOND))`,
+          [sessionUuid, newUserId, tokenHash, ip, String(req.headers["user-agent"] || "").slice(0, 255), nextPath, SESSION_TTL]
+        );
+        await tx.query(
+          `INSERT INTO auth_access_logs (user_id, attempted_username, event_type, auth_provider, requested_path, ip_address, user_agent)
+           VALUES (?, ?, 'login_success', 'local', ?, ?, ?)`,
+          [newUserId, usernameInput, nextPath, ip, String(req.headers["user-agent"] || "").slice(0, 255)]
+        );
+        await writeAuditLog(tx, {
+          actorUserId: newUserId,
+          actorRoleCode: "alumno",
+          actionCode: "USER_REGISTERED",
+          targetTable: "users",
+          targetRecordId: newUserId,
+          beforeState: null,
+          afterState: { username: usernameInput, email: emailInput, role: "alumno" },
+          req,
+        });
+      });
+
+      const fakeReq = { headers: { cookie: `${COOKIE_NAME}=${rawToken}` } };
+      const authUser = await authenticateRequest(fakeReq, db, COOKIE_NAME);
+      const envelope = await buildUserEnvelope(authUser);
+
+      return sendJson(
+        res,
+        201,
         { ok: true, user: envelope },
         { "Set-Cookie": serializeSessionCookie(COOKIE_NAME, rawToken, SESSION_TTL, isHttpsRequest(req)) }
       );
@@ -741,11 +866,14 @@ const server = http.createServer(async (req, res) => {
           const q = questions[i];
           const chosen = answers[i] === null || answers[i] === undefined ? null : Number(answers[i]);
           const isCorr = chosen !== null && chosen === Number(q.correctIndex) ? 1 : 0;
+          const modNum = Number(q.module);
+          const safeMod = Number.isInteger(modNum) && modNum >= 1 && modNum <= 10 ? modNum : null;
+          const qCode = q.id ? String(q.id).slice(0, 40) : null;
           await tx.query(
-            `INSERT INTO eval_attempt_answers (attempt_id, question_order, item_kind, frozen_prompt_es, frozen_options_json, correct_option_index, selected_option_index, is_correct, answered_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP(3))
-             ON DUPLICATE KEY UPDATE selected_option_index = VALUES(selected_option_index), is_correct = VALUES(is_correct)`,
-            [attempt.id, i, ["mc", "case", "dynamic"].includes(q.kind) ? q.kind : "mc", q.prompt || "", JSON.stringify(q.options || []), Number(q.correctIndex || 0), chosen, isCorr]
+            `INSERT INTO eval_attempt_answers (attempt_id, question_order, item_kind, module_number, question_code, frozen_prompt_es, frozen_options_json, correct_option_index, selected_option_index, is_correct, answered_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP(3))
+             ON DUPLICATE KEY UPDATE selected_option_index = VALUES(selected_option_index), is_correct = VALUES(is_correct), module_number = VALUES(module_number), question_code = VALUES(question_code)`,
+            [attempt.id, i, ["mc", "case", "dynamic"].includes(q.kind) ? q.kind : "mc", safeMod, qCode, q.prompt || "", JSON.stringify(q.options || []), Number(q.correctIndex || 0), chosen, isCorr]
           );
         }
         if (!invalidated && autoScorePct >= 70) {
@@ -840,18 +968,31 @@ const server = http.createServer(async (req, res) => {
       if (!sim) return sendJson(res, 400, { ok: false, error: "invalid_sim_code" });
 
       const runUuid = crypto.randomUUID();
-      const scorePct = body.scorePct !== undefined ? Number(body.scorePct) : 100;
-      const xpAwarded = Math.max(0, Math.min(500, Number(body.xpAwarded || 100)));
-      const durationMs = Math.max(0, Number(body.durationMs || 0));
+      const scorePct = body.scorePct !== undefined && body.scorePct !== null ? Number(body.scorePct) : 100;
+      const xpAwarded = Math.max(0, Math.min(500, Number(body.xpAwarded ?? 50)));
+      const durationMs = Math.max(0, Math.min(86_400_000, Math.round(Number(body.durationMs || 0))));
       const status = ["completed", "dnf_thermal", "dnf_soc", "aborted", "failed_validation"].includes(body.completionStatus)
         ? body.completionStatus
         : "completed";
+      const validModes = new Set(["practice", "validation_case", "exam_lab", "free_play", "competition"]);
+      const runMode = validModes.has(body.runMode) ? body.runMode : "practice";
+      const metricsJson = body.metrics && typeof body.metrics === "object"
+        ? JSON.stringify(body.metrics).slice(0, 16384)
+        : null;
+
+      let startedAtDate = new Date(Date.now() - durationMs);
+      if (body.startedAt) {
+        const parsed = new Date(body.startedAt);
+        if (!Number.isNaN(parsed.getTime()) && parsed.getTime() <= Date.now() + 60_000) {
+          startedAtDate = parsed;
+        }
+      }
 
       const runId = await db.withTransaction(async (tx) => {
         const ins = await tx.query(
-          `INSERT INTO simulation_runs (run_uuid, simulator_id, user_id, run_mode, completion_status, score_pct, xp_awarded, duration_ms, finished_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP(3))`,
-          [runUuid, sim.id, authUser.userId, body.runMode || "practice", status, scorePct, xpAwarded, durationMs]
+          `INSERT INTO simulation_runs (run_uuid, simulator_id, user_id, run_mode, completion_status, score_pct, xp_awarded, duration_ms, metrics_json, started_at, finished_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP(3))`,
+          [runUuid, sim.id, authUser.userId, runMode, status, scorePct, xpAwarded, durationMs, metricsJson, startedAtDate]
         );
         if (Array.isArray(body.telemetrySamples)) {
           for (let i = 0; i < Math.min(body.telemetrySamples.length, 300); i++) {
@@ -878,6 +1019,175 @@ const server = http.createServer(async (req, res) => {
       });
 
       return sendJson(res, 201, { ok: true, runId, runUuid, xpAwarded });
+    }
+
+    if (method === "GET" && path === "/api/v1/progress/me") {
+      const authUser = await authenticateRequest(req, db, COOKIE_NAME);
+      if (!authUser) return sendJson(res, 401, { ok: false, error: "unauthorized" });
+
+      const simRuns = await db.query(
+        `SELECT sr.id, sr.run_uuid, sc.sim_code, sc.title_es AS sim_title, sr.run_mode,
+                sr.completion_status, sr.score_pct, sr.xp_awarded, sr.duration_ms,
+                sr.metrics_json, sr.started_at, sr.finished_at
+         FROM simulation_runs sr
+         JOIN sim_catalog sc ON sc.id = sr.simulator_id
+         WHERE sr.user_id = ?
+         ORDER BY sr.started_at DESC
+         LIMIT 50`,
+        [authUser.userId]
+      );
+
+      const simSummary = await db.query(
+        `SELECT sc.sim_code, sc.title_es AS sim_title, COUNT(sr.id) AS runs_count,
+                COALESCE(SUM(sr.duration_ms), 0) AS total_duration_ms,
+                MAX(sr.score_pct) AS best_score_pct,
+                MAX(sr.started_at) AS last_played_at
+         FROM simulation_runs sr
+         JOIN sim_catalog sc ON sc.id = sr.simulator_id
+         WHERE sr.user_id = ?
+         GROUP BY sc.id, sc.sim_code, sc.title_es
+         ORDER BY last_played_at DESC`,
+        [authUser.userId]
+      );
+
+      const evalAttempts = await db.query(
+        `SELECT ea.id, ea.attempt_code, ex.exam_code, ex.title AS exam_title, ex.release_at,
+                ea.status, ea.total_questions, ea.correct_count, ea.infractions_count,
+                ea.auto_score_pct, ea.teacher_override_score_pct, ea.started_at, ea.finished_at
+         FROM eval_attempts ea
+         JOIN eval_exams ex ON ex.id = ea.exam_id
+         WHERE ea.student_user_id = ?
+         ORDER BY ea.started_at DESC
+         LIMIT 30`,
+        [authUser.userId]
+      );
+
+      const topicRows = await db.query(
+        `SELECT ea.id AS attempt_id, eaa.module_number,
+                COUNT(*) AS total_q,
+                SUM(CASE WHEN eaa.is_correct = 1 THEN 1 ELSE 0 END) AS correct_q
+         FROM eval_attempt_answers eaa
+         JOIN eval_attempts ea ON ea.id = eaa.attempt_id
+         WHERE ea.student_user_id = ? AND eaa.module_number IS NOT NULL
+         GROUP BY ea.id, eaa.module_number
+         ORDER BY ea.id DESC, eaa.module_number ASC`,
+        [authUser.userId]
+      );
+
+      const isAdminOrProf = hasRole(authUser, "profesor_evaluador", "admin_global");
+      const topicsByAttempt = new Map();
+      const topicTotals = new Map();
+
+      for (const row of topicRows) {
+        const list = topicsByAttempt.get(row.attempt_id) || [];
+        const totalQ = Number(row.total_q || 0);
+        const correctQ = Number(row.correct_q || 0);
+        list.push({
+          moduleNumber: Number(row.module_number),
+          totalQuestions: totalQ,
+          correctCount: correctQ,
+          accuracyPct: totalQ > 0 ? Number(((correctQ / totalQ) * 100).toFixed(1)) : 0,
+        });
+        topicsByAttempt.set(row.attempt_id, list);
+
+        const prev = topicTotals.get(Number(row.module_number)) || { total: 0, correct: 0 };
+        prev.total += totalQ;
+        prev.correct += correctQ;
+        topicTotals.set(Number(row.module_number), prev);
+      }
+
+      const evaluationHistory = evalAttempts.map((a) => {
+        const released = isAdminOrProf || new Date(a.release_at).getTime() <= Date.now();
+        const score = a.teacher_override_score_pct ?? a.auto_score_pct;
+        return {
+          attemptCode: a.attempt_code,
+          examCode: a.exam_code,
+          examTitle: a.exam_title,
+          status: a.status,
+          totalQuestions: a.total_questions,
+          infractionsCount: a.infractions_count,
+          startedAt: a.started_at,
+          finishedAt: a.finished_at,
+          released,
+          correctCount: released ? a.correct_count : null,
+          scorePct: released && score != null ? Number(score) : null,
+          topicBreakdown: released ? (topicsByAttempt.get(a.id) || []) : [],
+        };
+      });
+
+      const scoredEvals = evaluationHistory.filter(
+        (e) => e.released && e.scorePct !== null && e.status !== "voided_by_infractions"
+      );
+      const bestEvalScorePct = scoredEvals.length
+        ? Math.max(...scoredEvals.map((e) => e.scorePct))
+        : null;
+      const avgEvalScorePct = scoredEvals.length
+        ? Number((scoredEvals.reduce((acc, e) => acc + e.scorePct, 0) / scoredEvals.length).toFixed(1))
+        : null;
+      const latestEvalScorePct = scoredEvals.length ? scoredEvals[0].scorePct : null;
+      const oldestEvalScorePct = scoredEvals.length > 1 ? scoredEvals[scoredEvals.length - 1].scorePct : null;
+      const scoreDeltaPct = (latestEvalScorePct !== null && oldestEvalScorePct !== null)
+        ? Number((latestEvalScorePct - oldestEvalScorePct).toFixed(1))
+        : null;
+
+      const simulatorHistory = simRuns.map((r) => {
+        let metrics = null;
+        if (r.metrics_json) {
+          try {
+            metrics = JSON.parse(r.metrics_json);
+          } catch {}
+        }
+        return {
+          runUuid: r.run_uuid,
+          simCode: r.sim_code,
+          simTitle: r.sim_title,
+          runMode: r.run_mode,
+          completionStatus: r.completion_status,
+          scorePct: r.score_pct != null ? Number(r.score_pct) : null,
+          xpAwarded: Number(r.xp_awarded || 0),
+          durationMs: Number(r.duration_ms || 0),
+          startedAt: r.started_at,
+          finishedAt: r.finished_at,
+          metrics,
+        };
+      });
+
+      const topicMastery = Array.from(topicTotals.entries())
+        .sort((a, b) => a[0] - b[0])
+        .map(([modNum, counts]) => ({
+          moduleNumber: modNum,
+          answeredCount: counts.total,
+          correctCount: counts.correct,
+          accuracyPct: counts.total > 0 ? Number(((counts.correct / counts.total) * 100).toFixed(1)) : 0,
+        }));
+
+      const totalSimDurationMs = simSummary.reduce((acc, s) => acc + Number(s.total_duration_ms || 0), 0);
+      const totalSimRuns = simSummary.reduce((acc, s) => acc + Number(s.runs_count || 0), 0);
+
+      return sendJson(res, 200, {
+        ok: true,
+        summary: {
+          totalSimRuns,
+          totalSimDurationMs,
+          uniqueSimulatorsUsed: simSummary.length,
+          totalEvalAttempts: evalAttempts.length,
+          bestEvalScorePct,
+          avgEvalScorePct,
+          latestEvalScorePct,
+          scoreDeltaPct,
+        },
+        simulatorSummary: simSummary.map((s) => ({
+          simCode: s.sim_code,
+          simTitle: s.sim_title,
+          runsCount: Number(s.runs_count || 0),
+          totalDurationMs: Number(s.total_duration_ms || 0),
+          bestScorePct: s.best_score_pct != null ? Number(s.best_score_pct) : null,
+          lastPlayedAt: s.last_played_at,
+        })),
+        simulatorHistory,
+        evaluationHistory,
+        topicMastery,
+      });
     }
 
     // -------------------------------------------------------------------------

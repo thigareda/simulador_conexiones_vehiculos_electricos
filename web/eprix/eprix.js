@@ -838,6 +838,30 @@ export function initEPrix(rootElement, options = {}) {
       return a.totalTimeS - b.totalTimeS;
     });
 
+    if (window.DidakSimTracker && results.length > 0) {
+      const playerIdx = results.findIndex(r => r.car && r.car.isPlayer);
+      const playerRes = playerIdx >= 0 ? results[playerIdx] : results[0];
+      const pos = playerIdx >= 0 ? playerIdx + 1 : 1;
+      const status = playerRes.isDnf
+        ? (String(playerRes.dnfReason || "").toLowerCase().includes("temp") ? "dnf_thermal" : "dnf_soc")
+        : "completed";
+      window.DidakSimTracker.finish("eprix", {
+        runMode: "competition",
+        completionStatus: status,
+        scorePct: playerRes.isDnf ? 30 : Math.max(50, 110 - pos * 10),
+        xpAwarded: playerRes.isDnf ? 30 : (pos === 1 ? 150 : 90),
+        metrics: {
+          position: pos,
+          carName: playerRes.car ? playerRes.car.nombre : "E-Prix",
+          totalTimeS: +Number(playerRes.totalTimeS || 0).toFixed(2),
+          socFinalPct: playerRes.socFinalPct,
+          tempMaxC: playerRes.tempMaxC,
+          energiaNetaKwh: playerRes.energiaNetaKwh,
+          isDnf: playerRes.isDnf
+        }
+      });
+    }
+
     state.lastResults = results;
     renderResultsView(results);
     switchView('results');

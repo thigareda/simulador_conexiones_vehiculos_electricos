@@ -372,6 +372,25 @@
     updateTelemetryDOM();
 
     const batteryDied = simState.remainingKwh <= 0.001;
+    if (window.DidakSimTracker) {
+      const totalRoute = Math.max(0.1, getTotalRouteKm());
+      const pct = batteryDied ? Math.min(99, Math.round((simState.distanceKm / totalRoute) * 100)) : 100;
+      window.DidakSimTracker.finish("autonomy", {
+        runMode: "practice",
+        completionStatus: batteryDied ? "dnf_soc" : "completed",
+        scorePct: pct,
+        xpAwarded: batteryDied ? 25 : 90,
+        metrics: {
+          vehicle: simState.vehicleKey,
+          cycle: simState.cycleKey,
+          distanceKm: +simState.distanceKm.toFixed(2),
+          routeKm: +totalRoute.toFixed(2),
+          remainingKwh: +simState.remainingKwh.toFixed(2),
+          consumedKwh: +simState.consumedKwh.toFixed(2),
+          simTimeS: +simState.simTimeS.toFixed(1)
+        }
+      });
+    }
     if (batteryDied) {
       const chosen = DEATH_ANIMATIONS[Math.floor(Math.random() * DEATH_ANIMATIONS.length)];
       simState.deathAnim = chosen;

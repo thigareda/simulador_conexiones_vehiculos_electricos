@@ -820,6 +820,9 @@
     }
 
     if (labState.sim.running) {
+      if (window.DidakSimTracker) {
+        window.DidakSimTracker.start("batteryLab", { runMode: "practice" });
+      }
       const intervalMs = Math.max(25, 200 / labState.sim.speedMult);
       animationTimer = setInterval(() => {
         stepSimulation();
@@ -828,6 +831,22 @@
       if (animationTimer) {
         clearInterval(animationTimer);
         animationTimer = null;
+      }
+      if (window.DidakSimTracker && labState.sim.simTimeS > 0) {
+        window.DidakSimTracker.finish("batteryLab", {
+          runMode: "practice",
+          completionStatus: "completed",
+          scorePct: 100,
+          xpAwarded: 60,
+          metrics: {
+            chemistry: labState.design.chemKey,
+            profile: labState.sim.profile,
+            cRate: labState.sim.cRate,
+            simTimeS: +labState.sim.simTimeS.toFixed(1),
+            socPct: +((labState.sim.soc || 0) * 100).toFixed(1),
+            tempC: +(labState.sim.tempC || 25).toFixed(1)
+          }
+        });
       }
     }
   }

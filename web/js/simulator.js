@@ -210,6 +210,24 @@ class WiringSimulator {
     this.lastValidation = result;
     this.renderLines();
 
+    if (window.DidakSimTracker && this.currentModuleKey) {
+      const pct = answers.length > 0 ? Math.round((correctCount / answers.length) * 100) : 0;
+      window.DidakSimTracker.finish(this.currentModuleKey, {
+        runMode: "practice",
+        completionStatus: success ? "completed" : "failed_validation",
+        scorePct: pct,
+        xpAwarded: success ? 80 : 15,
+        metrics: {
+          correctCount,
+          totalAnswers: answers.length,
+          userTotal: userLines.length,
+          missingCount,
+          errorsCount: errors.length
+        }
+      });
+      window.DidakSimTracker.start(this.currentModuleKey, { runMode: "practice" });
+    }
+
     if (success) {
       sounds.playSuccess();
       this.onStatusChange({

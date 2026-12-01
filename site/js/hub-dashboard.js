@@ -367,13 +367,122 @@
     });
   }
 
+  var MODULE_NAMES = {
+    1: "M1 · Conceptos y Contexto NEV",
+    2: "M2 · Fundamentos de Electricidad",
+    3: "M3 · Modelos NEV",
+    4: "M4 · Vehículo Completo",
+    5: "M5 · Batería de Potencia",
+    6: "M6 · BMS",
+    7: "M7 · Alta Tensión y Seguridad",
+    8: "M8 · Balanceo de Celdas",
+    9: "M9 · Baja Velocidad",
+    10: "M10 · Mercado y Formación"
+  };
+
+  function fmtDuration(ms) {
+    var sec = Math.max(0, Math.round(Number(ms || 0) / 1000));
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return m > 0 ? (m + "m " + s + "s") : (s + "s");
+  }
+
+  function fmtDateShort(iso) {
+    if (!iso) return "—";
+    try {
+      return new Date(iso).toLocaleString("es-MX", { dateStyle: "short", timeStyle: "short" });
+    } catch (_) {
+      return String(iso);
+    }
+  }
+
+  function renderProgressAnalyticsPanel(progress) {
+    if (!progress || !progress.ok) {
+      return '<div class="ddk-dash-card"><p class="ddk-empty">Inicia sesión con tu cuenta en MariaDB para consultar tu avance.</p></div>';
+    }
+    var sum = progress.summary || {};
+    var deltaStr = sum.scoreDeltaPct != null
+      ? ((sum.scoreDeltaPct >= 0 ? "+" : "") + sum.scoreDeltaPct + "%")
+      : "—";
+
+    var topicsHtml = (progress.topicMastery || []).map(function (tp) {
+      var label = MODULE_NAMES[tp.moduleNumber] || ("Módulo " + tp.moduleNumber);
+      return '<div class="ddk-topic-bar-item">' +
+        '<div class="ddk-topic-bar-head"><span>' + esc(label) + '</span><strong>' + esc(tp.accuracyPct) + '% (' + esc(tp.correctCount) + '/' + esc(tp.answeredCount) + ')</strong></div>' +
+        '<div class="ddk-progress-track"><div class="ddk-progress-fill" style="width:' + Math.min(100, Math.max(0, Number(tp.accuracyPct || 0))) + '%"></div></div>' +
+      '</div>';
+    }).join("");
+
+    var evalRows = (progress.evaluationHistory || []).map(function (ev) {
+      var topicsText = (ev.topicBreakdown || []).map(function (tb) {
+        return "M" + tb.moduleNumber + ": " + tb.correctCount + "/" + tb.totalQuestions;
+      }).join(" · ");
+      return "<tr>" +
+        "<td>" + esc(fmtDateShort(ev.startedAt)) + "</td>" +
+        "<td><code>" + esc(ev.attemptCode) + "</code></td>" +
+        "<td>" + esc(ev.status) + "</td>" +
+        "<td><strong>" + (ev.released && ev.scorePct != null ? esc(ev.scorePct) + "%" : "Pendiente") + "</strong></td>" +
+        "<td>" + (ev.released && ev.correctCount != null ? esc(ev.correctCount) + "/" + esc(ev.totalQuestions) : "—") + "</td>" +
+        "<td>" + esc(topicsText || "—") + "</td>" +
+      "</tr>";
+    }).join("");
+
+    var simRows = (progress.simulatorHistory || []).map(function (sr) {
+      var metricsSummary = "";
+      if (sr.metrics && typeof sr.metrics === "object") {
+        metricsSummary = Object.keys(sr.metrics).slice(0, 4).map(function (k) {
+          return k + ": " + sr.metrics[k];
+        }).join(" · ");
+      }
+      return "<tr>" +
+        "<td>" + esc(fmtDateShort(sr.startedAt)) + "</td>" +
+        "<td>" + esc(sr.simTitle) + "</td>" +
+        "<td>" + esc(sr.completionStatus) + "</td>" +
+        "<td>" + esc(fmtDuration(sr.durationMs)) + "</td>" +
+        "<td>" + (sr.scorePct != null ? esc(sr.scorePct) + "%" : "—") + "</td>" +
+        "<td>+" + esc(sr.xpAwarded) + " XP</td>" +
+        "<td><small>" + esc(metricsSummary || "—") + "</small></td>" +
+      "</tr>";
+    }).join("");
+
+    return '<div class="ddk-dash-grid">' +
+      '<div class="ddk-dash-card ddk-dash-card--wide">' +
+        '<h3>📈 Resumen de Avance en Conocimientos</h3>' +
+        '<div class="ddk-progress-kpis">' +
+          '<div class="ddk-kpi-box"><span>Sesiones de simulador</span><strong>' + esc(sum.totalSimRuns || 0) + '</strong></div>' +
+          '<div class="ddk-kpi-box"><span>Tiempo en simuladores</span><strong>' + esc(fmtDuration(sum.totalSimDurationMs || 0)) + '</strong></div>' +
+          '<div class="ddk-kpi-box"><span>Evaluaciones realizadas</span><strong>' + esc(sum.totalEvalAttempts || 0) + '</strong></div>' +
+          '<div class="ddk-kpi-box"><span>Mejor puntaje</span><strong>' + (sum.bestEvalScorePct != null ? esc(sum.bestEvalScorePct) + "%" : "—") + '</strong></div>' +
+          '<div class="ddk-kpi-box"><span>Promedio / Evolución</span><strong>' + (sum.avgEvalScorePct != null ? esc(sum.avgEvalScorePct) + "% (" + deltaStr + ")" : "—") + '</strong></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ddk-dash-card ddk-dash-card--wide">' +
+        '<h3>🧠 Dominio por Tema / Competencia</h3>' +
+        (topicsHtml ? '<div class="ddk-topic-bars">' + topicsHtml + '</div>' : '<p class="ddk-empty">Completa una evaluación para ver tu dominio por módulo.</p>') +
+      '</div>' +
+      '<div class="ddk-dash-card ddk-dash-card--wide">' +
+        '<h3>📝 Historial de Evaluaciones</h3>' +
+        (evalRows
+          ? '<div class="ddk-table-wrap"><table class="ddk-table"><thead><tr><th>Fecha</th><th>Intento</th><th>Estado</th><th>Puntaje</th><th>Aciertos</th><th>Por Tema</th></tr></thead><tbody>' + evalRows + '</tbody></table></div>'
+          : '<p class="ddk-empty">Aún no registras intentos de evaluación.</p>') +
+      '</div>' +
+      '<div class="ddk-dash-card ddk-dash-card--wide">' +
+        '<h3>🛠️ Historial Detallado de Simuladores</h3>' +
+        (simRows
+          ? '<div class="ddk-table-wrap"><table class="ddk-table"><thead><tr><th>Inicio</th><th>Simulador</th><th>Estado</th><th>Duración</th><th>Puntaje</th><th>XP</th><th>Métricas</th></tr></thead><tbody>' + simRows + '</tbody></table></div>'
+          : '<p class="ddk-empty">Aún no registras sesiones de simulador.</p>') +
+      '</div>' +
+    '</div>';
+  }
+
   function renderDashboard(data) {
     var root = document.getElementById("ddk_dynamic_dashboard");
     if (!root || !data || !data.user) return;
     renderHud(data);
 
     var tabs = [
-      { id: "student", label: "🎓 Mi Progreso y Boleta", render: function () { return renderStudentPanel(data); } },
+      { id: "analytics", label: "📈 Mi Avance", render: function () { return renderProgressAnalyticsPanel(data.progress); } },
+      { id: "student", label: "🎓 Boleta y Logros", render: function () { return renderStudentPanel(data); } },
       { id: "eprix",   label: "🏎️ Ranking E-Prix y Corridas", render: function () { return renderEprixPanel(data); } }
     ];
     if (hasRole(data.user, ["profesor_evaluador", "admin_global", "admin_institucional"])) {
@@ -415,9 +524,16 @@
 
   function bootDashboard() {
     if (!window.DidakApi || !window.DidakApi.isHttpOrigin()) return;
-    window.DidakApi.get("dashboard").then(function (res) {
-      if (res.ok && res.data && res.data.ok) {
-        renderDashboard(res.data);
+    Promise.all([
+      window.DidakApi.get("dashboard"),
+      window.DidakApi.get("progress/me")
+    ]).then(function (results) {
+      var dashRes = results[0];
+      var progRes = results[1];
+      if (dashRes && dashRes.ok && dashRes.data && dashRes.data.ok) {
+        var payload = dashRes.data;
+        payload.progress = (progRes && progRes.ok && progRes.data && progRes.data.ok) ? progRes.data : null;
+        renderDashboard(payload);
       }
     });
   }
