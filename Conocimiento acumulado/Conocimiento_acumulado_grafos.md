@@ -1,12 +1,12 @@
 ---
 id: G14
 titulo: "Grafo de conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.6"
+version: "2.7"
 tipo: grafo
 cluster: integrador
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65]
-n_nodos: 403
-n_aristas: 583
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66]
+n_nodos: 408
+n_aristas: 594
 actualizado: 2026-12-03
 documento_hermano: "Conocimiento_acumulado.md"
 ---
@@ -75,6 +75,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | **F63** | 15b–22b versiones didácticas (8 decks `.pptx` + 8 `.pdf`) | `[F63]` (lote generado 03-12-2026) |
 | **F64** | Arquitectura e implementación de base de datos relacional MariaDB (`BDD Design/`, 7 archivos + BD `simulador` en vivo en MariaDB 12.3.4) | `[F64·§30]` |
 | **F65** | Despliegue productivo, auditoría y endurecimiento de seguridad integral (`didaktikos.com.mx`: SO Ubuntu 26.04.1, Nginx, API Node.js 22, `SimuCANBus`, evaluación 100 % servidor y MariaDB sin `test`) | `[F65·§31]` |
+| **F66** | Ingeniería inversa estática de CANTest v2.33 (REA 7.0 + Ghidra 12.2, 14 bundles) y reconstrucción web `SimuCANBus` | `[F66]` (`arquitectura-cantest.md`, `Simulador/SimuCANBus/`) |
 
 ### 0.2 Los trece clústeres
 
@@ -471,7 +472,6 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | DAT-DIDAKTIKOS-5RANGOS | Sistema gamificado Didaktikos de 5 rangos y 3 idiomas | Dato | *Novato (Sky), Principiante (Golden), Intermedio (Coral), Avanzado (Aquamarine), Experto (Purple)*; idiomas `es`/`en`/`zh` | [F64·§30] |
 | INSG-PERSISTENCIA-HIBRIDA | La base de datos audita el aprendizaje sin sacrificar el modo offline | Insight | MariaDB es la fuente de verdad editorial y transaccional, mientras un *publish hook* regenera los paquetes estáticos `file://` | [F64·§30] |
 | PRY-API-NODE | Servidor API REST Didaktikos (`didaktikos-api.service`) | Proyecto | Node.js 22 cero-dependencias en `127.0.0.1:4000`, sandboxing systemd, CSRF/Origin/Referer, timing-safe login y rate limiters por IP/cuenta | [F65·§31.3] |
-| PRY-SIMUCANBUS | Simulador y analizador CANTest Web (`SimuCANBus`) | Proyecto | Compilado público aislado en `/SimuCANBus/dist/` con puerta de sesión CSP-safe; `src/` y manifiestos bloqueados por Nginx (`403`) | [F65·§31.2] |
 | PROC-EVAL-SERVIDOR | Banco y calificación de evaluación 100 % en servidor (`eval-bank.mjs`) | Procedimiento | Carga aislada en `node:vm`, congelamiento en `eval_attempt_answers`, `/eval/data/` bloqueado (`403`), calificación servidor y `/review` bloqueado hasta `release_at` | [F65·§31.3] |
 | PROC-HARDENING-SO | Endurecimiento del sistema operativo (Ubuntu 26.04.1 LTS) | Procedimiento | UFW (`22/80/443`), Fail2ban `nftables` (3 jails: `sshd` con `sshd-session` + Nginx), SSH solo llave con `AllowUsers`, `sysctl`, AppArmor y parches al día | [F65·§31.1] |
 | PROC-HARDENING-WEB-API | Endurecimiento web, CSP estricta y MariaDB | Procedimiento | Nginx TLS 1.2/1.3 + CSP `script-src 'self'` + `session-gate.js` + ocultamiento de cuentas privilegiadas en `login.html` + eliminación de BD `test` y permisos `PUBLIC` | [F65·§31.2] [F65·§31.3] |
@@ -528,7 +528,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | CON-REDUCTOR-DIFERENCIAL | Reductor y diferencial del VE | Concepto | estructura y principio; sistema de transmisión | [F62·s01] [F62·s02] |
 | PRY-DECKS-MOTOR-TALLER | Didácticas 15b–22b (motores y taller) | Proyecto | 8 decks .pptx + .pdf generados 03-12-2026 desde F55–F62 | [F63] |
 
-### 1.13 Clúster M · Bus CAN (F51–F54)
+### 1.13 Clúster M · Bus CAN (F51–F54, F66)
 
 | ID | Etiqueta | Tipo | Atributos clave | Fuente |
 |---|---|---|---|---|
@@ -567,7 +567,13 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | RIE-SIN-DBC-MATRIZ | El corpus no trae el DBC de la matriz | Reto | hay matriz `.xls`, no `.dbc`; sin DBC, CANTest no decodifica `VCU_MCU` | [F52·Sheet1] [F54·m.5] |
 | RIE-VERSION-CANTEST | Versión de CANTest ambigua | Reto | instalador 2.33 frente a «Acerca de» 2.34 | [F54·m.1] [F54·m.6.9] |
 | PREG-TRAMAS-AUX | Faltan tramas reales de BMS, OBC, DC-DC, PDU y carrocería | Pregunta | solo se listan funciones; no hay IDs, ciclos ni señales | [F51·s07] |
-| PRY-CANBUS-SIM | Simulador de red y tramas CAN (Didaktikos) | Proyecto | lienzo de bus, editor de tramas, motor con arbitraje, traza, decodificación y exportación DBC; implementado como `Simulador/SimuCANBus/` (§21.8) | [F51·s34] |
+| PRY-CANBUS-SIM | Simulador de red y tramas CAN (`SimuCANBus`, Didaktikos) | Proyecto | React+TS+Vite; Web Serial API (5 codecs) + Bus EV virtual + WS CANET 13 B; DBC/J1939, SJA1000 ECC/ALC, `.can`; integrado en `hub.html` (IIFE + `session-gate.js` CSP-safe), servido desde `/SimuCANBus/dist/` con `src/` bloqueado (`403`) por Nginx | [F51·s34] [F65·§31.2] [F66] |
+| PROC-RE-CANTEST | Ingeniería inversa estática de CANTest v2.33 | Procedimiento | REA `7.0.0` + Ghidra `12.2`; solo lectura; 28 PE (Fase 1) + 14 binarios descompilados (1 194 registros REA, 26,97 MB) | [F66] |
+| DAT-CANTEST-ARQ-5CAPAS | Arquitectura 5 capas y protocolos binarios de CANTest | Dato | Win32 x86 VC++2005 (`cantest.exe` → `FrmAnalysis` → `plugin/*` → `ControlCAN` 14 `__stdcall` → `kerneldlls/*`); `VCI_CAN_OBJ` 24 B; CANET 13 B; `.can` `"Zhiyuan CAN Data"` | [F66] |
+| DAT-SJA1000-ECC-ALC | Catálogo de 21 errores ZLG y registros ECC/ALC SJA1000 | Dato | `ErrorCodeDisplay.dll`: `0x0001..0x30007`; ECC `[7:6]` tipo, `[5]` RX/TX, `[4:0]` segmento; ALC `& 0x1F` (`0x0B` SRTR, `0x0C` IDE, `0x1F` ERTR) | [F66] |
+| TEC-WEB-SERIAL-CAN | Transporte CAN sobre Web Serial API (`navigator.serial`) | Tecnología | 5 codecs (SLCAN, Waveshare Variable/Fijo 20 B, ZLG 13 B, ASCII CSV) + terminal crudo; requiere `http://localhost` o `https://` | [F66] |
+| PROC-IIFE-OFFLINE-GATE | Compilación IIFE clásica + gate de sesión build-time | Procedimiento | Plugin Vite `didaktikosHubGatePlugin`: bundle IIFE + CSS inyectado + puerta de sesión (`session-gate.js` CSP-safe en producción); dual `file://` y `http://` sin CORS | [F65·§31.2] [F66] |
+| INSG-CANTEST-RE-A-WEB | La ingeniería inversa estática habilita reconstrucción web fiel sin hardware propietario | Insight | desacopla DBC/J1939, `.can` y diagnóstico SJA1000 del requisito Windows + adaptador `-E-U` | [F66] |
 
 ## 2 · Catálogo de aristas
 
@@ -1187,7 +1193,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-CB38 | PRY-CANBUS-SIM | USA | PROC-FACTOR-OFFSET | A | [F51·s34] | convierte código bruto a valor físico |
 | E14-CB39 | PRY-CANBUS-SIM | USA | DAT-MATRIZ-VCU-MCU | A | [F52·Sheet1] | red semilla del simulador |
 | E14-CB40 | PRY-CANBUS-SIM | ABORDA | PREG-TRAMAS-AUX | B | [F51·s07] | plantillas de carrocería marcadas como sintéticas |
-| E14-CB41 | PRY-CANBUS-SIM | PARTE_DE | PRY-DIDAKTIKOS | A | [F42·§21] | módulo nuevo de la plataforma |
+| E14-CB41 | PRY-CANBUS-SIM | PARTE_DE | PRY-DIDAKTIKOS | A | [F42·§21] [F65·§31.2] [F66] | módulo `SimuCANBus` integrado en `hub.html` y servido desde `/SimuCANBus/dist/` |
 | E14-CB42 | PRY-CANBUS-SIM | USA | TEC-TRAMA-CAN | A | [F51·s21] | dibuja la trama campo a campo |
 | E14-CB43 | INSG-DOS-CULTURAS-TRAMA | ABORDA | DAT-MATRIZ-VCU-MCU | B | [F52·Sheet1] [F51·s36] | dos contratos de trama que no deben confundirse |
 | E14-CB44 | INSG-SNA-MAX-CAN | EVIDENCIA | DAT-MATRIZ-VCU-MCU | A | [F52·f1]–[F52·f25] | el inválido es el código de todos-unos |
@@ -1197,6 +1203,18 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-CB48 | CON-J1939-21 | PARTE_DE | CON-TRAMA-EXTENDIDA | A | [F51·s34] | protocolo de aplicación sobre 29 bits |
 | E14-CB49 | CMP-BMS | DEPENDE_DE | TEC-CAN | A | [F35·s10] | sin bus no hay telemetría ni órdenes de carga |
 | E14-CB50 | CMP-OBC | USA | TEC-CAN | A | [F35·s10] | el cargador negocia con el BMS por el bus |
+| E14-CB51 | PRY-REA | HABILITA | PROC-RE-CANTEST | A | [F66] | REA 7.0 + Ghidra 12.2 ejecutan el análisis estático |
+| E14-CB52 | PROC-RE-CANTEST | ABORDA | TEC-CANTEST | A | [F66] | 28 PE en Fase 1 y 14 binarios críticos en Fase 2 |
+| E14-CB53 | PROC-RE-CANTEST | PRODUCE | DAT-CANTEST-ARQ-5CAPAS | A | [F66] | 1 194 registros REA confirman las 5 capas y wire formats |
+| E14-CB54 | PROC-RE-CANTEST | PRODUCE | DAT-SJA1000-ECC-ALC | A | [F66] | descompilación de `ErrorCodeDisplay.dll` revela 21 códigos + ECC/ALC |
+| E14-CB55 | DAT-CANTEST-ARQ-5CAPAS | HABILITA | PRY-CANBUS-SIM | A | [F66] | especificación exacta de `VCI_CAN_OBJ`, `.can`, CANET 13 B y DBC |
+| E14-CB56 | PRY-CANBUS-SIM | USA | DAT-SJA1000-ECC-ALC | A | [F66] | decodificador interactivo de registros ECC/ALC y fallas virtuales |
+| E14-CB57 | PRY-CANBUS-SIM | USA | TEC-WEB-SERIAL-CAN | A | [F66] | conexión directa a adaptadores USB-CAN/SLCAN desde Chrome/Edge |
+| E14-CB58 | TEC-WEB-SERIAL-CAN | HABILITA | INS-ADAPTADOR-USB-CAN | B | [F66] | conecta adaptadores seriales físicos al navegador sin DLLs Win32 |
+| E14-CB59 | PROC-IIFE-OFFLINE-GATE | HABILITA | PRY-CANBUS-SIM | A | [F66] | permite abrir `SimuCANBus/dist/index.html` desde `hub.html` en `file://` y `http://` |
+| E14-CB60 | PROC-IIFE-OFFLINE-GATE | REQUIERE | PRY-DIDAKTIKOS | A | [F66] | inyecta puerta de sesión (`session-gate.js` / `DidakSession.requireSession`) y sincroniza `simulador_lang` |
+| E14-CB61 | INSG-CANTEST-RE-A-WEB | EVIDENCIA | DAT-CANTEST-ARQ-5CAPAS | B | [F66] | los protocolos documentados se ejecutan en React+TS con 11/11 pruebas |
+| E14-CB62 | PRY-CANBUS-SIM | ABORDA | TEC-DBC-DECODE | A | [F66] | supera el subconjunto legacy de `FrameAnalyzerDLL` sin exigir `-E-U` |
 
 ### 2.16 Clúster L2 · Motores y taller (F55–F63)
 
@@ -1229,19 +1247,18 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-P17 | PRY-BDD-MARIADB | BENEFICIA_A | ORG-ITZ | A | [F64·§30] | control de cohortes, boletas, rúbricas y 150 asientos institucionales |
 | E14-P18 | PRY-BDD-MARIADB | BENEFICIA_A | ORG-ITP | A | [F64·§30] | gestión de cohorte y evaluación del seminario en sede Puebla |
 | E14-Q01 | PRY-API-NODE | PARTE_DE | PRY-DIDAKTIKOS | A | [F65·§31.3] | backend productivo `/api/v1/*` en Node.js 22 cero-dependencias |
-| E14-Q02 | PRY-SIMUCANBUS | PARTE_DE | PRY-DIDAKTIKOS | A | [F65·§31.2] | simulador CANTest Web servido desde `/SimuCANBus/dist/` |
-| E14-Q03 | PRY-API-NODE | USA | PRY-BDD-MARIADB | A | [F65·§31.3] | cliente nativo MariaDB con timeouts y pool acotado |
-| E14-Q04 | PRY-API-NODE | USA | CON-RBAC-MULTIROL | A | [F65·§31.3] | aplica RBAC, cookies `HttpOnly` y CSRF/Origin/Referer |
-| E14-Q05 | PROC-EVAL-SERVIDOR | HABILITA | PRY-EVAL-CONCEPTOS | A | [F65·§31.3] | genera, congela y califica exámenes sin filtrar `correctIndex` ni `why` |
-| E14-Q06 | PROC-EVAL-SERVIDOR | DEPENDE_DE | PRY-API-NODE | A | [F65·§31.3] | ejecuta `api/lib/eval-bank.mjs` en `node:vm` aislado |
-| E14-Q07 | PROC-EVAL-SERVIDOR | USA | PRY-BDD-MARIADB | A | [F65·§31.3] | persiste preguntas congeladas y respuestas en `eval_attempt_answers` |
-| E14-Q08 | PROC-HARDENING-SO | HABILITA | PRY-DIDAKTIKOS | A | [F65·§31.1] | protege el host con UFW, Fail2ban, SSH solo llave y `sysctl` |
-| E14-Q09 | PROC-HARDENING-WEB-API | HABILITA | PRY-DIDAKTIKOS | A | [F65·§31.2] | aplica CSP `script-src 'self'`, `session-gate.js`, rate limits y bloqueos `403` |
-| E14-Q10 | PROC-HARDENING-WEB-API | HABILITA | PRY-SIMUCANBUS | A | [F65·§31.2] | bloquea `/SimuCANBus/src/` y manifiestos exponiendo solo `/dist/` |
-| E14-Q11 | PROC-HARDENING-WEB-API | HABILITA | TEC-MARIADB-INNODB | A | [F65·§31.3] | elimina BD `test`, usuarios anónimos y permisos `PUBLIC` |
-| E14-Q12 | DAT-PRUEBAS-SEGURIDAD-2026 | EVIDENCIA | PROC-EVAL-SERVIDOR | A | [F65·§31.3] | 18/18 pruebas E2E confirman calificación en servidor y bloqueo previo a `release_at` |
-| E14-Q13 | DAT-PRUEBAS-SEGURIDAD-2026 | EVIDENCIA | PROC-HARDENING-WEB-API | A | [F65·§31.3] | 16/16 pruebas API/seguridad + 0 problemas estáticos verificados en vivo |
-| E14-Q14 | INSG-SEGURIDAD-CAPAS | ABORDA | PRY-DIDAKTIKOS | B | [F65·§31] | defensa en profundidad SO + Nginx/CSP + API + MariaDB para producción académica |
+| E14-Q02 | PRY-API-NODE | USA | PRY-BDD-MARIADB | A | [F65·§31.3] | cliente nativo MariaDB con timeouts y pool acotado |
+| E14-Q03 | PRY-API-NODE | USA | CON-RBAC-MULTIROL | A | [F65·§31.3] | aplica RBAC, cookies `HttpOnly` y CSRF/Origin/Referer |
+| E14-Q04 | PROC-EVAL-SERVIDOR | HABILITA | PRY-EVAL-CONCEPTOS | A | [F65·§31.3] | genera, congela y califica exámenes sin filtrar `correctIndex` ni `why` |
+| E14-Q05 | PROC-EVAL-SERVIDOR | DEPENDE_DE | PRY-API-NODE | A | [F65·§31.3] | ejecuta `api/lib/eval-bank.mjs` en `node:vm` aislado |
+| E14-Q06 | PROC-EVAL-SERVIDOR | USA | PRY-BDD-MARIADB | A | [F65·§31.3] | persiste preguntas congeladas y respuestas en `eval_attempt_answers` |
+| E14-Q07 | PROC-HARDENING-SO | HABILITA | PRY-DIDAKTIKOS | A | [F65·§31.1] | protege el host con UFW, Fail2ban, SSH solo llave y `sysctl` |
+| E14-Q08 | PROC-HARDENING-WEB-API | HABILITA | PRY-DIDAKTIKOS | A | [F65·§31.2] | aplica CSP `script-src 'self'`, `session-gate.js`, rate limits y bloqueos `403` |
+| E14-Q09 | PROC-HARDENING-WEB-API | HABILITA | PRY-CANBUS-SIM | A | [F65·§31.2] | bloquea `/SimuCANBus/src/` y manifiestos exponiendo solo `/dist/` con `session-gate.js` |
+| E14-Q10 | PROC-HARDENING-WEB-API | HABILITA | TEC-MARIADB-INNODB | A | [F65·§31.3] | elimina BD `test`, usuarios anónimos y permisos `PUBLIC` |
+| E14-Q11 | DAT-PRUEBAS-SEGURIDAD-2026 | EVIDENCIA | PROC-EVAL-SERVIDOR | A | [F65·§31.3] | 18/18 pruebas E2E confirman calificación en servidor y bloqueo previo a `release_at` |
+| E14-Q12 | DAT-PRUEBAS-SEGURIDAD-2026 | EVIDENCIA | PROC-HARDENING-WEB-API | A | [F65·§31.3] | 16/16 pruebas API/seguridad + 0 problemas estáticos verificados en vivo |
+| E14-Q13 | INSG-SEGURIDAD-CAPAS | ABORDA | PRY-DIDAKTIKOS | B | [F65·§31] | defensa en profundidad SO + Nginx/CSP + API + MariaDB para producción académica |
 
 ## 3 · Vistas Mermaid
 
@@ -1475,7 +1492,7 @@ flowchart TD
   DID --> WIK[PRY-WIKI-NEV]
   DID --> BDD[PRY-BDD-MARIADB]
   DID --> API2[PRY-API-NODE]
-  DID --> CAN[PRY-SIMUCANBUS]
+  DID --> CAN[PRY-CANBUS-SIM]
   DID --> PAT[PROC-PATRON-DIDACTICO]
   REA[PRY-REA] --> INV[PROC-INGENIERIA-INVERSA]
   INV --> LEG[PRY-LEGACY-CS]
@@ -1554,13 +1571,19 @@ flowchart TD
     MATRIZ --> FO[PROC-FACTOR-OFFSET]
     MATRIZ --> EXT
   end
-  subgraph BANCO["Instrumento de banco (F54)"]
+  subgraph BANCO["Instrumento de banco y reconstrucción web (F54, F66)"]
     USB[INS-ADAPTADOR-USB-CAN] --> CT[TEC-CANTEST] --> DBC[TEC-DBC-DECODE]
+    REA2[PRY-REA] --> RECT[PROC-RE-CANTEST] --> CT
+    RECT --> ARQ[DAT-CANTEST-ARQ-5CAPAS]
+    RECT --> ECC[DAT-SJA1000-ECC-ALC]
   end
   RIE[RIE-SIN-DBC-MATRIZ] --> DBC
   SIM[PRY-CANBUS-SIM] --> MATRIZ
   SIM --> RIE
   SIM --> FO
+  ARQ --> SIM
+  SIM --> ECC
+  SIM --> WSER[TEC-WEB-SERIAL-CAN] --> USB
 ```
 
 ## 4 · Cadenas de inferencia
@@ -1718,7 +1741,7 @@ V7 = 142 kJ), el modelo se corrige antes de publicar.
 
 ### 7.3 Cómo citarlo
 
-> «Grafo de conocimiento acumulado del Seminario de Electromovilidad ITZ 2026 (G14), v2.6, 03-12-2026», con la cita de la fuente original que corresponda.
+> «Grafo de conocimiento acumulado del Seminario de Electromovilidad ITZ 2026 (G14), v2.7, 03-12-2026», con la cita de la fuente original que corresponda.
 
 ---
 

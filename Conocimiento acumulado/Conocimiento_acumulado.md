@@ -1,10 +1,10 @@
 ---
 titulo: "Conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.6"
+version: "2.7"
 fecha: "2026-12-03"
 sede: "Instituto Tecnológico de Zacatepec (ITZ) · Seminario en Instituto Tecnológico de Puebla (ITP)"
-alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN y simulador de tramas, proyecto de software, arquitectura MariaDB, despliegue productivo endurecido (SO, Nginx, API, evaluación 100 % servidor) y sistema de grafos"
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65]
+alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN, ingeniería inversa de CANTest, simulador web SimuCANBus, proyecto de software, arquitectura MariaDB, despliegue productivo endurecido (SO, Nginx, API, evaluación 100 % servidor) y sistema de grafos"
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66]
 estado: "Síntesis de estudio e investigación; cifras fieles al corpus, no verificadas con fuente primaria"
 documento_hermano: "Conocimiento_acumulado_grafos.md"
 documento_simulador: "../canbus-sim.md"
@@ -67,6 +67,11 @@ La versión en grafo de este mismo conocimiento está en [`Conocimiento_acumulad
 > `Diapositivas didácticas/`. Se registran como **F55–F63** y se desarrollan en §28 y §29. Además,
 > el módulo de software **SimuCANBus** (`Simulador/SimuCANBus/`, React+TS+Vite) materializa el
 > simulador de red CAN especificado en `canbus-sim.md` (§21.8).
+>
+> **Arquitectura MariaDB, despliegue productivo endurecido e ingeniería inversa de CANTest en v2.6–v2.7** (03-12-2026):
+> (1) esquema relacional **MariaDB 12.3.4** (`BDD Design/`, 87 tablas, 5 vistas, 1 058 filas verificadas en vivo) registrado como **F64** (§30);
+> (2) auditoría y endurecimiento integral en producción (`https://didaktikos.com.mx`: Ubuntu 26.04.1, UFW, Fail2ban, SSH solo llave, Nginx con CSP `script-src 'self'` y `session-gate.js`, API Node.js 22, banco de evaluación 100 % en servidor y MariaDB sin `test`) registrado como **F65** (§31);
+> (3) análisis estático de solo lectura sobre `C:\Program Files (x86)\CANTest` con REA `7.0.0` + Ghidra `12.2` (28 PE + 14 binarios descompilados, 1 194 registros REA, 26,97 MB), reconstrucción completa de **SimuCANBus** con Web Serial API (5 protocolos), bus EV virtual y compilación IIFE clásica integrada como tarjeta protegida en `Simulador/hub.html`, registrado como **F66** (§21.8 y §27.8.1).
 
 ### 1.2 Cómo está organizado el conocimiento
 
@@ -138,6 +143,7 @@ La carpeta tiene **tres capas de conocimiento** y conviene no confundirlas:
 | **F63** | **15b–22b — versiones didácticas de motores y taller** | **8 decks `.pptx` + 8 `.pdf`** | **Rediseños didácticos de F55–F62 generados el 03-12-2026 en `Diapositivas didácticas/`: CC con escobillas, BLDC, asíncrono, PMSM, aislamiento, controlador, mecánica y reductor** |
 | **F64** | **Arquitectura e implementación de base de datos relacional MariaDB (`BDD Design/`)** | **7 archivos + BD `simulador` en vivo** | **Matriz de trazabilidad Sitio→BD, 9 diagramas ER, DDL de 87 tablas y 5 vistas en MariaDB 12.3.4 (`simulador_vehiculos_nuevas_energias`), catálogos reales (fuentes, 12 artículos wiki, 60 conceptos, 60 preguntas, 240 opciones, 10 dinámicas, Anexo D), datos congruentes (1 058 filas), 10 consultas de validación y plan de transición API (§30)** |
 | **F65** | **Despliegue productivo, auditoría y endurecimiento de seguridad integral (`didaktikos.com.mx`)** | **SO Ubuntu 26.04.1 + Nginx + `api/` + `SimuCANBus/` + `eval/` servidor + MariaDB** | **Nuevo (v2.6, 03-12-2026): firewall UFW, Fail2ban (`sshd`/`sshd-session` + Nginx), parches de seguridad, hardening SSH/sysctl/systemd, CSP estricta `script-src 'self'` con `session-gate.js` y `eprix-boot.js`, ocultamiento de cuentas privilegiadas en `login.html`, bloqueo Nginx de `SimuCANBus/src` y `/eval/data/`, migración del banco y calificación de exámenes 100 % al servidor (`api/lib/eval-bank.mjs`) y eliminación de la BD `test` y permisos `PUBLIC` en MariaDB (§31)** |
+| **F66** | **Ingeniería inversa estática de CANTest v2.33 y reconstrucción web `SimuCANBus`** | **14 Evidence Bundles REA (1 194 reg., 26,97 MB) + app React/TS/Vite** | **Arquitectura 5 capas, APIs `__stdcall` (`VCI_*`/`CI_*`/`PLUGIN_*`), protocolos USB/CANET-13B/`.can`/DBC/SJA1000, reconstrucción `SimuCANBus` con Web Serial API e integración protegida en `Simulador/hub.html` (§21.8 y §27.8.1)** |
 
 > **Nota de nomenclatura.** Los materiales originales no traían los IDs F30–F40; se asignaron en este documento para conservar la trazabilidad. Quedan integrados al sistema sin renumerar los F1–F29.
 
@@ -180,7 +186,7 @@ La carpeta fecha sus materiales principales el 19 de noviembre de 2026 (primer d
 - Vocabulario cerrado de 20 relaciones: `ES_UN`, `PARTE_DE`, `USA`, `REQUIERE`, `HABILITA`, `LIMITA`, `COMPITE_CON`, `PRODUCE`, `REGULA`, `DEPENDE_DE`, `ANTECEDE_A`, `EVIDENCIA`, `CONTRADICE`, `BENEFICIA_A`, `ENCARECE_A`, `UBICA_EN`, `FORMACION_PARA`, `COLABORA_CON`, `ABORDA`, `GENERA`.
 - **Regla de oro:** lo que no está en el catálogo de aristas, con cita, no forma parte del grafo.
 
-El grafo consolidado de esta carpeta es [Conocimiento_acumulado_grafos.md](Conocimiento_acumulado_grafos.md) (G14): **300 nodos y 431 aristas**, validado con 0 errores.
+El grafo consolidado de esta carpeta es [Conocimiento_acumulado_grafos.md](Conocimiento_acumulado_grafos.md) (G14 v2.7): **408 nodos y 594 aristas**, validado con 0 errores.
 
 ### 3.3 Validación
 
@@ -1580,21 +1586,29 @@ El corpus dice **qué es** un vehículo de nueva energía; la plataforma demuest
 con él**: convierte las ecuaciones en algo que se toca, y obliga a que cada cifra esté citada para poder
 auditarla. Es la prueba de consistencia del resto del documento.
 
-### 21.8 SimuCANBus: el simulador de red CAN
+### 21.8 SimuCANBus: reconstrucción web de CANTest e integración en el Hub (F66)
 
-Tercer simulador de la plataforma y contraparte ejecutable de [`canbus-sim.md`](../canbus-sim.md).
-Vive en `Simulador/SimuCANBus/` y, a diferencia del SPA estático del resto del sitio, es un proyecto
-**React + TypeScript + Vite** con pruebas (Vitest) e idiomas `es/en/zh`:
+Tercer simulador de la plataforma y contraparte ejecutable tanto de [`canbus-sim.md`](../canbus-sim.md) como
+de la especificación obtenida por ingeniería inversa estática de **CANTest v2.33** (§27.8.1, [F66]). Vive en
+`Simulador/SimuCANBus/` y, a diferencia del SPA estático del resto del sitio, es un proyecto **React 19 +
+TypeScript 5.8 + Vite 6** con pruebas unitarias (**Vitest: 11/11 pruebas OK**) e idiomas `es/en/zh`
+sincronizados con `localStorage("simulador_lang")`:
 
 | Capa | Piezas | Función |
 |---|---|---|
-| `src/components/` | `FrameMonitor`, `TransmitPanel`, `DbcAnalyzerPanel`, `BusUsagePanel`, `ErrorDiagPanel`, `ToolsPanels` | Monitor de tramas, envío, decodificación DBC, carga de bus, diagnóstico de errores y utilidades |
-| `src/core/` | `canHub.ts`, `sja1000.ts`, `errors.ts`, `types.ts` | Núcleo del bus y modelo de registros del controlador SJA1000 (los IDR0–IDR3 de §27.5) |
-| `src/transports/` | `virtualBusTransport`, `webSerialTransport`, `wsBridgeTransport`, `wireCodecs` | Bus virtual, USB-CAN por Web Serial y puente WebSocket |
-| `src/modules/` | `dbcParser`, `fileFormats`, `busUsage` | Parseo DBC, importación/exportación y métricas de carga |
+| `src/components/` | `FrameMonitor`, `TransmitPanel`, `DbcAnalyzerPanel`, `BusUsagePanel`, `ErrorDiagPanel`, `ToolsPanels` | Monitor con agrupación por ID y periodo, envío básico/avanzado (JSON persistido), DBC/J1939 con sparklines, gráfica de carga de bus 60 s, diagnóstico SJA1000 ECC/ALC, reproductor `.can`, grabación real-time, filtros HW y terminal Web Serial |
+| `src/core/` | `canHub.ts`, `sja1000.ts`, `errors.ts`, `types.ts` | Broker reactivo pub/sub (reemplaza `FrmAnalysis.dll`, ring buffer 3 000–100 000), tabla SJA1000 BTR0/BTR1 y filtros Single/Dual + rango, catálogo completo de 21 errores ZLG (`0x0001..0x30007`) y decodificador bit a bit ECC/ALC |
+| `src/transports/` | `virtualBusTransport`, `webSerialTransport`, `wsBridgeTransport`, `wireCodecs` | HAL `ICanTransport` (paridad con `ControlCAN.dll`): **Web Serial API** (`navigator.serial` con 5 codecs: SLCAN/Lawicel, Waveshare USB-CAN-A Variable y Fijo 20 B, ZLG 13 B binario y ASCII Candump/CSV), **Simulador Bus EV virtual** (J1939 `BSD`/`CSD`, inversor, pack, `EMCY_118`, Heartbeat, respuesta interactiva en `0x100` e inyección de 6 fallas) y **WebSocket CANET-TCP 13 B** (batch hasta 110 tramas) |
+| `src/modules/` | `dbcParser`, `fileFormats`, `busUsage` | Parser DBC (`BO_`, `SG_` Intel/Motorola con `M`/`m<N>`, `VAL_`, más `VAL_TABLE_`, `CM_`, `SIG_VALTYPE_` IEEE-754 y PGN J1939 18-bit), codec binario legacy `.can` (`"Zhiyuan CAN Data"` + 24 B `VCI_CAN_OBJ`), fragmentación cruda Modo 0, rotación CSV (65 536) / TXT (10 000) y cálculo de carga CAN 2.0A/B |
+
+**Integración en `Simulador/hub.html` y patrón de compilación dual (`file://` + HTTP):**
+1. **Tarjeta protegida:** nueva sección `group_can` (*Bus CAN y telemetría*) en `hub.html` apuntando a `SimuCANBus/dist/index.html`, con claves `hub_group_can`, `hub_group_can_desc`, `demo_simucanbus` y `demo_simucanbus_desc` sincronizadas en `site/js/site-i18n.js` (`240` claves en `es/en/zh`).
+2. **Bundle IIFE clásico sin CORS y puerta CSP-safe:** un plugin en `vite.config.ts` (`didaktikosHubGatePlugin`, `apply: 'build'`) compila a formato **IIFE** (`dist/assets/simucanbus.bundle.js` con CSS inyectado en `<style>`), convierte el script a `<script defer>` e inyecta `data-site-root="../../"` + puerta de sesión solo en producción (sin afectar `npm run dev`). En el despliegue endurecido (§31.2, [F65]), la puerta inline de `SimuCANBus/dist/index.html` se migró al script externo CSP-safe `site/js/session-gate.js` y Nginx bloquea (`403`) `SimuCANBus/src/`. Así opera offline vía `file://` (`iniciar_simulador.bat`, Simulador EV) y vía `http://localhost` / `https://` (habilitando **Web Serial API**).
+3. **Verificación y pendiente operativo:** `node tools/verify-site.mjs` valida las **8 páginas HTML** (incluyendo `SimuCANBus/dist/index.html`) con **0 problemas**. Como pendiente registrado en la sesión, `C:\Program Files (x86)\CANTest\Informacion - Web Serial API.txt` (2 760 B) resultó copia de `PROMPT.txt`; si existe un protocolo serial propietario de taller, se añade como codec adicional en `src/transports/wireCodecs.ts` sin tocar la UI ni los motores de análisis.
 
 Cierra el círculo de §27: la física y la gramática del CAN (F51), el contrato de bits (F52), los
-registros (F53) y el instrumento (F54) se vuelven una herramienta manipulable en el navegador.
+registros (F53), la ingeniería inversa del instrumento (F54, F66) y la conectividad Web Serial se vuelven
+una herramienta manipulable y auditable en el navegador.
 
 ---
 
@@ -1968,6 +1982,23 @@ Condiciones del experimento: **intervalo de 50 ms**, **1 000 transmisiones**, un
 
 **Lo que CANTest no hace** (y abre el hueco del simulador): no diseña la red ni el mensaje (consume un DBC ajeno), no simula nodos ni arbitraje, no tiene español, exige Windows y un adaptador concreto, y **la función DBC está atada al modelo `-E-U`** ([F54·m.5], A). El simulador nace para **producir** lo que CANTest consume: la matriz, el `.dbc` y la traza.
 
+#### 27.8.1 Ingeniería inversa estática de CANTest v2.33 (REA 7.0 + Ghidra 12.2, F66)
+
+El 02–03 de diciembre de 2026 se realizó ingeniería inversa estática de solo lectura sobre la instalación real `C:\Program Files (x86)\CANTest` usando **REA `rea-agents@7.0.0`** + **Ghidra 12.2** (OpenJDK 25.0.5.1 x64): **28 binarios PE** en Fase 1 (84 registros REA) y **14 binarios críticos descompilados** en Fase 2 (**1 194 registros REA** exportados en 14 Evidence Bundles, 26,97 MB; [F66], A).
+
+| Capa / subsistema | Hallazgo verificado en binario (Hecho, Conf. A) | Relevancia para reconstrucción |
+|---|---|---|
+| **Host MDI** (`cantest.exe`, FileVersion `2.0.5.3`) | Win32 x86, VC++ 2005 (`MFC80`) + Codejock ToolkitPro `15.3.1`; ref-counting multicanal `DAT_0043394c[devType*8+devIdx]`; hilo RX (`FUN_004066e0`) batch 100 tramas / 100 ms; persistencia `cantest.ini` (`ShowBuffer=3000`, 100 slots hex) | Sustituido por `CanFrameHub` reactivo + `localStorage` JSON en `SimuCANBus` |
+| **Broker de herramientas** (`FrmAnalysis.dll`) | Carga y despacha por `toolId` a 5 DLLs `__stdcall`: `0` `FrameAnalyzerDLL` (DBC), `1` `FrameSaveAs`, `2` `BusUsage`, `3` `ErrorCodeDisplay`, `4` `FileSender` | Sustituido por pestañas desacopladas suscritas al hub pub/sub |
+| **Plugins UI** (`plugin/*.dll`) | Contrato `__stdcall` de 8 exports `PLUGIN_*` (`plugin_gendev` solo 2); recursos XML ToolkitPro por idioma (`<stem>_<lang>.xml`); `plugin_usbcane` persiste `VCI_FILTER_RECORD` (12 B) | Sustituido por panel de filtros SJA1000 + rangos y catálogo i18n UTF-8 |
+| **HAL Router** (`ControlCAN.dll`) | 14 exports `__stdcall` `VCI_*` (`KERNEL32`-only), carga lazy desde `kerneldlls/kerneldll.ini`; errores locales `0x1000` (dispositivo inexistente) y `0x2000` (fallo DLL) | Modelado como interfaz `ICanTransport` |
+| **Drivers** (`usbcan.dll`, `CANET_TCP.dll`, `CANETE.dll`) | `usbcan.dll`: mutex `"ZLGUSBCAN%d"`, 4 bulk pipes `PIPE00..03`, comandos `0x12`, tramas TX 19 B (máx. 3/write), errores `0xE1..0xEF`. `CANET_TCP`/`CANETE`: **trama wire ZLG de 13 bytes (`0x0D`)** (`[Ext<<7\|RTR<<6\|DLC]` + `htonl(ID)` + `Data[8]`), batch 110 TCP / 40 UDP + TLV remoto puerto UDP `8800` | Implementado 1:1 en `wireCodecs.ts` y `wsBridgeTransport.ts` |
+| **Estructuras y formatos** | `VCI_CAN_OBJ` = 24 B (`TimeStamp * 0.1 / 1000.0` s), `VCI_INIT_CONFIG` = 16 B (`0x00`/`0x14` = 1 Mbps), `VCI_BOARD_INFO` = 80 B, `VCI_ERR_INFO` = 8 B; `.can` = cabecera 20 B `"Zhiyuan CAN Data"` + `N × 24 B`; `FrameSaveAs` rota cada **65 536** filas CSV / **10 000** TXT | Implementado 1:1 en `types.ts` y `fileFormats.ts` |
+| **Errores SJA1000** (`ErrorCodeDisplay.dll`) | 21 códigos ZLG (`0x0001..0x30007`) + decodificación bit a bit de **ECC** (`[7:6]` Bit/Form/Stuff/Other, `[5]` RX/TX, `[4:0]` segmento) y **ALC** (`& 0x1F`: ID, `0x0B` SRTR, `0x0C` IDE, `0x1F` ERTR) | Implementado 1:1 en `src/core/errors.ts` y `ErrorDiagPanel.tsx` |
+| **Motor DBC** (`FrameAnalyzerDLL.dll`) | Boost.Xpressive (línea máx. 12 700 B) que **solo** procesa `BO_`, `SG_` (`M`/`m<N>`, `@1`/`@0`, `+`/`-`) y `VAL_`; ignora `CM_`, `BA_`, `VAL_TABLE_`, `SIG_VALTYPE_`; selector `CAN`/`J1939` | Superado en `dbcParser.ts` añadiendo `VAL_TABLE_`, `CM_`, `SIG_VALTYPE_` y PGN 18-bit |
+
+**Separación metodológica (F66):** las inferencias (`PCI5121`/`isa5420` → `gpcidll`/`gisadll`; `libcurl`/`zlib` pertenecientes a `update/update.EXE`) y las incógnitas residuales (extracción interna exacta de bits dentro de `CFrameAnalyzerDlg`, fórmula exacta de stuff bits en `BusUsage.dll::FUN_10002c10`, drivers legacy `CAN232`/`PC104*` y comportamiento con hardware real) quedaron delimitadas explícitamente sin alterar el directorio de instalación original.
+
 ### 27.9 Qué cambia en el conocimiento
 
 | Idea nueva | Formulación | Conf. |
@@ -2186,6 +2217,7 @@ probar, diagnosticar, desmontar y explicar hasta su transmisión.
 | Banco de evaluación de conceptos (`eval/`) | 60 conceptos · 50 `mc` + 10 `case` (240 opciones `why`) · 10 dinámicas · 100 % servidor | [F64·§30] [F65·§31] |
 | Base de datos MariaDB (`simulador`) | MariaDB 12.3.4 (`InnoDB`) · 87 tablas · 5 vistas · 304 índices · 146 FK · 39 `CHECK` · sin BD `test` | [F64·§30] [F65·§31] |
 | Seguridad en producción (`didaktikos.com.mx`) | UFW (22/80/443) · Fail2ban (3 jails) · CSP `script-src 'self'` · 16/16 API + 18/18 E2E | [F65·§31] |
+| Ingeniería inversa CANTest / `SimuCANBus` | 28 PE + 14 descompilados (1 194 reg. REA, 26,97 MB) · 5 codecs Web Serial · 21 códigos SJA1000 · Vitest 11/11 | [F66·§21.8] [F66·§27.8.1] |
 
 ## Anexo B · Glosario esencial
 
@@ -2249,13 +2281,13 @@ probar, diagnosticar, desmontar y explicar hasta su transmisión.
 | §18 | G14 (K) | Alta tensión: plataformas, protecciones, PPE y corte (F38, F41) |
 | §19 | G05, G14 | Baja velocidad: LSEV y oportunidad normativa (F39) |
 | §20 | G14 (K) | Balanceo: regla N=S, pasivo/activo, AFE y fallas (F40, F41) |
-| §21 | G14 (**K**) | Plataforma Didaktikos, E-Prix, Battery Lab, REA e ingeniería inversa (F42) |
+| §21 | G14 (**K**) | Plataforma Didaktikos, E-Prix, Battery Lab, SimuCANBus, REA e ingeniería inversa (F42, F66) |
 | §22 | G14 (**K**) | LFDA y licencia híbrida GPL v3 + HEUL v1.0 (F42) |
 | §23 | G14 (**K**) | Árbol FHS y mapa de sitio (F42) |
 | §24 | G14 (L) | Motor de tracción: historia, tipos, tendencias, refrigeración y matching (F43, F49, F46) |
 | §25 | G14 (L) | Enfriamiento, inspección y mantenimiento de la batería (F44, F47) |
 | §26 | G14 (L) | Desmontaje y montaje del pack y seguridad (F45, F48) |
-| §27 | G14 (**M**) | Bus CAN: origen, trama, IDR, matriz VCU-MCU y CANTest (F51–F54) |
+| §27 | G14 (**M**) | Bus CAN: origen, trama, IDR, matriz VCU-MCU, CANTest e ingeniería inversa (F51–F54, F66) |
 | §28 | G14 (L) | Los cuatro motores: CC escobillas, BLDC, asíncrono y PMSM (F55–F58) |
 | §29 | G14 (L) | Pruebas y mantenimiento del tren motriz: aislamiento, controlador, mecánica y reductor (F59–F62) |
 | §30 | G14 (K) | Arquitectura de base de datos relacional MariaDB (`simulador`), Wiki y Evaluación (F64) |
@@ -2267,12 +2299,12 @@ probar, diagnosticar, desmontar y explicar hasta su transmisión.
 | §14 | G08, G09 | México, capacidades y activos |
 | Anexo D | G14 (C, K) | Motor de simulación, parámetros y casos de validación |
 
-**Estado del grafo hermano:** G14 v2.6, **403 nodos y 583 aristas**, 13 clústeres (A-M) y 9 vistas
+**Estado del grafo hermano:** G14 v2.7, **408 nodos y 594 aristas**, 13 clústeres (A-M) y 9 vistas
 Mermaid. Cualquier cambio en las tablas de este documento debe reflejarse allí y viceversa; los conteos
 se recalculan, no se copian.
 
 > **Cómo citar este documento:** «Conocimiento acumulado del Seminario de Electromovilidad ITZ 2026,
-> v2.6, 03-12-2026», con la cita de la fuente original que corresponda. No sustituye a la fuente ni a
+> v2.7, 03-12-2026», con la cita de la fuente original que corresponda. No sustituye a la fuente ni a
 > la verificación primaria.
 
 ---
