@@ -158,6 +158,8 @@
       hub_group_hev_desc: "Serie, paralelo y combinado con divisor planetario.",
       hub_group_bat: "Baterías y competición",
       hub_group_bat_desc: "Diseño de packs, BMS y la carrera E-Prix.",
+      hub_group_can: "Bus CAN y telemetría",
+      hub_group_can_desc: "Análisis de tramas, DBC/J1939, diagnóstico SJA1000 y Web Serial API.",
       hub_group_docs: "Documentación",
       hub_group_docs_desc: "Anotaciones técnicas y wiki del curso.",
       hub_open: "Abrir demo",
@@ -188,6 +190,9 @@
       demo_eprix_full: "E-Prix · pantalla completa",
       demo_eprix_desc:
         "Cuatro plataformas, cuatro químicas y cuatro vueltas: gana quien administra la energía.",
+      demo_simucanbus: "SimuCANBus (CANTest Web)",
+      demo_simucanbus_desc:
+        "Analizador y simulador CAN con Web Serial API (SLCAN/Waveshare/ZLG), decodificador DBC/J1939, carga de bus y diagnóstico de errores SJA1000.",
       demo_notes: "Anotaciones de aprendizaje",
       demo_notes_desc: "La referencia técnica canónica del motor de simulación y su topología.",
       demo_wiki: "Wiki del curso",
@@ -442,6 +447,8 @@
       hub_group_hev_desc: "Series, parallel and combined with a planetary power split.",
       hub_group_bat: "Batteries and racing",
       hub_group_bat_desc: "Pack design, BMS and the E-Prix race.",
+      hub_group_can: "CAN Bus and telemetry",
+      hub_group_can_desc: "Frame analysis, DBC/J1939 decoding, SJA1000 diagnostics and Web Serial API.",
       hub_group_docs: "Documentation",
       hub_group_docs_desc: "Technical notes and the course wiki.",
       hub_open: "Open demo",
@@ -472,6 +479,9 @@
       demo_eprix_full: "E-Prix · full screen",
       demo_eprix_desc:
         "Four platforms, four chemistries and four laps: whoever manages energy wins.",
+      demo_simucanbus: "SimuCANBus (Web CANTest)",
+      demo_simucanbus_desc:
+        "CAN bus analyzer and simulator with Web Serial API (SLCAN/Waveshare/ZLG), DBC/J1939 decoder, bus load monitor and SJA1000 error diagnostics.",
       demo_notes: "Learning notes",
       demo_notes_desc: "The canonical technical reference of the simulation engine and its topology.",
       demo_wiki: "Course wiki",
@@ -712,6 +722,8 @@
       hub_group_hev_desc: "串联、并联与带行星排的混联。",
       hub_group_bat: "电池与竞赛",
       hub_group_bat_desc: "电池包设计、BMS 与 E-Prix 竞赛。",
+      hub_group_can: "CAN 总线与遥测",
+      hub_group_can_desc: "报文分析、DBC/J1939 解析、SJA1000 错误诊断与 Web Serial API。",
       hub_group_docs: "文档",
       hub_group_docs_desc: "技术笔记与课程知识库。",
       hub_open: "打开演示",
@@ -735,6 +747,9 @@
       demo_eprix: "E-Prix 电动方程式",
       demo_eprix_full: "E-Prix · 全屏",
       demo_eprix_desc: "四种平台、四种化学体系、四圈比赛：会管理能量的人获胜。",
+      demo_simucanbus: "SimuCANBus (Web CANTest)",
+      demo_simucanbus_desc:
+        "支持 Web Serial API（SLCAN/Waveshare/ZLG）、DBC/J1939 解析、总线负载监控与 SJA1000 错误诊断的 CAN 总线分析仿真器。",
       demo_notes: "学习笔记",
       demo_notes_desc: "仿真引擎与其拓扑的规范技术参考。",
       demo_wiki: "课程知识库",

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es" data-site-root="../../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SimuCANBus — Analizador y Simulador CAN Web (CANTest Moderno)</title>
+    <script defer src="./assets/simucanbus.bundle.js"></script>
+    <link rel="icon" type="image/svg+xml" href="../../web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg" />
+  <!-- Puerta de acceso Didaktikos: sin sesión activa redirige a ../../login.html -->
+  <script src="../../site/js/api.js"></script>
+  <script src="../../site/js/session.js"></script>
+  <script>
+    (function () {
+      if (!window.DidakSession) {
+        document.documentElement.style.visibility = "hidden";
+        window.location.replace("../../login.html");
+        return;
+      }
+      DidakSession.requireSession({ loginPath: "../../login.html" });
+    })();
+  </script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

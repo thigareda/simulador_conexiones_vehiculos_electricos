@@ -99,7 +99,8 @@ const HTML_PAGES = [
   "wiki/index.html",
   "eval/index.html",
   "web/index.html",
-  "web/eprix/eprix.html"
+  "web/eprix/eprix.html",
+  "SimuCANBus/dist/index.html"
 ];
 
 const usedKeys = new Map();
@@ -178,7 +179,8 @@ ok("Referencias locales verificadas");
 const GATED = [
   ["web/index.html", "DidakSession.requireSession"],
   ["web/eprix/eprix.html", "DidakSession.requireSession"],
-  ["eval/index.html", "DidakSession.requireSession"]
+  ["eval/index.html", "DidakSession.requireSession"],
+  ["SimuCANBus/dist/index.html", "DidakSession.requireSession"]
 ];
 
 for (const [page, needle] of GATED) {

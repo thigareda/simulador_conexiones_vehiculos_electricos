@@ -1,0 +1,28 @@
+{
+  "name": "simucanbus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SimuCANBus - Reconstruccion web moderna de ZLG CANTest con Web Serial API, decodificador DBC/J1939, monitor de carga, diagnostico SJA1000 y simulador de electromovilidad",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.3"
+  }
+}
