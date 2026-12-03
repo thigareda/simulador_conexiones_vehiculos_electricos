@@ -1,13 +1,13 @@
 ---
 id: G14
 titulo: "Grafo de conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.5"
+version: "2.6"
 tipo: grafo
 cluster: integrador
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63]
-n_nodos: 384
-n_aristas: 551
-actualizado: 2026-12-02
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64]
+n_nodos: 390
+n_aristas: 563
+actualizado: 2026-12-03
 documento_hermano: "Conocimiento_acumulado.md"
 ---
 
@@ -73,6 +73,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | **F61** | 21. Desmontaje y montaje de componentes mecánicos (30 diapositivas) | `[F61·s01]`…`[F61·s30]` |
 | **F62** | 22. Reductor y diferencial (30 diapositivas) | `[F62·s01]`…`[F62·s30]` |
 | **F63** | 15b–22b versiones didácticas (8 decks `.pptx` + 8 `.pdf`) | `[F63]` (lote generado 03-12-2026) |
+| **F64** | Ingeniería inversa estática de CANTest v2.33 (REA 7.0 + Ghidra 12.2, 14 bundles) y reconstrucción web `SimuCANBus` | `[F64]` (`arquitectura-cantest.md`, `Simulador/SimuCANBus/`) |
 
 ### 0.2 Los trece clústeres
 
@@ -546,7 +547,13 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | RIE-SIN-DBC-MATRIZ | El corpus no trae el DBC de la matriz | Reto | hay matriz `.xls`, no `.dbc`; sin DBC, CANTest no decodifica `VCU_MCU` | [F52·Sheet1] [F54·m.5] |
 | RIE-VERSION-CANTEST | Versión de CANTest ambigua | Reto | instalador 2.33 frente a «Acerca de» 2.34 | [F54·m.1] [F54·m.6.9] |
 | PREG-TRAMAS-AUX | Faltan tramas reales de BMS, OBC, DC-DC, PDU y carrocería | Pregunta | solo se listan funciones; no hay IDs, ciclos ni señales | [F51·s07] |
-| PRY-CANBUS-SIM | Simulador de red y tramas CAN (Didaktikos) | Proyecto | lienzo de bus, editor de tramas, motor con arbitraje, traza, decodificación y exportación DBC; implementado como `Simulador/SimuCANBus/` (§21.8) | [F51·s34] |
+| PRY-CANBUS-SIM | Simulador de red y tramas CAN (`SimuCANBus`, Didaktikos) | Proyecto | React+TS+Vite; Web Serial API (5 codecs) + Bus EV virtual + WS CANET 13 B; DBC/J1939, SJA1000 ECC/ALC, `.can`; integrado en `hub.html` (IIFE + gate sesión) | [F51·s34] [F64] |
+| PROC-RE-CANTEST | Ingeniería inversa estática de CANTest v2.33 | Procedimiento | REA `7.0.0` + Ghidra `12.2`; solo lectura; 28 PE (Fase 1) + 14 binarios descompilados (1 194 registros REA, 26,97 MB) | [F64] |
+| DAT-CANTEST-ARQ-5CAPAS | Arquitectura 5 capas y protocolos binarios de CANTest | Dato | Win32 x86 VC++2005 (`cantest.exe` → `FrmAnalysis` → `plugin/*` → `ControlCAN` 14 `__stdcall` → `kerneldlls/*`); `VCI_CAN_OBJ` 24 B; CANET 13 B; `.can` `"Zhiyuan CAN Data"` | [F64] |
+| DAT-SJA1000-ECC-ALC | Catálogo de 21 errores ZLG y registros ECC/ALC SJA1000 | Dato | `ErrorCodeDisplay.dll`: `0x0001..0x30007`; ECC `[7:6]` tipo, `[5]` RX/TX, `[4:0]` segmento; ALC `& 0x1F` (`0x0B` SRTR, `0x0C` IDE, `0x1F` ERTR) | [F64] |
+| TEC-WEB-SERIAL-CAN | Transporte CAN sobre Web Serial API (`navigator.serial`) | Tecnología | 5 codecs (SLCAN, Waveshare Variable/Fijo 20 B, ZLG 13 B, ASCII CSV) + terminal crudo; requiere `http://localhost` o `https://` | [F64] |
+| PROC-IIFE-OFFLINE-GATE | Compilación IIFE clásica + gate de sesión build-time | Procedimiento | Plugin Vite `didaktikosHubGatePlugin`: bundle IIFE + CSS inyectado + `DidakSession.requireSession`; dual `file://` y `http://` sin CORS | [F64] |
+| INSG-CANTEST-RE-A-WEB | La ingeniería inversa estática habilita reconstrucción web fiel sin hardware propietario | Insight | desacopla DBC/J1939, `.can` y diagnóstico SJA1000 del requisito Windows + adaptador `-E-U` | [F64] |
 
 ## 2 · Catálogo de aristas
 
@@ -1176,6 +1183,18 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-CB48 | CON-J1939-21 | PARTE_DE | CON-TRAMA-EXTENDIDA | A | [F51·s34] | protocolo de aplicación sobre 29 bits |
 | E14-CB49 | CMP-BMS | DEPENDE_DE | TEC-CAN | A | [F35·s10] | sin bus no hay telemetría ni órdenes de carga |
 | E14-CB50 | CMP-OBC | USA | TEC-CAN | A | [F35·s10] | el cargador negocia con el BMS por el bus |
+| E14-CB51 | PRY-REA | HABILITA | PROC-RE-CANTEST | A | [F64] | REA 7.0 + Ghidra 12.2 ejecutan el análisis estático |
+| E14-CB52 | PROC-RE-CANTEST | ABORDA | TEC-CANTEST | A | [F64] | 28 PE en Fase 1 y 14 binarios críticos en Fase 2 |
+| E14-CB53 | PROC-RE-CANTEST | PRODUCE | DAT-CANTEST-ARQ-5CAPAS | A | [F64] | 1 194 registros REA confirman las 5 capas y wire formats |
+| E14-CB54 | PROC-RE-CANTEST | PRODUCE | DAT-SJA1000-ECC-ALC | A | [F64] | descompilación de `ErrorCodeDisplay.dll` revela 21 códigos + ECC/ALC |
+| E14-CB55 | DAT-CANTEST-ARQ-5CAPAS | HABILITA | PRY-CANBUS-SIM | A | [F64] | especificación exacta de `VCI_CAN_OBJ`, `.can`, CANET 13 B y DBC |
+| E14-CB56 | PRY-CANBUS-SIM | USA | DAT-SJA1000-ECC-ALC | A | [F64] | decodificador interactivo de registros ECC/ALC y fallas virtuales |
+| E14-CB57 | PRY-CANBUS-SIM | USA | TEC-WEB-SERIAL-CAN | A | [F64] | conexión directa a adaptadores USB-CAN/SLCAN desde Chrome/Edge |
+| E14-CB58 | TEC-WEB-SERIAL-CAN | HABILITA | INS-ADAPTADOR-USB-CAN | B | [F64] | conecta adaptadores seriales físicos al navegador sin DLLs Win32 |
+| E14-CB59 | PROC-IIFE-OFFLINE-GATE | HABILITA | PRY-CANBUS-SIM | A | [F64] | permite abrir `SimuCANBus/dist/index.html` desde `hub.html` en `file://` y `http://` |
+| E14-CB60 | PROC-IIFE-OFFLINE-GATE | REQUIERE | PRY-DIDAKTIKOS | A | [F64] | inyecta `DidakSession.requireSession` y sincroniza `simulador_lang` |
+| E14-CB61 | INSG-CANTEST-RE-A-WEB | EVIDENCIA | DAT-CANTEST-ARQ-5CAPAS | B | [F64] | los protocolos documentados se ejecutan en React+TS con 11/11 pruebas |
+| E14-CB62 | PRY-CANBUS-SIM | ABORDA | TEC-DBC-DECODE | A | [F64] | supera el subconjunto legacy de `FrameAnalyzerDLL` sin exigir `-E-U` |
 
 ### 2.16 Clúster L2 · Motores y taller (F55–F63)
 
@@ -1650,7 +1669,7 @@ V7 = 142 kJ), el modelo se corrige antes de publicar.
 
 ### 7.3 Cómo citarlo
 
-> «Grafo de conocimiento acumulado del Seminario de Electromovilidad ITZ 2026 (G14), v2.5, 03-12-2026», con la cita de la fuente original que corresponda.
+> «Grafo de conocimiento acumulado del Seminario de Electromovilidad ITZ 2026 (G14), v2.6, 03-12-2026», con la cita de la fuente original que corresponda.
 
 ---
 
