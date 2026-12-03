@@ -280,6 +280,8 @@
     if (!cleaned || cleaned.indexOf("://") !== -1 || cleaned.indexOf("\u0000") !== -1) {
       return null;
     }
+    var pathPart = cleaned.split(/[?#]/)[0];
+    if (pathPart.split("/").indexOf("..") !== -1) return null;
     if (!/^[A-Za-z0-9._~\-/%]+(\?[^#\s]*)?(#\S*)?$/.test(cleaned)) return null;
     return cleaned;
   }
@@ -306,7 +308,7 @@
       return null;
     }
     // Verifica la cookie HttpOnly en MariaDB cuando corre bajo HTTP/HTTPS
-    if (user.provider === "mariadb" && window.DidakApi && window.DidakApi.isHttpOrigin()) {
+    if (user.provider !== "google" && window.DidakApi && window.DidakApi.isHttpOrigin()) {
       window.DidakApi.get("auth/me").then(function (res) {
         if (!res.offline && res.status === 401) {
           clear();

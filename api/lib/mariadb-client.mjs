@@ -171,6 +171,13 @@ class MariaConnection {
       });
       this.socket = sock;
       sock.setNoDelay(true);
+      sock.setTimeout(Number(this.config.socketTimeoutMs || 15_000));
+      sock.on("timeout", () => {
+        const err = new Error("MariaDB socket timeout");
+        this.closed = true;
+        this.#rejectAll(err);
+        sock.destroy(err);
+      });
 
       sock.on("data", (chunk) => {
         this.buffer = Buffer.concat([this.buffer, chunk]);
@@ -412,7 +419,7 @@ export class MariaPool {
     this.total = 0;
   }
 
-  async #acquire() {
+  async #acquire(deadline = Date.now() + Number(this.config.acquireTimeoutMs || 5_000)) {
     while (this.idle.length > 0) {
       const conn = this.idle.pop();
       if (!conn.closed) {
@@ -433,8 +440,11 @@ export class MariaPool {
         throw err;
       }
     }
+    if (Date.now() >= deadline) {
+      throw Object.assign(new Error("Database connection pool exhausted"), { statusCode: 503 });
+    }
     await new Promise((r) => setTimeout(r, 25));
-    return this.#acquire();
+    return this.#acquire(deadline);
   }
 
   #release(conn) {

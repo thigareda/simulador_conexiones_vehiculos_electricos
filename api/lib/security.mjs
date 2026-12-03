@@ -9,6 +9,11 @@ const SCRYPT_N = 16384;
 const SCRYPT_R = 8;
 const SCRYPT_P = 1;
 const SCRYPT_KEYLEN = 32;
+const DUMMY_PASSWORD_HASH = hashPassword("didaktikos-timing-pad-not-a-secret");
+
+export function verifyPasswordDummy(plainPassword = "") {
+  return verifyPassword(String(plainPassword || "dummy"), DUMMY_PASSWORD_HASH);
+}
 
 export function hashPassword(plainPassword) {
   const salt = crypto.randomBytes(16).toString("base64");
@@ -120,6 +125,14 @@ export function verifyCsrfAndOrigin(req, allowedOrigins = []) {
   const origin = req.headers.origin;
   if (origin && allowedOrigins.length > 0 && !allowedOrigins.includes(origin)) {
     return false;
+  }
+  if (!origin && req.headers.referer && allowedOrigins.length > 0) {
+    try {
+      const refOrigin = new URL(req.headers.referer).origin;
+      if (!allowedOrigins.includes(refOrigin)) return false;
+    } catch {
+      return false;
+    }
   }
   return true;
 }
@@ -259,6 +272,8 @@ export function safeNextPath(next) {
   if (!next || typeof next !== "string") return null;
   const cleaned = next.replace(/\\/g, "/").replace(/^\/+/, "");
   if (!cleaned || cleaned.includes("://") || cleaned.includes("\0")) return null;
+  const pathPart = cleaned.split(/[?#]/)[0];
+  if (pathPart.split("/").some((seg) => seg === "..")) return null;
   if (!/^[A-Za-z0-9._~\-/%]+(\?[^#\s]*)?(#\S*)?$/.test(cleaned)) return null;
   return cleaned;
 }

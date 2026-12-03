@@ -19,16 +19,8 @@
   <script src="../site/js/api.js"></script>
   <script src="../site/js/session.js"></script>
   <script src="js/sim-tracker.js"></script>
-  <script>
-    (function () {
-      if (!window.DidakSession) {
-        document.documentElement.style.visibility = "hidden";
-        window.location.replace("../login.html");
-        return;
-      }
-      DidakSession.requireSession({ loginPath: "../login.html" });
-    })();
-  </script>
+  <!-- Puerta de acceso CSP-safe: invoca DidakSession.requireSession -->
+  <script src="../site/js/session-gate.js" data-login-path="../login.html"></script>
 </head>
 <body>
 

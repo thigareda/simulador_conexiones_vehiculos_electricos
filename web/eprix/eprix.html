@@ -17,16 +17,8 @@
   <script src="../../site/js/api.js"></script>
   <script src="../../site/js/session.js"></script>
   <script src="../js/sim-tracker.js"></script>
-  <script>
-    (function () {
-      if (!window.DidakSession) {
-        document.documentElement.style.visibility = "hidden";
-        window.location.replace("../../login.html");
-        return;
-      }
-      DidakSession.requireSession({ loginPath: "../../login.html" });
-    })();
-  </script>
+  <!-- Puerta de acceso CSP-safe: invoca DidakSession.requireSession -->
+  <script src="../../site/js/session-gate.js" data-login-path="../../login.html"></script>
 </head>
 <body style="margin: 0;">
 
@@ -36,22 +28,6 @@
   <!-- Bundle clásico autónomo (sin módulos ESM) -->
   <script src="../js/theme.js"></script>
   <script src="eprix.bundle.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Soporte para fijar semilla determinista por URL (?seed=1234)
-      const urlParams = new URLSearchParams(window.location.search);
-      const seedParam = urlParams.get('seed');
-      const seed = seedParam ? parseInt(seedParam, 10) : undefined;
-
-      if (typeof window.initEPrix === 'function') {
-        window.initEPrix('eprix_app_root', { seed });
-      } else {
-        const root = document.getElementById('eprix_app_root');
-        if (root) {
-          root.innerHTML = '<div style="padding:2rem;color:#f87171;font-family:sans-serif;text-align:center;">Error al cargar E-Prix Didaktikos (eprix.bundle.js no disponible).</div>';
-        }
-      }
-    });
-  </script>
+  <script src="eprix-boot.js"></script>
 </body>
 </html>

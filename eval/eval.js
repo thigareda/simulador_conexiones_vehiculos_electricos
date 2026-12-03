@@ -1,32 +1,41 @@
 /**
- * Evaluación de Electromovilidad · Motor
+ * Evaluación de Electromovilidad · Motor (100 % Banco y Calificación en Servidor)
  * ---------------------------------------------------------------------------
  * Requisitos implementados:
- *   · Banco grande de conceptos y preguntas; cada intento arma un examen nuevo.
- *   · 60 % opción múltiple · 20 % caso · 20 % dinámicas (6 + 2 + 2).
- *   · Orden de preguntas y de opciones aleatorio (PRNG sembrado por intento).
+ *   · Banco de conceptos, preguntas y plantillas dinámicas alojado en el servidor.
+ *   · El cliente solo recibe enunciados y opciones (sin `correctIndex` ni `why`).
+ *   · 60 % opción múltiple · 20 % caso · 20 % dinámicas (6 + 2 + 2) generado por
+ *     el servidor con PRNG sembrado criptográficamente y congelado en MariaDB.
  *   · Una pregunta a la vez, sin retroceder, 16 s por pregunta y tope 2:45.
  *   · Copiar/pegar, menú contextual y selección bloqueados durante el examen.
- *   · Cambio de pestaña detectado; a la segunda infracción el intento se anula.
- *   · Calificación y respuestas correctas solo a partir de `releaseAt`.
- *
- * La evaluación es local: el banco viaja al cliente. Las medidas anteriores
- * disuaden la copia, pero no pueden impedir que alguien inspeccione el código.
+ *   · Cambio de pestaña detectado y auditado en servidor; a la segunda infracción
+ *     el intento se anula automáticamente en MariaDB.
+ *   · Calificación y revisión detallada solo disponibles vía API tras `releaseAt`.
  */
 (function () {
   "use strict";
 
   var C = window.EVAL_CONFIG || {};
-  var CONCEPTS = window.EVAL_CONCEPTS || [];
-  var BANK = window.EVAL_QUESTIONS || [];
-  var DYNAMIC = window.EVAL_DYNAMIC || [];
+  var CONCEPTS = [];
+  var BANK_STATS = { conceptsCount: 0, totalBankCount: 0 };
+  var EXAM_META = {
+    questionCount: C.questionCount || 10,
+    secondsPerQuestion: C.secondsPerQuestion || 16,
+    totalSeconds: C.totalSeconds || 165,
+    maxInfractions: C.maxInfractions || 2,
+    releaseAt: C.releaseAt || ""
+  };
+  var SERVER_RELEASED = false;
+  var ATTEMPTS = [];
+  var CLOCK_OFFSET_MS = 0;
 
   var VIEW = "intro";
-  var current = null;          // intento en curso
-  var renderToken = 0;         // evita callbacks de vistas viejas
+  var current = null;          // intento en curso (sin correctIndex)
   var timerId = null;
   var submitting = false;
+  var starting = false;
   var lastRecord = null;
+  var lastReview = null;
 
   /* ------------------------------------------------------------- utilidades */
 
@@ -51,37 +60,16 @@
     return document.getElementById(id);
   }
 
-  function mulberry32(seed) {
-    var a = seed >>> 0;
-    return function () {
-      a |= 0;
-      a = (a + 0x6D2B79F5) | 0;
-      var x = Math.imul(a ^ (a >>> 15), 1 | a);
-      x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
-      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
-    };
+  function nowServerMs() {
+    return Date.now() + CLOCK_OFFSET_MS;
   }
 
-  function shuffle(list, rng) {
-    var copy = list.slice();
-    for (var i = copy.length - 1; i > 0; i--) {
-      var j = Math.floor(rng() * (i + 1));
-      var tmp = copy[i];
-      copy[i] = copy[j];
-      copy[j] = tmp;
+  function syncServerClock(serverNowIso) {
+    if (!serverNowIso) return;
+    var parsed = Date.parse(serverNowIso);
+    if (isFinite(parsed)) {
+      CLOCK_OFFSET_MS = parsed - Date.now();
     }
-    return copy;
-  }
-
-  function randomSeed() {
-    try {
-      if (window.crypto && window.crypto.getRandomValues) {
-        var buffer = new Uint32Array(1);
-        window.crypto.getRandomValues(buffer);
-        return buffer[0] >>> 0;
-      }
-    } catch (_) {}
-    return (Date.now() ^ Math.floor(Math.random() * 0xFFFFFFFF)) >>> 0;
   }
 
   function pad(n) {
@@ -94,151 +82,86 @@
   }
 
   function formatDate(ts) {
+    if (!ts) return "—";
     try {
       return new Date(ts).toLocaleString(window.I18N ? window.I18N.currentLang : "es", {
         dateStyle: "medium", timeStyle: "short"
       });
     } catch (_) {
-      return new Date(ts).toISOString();
+      return String(ts);
     }
   }
 
   function formatRelease() {
-    var release = Date.parse(C.releaseAt);
-    if (!isFinite(release)) return C.releaseAt || "—";
+    var rel = EXAM_META.releaseAt || C.releaseAt;
+    var release = Date.parse(rel);
+    if (!isFinite(release)) return rel || "—";
     return formatDate(release);
   }
 
   function released() {
-    var release = Date.parse(C.releaseAt);
-    return isFinite(release) && Date.now() >= release;
+    if (SERVER_RELEASED) return true;
+    var release = Date.parse(EXAM_META.releaseAt || C.releaseAt);
+    return isFinite(release) && nowServerMs() >= release;
   }
 
-  /* -------------------------------------------------------------- almacenaje */
-
-  function readJSON(key, fallback) {
+  function clearLegacyLocalEvalCache() {
     try {
-      var raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
-    } catch (_) {
-      return fallback;
-    }
+      if (C.currentKey) localStorage.removeItem(C.currentKey);
+      if (C.attemptsKey) localStorage.removeItem(C.attemptsKey);
+    } catch (_) {}
   }
 
-  function writeJSON(key, value) {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-      return true;
-    } catch (_) {
-      return false;
-    }
-  }
+  /* --------------------------------------------------------------- API */
 
-  function getCurrent() {
-    var saved = readJSON(C.currentKey, null);
-    if (!saved || !saved.questions || !Array.isArray(saved.questions) || !saved.deadline) {
-      return null;
-    }
-    return saved;
-  }
-
-  function saveCurrent() {
-    if (current) writeJSON(C.currentKey, current);
-  }
-
-  function clearCurrent() {
-    try { localStorage.removeItem(C.currentKey); } catch (_) {}
-  }
-
-  function getAttempts() {
-    var list = readJSON(C.attemptsKey, []);
-    return Array.isArray(list) ? list : [];
-  }
-
-  function storeAttempt(record) {
-    var list = getAttempts();
-    list.unshift(record);
-    writeJSON(C.attemptsKey, list.slice(0, C.maxStoredAttempts || 30));
-  }
-
-  /* --------------------------------------------------------------- banco */
-
-  function buildDynamic(template, rng) {
-    for (var attempt = 0; attempt < 40; attempt++) {
-      var data = template.build(rng);
-      var texts = data.options.map(function (o) { return o.text; });
-      var correct = data.options.filter(function (o) { return o.correct; }).length;
-      if (texts.length === 4 && new Set(texts).size === 4 && correct === 1) {
-        return {
-          id: template.id,
-          kind: "dynamic",
-          module: template.module,
-          conceptIds: [],
-          prompt: data.prompt,
-          options: data.options,
-          explanation: data.explanation,
-          source: data.source || template.source
-        };
-      }
-    }
-    throw new Error("No se pudo generar una pregunta dinámica única: " + template.id);
-  }
-
-  function freezeQuestion(raw, rng) {
-    var options = shuffle(raw.options, rng).map(function (option) {
-      return { text: option.text, why: option.why };
-    });
-    var correctIndex = -1;
-    for (var i = 0; i < raw.options.length; i++) {
-      if (raw.options[i].correct) {
-        var target = raw.options[i].text;
-        correctIndex = options.findIndex(function (option) { return option.text === target; });
-        break;
-      }
-    }
-    if (correctIndex < 0) throw new Error("Pregunta sin respuesta correcta: " + raw.id);
-    return {
-      id: raw.id,
-      kind: raw.kind,
-      module: raw.module,
-      prompt: raw.prompt,
-      options: options,
-      correctIndex: correctIndex,
-      explanation: raw.explanation,
-      source: raw.source
-    };
-  }
-
-  function buildAttempt() {
-    var seed = randomSeed();
-    var rng = mulberry32(seed);
-    var composition = C.composition || { mc: 6, case: 2, dynamic: 2 };
-
-    var mc = shuffle(BANK.filter(function (q) { return q.kind === "mc"; }), rng).slice(0, composition.mc);
-    var cases = shuffle(BANK.filter(function (q) { return q.kind === "case"; }), rng).slice(0, composition.case);
-    var templates = shuffle(DYNAMIC, rng).slice(0, composition.dynamic);
-    var dynamic = templates.map(function (template) { return buildDynamic(template, rng); });
-
-    if (mc.length !== composition.mc || cases.length !== composition.case || dynamic.length !== composition.dynamic) {
-      throw new Error("El banco no tiene preguntas suficientes para la composición configurada.");
-    }
-
-    var picked = shuffle(mc.concat(cases, dynamic), rng);
-    var questions = picked.map(function (raw) { return freezeQuestion(raw, rng); });
-    var now = Date.now();
+  function hydrateActiveAttempt(payload) {
+    syncServerClock(payload.serverNow);
+    var startedMs = Date.parse(payload.startedAt) || nowServerMs();
+    var deadlineMs = Date.parse(payload.deadlineAt) || (startedMs + (EXAM_META.totalSeconds || 165) * 1000);
+    var questions = Array.isArray(payload.questions) ? payload.questions : [];
+    var answers = Array.isArray(payload.answers) && payload.answers.length === questions.length
+      ? payload.answers.slice()
+      : new Array(questions.length).fill(null);
 
     return {
-      id: "EV-" + seed.toString(36).toUpperCase(),
-      seed: seed,
-      createdAt: now,
-      startedAt: now,
-      deadline: now + (C.totalSeconds || 165) * 1000,
-      questionStartedAt: now,
-      index: 0,
-      answers: new Array(questions.length).fill(null),
-      infractions: 0,
+      id: payload.attemptCode,
+      startedAt: startedMs,
+      deadline: deadlineMs,
+      questionStartedAt: nowServerMs(),
+      index: Math.max(0, Math.min(Number(payload.currentIndex || 0), Math.max(0, questions.length - 1))),
+      answers: answers,
+      infractions: Number(payload.infractionsCount || 0),
+      maxInfractions: Number(payload.maxInfractions || EXAM_META.maxInfractions || 2),
+      secondsPerQuestion: Number(payload.secondsPerQuestion || EXAM_META.secondsPerQuestion || 16),
       questions: questions
     };
+  }
+
+  function loadBootstrap() {
+    if (!window.DidakApi || !window.DidakApi.isHttpOrigin()) {
+      return Promise.resolve({ ok: false, offline: true });
+    }
+    return window.DidakApi.get("eval/bootstrap").then(function (res) {
+      if (!res || !res.ok || !res.data || !res.data.ok) {
+        return { ok: false, status: res ? res.status : 0, error: (res && res.data && res.data.error) || "bootstrap_failed" };
+      }
+      var d = res.data;
+      syncServerClock(d.serverNow);
+      CONCEPTS = Array.isArray(d.concepts) ? d.concepts : [];
+      BANK_STATS = d.bankStats || { conceptsCount: CONCEPTS.length, totalBankCount: 0 };
+      if (d.exam) {
+        EXAM_META = {
+          questionCount: Number(d.exam.questionCount || C.questionCount || 10),
+          secondsPerQuestion: Number(d.exam.secondsPerQuestion || C.secondsPerQuestion || 16),
+          totalSeconds: Number(d.exam.totalSeconds || C.totalSeconds || 165),
+          maxInfractions: Number(d.exam.maxInfractions || C.maxInfractions || 2),
+          releaseAt: d.exam.releaseAt || C.releaseAt || ""
+        };
+      }
+      SERVER_RELEASED = Boolean(d.isReleased);
+      ATTEMPTS = Array.isArray(d.attempts) ? d.attempts : [];
+      return { ok: true, activeAttempt: d.activeAttempt || null };
+    });
   }
 
   /* --------------------------------------------------------------- vistas */
@@ -250,7 +173,7 @@
   function renderIntro() {
     VIEW = "intro";
     document.body.classList.remove("eval-locked");
-    var attemptCount = getAttempts().length;
+    var attemptCount = ATTEMPTS.length;
     var conceptsByModule = {};
     CONCEPTS.forEach(function (concept) {
       conceptsByModule[concept.module] = conceptsByModule[concept.module] || [];
@@ -293,10 +216,10 @@
           '<h1 class="eval-title">' + esc(t("eval_title")) + "</h1>" +
           '<p class="eval-lead">' + esc(t("eval_desc")) + "</p>" +
           '<div class="eval-stats">' +
-            stat(String(CONCEPTS.length), "eval_stat_concepts") +
-            stat(String(BANK.length + DYNAMIC.length), "eval_stat_questions") +
-            stat(mmss((C.totalSeconds || 165) * 1000), "eval_stat_time") +
-            stat(String((C.composition || {}).mc + (C.composition || {}).case + (C.composition || {}).dynamic || 10), "eval_stat_length") +
+            stat(String(BANK_STATS.conceptsCount || CONCEPTS.length), "eval_stat_concepts") +
+            stat(String(BANK_STATS.totalBankCount || 0), "eval_stat_questions") +
+            stat(mmss((EXAM_META.totalSeconds || 165) * 1000), "eval_stat_time") +
+            stat(String(EXAM_META.questionCount || 10), "eval_stat_length") +
           "</div>" +
           '<div class="eval-actions">' +
             '<button type="button" class="site-btn site-btn--play" id="eval_start">' + esc(t("eval_start")) + "</button>" +
@@ -351,26 +274,33 @@
 
   function startAttempt() {
     if (current) {
-      // Nunca se reinicia un intento activo: se reanuda con el tiempo restante.
       VIEW = "exam";
       renderExam();
       ensureTimer();
       return;
     }
+    if (starting) return;
+    starting = true;
     submitting = false;
-    try {
-      current = buildAttempt();
-    } catch (error) {
-      app().innerHTML = '<div class="panel eval-error">' + esc(String(error.message || error)) + "</div>";
-      return;
-    }
-    saveCurrent();
-    if (window.DidakApi && window.DidakApi.isHttpOrigin()) {
-      window.DidakApi.post("eval/attempts", { attemptCode: current.id, seed: current.seed });
-    }
-    VIEW = "exam";
-    renderExam();
-    ensureTimer();
+
+    var startBtn = node("eval_start");
+    if (startBtn) startBtn.disabled = true;
+
+    window.DidakApi.post("eval/attempts", {}).then(function (res) {
+      starting = false;
+      if (!res || !res.ok || !res.data || !res.data.ok || !Array.isArray(res.data.questions)) {
+        if (startBtn) startBtn.disabled = false;
+        var errMsg = (res && res.status === 401)
+          ? "Tu sesión expiró. Inicia sesión nuevamente para presentar la evaluación."
+          : "No se pudo iniciar el examen en el servidor. Intenta de nuevo en unos segundos.";
+        toast(errMsg);
+        return;
+      }
+      current = hydrateActiveAttempt(res.data);
+      VIEW = "exam";
+      renderExam();
+      ensureTimer();
+    });
   }
 
   function renderExam() {
@@ -380,10 +310,11 @@
     if (!a) { renderIntro(); return; }
     var index = a.index;
     var question = a.questions[index];
+    if (!question) { submit("finished"); return; }
     var selected = a.answers[index];
     var total = a.questions.length;
     var infractionLabel = a.infractions
-      ? '<span class="eval-infraction">' + esc(t("eval_infractions", a.infractions, C.maxInfractions)) + "</span>"
+      ? '<span class="eval-infraction">' + esc(t("eval_infractions", a.infractions, a.maxInfractions)) + "</span>"
       : "";
 
     app().innerHTML =
@@ -396,9 +327,9 @@
           "</div>" +
           '<div class="exam-clock">' +
             '<span class="exam-clock-item"><span class="exam-clock-label">' + esc(t("eval_question_time")) +
-              '</span><b id="eval_qtime">' + mmss(a.questionStartedAt + (C.secondsPerQuestion || 16) * 1000 - Date.now()) + "</b></span>" +
+              '</span><b id="eval_qtime">' + mmss(a.questionStartedAt + a.secondsPerQuestion * 1000 - nowServerMs()) + "</b></span>" +
             '<span class="exam-clock-item"><span class="exam-clock-label">' + esc(t("eval_total_left")) +
-              '</span><b id="eval_ttime">' + mmss(a.deadline - Date.now()) + "</b></span>" +
+              '</span><b id="eval_ttime">' + mmss(a.deadline - nowServerMs()) + "</b></span>" +
           "</div>" +
         "</div>" +
         '<div class="exam-progress"><div class="exam-progress-fill" id="eval_progress"></div></div>' +
@@ -406,10 +337,11 @@
           '<p class="exam-prompt" id="eval_prompt" tabindex="-1">' + esc(question.prompt) + "</p>" +
           '<div class="exam-options" id="eval_options" role="radiogroup" aria-labelledby="eval_prompt">' +
             question.options.map(function (option, i) {
+              var optText = typeof option === "string" ? option : option.text;
               return '<button type="button" class="exam-option' + (selected === i ? " is-selected" : "") +
                 '" role="radio" aria-checked="' + (selected === i) + '" data-index="' + i + '">' +
                 '<span class="exam-letter">' + String.fromCharCode(65 + i) + "</span>" +
-                '<span class="exam-option-text">' + esc(option.text) + "</span></button>";
+                '<span class="exam-option-text">' + esc(optText) + "</span></button>";
             }).join("") +
           "</div>" +
         "</section>" +
@@ -427,7 +359,6 @@
       if (!button) return;
       var chosen = Number(button.getAttribute("data-index"));
       a.answers[a.index] = chosen;
-      saveCurrent();
       options.querySelectorAll(".exam-option").forEach(function (item) {
         var active = Number(item.getAttribute("data-index")) === chosen;
         item.classList.toggle("is-selected", active);
@@ -450,9 +381,9 @@
 
   function updateTimers() {
     if (VIEW !== "exam" || !current) return;
-    var now = Date.now();
+    var now = nowServerMs();
     var totalLeft = current.deadline - now;
-    var qLeft = current.questionStartedAt + (C.secondsPerQuestion || 16) * 1000 - now;
+    var qLeft = current.questionStartedAt + current.secondsPerQuestion * 1000 - now;
     var ttime = node("eval_ttime");
     var qtime = node("eval_qtime");
     var progress = node("eval_progress");
@@ -488,16 +419,27 @@
 
   function advance(reason) {
     if (!current || VIEW !== "exam") return;
-    if (reason === "timeout" && current.answers[current.index] == null) {
-      current.answers[current.index] = null;
+    var answeredOrder = current.index;
+    if (reason === "timeout" && current.answers[answeredOrder] == null) {
+      current.answers[answeredOrder] = null;
     }
-    if (current.index + 1 >= current.questions.length) {
+    var selectedValue = current.answers[answeredOrder];
+    var isLast = answeredOrder + 1 >= current.questions.length;
+
+    if (!isLast && window.DidakApi && window.DidakApi.isHttpOrigin()) {
+      window.DidakApi.post("eval/attempts/" + encodeURIComponent(current.id) + "/answer", {
+        questionOrder: answeredOrder,
+        selectedIndex: selectedValue,
+        advance: true
+      });
+    }
+
+    if (isLast) {
       submit("finished");
       return;
     }
     current.index += 1;
-    current.questionStartedAt = Date.now();
-    saveCurrent();
+    current.questionStartedAt = nowServerMs();
     renderExam();
   }
 
@@ -509,60 +451,53 @@
     stopTimer();
     document.body.classList.remove("eval-locked");
     var a = current;
-    var total = a.questions.length;
-    var correct = 0;
-    for (var i = 0; i < total; i++) {
-      if (a.answers[i] === a.questions[i].correctIndex) correct++;
-    }
-    var invalidated = a.infractions >= (C.maxInfractions || 2) || reason === "violation";
-    var record = {
-      id: a.id,
-      seed: a.seed,
-      startedAt: a.startedAt,
-      finishedAt: Date.now(),
-      durationMs: Date.now() - a.startedAt,
-      score: correct,
-      total: total,
+    var invalidated = a.infractions >= a.maxInfractions || reason === "violation";
+
+    window.DidakApi.post("eval/attempts/" + encodeURIComponent(a.id) + "/submit", {
+      answers: a.answers,
       infractions: a.infractions,
       invalidated: invalidated,
-      reason: reason,
-      questions: a.questions,
-      answers: a.answers
-    };
-    storeAttempt(record);
-    if (window.DidakApi && window.DidakApi.isHttpOrigin()) {
-      window.DidakApi.post("eval/attempts/" + encodeURIComponent(record.id) + "/submit", {
-        questions: record.questions,
-        answers: record.answers,
-        infractions: record.infractions,
-        invalidated: record.invalidated,
-        reason: reason
-      });
-    }
-    clearCurrent();
-    lastRecord = record;
-    current = null;
-    submitting = false;
-    renderReceipt(record);
+      reason: reason
+    }).then(function (res) {
+      var d = (res && res.ok && res.data && res.data.ok) ? res.data : null;
+      var record = {
+        attemptCode: d ? d.attemptCode : a.id,
+        status: d ? d.status : (invalidated ? "voided_by_infractions" : "submitted"),
+        invalidated: d ? Boolean(d.invalidated) : invalidated,
+        totalQuestions: d ? Number(d.totalQuestions) : a.questions.length,
+        infractionsCount: d ? Number(d.infractionsCount) : a.infractions,
+        startedAt: d ? d.startedAt : new Date(a.startedAt).toISOString(),
+        finishedAt: d ? d.finishedAt : new Date(nowServerMs()).toISOString(),
+        durationMs: d ? Number(d.durationMs) : Math.max(0, nowServerMs() - a.startedAt),
+        released: d ? Boolean(d.released) : released(),
+        correctCount: d ? d.correctCount : null,
+        scorePct: d ? d.scorePct : null
+      };
+      ATTEMPTS.unshift(record);
+      lastRecord = record;
+      current = null;
+      submitting = false;
+      renderReceipt(record);
+    });
   }
 
   function renderReceipt(record) {
     VIEW = "receipt";
-    var isReleased = released();
+    var isReleased = Boolean(record.released) || released();
     var body =
       '<div class="panel eval-receipt">' +
         '<span class="section-badge">' + esc(t("eval_submitted")) + "</span>" +
         '<h1 class="eval-title">' + esc(record.invalidated ? t("eval_invalidated_title") : t("eval_submitted_title")) + "</h1>" +
         '<p class="eval-lead">' + esc(record.invalidated ? t("eval_invalidated_body") : t("eval_submitted_body")) + "</p>" +
         '<dl class="eval-receipt-list">' +
-          "<div><dt>" + esc(t("eval_receipt_id")) + "</dt><dd>" + esc(record.id) + "</dd></div>" +
+          "<div><dt>" + esc(t("eval_receipt_id")) + "</dt><dd>" + esc(record.attemptCode) + "</dd></div>" +
           "<div><dt>" + esc(t("eval_receipt_date")) + "</dt><dd>" + esc(formatDate(record.finishedAt)) + "</dd></div>" +
           "<div><dt>" + esc(t("eval_receipt_time")) + "</dt><dd>" + esc(mmss(record.durationMs)) + "</dd></div>" +
-          "<div><dt>" + esc(t("eval_receipt_questions")) + "</dt><dd>" + record.total + "</dd></div>" +
-          "<div><dt>" + esc(t("eval_receipt_infractions")) + "</dt><dd>" + record.infractions + "</dd></div>" +
+          "<div><dt>" + esc(t("eval_receipt_questions")) + "</dt><dd>" + esc(record.totalQuestions) + "</dd></div>" +
+          "<div><dt>" + esc(t("eval_receipt_infractions")) + "</dt><dd>" + esc(record.infractionsCount) + "</dd></div>" +
           (isReleased
             ? "<div><dt>" + esc(t("eval_receipt_score")) + "</dt><dd>" +
-              (record.invalidated ? "—" : record.score + " / " + record.total) + "</dd></div>"
+              (record.invalidated ? "—" : esc(record.correctCount) + " / " + esc(record.totalQuestions)) + "</dd></div>"
             : "") +
         "</dl>" +
         (isReleased
@@ -578,43 +513,57 @@
       "</div>";
     app().innerHTML = body;
     var review = node("eval_review");
-    if (review) review.addEventListener("click", function () { renderReview(record); });
+    if (review) review.addEventListener("click", function () { openReview(record.attemptCode); });
     var again = node("eval_again");
-    if (again) again.addEventListener("click", function () { renderIntro(); });
+    if (again) again.addEventListener("click", function () {
+      loadBootstrap().then(function () { renderIntro(); });
+    });
+  }
+
+  function openReview(attemptCode) {
+    window.DidakApi.get("eval/attempts/" + encodeURIComponent(attemptCode) + "/review").then(function (res) {
+      if (!res || !res.ok || !res.data || !res.data.ok || !res.data.attempt) {
+        toast(t("eval_locked_note", formatRelease()));
+        return;
+      }
+      lastReview = res.data.attempt;
+      renderReview(lastReview);
+    });
   }
 
   function renderReview(record) {
     VIEW = "review";
-    if (!released()) { renderReceipt(record); return; }
-    var items = record.questions.map(function (question, i) {
-      var given = record.answers[i];
-      var isCorrect = given === question.correctIndex;
+    var items = (record.questions || []).map(function (question, i) {
+      var given = question.selectedIndex;
+      var isCorrect = Boolean(question.isCorrect);
       return '<article class="review-item ' + (isCorrect ? "is-correct" : "is-wrong") + '">' +
         '<div class="review-head"><span class="review-num">' + (i + 1) + "</span>" +
           '<span class="review-kind">' + esc(kindLabel(question.kind)) + "</span>" +
           '<span class="review-result">' + (given == null ? esc(t("eval_unanswered")) : isCorrect ? "✓" : "✗") + "</span></div>" +
         '<p class="review-prompt">' + esc(question.prompt) + "</p>" +
         '<ul class="review-options">' +
-          question.options.map(function (option, oi) {
+          (question.options || []).map(function (option, oi) {
+            var optText = typeof option === "string" ? option : option.text;
+            var optWhy = typeof option === "string" ? "" : (option.why || "");
             var tag = oi === question.correctIndex ? t("eval_correct_answer")
               : (oi === given ? t("eval_your_answer") : "");
             return '<li class="' + (oi === question.correctIndex ? "is-right" : "") + (oi === given && !isCorrect ? " is-picked" : "") + '">' +
               (tag ? '<span class="review-tag">' + esc(tag) + "</span>" : "") +
-              "<span>" + esc(option.text) + "</span>" +
-              '<small>' + esc(option.why) + "</small></li>";
+              "<span>" + esc(optText) + "</span>" +
+              (optWhy ? "<small>" + esc(optWhy) + "</small>" : "") + "</li>";
           }).join("") +
         "</ul>" +
         '<p class="review-explanation"><strong>' + esc(t("eval_explanation")) + ":</strong> " +
-          esc(question.explanation) + ' <span class="cite">' + esc(question.source) + "</span></p>" +
+          esc(question.explanation || "") + ' <span class="cite">' + esc(question.source || "") + "</span></p>" +
       "</article>";
     }).join("");
 
     app().innerHTML =
       '<div class="panel eval-review">' +
         '<div class="eval-review-head">' +
-          "<div><span class=\"section-badge\">" + esc(t("eval_review_title")) + "</span>" +
-          '<h1 class="eval-title">' + (record.invalidated ? esc(t("eval_invalidated_title")) : record.score + " / " + record.total) + "</h1>" +
-          "<p class=\"eval-lead\">" + esc(t("eval_review_desc", record.id)) + "</p></div>" +
+          '<div><span class="section-badge">' + esc(t("eval_review_title")) + "</span>" +
+          '<h1 class="eval-title">' + (record.invalidated ? esc(t("eval_invalidated_title")) : esc(record.correctCount) + " / " + esc(record.totalQuestions)) + "</h1>" +
+          '<p class="eval-lead">' + esc(t("eval_review_desc", record.attemptCode)) + "</p></div>" +
           '<button type="button" class="site-btn site-btn--ghost site-btn--sm" id="eval_back_results">' + esc(t("eval_view_results")) + "</button>" +
         "</div>" +
         items +
@@ -625,23 +574,22 @@
   function renderResults() {
     VIEW = "results";
     document.body.classList.remove("eval-locked");
-    var list = getAttempts();
     var isReleased = released();
-    var rows = list.map(function (record) {
-      return '<button type="button" class="eval-result-row" data-attempt="' + esc(record.id) + '">' +
-        '<span class="eval-result-id">' + esc(record.id) + "</span>" +
-        '<span class="eval-result-date">' + esc(formatDate(record.finishedAt)) + "</span>" +
+    var rows = ATTEMPTS.map(function (record) {
+      return '<button type="button" class="eval-result-row" data-attempt="' + esc(record.attemptCode) + '">' +
+        '<span class="eval-result-id">' + esc(record.attemptCode) + "</span>" +
+        '<span class="eval-result-date">' + esc(formatDate(record.finishedAt || record.startedAt)) + "</span>" +
         '<span class="eval-result-score">' +
-          (!isReleased ? "🔒" : record.invalidated ? esc(t("eval_invalidated_short")) : record.score + " / " + record.total) +
+          (!(record.released || isReleased) ? "🔒" : record.invalidated ? esc(t("eval_invalidated_short")) : esc(record.correctCount) + " / " + esc(record.totalQuestions)) +
         "</span></button>";
     }).join("");
 
     app().innerHTML =
       '<div class="panel eval-results">' +
         '<div class="eval-review-head">' +
-          "<div><span class=\"section-badge\">" + esc(t("eval_results_title")) + "</span>" +
+          '<div><span class="section-badge">' + esc(t("eval_results_title")) + "</span>" +
           '<h1 class="eval-title">' + esc(t("eval_attempts_title")) + "</h1>" +
-          "<p class=\"eval-lead\">" + esc(isReleased ? t("eval_results_desc") : t("eval_locked_note", formatRelease())) + "</p></div>" +
+          '<p class="eval-lead">' + esc(isReleased ? t("eval_results_desc") : t("eval_locked_note", formatRelease())) + "</p></div>" +
           '<button type="button" class="site-btn site-btn--ghost site-btn--sm" id="eval_results_back">' + esc(t("eval_back")) + "</button>" +
         "</div>" +
         (rows || '<p class="eval-empty">' + esc(t("eval_no_attempts")) + "</p>") +
@@ -650,8 +598,8 @@
     if (isReleased) {
       app().querySelectorAll(".eval-result-row").forEach(function (row) {
         row.addEventListener("click", function () {
-          var record = getAttempts().find(function (item) { return item.id === row.getAttribute("data-attempt"); });
-          if (record) renderReview(record);
+          var code = row.getAttribute("data-attempt");
+          if (code) openReview(code);
         });
       });
     }
@@ -692,22 +640,23 @@
       if (VIEW !== "exam" || !current) return;
       if (document.visibilityState === "hidden") {
         current.infractions += 1;
-        saveCurrent();
-        if (window.DidakApi && window.DidakApi.isHttpOrigin()) {
-          window.DidakApi.post("eval/attempts/" + encodeURIComponent(current.id) + "/infraction", {
-            type: "visibility_hidden",
-            questionOrder: current.index,
-            details: "document.visibilityState === hidden"
-          });
-        }
-        if (current.infractions >= (C.maxInfractions || 2)) {
-          current.invalidated = true;
-          saveCurrent();
+        var currentOrder = current.index;
+        var attemptId = current.id;
+        window.DidakApi.post("eval/attempts/" + encodeURIComponent(attemptId) + "/infraction", {
+          type: "visibility_hidden",
+          questionOrder: currentOrder,
+          details: "document.visibilityState === hidden"
+        }).then(function (res) {
+          if (res && res.ok && res.data && res.data.voided && current && current.id === attemptId) {
+            submit("violation");
+          }
+        });
+        if (current.infractions >= current.maxInfractions) {
           submit("violation");
         }
       } else if (current && !submitting) {
         if (current.infractions > 0) {
-          toast(t("eval_infractions", current.infractions, C.maxInfractions || 2));
+          toast(t("eval_infractions", current.infractions, current.maxInfractions));
         }
         if (node("eval_ttime")) updateTimers();
       }
@@ -725,26 +674,38 @@
 
   function boot() {
     if (!node("eval_app")) return;
-    if (!CONCEPTS.length || !BANK.length || !DYNAMIC.length) {
+    clearLegacyLocalEvalCache();
+    bindSecurity();
+
+    if (!window.DidakApi || !window.DidakApi.isHttpOrigin()) {
       node("eval_app").innerHTML = '<div class="panel eval-error">' +
-        esc("No se pudo cargar el banco de evaluación. Verifica eval/data/bank.js y eval/data/dynamic.js.") +
+        esc("La evaluación segura requiere conexión al servidor Didaktikos (HTTPS).") +
         "</div>";
       return;
     }
-    bindSecurity();
-    var saved = getCurrent();
-    if (saved) {
-      current = saved;
-      if (Date.now() >= saved.deadline) {
-        submit("timeout");
-      } else {
-        VIEW = "exam";
-        renderExam();
-        ensureTimer();
+
+    loadBootstrap().then(function (res) {
+      if (!res.ok) {
+        node("eval_app").innerHTML = '<div class="panel eval-error">' +
+          esc(res.status === 401
+            ? "Inicia sesión para acceder a la evaluación."
+            : "No se pudo conectar con el banco de evaluación en el servidor.") +
+          "</div>";
+        return;
       }
-      return;
-    }
-    renderIntro();
+      if (res.activeAttempt) {
+        current = hydrateActiveAttempt(res.activeAttempt);
+        if (nowServerMs() >= current.deadline) {
+          submit("timeout");
+        } else {
+          VIEW = "exam";
+          renderExam();
+          ensureTimer();
+        }
+        return;
+      }
+      renderIntro();
+    });
   }
 
   window.addEventListener("sim:langchange", function () {
@@ -756,8 +717,8 @@
       renderReceipt(lastRecord);
     } else if (VIEW === "results") {
       renderResults();
-    } else if (VIEW === "review" && lastRecord) {
-      renderReview(lastRecord);
+    } else if (VIEW === "review" && lastReview) {
+      renderReview(lastReview);
     }
   });
 

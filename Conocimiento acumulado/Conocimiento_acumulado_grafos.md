@@ -1,13 +1,13 @@
 ---
 id: G14
 titulo: "Grafo de conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.5"
+version: "2.6"
 tipo: grafo
 cluster: integrador
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63]
-n_nodos: 384
-n_aristas: 551
-actualizado: 2026-12-02
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65]
+n_nodos: 403
+n_aristas: 583
+actualizado: 2026-12-03
 documento_hermano: "Conocimiento_acumulado.md"
 ---
 
@@ -73,6 +73,8 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | **F61** | 21. Desmontaje y montaje de componentes mecánicos (30 diapositivas) | `[F61·s01]`…`[F61·s30]` |
 | **F62** | 22. Reductor y diferencial (30 diapositivas) | `[F62·s01]`…`[F62·s30]` |
 | **F63** | 15b–22b versiones didácticas (8 decks `.pptx` + 8 `.pdf`) | `[F63]` (lote generado 03-12-2026) |
+| **F64** | Arquitectura e implementación de base de datos relacional MariaDB (`BDD Design/`, 7 archivos + BD `simulador` en vivo en MariaDB 12.3.4) | `[F64·§30]` |
+| **F65** | Despliegue productivo, auditoría y endurecimiento de seguridad integral (`didaktikos.com.mx`: SO Ubuntu 26.04.1, Nginx, API Node.js 22, `SimuCANBus`, evaluación 100 % servidor y MariaDB sin `test`) | `[F65·§31]` |
 
 ### 0.2 Los trece clústeres
 
@@ -456,6 +458,25 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | POL-GPL-HEUL | Licencia híbrida GPL v3 + HEUL v1.0 | Política | SPDX `GPL-3.0-only AND LicenseRef-HEUL-1.0`; uso educativo exclusivo | [F42·§22] |
 | CMP-MSD | Interruptor de mantenimiento (MSD) | Componente | abre la serie del pack; se guarda en el bolsillo del técnico | [F41·s21] |
 | DAT-AUDI-ETRON-108 | Módulo Audi e-tron 3S4P | Dato | 11,1 V por módulo; 36 módulos en serie; 108 resistencias de balanceo | [F40·s02] |
+| PRY-BDD-MARIADB | Arquitectura de base de datos MariaDB (`simulador`) | Proyecto | 87 tablas `InnoDB`, 5 vistas analíticas, 304 índices, 146 FK, 39 `CHECK` y 1 058 registros en `simulador_vehiculos_nuevas_energias` | [F64·§30] |
+| PRY-EVAL-CONCEPTOS | Módulo de evaluación cronometrada de conceptos (`eval/`) | Proyecto | 60 conceptos, 60 preguntas fijas (50 `mc` + 10 `case`), 240 opciones con `why`, 10 plantillas dinámicas, tope 165 s y `maxInfractions = 2` | [F64·§30] [F65·§31] |
+| PRY-WIKI-NEV | Wiki verificable del curso (`wiki/`) | Proyecto | 12 artículos (`f01..f12`) con citas `[F#·s##]` auditadas y payload offline `wiki-data.js` | [F64·§30] |
+| TEC-MARIADB-INNODB | Motor relacional MariaDB 12.3.4 con particionamiento temporal | Tecnología | contenedor `simulador_vehiculos_nuevas_energias` (`127.0.0.1:3306`), `utf8mb4_unicode_ci` y particiones trimestrales de telemetría | [F64·§30] |
+| CON-RBAC-MULTIROL | Control de acceso multi-rol (RBAC) y segregación sensible | Concepto | 8 roles, 26 permisos, alcance global o por universidad y tabla segregada `user_sensitive_data` (`CURP`/`RFC`) | [F64·§30] |
+| PROC-VERSIONADO-CMS | Flujo editorial versionado por Usuarios Mayores | Procedimiento | `draft → in_review → approved → published → archived` en cursos, lecciones y wiki con control de citas y licencias | [F64·§30] |
+| PROC-SUBMUESTREO-TELEMETRIA | Submuestreo controlado de telemetría (`1–2 Hz` + eventos BMS) | Procedimiento | separa resumen (`simulation_runs`) de muestras temporales particionadas frente al paso físico `dt = 1/120 s` | [F64·§30] |
+| PROC-TRANSICION-OFFLINE-API | Transición progresiva Frontend → API REST sin romper `file://` | Procedimiento | adaptador dual (`LocalStorageAdapter` offline vs. `/api/v1/*` con cookie `HttpOnly` y usuario `simulador_app`) | [F64·§30] |
+| DAT-BDD-87-TABLAS | Métricas verificadas en vivo de la base `simulador` | Dato | 87 tablas base, 5 vistas, 304 índices, 146 FK, 39 `CHECK` (`JSON_VALID`) y 1 058 filas (100 % tablas pobladas) | [F64·§30] |
+| DAT-BANCO-60-240 | Cobertura del banco de evaluación en base de datos | Dato | 60 conceptos, 50 `mc`, 10 `case`, 240 opciones justificadas con `why` y 10 plantillas dinámicas | [F64·§30] |
+| DAT-DIDAKTIKOS-5RANGOS | Sistema gamificado Didaktikos de 5 rangos y 3 idiomas | Dato | *Novato (Sky), Principiante (Golden), Intermedio (Coral), Avanzado (Aquamarine), Experto (Purple)*; idiomas `es`/`en`/`zh` | [F64·§30] |
+| INSG-PERSISTENCIA-HIBRIDA | La base de datos audita el aprendizaje sin sacrificar el modo offline | Insight | MariaDB es la fuente de verdad editorial y transaccional, mientras un *publish hook* regenera los paquetes estáticos `file://` | [F64·§30] |
+| PRY-API-NODE | Servidor API REST Didaktikos (`didaktikos-api.service`) | Proyecto | Node.js 22 cero-dependencias en `127.0.0.1:4000`, sandboxing systemd, CSRF/Origin/Referer, timing-safe login y rate limiters por IP/cuenta | [F65·§31.3] |
+| PRY-SIMUCANBUS | Simulador y analizador CANTest Web (`SimuCANBus`) | Proyecto | Compilado público aislado en `/SimuCANBus/dist/` con puerta de sesión CSP-safe; `src/` y manifiestos bloqueados por Nginx (`403`) | [F65·§31.2] |
+| PROC-EVAL-SERVIDOR | Banco y calificación de evaluación 100 % en servidor (`eval-bank.mjs`) | Procedimiento | Carga aislada en `node:vm`, congelamiento en `eval_attempt_answers`, `/eval/data/` bloqueado (`403`), calificación servidor y `/review` bloqueado hasta `release_at` | [F65·§31.3] |
+| PROC-HARDENING-SO | Endurecimiento del sistema operativo (Ubuntu 26.04.1 LTS) | Procedimiento | UFW (`22/80/443`), Fail2ban `nftables` (3 jails: `sshd` con `sshd-session` + Nginx), SSH solo llave con `AllowUsers`, `sysctl`, AppArmor y parches al día | [F65·§31.1] |
+| PROC-HARDENING-WEB-API | Endurecimiento web, CSP estricta y MariaDB | Procedimiento | Nginx TLS 1.2/1.3 + CSP `script-src 'self'` + `session-gate.js` + ocultamiento de cuentas privilegiadas en `login.html` + eliminación de BD `test` y permisos `PUBLIC` | [F65·§31.2] [F65·§31.3] |
+| DAT-PRUEBAS-SEGURIDAD-2026 | Verificación integral en producción (`didaktikos.com.mx`) | Dato | `verify-site.mjs` 0 problemas, `api-security-test.mjs` 16/16, `signup-progress-e2e.mjs` 18/18 (0 respuestas filtradas y `/review` `403`) | [F65·§31.3] |
+| INSG-SEGURIDAD-CAPAS | La integridad académica exige defensa en profundidad de punta a punta | Insight | Separar red/SO, CSP estricta sin scripts inline, banco de exámenes en servidor y mínimos privilegios en BD elimina las brechas cliente-servidor | [F65·§31] |
 
 
 ### 1.12 Clúster L · Motor/control, gestión térmica y SOP de desmontaje
@@ -1189,6 +1210,38 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-MT06 | CON-REDUCTOR-DIFERENCIAL | PARTE_DE | CON-PROPULSION-MOTOR | A | [F62·s01] | cierra motor → reductor → ruedas |
 | E14-MT07 | PRY-DECKS-MOTOR-TALLER | USA | PROC-PATRON-DIDACTICO | A | [F63] | 8 decks compactos con notas en todas las láminas |
 | E14-MT08 | PRY-DECKS-MOTOR-TALLER | ABORDA | CMP-MOTOR-TRACCION | A | [F63] | cubre CC, BLDC, asíncrono, PMSM y su taller |
+| E14-P01 | PRY-BDD-MARIADB | PARTE_DE | PRY-DIDAKTIKOS | A | [F64·§30] | capa de persistencia relacional unificada |
+| E14-P02 | PRY-EVAL-CONCEPTOS | PARTE_DE | PRY-DIDAKTIKOS | A | [F64·§30] | ruta protegida `eval/index.html` |
+| E14-P03 | PRY-WIKI-NEV | PARTE_DE | PRY-DIDAKTIKOS | A | [F64·§30] | ruta pública `wiki/index.html` con 12 artículos |
+| E14-P04 | TEC-MARIADB-INNODB | HABILITA | PRY-BDD-MARIADB | A | [F64·§30] | motor 12.3.4 en contenedor `simulador_vehiculos_nuevas_energias` |
+| E14-P05 | PRY-BDD-MARIADB | USA | CON-RBAC-MULTIROL | A | [F64·§30] | 8 roles, 26 permisos y segregación `CURP`/`RFC` |
+| E14-P06 | PRY-BDD-MARIADB | HABILITA | PROC-VERSIONADO-CMS | A | [F64·§30] | versionado de cursos, lecciones y artículos wiki |
+| E14-P07 | PROC-VERSIONADO-CMS | HABILITA | PRY-WIKI-NEV | A | [F64·§30] | revisiones con citas `[F#·s##]` y confianza A/B/C |
+| E14-P08 | PRY-EVAL-CONCEPTOS | USA | TEC-MULBERRY32 | A | [F64·§30] | semilla de 32 bits para barajar y parametrizar reactivos dinámicos |
+| E14-P09 | DAT-BANCO-60-240 | EVIDENCIA | PRY-EVAL-CONCEPTOS | A | [F64·§30] | 60 conceptos, 60 preguntas, 240 opciones con `why` y 10 dinámicas |
+| E14-P10 | DAT-BDD-87-TABLAS | EVIDENCIA | PRY-BDD-MARIADB | A | [F64·§30] | 87 tablas, 5 vistas, 304 índices y 1 058 filas verificadas en vivo |
+| E14-P11 | PROC-SUBMUESTREO-TELEMETRIA | HABILITA | PRY-BDD-MARIADB | A | [F64·§30] | particionamiento trimestral a 1–2 Hz frente a `dt = 1/120 s` |
+| E14-P12 | PROC-SUBMUESTREO-TELEMETRIA | DEPENDE_DE | PROC-DT-FIJO | A | [F64·§30] | el motor físico corre a 120 Hz y la BD persiste muestras controladas |
+| E14-P13 | DAT-DIDAKTIKOS-5RANGOS | EVIDENCIA | PRY-DIDAKTIKOS | A | [F64·§30] | 5 rangos oficiales (*Novato→Experto*) y 3 idiomas (`es`/`en`/`zh`) |
+| E14-P14 | POL-GPL-HEUL | REGULA | PRY-BDD-MARIADB | A | [F64·§30] | cabecera SPDX en todo `.sql` y bitácora `license_agreements_log` |
+| E14-P15 | PROC-TRANSICION-OFFLINE-API | HABILITA | INSG-PERSISTENCIA-HIBRIDA | A | [F64·§30] | une API MariaDB con regeneración de paquetes estáticos `file://` |
+| E14-P16 | INSG-PERSISTENCIA-HIBRIDA | ABORDA | PRY-DIDAKTIKOS | B | [F64·§30] | resuelve la transición a servidor sin romper el modo offline |
+| E14-P17 | PRY-BDD-MARIADB | BENEFICIA_A | ORG-ITZ | A | [F64·§30] | control de cohortes, boletas, rúbricas y 150 asientos institucionales |
+| E14-P18 | PRY-BDD-MARIADB | BENEFICIA_A | ORG-ITP | A | [F64·§30] | gestión de cohorte y evaluación del seminario en sede Puebla |
+| E14-Q01 | PRY-API-NODE | PARTE_DE | PRY-DIDAKTIKOS | A | [F65·§31.3] | backend productivo `/api/v1/*` en Node.js 22 cero-dependencias |
+| E14-Q02 | PRY-SIMUCANBUS | PARTE_DE | PRY-DIDAKTIKOS | A | [F65·§31.2] | simulador CANTest Web servido desde `/SimuCANBus/dist/` |
+| E14-Q03 | PRY-API-NODE | USA | PRY-BDD-MARIADB | A | [F65·§31.3] | cliente nativo MariaDB con timeouts y pool acotado |
+| E14-Q04 | PRY-API-NODE | USA | CON-RBAC-MULTIROL | A | [F65·§31.3] | aplica RBAC, cookies `HttpOnly` y CSRF/Origin/Referer |
+| E14-Q05 | PROC-EVAL-SERVIDOR | HABILITA | PRY-EVAL-CONCEPTOS | A | [F65·§31.3] | genera, congela y califica exámenes sin filtrar `correctIndex` ni `why` |
+| E14-Q06 | PROC-EVAL-SERVIDOR | DEPENDE_DE | PRY-API-NODE | A | [F65·§31.3] | ejecuta `api/lib/eval-bank.mjs` en `node:vm` aislado |
+| E14-Q07 | PROC-EVAL-SERVIDOR | USA | PRY-BDD-MARIADB | A | [F65·§31.3] | persiste preguntas congeladas y respuestas en `eval_attempt_answers` |
+| E14-Q08 | PROC-HARDENING-SO | HABILITA | PRY-DIDAKTIKOS | A | [F65·§31.1] | protege el host con UFW, Fail2ban, SSH solo llave y `sysctl` |
+| E14-Q09 | PROC-HARDENING-WEB-API | HABILITA | PRY-DIDAKTIKOS | A | [F65·§31.2] | aplica CSP `script-src 'self'`, `session-gate.js`, rate limits y bloqueos `403` |
+| E14-Q10 | PROC-HARDENING-WEB-API | HABILITA | PRY-SIMUCANBUS | A | [F65·§31.2] | bloquea `/SimuCANBus/src/` y manifiestos exponiendo solo `/dist/` |
+| E14-Q11 | PROC-HARDENING-WEB-API | HABILITA | TEC-MARIADB-INNODB | A | [F65·§31.3] | elimina BD `test`, usuarios anónimos y permisos `PUBLIC` |
+| E14-Q12 | DAT-PRUEBAS-SEGURIDAD-2026 | EVIDENCIA | PROC-EVAL-SERVIDOR | A | [F65·§31.3] | 18/18 pruebas E2E confirman calificación en servidor y bloqueo previo a `release_at` |
+| E14-Q13 | DAT-PRUEBAS-SEGURIDAD-2026 | EVIDENCIA | PROC-HARDENING-WEB-API | A | [F65·§31.3] | 16/16 pruebas API/seguridad + 0 problemas estáticos verificados en vivo |
+| E14-Q14 | INSG-SEGURIDAD-CAPAS | ABORDA | PRY-DIDAKTIKOS | B | [F65·§31] | defensa en profundidad SO + Nginx/CSP + API + MariaDB para producción académica |
 
 ## 3 · Vistas Mermaid
 
@@ -1418,12 +1471,27 @@ flowchart TB
 flowchart TD
   DID[PRY-DIDAKTIKOS] --> EPX[PRY-EPRIX]
   DID --> LAB[PRY-MODULO-BATTERY-LAB]
+  DID --> EVL[PRY-EVAL-CONCEPTOS]
+  DID --> WIK[PRY-WIKI-NEV]
+  DID --> BDD[PRY-BDD-MARIADB]
+  DID --> API2[PRY-API-NODE]
+  DID --> CAN[PRY-SIMUCANBUS]
   DID --> PAT[PROC-PATRON-DIDACTICO]
   REA[PRY-REA] --> INV[PROC-INGENIERIA-INVERSA]
   INV --> LEG[PRY-LEGACY-CS]
   LEG -.antecede.-> DID
   PATCH[PROC-REA-PARCHE] --> REA
   WEB[TEC-WEB-ESTATICA] --> DID
+  MDB[TEC-MARIADB-INNODB] --> BDD
+  API2 --> BDD
+  API2 --> EVLS[PROC-EVAL-SERVIDOR]
+  EVLS --> EVL
+  HSO[PROC-HARDENING-SO] --> DID
+  HWEB[PROC-HARDENING-WEB-API] --> DID
+  HWEB --> CAN
+  HWEB --> MDB
+  DSEC[DAT-PRUEBAS-SEGURIDAD-2026] -.evidencia.-> EVLS
+  DSEC -.evidencia.-> HWEB
   EPX --> C16[DAT-EPRIX-16-COMBOS]
   EPX --> P4[DAT-EPRIX-4-PISTAS]
   LAB --> V7[DAT-VALIDACION-7-CASOS]
@@ -1650,7 +1718,7 @@ V7 = 142 kJ), el modelo se corrige antes de publicar.
 
 ### 7.3 Cómo citarlo
 
-> «Grafo de conocimiento acumulado del Seminario de Electromovilidad ITZ 2026 (G14), v2.5, 03-12-2026», con la cita de la fuente original que corresponda.
+> «Grafo de conocimiento acumulado del Seminario de Electromovilidad ITZ 2026 (G14), v2.6, 03-12-2026», con la cita de la fuente original que corresponda.
 
 ---
 

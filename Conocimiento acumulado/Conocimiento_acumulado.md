@@ -1,10 +1,10 @@
 ---
 titulo: "Conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.5"
+version: "2.6"
 fecha: "2026-12-03"
 sede: "Instituto Tecnológico de Zacatepec (ITZ) · Seminario en Instituto Tecnológico de Puebla (ITP)"
-alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN y simulador de tramas, proyecto de software y sistema de grafos"
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63]
+alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN y simulador de tramas, proyecto de software, arquitectura MariaDB, despliegue productivo endurecido (SO, Nginx, API, evaluación 100 % servidor) y sistema de grafos"
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65]
 estado: "Síntesis de estudio e investigación; cifras fieles al corpus, no verificadas con fuente primaria"
 documento_hermano: "Conocimiento_acumulado_grafos.md"
 documento_simulador: "../canbus-sim.md"
@@ -136,6 +136,8 @@ La carpeta tiene **tres capas de conocimiento** y conviene no confundirlas:
 | **F61** | **21. Desmontaje y montaje de componentes mecánicos** | **30 diapositivas** | **Nuevo (Fu Wenjun): desmontaje, montaje e inspección de componentes mecánicos del motor de tracción** |
 | **F62** | **22. Reductor y diferencial** | **30 diapositivas** | **Nuevo (Fu Wenjun): estructura y principio de funcionamiento del reductor y el diferencial del VE** |
 | **F63** | **15b–22b — versiones didácticas de motores y taller** | **8 decks `.pptx` + 8 `.pdf`** | **Rediseños didácticos de F55–F62 generados el 03-12-2026 en `Diapositivas didácticas/`: CC con escobillas, BLDC, asíncrono, PMSM, aislamiento, controlador, mecánica y reductor** |
+| **F64** | **Arquitectura e implementación de base de datos relacional MariaDB (`BDD Design/`)** | **7 archivos + BD `simulador` en vivo** | **Matriz de trazabilidad Sitio→BD, 9 diagramas ER, DDL de 87 tablas y 5 vistas en MariaDB 12.3.4 (`simulador_vehiculos_nuevas_energias`), catálogos reales (fuentes, 12 artículos wiki, 60 conceptos, 60 preguntas, 240 opciones, 10 dinámicas, Anexo D), datos congruentes (1 058 filas), 10 consultas de validación y plan de transición API (§30)** |
+| **F65** | **Despliegue productivo, auditoría y endurecimiento de seguridad integral (`didaktikos.com.mx`)** | **SO Ubuntu 26.04.1 + Nginx + `api/` + `SimuCANBus/` + `eval/` servidor + MariaDB** | **Nuevo (v2.6, 03-12-2026): firewall UFW, Fail2ban (`sshd`/`sshd-session` + Nginx), parches de seguridad, hardening SSH/sysctl/systemd, CSP estricta `script-src 'self'` con `session-gate.js` y `eprix-boot.js`, ocultamiento de cuentas privilegiadas en `login.html`, bloqueo Nginx de `SimuCANBus/src` y `/eval/data/`, migración del banco y calificación de exámenes 100 % al servidor (`api/lib/eval-bank.mjs`) y eliminación de la BD `test` y permisos `PUBLIC` en MariaDB (§31)** |
 
 > **Nota de nomenclatura.** Los materiales originales no traían los IDs F30–F40; se asignaron en este documento para conservar la trazabilidad. Quedan integrados al sistema sin renumerar los F1–F29.
 
@@ -2069,6 +2071,48 @@ probar, diagnosticar, desmontar y explicar hasta su transmisión.
 
 ---
 
+## 30 · Arquitectura de base de datos relacional en MariaDB (`BDD Design/` · F64)
+
+> **Propósito.** Unificar en un esquema relacional normalizado (**3FN**, con columnas `JSON` validadas mediante `CHECK (JSON_VALID(...))` únicamente para estructuras variables controladas) el ecosistema educativo gamificado **Didaktikos** y el **Simulador de Electromovilidad**, desplegado y verificado en vivo sobre el contenedor activo **`simulador_vehiculos_nuevas_energias`** (**`12.3.4-MariaDB`**, base `simulador`, motor `InnoDB`, `utf8mb4_unicode_ci`) ([F64]).
+
+### 30.1 Entregables y dominios funcionales (`BDD Design/`)
+
+- **Entregables en [`BDD Design/`](../BDD%20Design):** `01_trazabilidad_y_arquitectura.md` (matriz Sitio→BD + 9 diagramas Mermaid), `02_ddl_schema_didaktikos_mariadb.sql` (**87 tablas base**, **5 vistas analíticas**, **304 índices**, **146 FK**, **39 `CHECK`** y particionamiento trimestral), `03_inserts_catalogos.sql` (catálogos RBAC, 5 rangos Didaktikos, fuentes, 12 artículos wiki, banco de 60 conceptos / 60 preguntas / 240 opciones con `why` / 10 dinámicas y Anexo D), `04_inserts_datos_congruentes.sql` (1 058 filas cubriendo el 100 % de las tablas), `05_queries_verificacion.sql`, `06_plan_transicion_api.md`, `07_migracion_signup_y_progreso.sql` y `.env.example`.
+- **Ocho dominios:** (1) Identidad, sesiones `HttpOnly` y RBAC (8 roles, 26 permisos, `CURP`/`RFC` segregados en `user_sensitive_data`), (2) Universidades (`ITZ`, `ITP`, `UTS`) y grupos, (3) CMS versionado y Wiki verificable (`f01..f12`), (4) Evaluaciones, integridad anti-copia y rúbricas, (5) Catálogo de simuladores, Anexo D y telemetría submuestreada `1–2 Hz` particionada frente al paso físico `dt = 1/120 s`, (6) Gamificación (5 rangos, XP, monedas, medallas), (7) Planes, asientos universitarios y CFDI 4.0 + `license_agreements_log` (`GPL-3.0-only AND LicenseRef-HEUL-1.0`), (8) Operación, auditoría inmutable y *feature flags*.
+- **Cinco vistas analíticas en producción:** `vw_student_consolidated_report_card`, `vw_eprix_global_leaderboard` (sin DNF y *ledger* ≤ ±2 %), `vw_university_license_utilization`, `vw_cms_editorial_lineage` y `vw_exam_integrity_alerts`.
+
+---
+
+## 31 · Despliegue productivo, endurecimiento de seguridad y evaluación en servidor (F65)
+
+> **Propósito.** Documentar la postura real de seguridad en producción sobre `https://didaktikos.com.mx` (auditoría y remediación ejecutadas el 3 de diciembre de 2026) en cuatro capas: sistema operativo, servidor web Nginx, API REST + motor de evaluación en servidor y base de datos MariaDB ([F65]).
+
+### 31.1 Endurecimiento del sistema operativo (Ubuntu 26.04.1 LTS)
+
+| Capa / Control | Estado verificado en producción | Archivo / Servicio |
+|---|---|---|
+| **Firewall de host (`ufw`)** | Activo (`deny incoming`, `allow outgoing`); solo permite `22/tcp`, `80/tcp` y `443/tcp` (IPv4/IPv6). MariaDB (`3306`) y API (`4000`) solo escuchan en `127.0.0.1` | `ufw` |
+| **Prevención de intrusiones (`fail2ban`)** | Backend `nftables` con **3 jails activas**: `sshd` (`mode = aggressive`, `journalmatch` para `_COMM=sshd` y `_COMM=sshd-session` en OpenSSH 9.8+, baneo incremental 1 h → 24 h), `nginx-limit-req` y `nginx-botsearch` | `/etc/fail2ban/jail.d/zz-hardening.local` |
+| **SSH endurecido** | Autenticación solo por llave pública (`PasswordAuthentication no`, `KbdInteractiveAuthentication no`, `PermitEmptyPasswords no`), `AllowUsers root superUsuario`, `AllowAgentForwarding no`, `PermitTunnel no`, `X11Forwarding no`, `MaxAuthTries 3`, `MaxStartups 10:30:60`, `LogLevel VERBOSE`; conflicto en `50-cloud-init.conf` corregido | `/etc/ssh/sshd_config.d/10-hardening.conf` |
+| **Kernel (`sysctl`) y AppArmor** | `net.core.bpf_jit_harden=2`, `log_martians=1`, `accept_redirects=0`, `secure_redirects=0`, `send_redirects=0`, `tcp_rfc1337=1`, `tcp_syncookies=1`, `kptr_restrict=2`, `dmesg_restrict=1`, `fs.suid_dumpable=0`; AppArmor activo (109 perfiles en *enforce*) | `/etc/sysctl.d/99-hardening.conf` |
+| **Parches y superficie mínima** | Actualizaciones automáticas activas (`unattended-upgrades`), 25 paquetes parcheados (`openssl`, `libssl3t64`, `libnghttp2-14`, `util-linux`, `login`, `rsyslog`, `libgpgme45`); servicios innecesarios deshabilitados (`ModemManager`, `atd`) | `apt` / `systemd` |
+
+### 31.2 Endurecimiento de Nginx, CSP estricta y limpieza de interfaz
+
+1. **TLS y cabeceras HTTP (`/etc/nginx/sites-available/simulador`):** TLS 1.2/1.3 (Let's Encrypt ECDSA), HTTP/2, `server_tokens off`, `ssl_reject_handshake on` en `default_server`, HSTS, CSP estricta (`default-src 'self'; script-src 'self'; object-src 'none'; frame-ancestors 'self'`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy: same-origin-allow-popups` y `Cross-Origin-Resource-Policy: same-origin`.
+2. **Control de tasas y conexiones (`/etc/nginx/nginx.conf`):** `sim_req_limit` (`25 r/s`), `auth_req_limit` (`20 r/m`, `client_max_body_size 16k` en `/api/v1/auth/`) y `sim_conn_limit` (`40` conexiones por IP).
+3. **Bloqueo de superficies internas (`HTTP 403`):** código fuente y manifiestos de `SimuCANBus` (`^/SimuCANBus/(?!dist/)`, sirviendo únicamente `/SimuCANBus/dist/`), todo el banco de evaluación (`^/eval/data(/|$)`), directorios internos (`api/`, `tools/`, `tests/`, `docs/`, `BDD Design/`, `Conocimiento acumulado/`), archivos ocultos (`/.git`, `/.env`) y extensiones no web (`.ts`, `.tsx`, `.map`, `.lock`, `.sql`, `.md`, `.mjs`, `.sh`, `.env`, `.php`, `.py`, `.rb`, etc.).
+4. **Puertas de sesión CSP-safe y ocultamiento de cuentas privilegiadas:** se retiraron los `<script>` inline bloqueados por `script-src 'self'` migrando las 5 rutas protegidas (`hub.html`, `web/index.html`, `web/eprix/eprix.html`, `eval/index.html`, `SimuCANBus/dist/index.html`) al script externo `site/js/session-gate.js` (y `web/eprix/eprix-boot.js` en E-Prix); `site/js/session.js` valida obligatoriamente `/api/v1/auth/me` en HTTP/HTTPS y bloquea `..` en `safeNext()`; y se eliminaron los botones de roles y nombres reales de cuentas privilegiadas en `login.html` y `site/js/login.js`.
+
+### 31.3 API REST, banco de evaluación 100 % en servidor y MariaDB endurecida
+
+1. **`didaktikos-api.service` (`/var/www/simulador/api/`):** Node.js 22 cero-dependencias bajo `www-data` en `127.0.0.1:4000`, permisos `750/640 superUsuario:www-data` en `/var/www/simulador/api` y `640 root:www-data` en `/etc/didaktikos/api.env` (`ALLOWED_ORIGINS` limitado a `didaktikos.com.mx` y `www.didaktikos.com.mx`), sandboxing `systemd` (`NoNewPrivileges`, `PrivateTmp`, `ProtectSystem=strict`, `ProtectHome`, `ProtectKernelTunables`, `ProtectKernelModules`, `ProtectControlGroups`, `RestrictSUIDSGID`, `LockPersonality`, `ReadOnlyPaths=/var/www/simulador`), CSRF + `Origin` + `Referer`, `verifyPasswordDummy()` anti-timing en login, rate limiters por IP/cuenta/usuario, validación estricta de rúbricas/telemetría y timeouts en HTTP y pool MariaDB.
+2. **Evaluación 100 % en servidor (`api/lib/eval-bank.mjs` + `eval/eval.js`):** carga `eval/data/bank.js` y `eval/data/dynamic.js` en un `vm.createContext` aislado, congela las 10 preguntas con `correct_option_index` en `eval_attempt_answers` y envía al cliente únicamente enunciados y opciones (sin `correctIndex`, `why` ni `explanation`); persistencia paso a paso sin retroceso (`/answer`), calificación estricta en servidor (`/submit`) respetando `status === 'in_progress'` y `deadline_at`, y revisión bloqueada (`403`) hasta `release_at` (`/review`).
+3. **MariaDB 12.3.4 endurecida:** eliminada la base `test`, revocados permisos `PUBLIC` en `test.*`/`test\_%.*` y eliminados usuarios anónimos; `simulador_app@localhost` únicamente posee `SELECT, INSERT, UPDATE, DELETE ON simulador.*`.
+4. **Verificación en producción (`https://didaktikos.com.mx`):** `verify-site.mjs` (**0 problemas**), `api-security-test.mjs` (**16/16 pruebas**) y `signup-progress-e2e.mjs` (**18/18 pruebas**).
+
+---
+
 ## Anexo A · Cifras clave para consulta rápida
 
 | Tema | Cifra | Fuente |
@@ -2139,6 +2183,9 @@ probar, diagnosticar, desmontar y explicar hasta su transmisión.
 | Temperatura del MCU | −13 °C → código 170 (×0,1; offset −30) | [F51·s36] |
 | Arnés de un sedán | ≈4 % de la masa; 300 conectores; 2000 pines; >1,6 km | [F51·s08] |
 | CANTest | V2.33 (instalador) / 2.34 (Acerca de); 2004–2016 | [F54·m.1] [F54·m.6.9] |
+| Banco de evaluación de conceptos (`eval/`) | 60 conceptos · 50 `mc` + 10 `case` (240 opciones `why`) · 10 dinámicas · 100 % servidor | [F64·§30] [F65·§31] |
+| Base de datos MariaDB (`simulador`) | MariaDB 12.3.4 (`InnoDB`) · 87 tablas · 5 vistas · 304 índices · 146 FK · 39 `CHECK` · sin BD `test` | [F64·§30] [F65·§31] |
+| Seguridad en producción (`didaktikos.com.mx`) | UFW (22/80/443) · Fail2ban (3 jails) · CSP `script-src 'self'` · 16/16 API + 18/18 E2E | [F65·§31] |
 
 ## Anexo B · Glosario esencial
 
@@ -2211,6 +2258,8 @@ probar, diagnosticar, desmontar y explicar hasta su transmisión.
 | §27 | G14 (**M**) | Bus CAN: origen, trama, IDR, matriz VCU-MCU y CANTest (F51–F54) |
 | §28 | G14 (L) | Los cuatro motores: CC escobillas, BLDC, asíncrono y PMSM (F55–F58) |
 | §29 | G14 (L) | Pruebas y mantenimiento del tren motriz: aislamiento, controlador, mecánica y reductor (F59–F62) |
+| §30 | G14 (K) | Arquitectura de base de datos relacional MariaDB (`simulador`), Wiki y Evaluación (F64) |
+| §31 | G14 (K) | Despliegue productivo, endurecimiento de seguridad (SO/Nginx/API/MariaDB), `SimuCANBus` y evaluación 100 % en servidor (F65) |
 | §8 | G05, G06 | Mercado y producto |
 | §9 | G07, G12 | Política y normatividad |
 | §10 | G11, G13 | Formación y propuesta ISIC |
@@ -2218,12 +2267,12 @@ probar, diagnosticar, desmontar y explicar hasta su transmisión.
 | §14 | G08, G09 | México, capacidades y activos |
 | Anexo D | G14 (C, K) | Motor de simulación, parámetros y casos de validación |
 
-**Estado del grafo hermano:** G14 v2.5, **384 nodos y 551 aristas**, 13 clústeres (A-M) y 9 vistas
+**Estado del grafo hermano:** G14 v2.6, **403 nodos y 583 aristas**, 13 clústeres (A-M) y 9 vistas
 Mermaid. Cualquier cambio en las tablas de este documento debe reflejarse allí y viceversa; los conteos
 se recalculan, no se copian.
 
 > **Cómo citar este documento:** «Conocimiento acumulado del Seminario de Electromovilidad ITZ 2026,
-> v2.5, 03-12-2026», con la cita de la fuente original que corresponda. No sustituye a la fuente ni a
+> v2.6, 03-12-2026», con la cita de la fuente original que corresponda. No sustituye a la fuente ni a
 > la verificación primaria.
 
 ---

@@ -288,19 +288,6 @@
       });
     }
 
-    document.querySelectorAll("[data-demo-role-user]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        clearError();
-        var uname = btn.getAttribute("data-demo-role-user") || "";
-        var upass = btn.getAttribute("data-demo-role-pass") || "";
-        if (userInput) userInput.value = uname;
-        if (passInput) {
-          passInput.value = upass;
-          if (!upass) passInput.focus();
-        }
-      });
-    });
-
     if (userInput) userInput.focus();
 
     var nextInfo = document.getElementById("login_next_info");

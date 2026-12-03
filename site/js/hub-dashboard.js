@@ -17,6 +17,14 @@
       .replace(/'/g, "&#39;");
   }
 
+  function safeInternalUrl(url, fallback) {
+    var raw = String(url || "").trim();
+    if (!raw || /^(?:javascript|data|vbscript|file):/i.test(raw) || raw.indexOf("//") === 0) {
+      return fallback || "#";
+    }
+    return raw;
+  }
+
   function t(key, fallback) {
     if (window.I18N && typeof window.I18N.t === "function") {
       var v = window.I18N.t(key);
@@ -43,7 +51,7 @@
     hud.innerHTML =
       '<div class="ddk-hud-live-bar">' +
         '<div class="ddk-hud-rank">' +
-          '<img src="' + esc(g.shield_svg_path || "web/vendor/didaktikos/assets/svg/simbolos/escudo-novato.svg") + '" alt="" width="40" height="40">' +
+          '<img src="' + esc(safeInternalUrl(g.shield_svg_path, "web/vendor/didaktikos/assets/svg/simbolos/escudo-novato.svg")) + '" alt="" width="40" height="40">' +
           '<div>' +
             '<div class="ddk-hud-kicker">' + esc(t("hub_hud_rank", "Rango Didaktikos")) + "</div>" +
             '<strong>' + esc(g.rank_name_es || "Novato") + " · LEVEL " + esc(g.current_level || 1) + "</strong>" +
@@ -73,7 +81,7 @@
     }).join("");
 
     var savedHtml = (data.savedGames || []).map(function (s) {
-      return '<a class="ddk-saved-card" href="' + esc(s.route_url) + '">' +
+      return '<a class="ddk-saved-card" href="' + esc(safeInternalUrl(s.route_url, "hub.html")) + '">' +
         '<strong>' + esc(s.sim_title) + "</strong>" +
         "<span>" + esc(s.slot_title) + "</span>" +
         '<small>' + esc(s.session_state) + " · " + esc(s.progress_pct) + "%</small>" +

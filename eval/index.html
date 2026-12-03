@@ -15,16 +15,8 @@
   <link rel="icon" type="image/svg+xml" href="../web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
   <script src="../site/js/api.js"></script>
   <script src="../site/js/session.js"></script>
-  <script>
-    (function () {
-      if (!window.DidakSession) {
-        document.documentElement.style.visibility = "hidden";
-        window.location.replace("../login.html");
-        return;
-      }
-      DidakSession.requireSession({ loginPath: "../login.html" });
-    })();
-  </script>
+  <!-- Puerta de acceso CSP-safe: invoca DidakSession.requireSession -->
+  <script src="../site/js/session-gate.js" data-login-path="../login.html"></script>
 </head>
 <body class="site eval-page">
   <a class="skip-link" href="#eval_app">Saltar a la evaluación</a>
@@ -91,8 +83,6 @@
   <script src="../web/js/theme.js"></script>
   <script src="../site/js/site.js"></script>
   <script src="config.js"></script>
-  <script src="data/bank.js"></script>
-  <script src="data/dynamic.js"></script>
   <script src="eval.js"></script>
 </body>
 </html>

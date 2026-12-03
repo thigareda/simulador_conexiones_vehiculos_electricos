@@ -102,29 +102,34 @@ const sim2 = await req("POST", "/api/v1/simulations/runs", {
 });
 check("Simulador autonomy guardado (201)", sim2.status === 201 && sim2.data?.ok === true);
 
-// 6. Evaluación individual con desglose por módulo
-const attemptCode = `EV-E2E-${suffix.toUpperCase()}`.slice(0, 30);
+// 6. Evaluación 100 % en servidor (sin filtrar respuestas al cliente)
 const startEval = await req("POST", "/api/v1/eval/attempts", {
   cookie: loginCookie,
-  body: { attemptCode, seed: 123456 },
+  body: {},
 });
-check("Intento de evaluación iniciado (201)", startEval.status === 201 && startEval.data?.ok === true);
+const attemptCode = startEval.data?.attemptCode;
+const serverQuestions = startEval.data?.questions || [];
+const leakedAnswerKey = serverQuestions.some(
+  (q) => q.correctIndex !== undefined || q.explanation !== undefined || (q.options || []).some((o) => o && o.why !== undefined)
+);
+check("Intento de evaluación iniciado en servidor (201) con 10 preguntas", startEval.status === 201 && startEval.data?.ok === true && serverQuestions.length === 10, `code=${attemptCode} q=${serverQuestions.length}`);
+check("Preguntas enviadas al cliente NO contienen correctIndex ni explicaciones", !leakedAnswerKey);
 
 const submitEval = await req("POST", `/api/v1/eval/attempts/${encodeURIComponent(attemptCode)}/submit`, {
   cookie: loginCookie,
   body: {
-    questions: [
-      { id: "q1-1", kind: "mc", module: 1, prompt: "Pregunta M1", options: ["A", "B"], correctIndex: 0 },
-      { id: "q2-1", kind: "mc", module: 2, prompt: "Pregunta M2", options: ["A", "B"], correctIndex: 1 },
-      { id: "dyn-ohm", kind: "dynamic", module: 2, prompt: "Pregunta Din M2", options: ["A", "B"], correctIndex: 0 },
-    ],
-    answers: [0, 1, 1],
+    answers: serverQuestions.map((_, i) => i % 4),
     infractions: 0,
     invalidated: false,
-    reason: "submit",
+    reason: "finished",
   },
 });
-check("Evaluación enviada y calificada (200)", submitEval.status === 200 && submitEval.data?.ok === true);
+check("Evaluación calificada en servidor (200)", submitEval.status === 200 && submitEval.data?.ok === true);
+
+const earlyReview = await req("GET", `/api/v1/eval/attempts/${encodeURIComponent(attemptCode)}/review`, {
+  cookie: loginCookie,
+});
+check("Revisión bloqueada antes de release_at (403)", earlyReview.status === 403, `HTTP ${earlyReview.status}`);
 
 // 7. Consulta de progreso individual (/api/v1/progress/me)
 const prog = await req("GET", "/api/v1/progress/me", { cookie: loginCookie });

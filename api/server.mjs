@@ -7,8 +7,15 @@ import http from "node:http";
 import crypto from "node:crypto";
 import { MariaPool } from "./lib/mariadb-client.mjs";
 import {
+  getConcepts as getEvalConcepts,
+  getBankStats as getEvalBankStats,
+  generateExamQuestions,
+  sanitizeQuestionsForClient,
+} from "./lib/eval-bank.mjs";
+import {
   hashPassword,
   verifyPassword,
+  verifyPasswordDummy,
   sha256Hex,
   randomTokenHex,
   serializeSessionCookie,
@@ -41,7 +48,10 @@ const db = new MariaPool({
 });
 
 const loginLimiter = new RateLimiter(12, 60_000);
+const loginAccountLimiter = new RateLimiter(10, 60_000);
 const registerLimiter = new RateLimiter(8, 60_000);
+const simRunLimiter = new RateLimiter(20, 60_000);
+const evalAttemptLimiter = new RateLimiter(10, 300_000);
 const apiLimiter = new RateLimiter(120, 60_000);
 
 function sendJson(res, statusCode, payload, extraHeaders = {}) {
@@ -83,6 +93,124 @@ function readJsonBody(req, maxBytes = 1048576) {
 
 function isHttpsRequest(req) {
   return req.headers["x-forwarded-proto"] === "https" || process.env.NODE_ENV === "production";
+}
+
+function parseUtcDateMs(val) {
+  if (!val) return NaN;
+  if (val instanceof Date) return val.getTime();
+  const s = String(val).trim();
+  if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}/.test(s) && !/[zZ]|[+-]\d{2}:?\d{2}$/.test(s)) {
+    return Date.parse(s.replace(" ", "T") + "Z");
+  }
+  return Date.parse(s);
+}
+
+function toUtcIso(val) {
+  const ms = parseUtcDateMs(val);
+  return Number.isFinite(ms) ? new Date(ms).toISOString() : null;
+}
+
+function parseJsonSafe(raw, fallback) {
+  if (!raw) return fallback;
+  if (typeof raw === "object") return raw;
+  try {
+    return JSON.parse(String(raw));
+  } catch {
+    return fallback;
+  }
+}
+
+async function loadFrozenAttemptQuestions(dbOrTx, attemptId) {
+  const rows = await dbOrTx.query(
+    `SELECT question_order, item_kind, module_number, question_code, frozen_prompt_es,
+            frozen_options_json, dynamic_params_json, correct_option_index, selected_option_index, is_correct
+     FROM eval_attempt_answers
+     WHERE attempt_id = ?
+     ORDER BY question_order ASC`,
+    [attemptId]
+  );
+  return rows.map((r) => {
+    const opts = parseJsonSafe(r.frozen_options_json, []);
+    const meta = parseJsonSafe(r.dynamic_params_json, {});
+    return {
+      order: Number(r.question_order),
+      id: r.question_code || `q-${r.question_order}`,
+      kind: r.item_kind || "mc",
+      module: r.module_number != null ? Number(r.module_number) : null,
+      prompt: r.frozen_prompt_es || "",
+      options: Array.isArray(opts) ? opts : [],
+      correctIndex: Number(r.correct_option_index),
+      selectedIndex: r.selected_option_index != null ? Number(r.selected_option_index) : null,
+      isCorrect: Boolean(r.is_correct),
+      explanation: meta?.explanation || "",
+      source: meta?.source || "",
+    };
+  });
+}
+
+async function finalizeAttemptServerSide(dbPool, { attempt, authUser, submittedAnswers = null, extraInfractions = 0, clientInvalidated = false, reason = "submitted" }) {
+  const frozen = await loadFrozenAttemptQuestions(dbPool, attempt.id);
+  const totalQ = frozen.length || Number(attempt.total_questions || 10);
+  const infractions = Math.max(Number(attempt.infractions_count || 0), extraInfractions);
+  const invalidated = Boolean(clientInvalidated) || infractions >= Number(attempt.max_infractions || 2) || reason === "violation";
+  const deadlineMs = parseUtcDateMs(attempt.deadline_at);
+  const pastDeadline = Number.isFinite(deadlineMs) && Date.now() > deadlineMs + 45_000;
+  const finalStatus = invalidated
+    ? "voided_by_infractions"
+    : ((reason === "timeout" || pastDeadline) ? "timed_out" : "submitted");
+
+  let correctCount = 0;
+  const graded = frozen.map((q, idx) => {
+    let chosen = q.selectedIndex;
+    if (Array.isArray(submittedAnswers) && idx < submittedAnswers.length) {
+      const cand = submittedAnswers[idx];
+      if (cand === null || cand === undefined) {
+        if (chosen === null) chosen = null;
+      } else {
+        const num = Number(cand);
+        if (Number.isInteger(num) && num >= 0 && num < (q.options.length || 4)) {
+          chosen = num;
+        }
+      }
+    }
+    const isCorr = chosen !== null && chosen === q.correctIndex ? 1 : 0;
+    if (isCorr) correctCount++;
+    return { order: q.order, chosen, isCorr };
+  });
+
+  const autoScorePct = invalidated || totalQ === 0 ? 0 : Number(((correctCount / totalQ) * 100).toFixed(2));
+
+  await dbPool.withTransaction(async (tx) => {
+    await tx.query(
+      `UPDATE eval_attempts
+       SET status = ?, current_question_index = ?, total_questions = ?, correct_count = ?,
+           infractions_count = GREATEST(infractions_count, ?), auto_score_pct = ?, finished_at = UTC_TIMESTAMP(3)
+       WHERE id = ?`,
+      [finalStatus, totalQ, totalQ, correctCount, infractions, autoScorePct, attempt.id]
+    );
+    for (const g of graded) {
+      await tx.query(
+        `UPDATE eval_attempt_answers
+         SET selected_option_index = ?, is_correct = ?, answered_at = COALESCE(answered_at, UTC_TIMESTAMP(3))
+         WHERE attempt_id = ? AND question_order = ?`,
+        [g.chosen, g.isCorr, attempt.id, g.order]
+      );
+    }
+    if (!invalidated && autoScorePct >= 70 && authUser) {
+      const xp = Math.round(autoScorePct * 3);
+      await tx.query(
+        `INSERT INTO gamification_xp_ledger (user_id, source_type, reference_id, xp_delta, coins_delta, reason_es)
+         VALUES (?, 'exam_completed', ?, ?, ?, ?)`,
+        [authUser.userId, attempt.id, xp, Math.round(xp / 5), `Evaluación ${attempt.attempt_code} completada (${autoScorePct}%)`]
+      );
+      await tx.query(
+        `UPDATE user_gamification_state SET total_xp_points = total_xp_points + ?, spendable_coins = spendable_coins + ? WHERE user_id = ?`,
+        [xp, Math.round(xp / 5), authUser.userId]
+      );
+    }
+  });
+
+  return { finalStatus, totalQ, correctCount, infractions, invalidated, autoScorePct };
 }
 
 async function writeAuditLog(conn, { actorUserId, actorRoleCode, actionCode, targetTable, targetRecordId, beforeState, afterState, req }) {
@@ -153,6 +281,10 @@ const server = http.createServer(async (req, res) => {
   const method = (req.method || "GET").toUpperCase();
 
   if (method === "OPTIONS") {
+    const origin = req.headers.origin;
+    if (origin && ALLOWED_ORIGINS.length > 0 && !ALLOWED_ORIGINS.includes(origin)) {
+      return sendJson(res, 403, { ok: false, error: "origin_rejected" });
+    }
     res.writeHead(204, {
       "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type, X-Didaktikos-CSRF",
@@ -188,12 +320,15 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 429, { ok: false, code: "rate_limited", error: "Demasiados intentos; espera un minuto." });
       }
       const body = await readJsonBody(req);
-      const usernameInput = String(body.username || body.user || "").trim().toLowerCase();
+      const usernameInput = String(body.username || body.user || "").trim().toLowerCase().slice(0, 120);
       const passwordInput = String(body.password || "");
       const nextPath = safeNextPath(body.next);
 
-      if (!usernameInput || !passwordInput) {
+      if (!usernameInput || !passwordInput || passwordInput.length > 256) {
         return sendJson(res, 400, { ok: false, code: "empty" });
+      }
+      if (!loginAccountLimiter.check(`acct:${usernameInput}`)) {
+        return sendJson(res, 429, { ok: false, code: "rate_limited", error: "Demasiados intentos; espera un minuto." });
       }
 
       const userRow = await db.queryOne(
@@ -206,6 +341,7 @@ const server = http.createServer(async (req, res) => {
       );
 
       if (!userRow || userRow.account_status !== "active") {
+        verifyPasswordDummy(passwordInput);
         await db.query(
           `INSERT INTO auth_access_logs (user_id, attempted_username, event_type, auth_provider, requested_path, ip_address, user_agent, failure_code)
            VALUES (?, ?, 'login_failed', 'local', ?, ?, ?, 'unknown_or_inactive')`,
@@ -674,8 +810,8 @@ const server = http.createServer(async (req, res) => {
       const confidence = ["A", "B", "C"].includes(body.confidence) ? body.confidence : "A";
       const publishNow = Boolean(body.publishNow) && (hasPermission(authUser, "cms.courses.approve_publish") || hasRole(authUser, "usuario_mayor", "admin_global"));
 
-      if (!/^f\d{2}$/.test(articleCode) || !versionLabel || !title || !markdownBody || !changelogNote) {
-        return sendJson(res, 400, { ok: false, error: "missing_required_fields" });
+      if (!/^f\d{2}$/.test(articleCode) || !/^[A-Za-z0-9._-]{1,32}$/.test(versionLabel) || !title || title.length > 200 || summary.length > 500 || !markdownBody || markdownBody.length > 200_000 || !changelogNote || changelogNote.length > 500) {
+        return sendJson(res, 400, { ok: false, error: "missing_or_invalid_fields" });
       }
       const citations = Array.from(new Set(markdownBody.match(/\[F\d+·[snp]\d+\]/g) || []));
       if (citations.length === 0) {
@@ -717,7 +853,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     // -------------------------------------------------------------------------
-    // 5. EVALUACIONES, INTEGRIDAD Y RÚBRICAS (Módulo 4)
+    // 5. EVALUACIONES, INTEGRIDAD Y RÚBRICAS (Módulo 4 — 100 % Server-Side)
     // -------------------------------------------------------------------------
     if (method === "GET" && path === "/api/v1/eval/bootstrap") {
       const authUser = await authenticateRequest(req, db, COOKIE_NAME);
@@ -727,57 +863,252 @@ const server = http.createServer(async (req, res) => {
         `SELECT id, exam_code, title, question_count, seconds_per_question, total_seconds, composition_json, max_infractions, release_at
          FROM eval_exams WHERE is_active = 1 ORDER BY id ASC LIMIT 1`
       );
-      const isReleased = exam ? new Date(exam.release_at).getTime() <= Date.now() : false;
+      const releaseMs = exam ? parseUtcDateMs(exam.release_at) : NaN;
+      const isReleased = Number.isFinite(releaseMs) && releaseMs <= Date.now();
       const canSeeScores = isReleased || hasRole(authUser, "profesor_evaluador", "admin_global");
+
+      // Revisar si existe un intento en progreso: si expiró, cerrarlo y calificarlo en servidor
+      let activeAttempt = null;
+      const inProgress = await db.queryOne(
+        `SELECT ea.id, ea.attempt_code, ea.status, ea.current_question_index, ea.total_questions,
+                ea.infractions_count, ea.started_at, ea.deadline_at, ex.max_infractions, ex.seconds_per_question, ex.release_at
+         FROM eval_attempts ea
+         JOIN eval_exams ex ON ex.id = ea.exam_id
+         WHERE ea.student_user_id = ? AND ea.status = 'in_progress'
+         ORDER BY ea.started_at DESC LIMIT 1`,
+        [authUser.userId]
+      );
+      if (inProgress) {
+        const frozen = await loadFrozenAttemptQuestions(db, inProgress.id);
+        const deadlineMs = parseUtcDateMs(inProgress.deadline_at);
+        if (!frozen.length || (Number.isFinite(deadlineMs) && Date.now() >= deadlineMs)) {
+          await finalizeAttemptServerSide(db, {
+            attempt: inProgress,
+            authUser,
+            reason: "timeout",
+          });
+        } else {
+          activeAttempt = {
+            attemptCode: inProgress.attempt_code,
+            startedAt: toUtcIso(inProgress.started_at),
+            deadlineAt: toUtcIso(inProgress.deadline_at),
+            serverNow: new Date().toISOString(),
+            currentIndex: Math.min(Number(inProgress.current_question_index || 0), frozen.length - 1),
+            infractionsCount: Number(inProgress.infractions_count || 0),
+            maxInfractions: Number(inProgress.max_infractions || 2),
+            secondsPerQuestion: Number(inProgress.seconds_per_question || 16),
+            totalQuestions: frozen.length,
+            answers: frozen.map((q) => q.selectedIndex),
+            questions: sanitizeQuestionsForClient(frozen),
+          };
+        }
+      }
 
       const attempts = await db.query(
         `SELECT attempt_code, status, total_questions, correct_count, infractions_count,
                 auto_score_pct, teacher_override_score_pct, started_at, finished_at
          FROM eval_attempts
-         WHERE student_user_id = ?
+         WHERE student_user_id = ? AND status <> 'in_progress'
          ORDER BY started_at DESC LIMIT 30`,
         [authUser.userId]
       );
 
-      const safeAttempts = attempts.map((a) => ({
-        attemptCode: a.attempt_code,
-        status: a.status,
-        totalQuestions: a.total_questions,
-        infractionsCount: a.infractions_count,
-        startedAt: a.started_at,
-        finishedAt: a.finished_at,
-        released: canSeeScores,
-        correctCount: canSeeScores ? a.correct_count : null,
-        scorePct: canSeeScores ? (a.teacher_override_score_pct ?? a.auto_score_pct) : null,
-      }));
+      const safeAttempts = attempts.map((a) => {
+        const startMs = parseUtcDateMs(a.started_at);
+        const endMs = parseUtcDateMs(a.finished_at);
+        return {
+          attemptCode: a.attempt_code,
+          status: a.status,
+          invalidated: a.status === "voided_by_infractions",
+          totalQuestions: Number(a.total_questions || 10),
+          infractionsCount: Number(a.infractions_count || 0),
+          startedAt: toUtcIso(a.started_at),
+          finishedAt: toUtcIso(a.finished_at),
+          durationMs: Number.isFinite(startMs) && Number.isFinite(endMs) ? Math.max(0, endMs - startMs) : 0,
+          released: canSeeScores,
+          correctCount: canSeeScores ? Number(a.correct_count || 0) : null,
+          scorePct: canSeeScores ? Number(a.teacher_override_score_pct ?? a.auto_score_pct ?? 0) : null,
+        };
+      });
 
-      return sendJson(res, 200, { ok: true, exam, isReleased: canSeeScores, attempts: safeAttempts });
+      const examPayload = exam
+        ? {
+            id: exam.id,
+            examCode: exam.exam_code,
+            title: exam.title,
+            questionCount: Number(exam.question_count || 10),
+            secondsPerQuestion: Number(exam.seconds_per_question || 16),
+            totalSeconds: Number(exam.total_seconds || 165),
+            composition: parseJsonSafe(exam.composition_json, { mc: 6, case: 2, dynamic: 2 }),
+            maxInfractions: Number(exam.max_infractions || 2),
+            releaseAt: toUtcIso(exam.release_at),
+          }
+        : null;
+
+      return sendJson(res, 200, {
+        ok: true,
+        serverNow: new Date().toISOString(),
+        exam: examPayload,
+        isReleased: canSeeScores,
+        bankStats: getEvalBankStats(),
+        concepts: getEvalConcepts(),
+        activeAttempt,
+        attempts: safeAttempts,
+      });
     }
 
     if (method === "POST" && path === "/api/v1/eval/attempts") {
       const authUser = await authenticateRequest(req, db, COOKIE_NAME);
       if (!authUser) return sendJson(res, 401, { ok: false, error: "unauthorized" });
-      const body = await readJsonBody(req);
-      const attemptCode = String(body.attemptCode || `EV-${randomTokenHex(4).toUpperCase()}`).slice(0, 30);
-      const seed = Number(body.seed >>> 0) || (crypto.randomBytes(4).readUInt32BE(0) >>> 0);
-      const exam = await db.queryOne("SELECT id, total_seconds, total_questions FROM (SELECT id, total_seconds, question_count AS total_questions FROM eval_exams WHERE is_active = 1 ORDER BY id ASC LIMIT 1) t");
+      if (!evalAttemptLimiter.check(`eval_attempt:${authUser.userId}`)) {
+        return sendJson(res, 429, { ok: false, error: "rate_limited" });
+      }
+      await readJsonBody(req);
+
+      const exam = await db.queryOne(
+        `SELECT id, question_count, seconds_per_question, total_seconds, composition_json, max_infractions, release_at
+         FROM eval_exams WHERE is_active = 1 ORDER BY id ASC LIMIT 1`
+      );
       if (!exam) return sendJson(res, 404, { ok: false, error: "exam_not_found" });
 
-      const enrollment = await db.queryOne("SELECT id FROM enrollments WHERE student_user_id = ? AND deleted_at IS NULL ORDER BY id ASC LIMIT 1", [authUser.userId]);
-      const existing = await db.queryOne("SELECT id, attempt_code, student_user_id FROM eval_attempts WHERE attempt_code = ?", [attemptCode]);
-      if (existing) {
-        if (existing.student_user_id !== authUser.userId) {
-          return sendJson(res, 409, { ok: false, error: "attempt_code_conflict" });
+      // Si ya hay un intento vigente en progreso, reanudarlo (no permitir reiniciar para cambiar preguntas)
+      const active = await db.queryOne(
+        `SELECT id, attempt_code, status, current_question_index, total_questions, infractions_count, started_at, deadline_at
+         FROM eval_attempts
+         WHERE student_user_id = ? AND status = 'in_progress'
+         ORDER BY started_at DESC LIMIT 1`,
+        [authUser.userId]
+      );
+      if (active) {
+        const frozen = await loadFrozenAttemptQuestions(db, active.id);
+        const deadlineMs = parseUtcDateMs(active.deadline_at);
+        if (frozen.length > 0 && Number.isFinite(deadlineMs) && Date.now() < deadlineMs) {
+          return sendJson(res, 200, {
+            ok: true,
+            resumed: true,
+            attemptCode: active.attempt_code,
+            startedAt: toUtcIso(active.started_at),
+            deadlineAt: toUtcIso(active.deadline_at),
+            serverNow: new Date().toISOString(),
+            currentIndex: Math.min(Number(active.current_question_index || 0), frozen.length - 1),
+            infractionsCount: Number(active.infractions_count || 0),
+            maxInfractions: Number(exam.max_infractions || 2),
+            secondsPerQuestion: Number(exam.seconds_per_question || 16),
+            totalQuestions: frozen.length,
+            answers: frozen.map((q) => q.selectedIndex),
+            questions: sanitizeQuestionsForClient(frozen),
+          });
         }
-        return sendJson(res, 200, { ok: true, attemptCode: existing.attempt_code, alreadyExists: true });
+        await finalizeAttemptServerSide(db, {
+          attempt: { ...active, max_infractions: exam.max_infractions, release_at: exam.release_at },
+          authUser,
+          reason: "timeout",
+        });
       }
 
-      await db.query(
-        `INSERT INTO eval_attempts (attempt_code, exam_id, student_user_id, enrollment_id, prng_seed, status, total_questions, deadline_at, client_ip)
-         VALUES (?, ?, ?, ?, ?, 'in_progress', ?, DATE_ADD(UTC_TIMESTAMP(3), INTERVAL ? SECOND), ?)`,
-        [attemptCode, exam.id, authUser.userId, enrollment?.id || null, seed, exam.total_questions, exam.total_seconds, ip]
+      const seed = crypto.randomBytes(4).readUInt32BE(0) >>> 0;
+      const attemptCode = `EV-${randomTokenHex(4).toUpperCase()}`;
+      const composition = parseJsonSafe(exam.composition_json, { mc: 6, case: 2, dynamic: 2 });
+      const frozenQuestions = generateExamQuestions(seed, composition);
+      const totalSeconds = Number(exam.total_seconds || 165);
+      const enrollment = await db.queryOne(
+        "SELECT id FROM enrollments WHERE student_user_id = ? AND deleted_at IS NULL ORDER BY id ASC LIMIT 1",
+        [authUser.userId]
       );
-      return sendJson(res, 201, { ok: true, attemptCode, seed });
+
+      let startedAtIso = null;
+      let deadlineAtIso = null;
+      await db.withTransaction(async (tx) => {
+        const ins = await tx.query(
+          `INSERT INTO eval_attempts (attempt_code, exam_id, student_user_id, enrollment_id, prng_seed, status, current_question_index, total_questions, deadline_at, client_ip)
+           VALUES (?, ?, ?, ?, ?, 'in_progress', 0, ?, DATE_ADD(UTC_TIMESTAMP(3), INTERVAL ? SECOND), ?)`,
+          [attemptCode, exam.id, authUser.userId, enrollment?.id || null, seed, frozenQuestions.length, totalSeconds, ip]
+        );
+        const attemptId = ins.insertId;
+        for (const q of frozenQuestions) {
+          await tx.query(
+            `INSERT INTO eval_attempt_answers (attempt_id, question_order, item_kind, module_number, question_code, frozen_prompt_es, frozen_options_json, dynamic_params_json, correct_option_index, selected_option_index, is_correct)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, 0)`,
+            [
+              attemptId,
+              q.order,
+              q.kind,
+              q.module,
+              String(q.id).slice(0, 40),
+              q.prompt,
+              JSON.stringify(q.options),
+              JSON.stringify({ explanation: q.explanation, source: q.source }),
+              q.correctIndex,
+            ]
+          );
+        }
+        const timestamps = await tx.queryOne("SELECT started_at, deadline_at FROM eval_attempts WHERE id = ?", [attemptId]);
+        startedAtIso = toUtcIso(timestamps?.started_at);
+        deadlineAtIso = toUtcIso(timestamps?.deadline_at);
+      });
+
+      return sendJson(res, 201, {
+        ok: true,
+        resumed: false,
+        attemptCode,
+        startedAt: startedAtIso,
+        deadlineAt: deadlineAtIso,
+        serverNow: new Date().toISOString(),
+        currentIndex: 0,
+        infractionsCount: 0,
+        maxInfractions: Number(exam.max_infractions || 2),
+        secondsPerQuestion: Number(exam.seconds_per_question || 16),
+        totalQuestions: frozenQuestions.length,
+        answers: new Array(frozenQuestions.length).fill(null),
+        questions: sanitizeQuestionsForClient(frozenQuestions),
+      });
+    }
+
+    const ansMatch = path.match(/^\/api\/v1\/eval\/attempts\/([A-Za-z0-9\-_]+)\/answer$/);
+    if (method === "POST" && ansMatch) {
+      const authUser = await authenticateRequest(req, db, COOKIE_NAME);
+      if (!authUser) return sendJson(res, 401, { ok: false, error: "unauthorized" });
+      const attemptCode = ansMatch[1];
+      const body = await readJsonBody(req);
+      const attempt = await db.queryOne(
+        `SELECT id, student_user_id, status, current_question_index, total_questions, deadline_at
+         FROM eval_attempts WHERE attempt_code = ?`,
+        [attemptCode]
+      );
+      if (!attempt || attempt.student_user_id !== authUser.userId) {
+        return sendJson(res, 404, { ok: false, error: "attempt_not_found" });
+      }
+      if (attempt.status !== "in_progress") {
+        return sendJson(res, 409, { ok: false, error: "attempt_already_closed" });
+      }
+      const order = Number(body.questionOrder);
+      if (!Number.isInteger(order) || order < Number(attempt.current_question_index || 0) || order >= Number(attempt.total_questions || 10)) {
+        return sendJson(res, 400, { ok: false, error: "invalid_question_order" });
+      }
+      const selected = body.selectedIndex === null || body.selectedIndex === undefined ? null : Number(body.selectedIndex);
+      const safeSelected = selected !== null && Number.isInteger(selected) && selected >= 0 && selected <= 3 ? selected : null;
+      const nextIndex = Math.min(Number(attempt.total_questions || 10), order + (body.advance ? 1 : 0));
+
+      const qRow = await db.queryOne(
+        `SELECT correct_option_index FROM eval_attempt_answers WHERE attempt_id = ? AND question_order = ?`,
+        [attempt.id, order]
+      );
+      if (!qRow) return sendJson(res, 404, { ok: false, error: "question_not_found" });
+      const isCorr = safeSelected !== null && safeSelected === Number(qRow.correct_option_index) ? 1 : 0;
+
+      await db.withTransaction(async (tx) => {
+        await tx.query(
+          `UPDATE eval_attempt_answers
+           SET selected_option_index = ?, is_correct = ?, answered_at = UTC_TIMESTAMP(3)
+           WHERE attempt_id = ? AND question_order = ?`,
+          [safeSelected, isCorr, attempt.id, order]
+        );
+        await tx.query(
+          `UPDATE eval_attempts SET current_question_index = GREATEST(current_question_index, ?) WHERE id = ?`,
+          [nextIndex, attempt.id]
+        );
+      });
+      return sendJson(res, 200, { ok: true, questionOrder: order, currentIndex: nextIndex });
     }
 
     const infMatch = path.match(/^\/api\/v1\/eval\/attempts\/([A-Za-z0-9\-_]+)\/infraction$/);
@@ -787,7 +1118,7 @@ const server = http.createServer(async (req, res) => {
       const attemptCode = infMatch[1];
       const body = await readJsonBody(req);
       const attempt = await db.queryOne(
-        `SELECT ea.id, ea.student_user_id, ea.infractions_count, ex.max_infractions
+        `SELECT ea.id, ea.student_user_id, ea.status, ea.infractions_count, ex.max_infractions
          FROM eval_attempts ea JOIN eval_exams ex ON ex.id = ea.exam_id
          WHERE ea.attempt_code = ?`,
         [attemptCode]
@@ -795,10 +1126,13 @@ const server = http.createServer(async (req, res) => {
       if (!attempt || attempt.student_user_id !== authUser.userId) {
         return sendJson(res, 404, { ok: false, error: "attempt_not_found" });
       }
-      const nextCount = attempt.infractions_count + 1;
+      if (attempt.status !== "in_progress") {
+        return sendJson(res, 200, { ok: true, infractionsCount: Number(attempt.infractions_count || 0), voided: attempt.status === "voided_by_infractions" });
+      }
+      const nextCount = Number(attempt.infractions_count || 0) + 1;
       const validTypes = new Set(["visibility_hidden", "window_blur", "copy_cut_paste", "context_menu", "devtools_shortcut"]);
       const infType = validTypes.has(body.type) ? body.type : "visibility_hidden";
-      const voided = nextCount >= attempt.max_infractions;
+      const voided = nextCount >= Number(attempt.max_infractions || 2);
 
       await db.withTransaction(async (tx) => {
         await tx.query(
@@ -809,10 +1143,11 @@ const server = http.createServer(async (req, res) => {
         await tx.query(
           `UPDATE eval_attempts
            SET infractions_count = ?,
+               auto_score_pct = IF(?, 0, auto_score_pct),
                status = IF(?, 'voided_by_infractions', status),
                finished_at = IF(?, UTC_TIMESTAMP(3), finished_at)
            WHERE id = ?`,
-          [nextCount, voided ? 1 : 0, voided ? 1 : 0, attempt.id]
+          [nextCount, voided ? 1 : 0, voided ? 1 : 0, voided ? 1 : 0, attempt.id]
         );
         if (voided) {
           await writeAuditLog(tx, {
@@ -837,7 +1172,9 @@ const server = http.createServer(async (req, res) => {
       const attemptCode = submitMatch[1];
       const body = await readJsonBody(req);
       const attempt = await db.queryOne(
-        `SELECT ea.id, ea.student_user_id, ea.status, ea.infractions_count, ex.max_infractions, ex.release_at
+        `SELECT ea.id, ea.attempt_code, ea.student_user_id, ea.status, ea.total_questions,
+                ea.correct_count, ea.infractions_count, ea.auto_score_pct, ea.started_at, ea.deadline_at, ea.finished_at,
+                ex.max_infractions, ex.release_at
          FROM eval_attempts ea JOIN eval_exams ex ON ex.id = ea.exam_id
          WHERE ea.attempt_code = ?`,
         [attemptCode]
@@ -845,65 +1182,119 @@ const server = http.createServer(async (req, res) => {
       if (!attempt || attempt.student_user_id !== authUser.userId) {
         return sendJson(res, 404, { ok: false, error: "attempt_not_found" });
       }
-      if (attempt.status === "submitted" || attempt.status === "timed_out") {
-        return sendJson(res, 409, { ok: false, error: "attempt_already_submitted" });
-      }
-      const questions = Array.isArray(body.questions) ? body.questions : [];
-      const answers = Array.isArray(body.answers) ? body.answers : [];
-      const parsedInf = Number(body.infractions || 0);
-      const infractions = Math.max(attempt.infractions_count || 0, Number.isFinite(parsedInf) ? parsedInf : 0);
-      const invalidated = attempt.status === "voided_by_infractions" || Boolean(body.invalidated) || infractions >= attempt.max_infractions;
-      let correctCount = 0;
-      for (let i = 0; i < questions.length; i++) {
-        if (answers[i] === questions[i].correctIndex) correctCount++;
-      }
-      const totalQ = questions.length || 10;
-      const autoScorePct = invalidated ? 0 : Number(((correctCount / totalQ) * 100).toFixed(2));
-      const finalStatus = invalidated ? "voided_by_infractions" : (body.reason === "timeout" ? "timed_out" : "submitted");
+      const releaseMs = parseUtcDateMs(attempt.release_at);
+      const isReleased = (Number.isFinite(releaseMs) && releaseMs <= Date.now()) || hasRole(authUser, "profesor_evaluador", "admin_global");
 
-      await db.withTransaction(async (tx) => {
-        await tx.query(
-          `UPDATE eval_attempts
-           SET status = ?, current_question_index = ?, total_questions = ?, correct_count = ?,
-               infractions_count = GREATEST(infractions_count, ?), auto_score_pct = ?, finished_at = UTC_TIMESTAMP(3)
-           WHERE id = ?`,
-          [finalStatus, totalQ, totalQ, correctCount, infractions, autoScorePct, attempt.id]
-        );
-        for (let i = 0; i < questions.length; i++) {
-          const q = questions[i];
-          const chosen = answers[i] === null || answers[i] === undefined ? null : Number(answers[i]);
-          const isCorr = chosen !== null && chosen === Number(q.correctIndex) ? 1 : 0;
-          const modNum = Number(q.module);
-          const safeMod = Number.isInteger(modNum) && modNum >= 1 && modNum <= 10 ? modNum : null;
-          const qCode = q.id ? String(q.id).slice(0, 40) : null;
-          await tx.query(
-            `INSERT INTO eval_attempt_answers (attempt_id, question_order, item_kind, module_number, question_code, frozen_prompt_es, frozen_options_json, correct_option_index, selected_option_index, is_correct, answered_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP(3))
-             ON DUPLICATE KEY UPDATE selected_option_index = VALUES(selected_option_index), is_correct = VALUES(is_correct), module_number = VALUES(module_number), question_code = VALUES(question_code)`,
-            [attempt.id, i, ["mc", "case", "dynamic"].includes(q.kind) ? q.kind : "mc", safeMod, qCode, q.prompt || "", JSON.stringify(q.options || []), Number(q.correctIndex || 0), chosen, isCorr]
-          );
-        }
-        if (!invalidated && autoScorePct >= 70) {
-          const xp = Math.round(autoScorePct * 3);
-          await tx.query(
-            `INSERT INTO gamification_xp_ledger (user_id, source_type, reference_id, xp_delta, coins_delta, reason_es)
-             VALUES (?, 'exam_completed', ?, ?, ?, ?)`,
-            [authUser.userId, attempt.id, xp, Math.round(xp / 5), `Evaluación ${attemptCode} completada (${autoScorePct}%)`]
-          );
-          await tx.query(
-            `UPDATE user_gamification_state SET total_xp_points = total_xp_points + ?, spendable_coins = spendable_coins + ? WHERE user_id = ?`,
-            [xp, Math.round(xp / 5), authUser.userId]
-          );
-        }
+      if (attempt.status === "voided_by_infractions" && body.reason === "violation") {
+        const startMs = parseUtcDateMs(attempt.started_at);
+        const endMs = parseUtcDateMs(attempt.finished_at) || Date.now();
+        return sendJson(res, 200, {
+          ok: true,
+          attemptCode,
+          status: "voided_by_infractions",
+          invalidated: true,
+          totalQuestions: Number(attempt.total_questions || 10),
+          infractionsCount: Number(attempt.infractions_count || 0),
+          startedAt: toUtcIso(attempt.started_at),
+          finishedAt: toUtcIso(attempt.finished_at) || new Date().toISOString(),
+          durationMs: Number.isFinite(startMs) ? Math.max(0, endMs - startMs) : 0,
+          released: isReleased,
+          correctCount: isReleased ? 0 : null,
+          scorePct: isReleased ? 0 : null,
+        });
+      }
+      if (attempt.status !== "in_progress") {
+        return sendJson(res, 409, { ok: false, error: "attempt_already_closed" });
+      }
+
+      const answers = Array.isArray(body.answers) ? body.answers : null;
+      const parsedInf = Number(body.infractions || 0);
+      const extraInf = Number.isFinite(parsedInf) ? Math.max(0, Math.floor(parsedInf)) : 0;
+
+      // Calificación 100 % en servidor usando únicamente las respuestas congeladas en MariaDB
+      const result = await finalizeAttemptServerSide(db, {
+        attempt,
+        authUser,
+        submittedAnswers: answers,
+        extraInfractions: extraInf,
+        clientInvalidated: Boolean(body.invalidated),
+        reason: String(body.reason || "submitted"),
       });
 
-      const isReleased = new Date(attempt.release_at).getTime() <= Date.now() || hasRole(authUser, "profesor_evaluador", "admin_global");
+      const updated = await db.queryOne("SELECT started_at, finished_at FROM eval_attempts WHERE id = ?", [attempt.id]);
+      const startMs = parseUtcDateMs(updated?.started_at);
+      const endMs = parseUtcDateMs(updated?.finished_at);
+
       return sendJson(res, 200, {
         ok: true,
         attemptCode,
-        status: finalStatus,
+        status: result.finalStatus,
+        invalidated: result.invalidated,
+        totalQuestions: result.totalQ,
+        infractionsCount: result.infractions,
+        startedAt: toUtcIso(updated?.started_at),
+        finishedAt: toUtcIso(updated?.finished_at),
+        durationMs: Number.isFinite(startMs) && Number.isFinite(endMs) ? Math.max(0, endMs - startMs) : 0,
         released: isReleased,
-        scorePct: isReleased ? autoScorePct : null,
+        correctCount: isReleased ? result.correctCount : null,
+        scorePct: isReleased ? result.autoScorePct : null,
+      });
+    }
+
+    const reviewMatch = path.match(/^\/api\/v1\/eval\/attempts\/([A-Za-z0-9\-_]+)\/review$/);
+    if (method === "GET" && reviewMatch) {
+      const authUser = await authenticateRequest(req, db, COOKIE_NAME);
+      if (!authUser) return sendJson(res, 401, { ok: false, error: "unauthorized" });
+      const attemptCode = reviewMatch[1];
+      const attempt = await db.queryOne(
+        `SELECT ea.id, ea.attempt_code, ea.student_user_id, ea.status, ea.total_questions,
+                ea.correct_count, ea.infractions_count, ea.auto_score_pct, ea.teacher_override_score_pct,
+                ea.started_at, ea.finished_at, ex.release_at
+         FROM eval_attempts ea JOIN eval_exams ex ON ex.id = ea.exam_id
+         WHERE ea.attempt_code = ?`,
+        [attemptCode]
+      );
+      if (!attempt) return sendJson(res, 404, { ok: false, error: "attempt_not_found" });
+      const isStaff = hasRole(authUser, "profesor_evaluador", "admin_global");
+      if (attempt.student_user_id !== authUser.userId && !isStaff) {
+        return sendJson(res, 404, { ok: false, error: "attempt_not_found" });
+      }
+      if (attempt.status === "in_progress") {
+        return sendJson(res, 409, { ok: false, error: "attempt_still_in_progress" });
+      }
+      const releaseMs = parseUtcDateMs(attempt.release_at);
+      const isReleased = (Number.isFinite(releaseMs) && releaseMs <= Date.now()) || isStaff;
+      if (!isReleased) {
+        return sendJson(res, 403, { ok: false, error: "results_not_released_yet", releaseAt: toUtcIso(attempt.release_at) });
+      }
+
+      const frozen = await loadFrozenAttemptQuestions(db, attempt.id);
+      return sendJson(res, 200, {
+        ok: true,
+        attempt: {
+          attemptCode: attempt.attempt_code,
+          status: attempt.status,
+          invalidated: attempt.status === "voided_by_infractions",
+          totalQuestions: Number(attempt.total_questions || frozen.length),
+          correctCount: Number(attempt.correct_count || 0),
+          infractionsCount: Number(attempt.infractions_count || 0),
+          scorePct: Number(attempt.teacher_override_score_pct ?? attempt.auto_score_pct ?? 0),
+          startedAt: toUtcIso(attempt.started_at),
+          finishedAt: toUtcIso(attempt.finished_at),
+          questions: frozen.map((q) => ({
+            order: q.order,
+            id: q.id,
+            kind: q.kind,
+            module: q.module,
+            prompt: q.prompt,
+            options: q.options,
+            correctIndex: q.correctIndex,
+            selectedIndex: q.selectedIndex,
+            isCorrect: q.isCorrect,
+            explanation: q.explanation,
+            source: q.source,
+          })),
+        },
       });
     }
 
@@ -916,22 +1307,35 @@ const server = http.createServer(async (req, res) => {
       const body = await readJsonBody(req);
       const submissionId = Number(body.submissionId);
       const scores = Array.isArray(body.criteriaScores) ? body.criteriaScores : [];
-      const feedback = String(body.feedback || "").trim();
-      if (!submissionId || scores.length === 0) {
+      const feedback = String(body.feedback || "").trim().slice(0, 2000);
+      if (!Number.isInteger(submissionId) || submissionId <= 0 || scores.length === 0 || scores.length > 50) {
         return sendJson(res, 400, { ok: false, error: "invalid_rubric_payload" });
       }
 
-      const sub = await db.queryOne("SELECT id, enrollment_id, total_rubric_score FROM lab_submissions WHERE id = ?", [submissionId]);
+      const sub = await db.queryOne("SELECT id, enrollment_id, rubric_id, total_rubric_score FROM lab_submissions WHERE id = ?", [submissionId]);
       if (!sub) return sendJson(res, 404, { ok: false, error: "submission_not_found" });
 
-      const totalScore = scores.reduce((acc, s) => acc + Number(s.points || 0), 0);
+      const validCriteriaRows = await db.query("SELECT id, weight_points FROM rubric_criteria WHERE rubric_id = ?", [sub.rubric_id]);
+      const criteriaMap = new Map(validCriteriaRows.map((c) => [Number(c.id), Number(c.weight_points)]));
+      const validatedScores = [];
+      for (const s of scores) {
+        const cid = Number(s?.criterionId);
+        const pts = Number(s?.points);
+        const maxPts = criteriaMap.get(cid);
+        if (maxPts === undefined || !Number.isFinite(pts) || pts < 0 || pts > maxPts) {
+          return sendJson(res, 400, { ok: false, error: "invalid_criterion_or_points" });
+        }
+        validatedScores.push({ criterionId: cid, points: pts, comment: String(s?.comment || "").slice(0, 255) });
+      }
+
+      const totalScore = Number(validatedScores.reduce((acc, s) => acc + s.points, 0).toFixed(2));
       await db.withTransaction(async (tx) => {
-        for (const item of scores) {
+        for (const item of validatedScores) {
           await tx.query(
             `INSERT INTO lab_rubric_scores (lab_submission_id, criterion_id, awarded_points, teacher_comment)
              VALUES (?, ?, ?, ?)
              ON DUPLICATE KEY UPDATE awarded_points = VALUES(awarded_points), teacher_comment = VALUES(teacher_comment)`,
-            [submissionId, Number(item.criterionId), Number(item.points || 0), String(item.comment || "").slice(0, 255)]
+            [submissionId, item.criterionId, item.points, item.comment]
           );
         }
         await tx.query(
@@ -969,6 +1373,9 @@ const server = http.createServer(async (req, res) => {
     if (method === "POST" && path === "/api/v1/simulations/runs") {
       const authUser = await authenticateRequest(req, db, COOKIE_NAME);
       if (!authUser) return sendJson(res, 401, { ok: false, error: "unauthorized" });
+      if (!simRunLimiter.check(`sim_run:${authUser.userId}`)) {
+        return sendJson(res, 429, { ok: false, error: "rate_limited" });
+      }
       const body = await readJsonBody(req);
       const simCode = String(body.simCode || "");
       const sim = await db.queryOne("SELECT id FROM sim_catalog WHERE sim_code = ?", [simCode]);
@@ -978,7 +1385,7 @@ const server = http.createServer(async (req, res) => {
       const rawScore = body.scorePct !== undefined && body.scorePct !== null ? Number(body.scorePct) : 100;
       const scorePct = Number.isFinite(rawScore) ? Math.max(0, Math.min(100, rawScore)) : 100;
       const rawXp = Number(body.xpAwarded ?? 50);
-      const xpAwarded = Number.isFinite(rawXp) ? Math.max(0, Math.min(500, Math.round(rawXp))) : 0;
+      const xpAwarded = Number.isFinite(rawXp) ? Math.max(0, Math.min(200, Math.round(rawXp))) : 0;
       const rawDuration = Number(body.durationMs || 0);
       const durationMs = Number.isFinite(rawDuration) ? Math.max(0, Math.min(86_400_000, Math.round(rawDuration))) : 0;
       const status = ["completed", "dnf_thermal", "dnf_soc", "aborted", "failed_validation"].includes(body.completionStatus)
@@ -1005,12 +1412,19 @@ const server = http.createServer(async (req, res) => {
           [runUuid, sim.id, authUser.userId, runMode, status, scorePct, xpAwarded, durationMs, metricsJson, startedAtDate]
         );
         if (Array.isArray(body.telemetrySamples)) {
+          const safeNum = (v, fb = 0) => {
+            const n = Number(v);
+            return Number.isFinite(n) ? n : fb;
+          };
           for (let i = 0; i < Math.min(body.telemetrySamples.length, 300); i++) {
             const s = body.telemetrySamples[i];
+            if (!s || typeof s !== "object") continue;
+            const flag = /^[A-Za-z0-9_-]{1,40}$/.test(String(s.eventFlag || "")) ? String(s.eventFlag) : "periodic_sample";
+            const speed = s.speedKmh === null || s.speedKmh === undefined ? null : safeNum(s.speedKmh, null);
             await tx.query(
               `INSERT INTO simulation_telemetry_samples (simulation_run_id, sample_seq, elapsed_ms, voltage_v, current_a, soc_pct, temp_c, speed_kmh, power_kw, derating_factor, event_flag)
                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-              [ins.insertId, i, Number(s.elapsedMs || 0), Number(s.voltageV || 0), Number(s.currentA || 0), Number(s.socPct || 0), Number(s.tempC || 25), s.speedKmh ?? null, Number(s.powerKw || 0), Number(s.deratingFactor ?? 1), s.eventFlag || "periodic_sample"]
+              [ins.insertId, i, safeNum(s.elapsedMs, 0), safeNum(s.voltageV, 0), safeNum(s.currentA, 0), safeNum(s.socPct, 0), safeNum(s.tempC, 25), speed, safeNum(s.powerKw, 0), safeNum(s.deratingFactor, 1), flag]
             );
           }
         }
@@ -1239,6 +1653,10 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, status, { ok: false, error: status === 500 ? "internal_server_error" : err.message });
   }
 });
+
+server.headersTimeout = 10_000;
+server.requestTimeout = 20_000;
+server.keepAliveTimeout = 5_000;
 
 server.listen(PORT, HOST, () => {
   console.log(`[didaktikos-api] Listening on http://${HOST}:${PORT}`);
