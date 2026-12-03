@@ -1,5 +1,89 @@
 # CHANGELOG · Didaktikos Electromovilidad
 
+## v2.4.0 — 3 de diciembre de 2026 · Endurecimiento de seguridad y despliegue productivo
+
+Postura de seguridad en producción sobre `https://didaktikos.com.mx` en cuatro capas (auditoría y
+remediación del 03-12-2026, [F65 · §31]).
+
+### Sistema operativo (Ubuntu 26.04.1 LTS)
+
+- `ufw` activo (`deny incoming`): solo `22/tcp`, `80/tcp` y `443/tcp`; MariaDB (`3306`) y API (`4000`)
+  solo en `127.0.0.1`.
+- `fail2ban` (backend `nftables`, 3 jails): `sshd` (aggressive), `nginx-limit-req`, `nginx-botsearch`.
+- SSH solo llave pública; `AllowUsers`, `MaxAuthTries 3`, forwarding deshabilitado.
+- `sysctl`/AppArmor endurecidos (109 perfiles enforce); `unattended-upgrades` y 25 paquetes parcheados.
+
+### Servidor web (Nginx)
+
+- TLS 1.2/1.3 (Let's Encrypt ECDSA), HTTP/2, `server_tokens off`, HSTS y **CSP estricta** `script-src 'self'`.
+- Límites de tasa y conexión: `sim_req_limit` 25 r/s, `auth_req_limit` 20 r/m, `sim_conn_limit` 40.
+- Bloqueo `403` de superficies internas: `SimuCANBus/src`, `eval/data`, `api/`, `tools/`, `docs/`,
+  `Conocimiento acumulado/`, archivos ocultos y extensiones no web.
+- Puertas de sesión **CSP-safe**: las 5 rutas protegidas (`hub.html`, `web/index.html`,
+  `web/eprix/eprix.html`, `eval/index.html`, `SimuCANBus/dist/index.html`) migradas a
+  `site/js/session-gate.js`; `site/js/session.js` valida `/api/v1/auth/me` en HTTP/HTTPS.
+
+### API, evaluación en servidor y MariaDB
+
+- API REST Node.js 22 cero-dependencias en `127.0.0.1:4000` (sandboxing `systemd`, CSRF + `Origin`,
+  `verifyPasswordDummy()` anti-timing, rate limiters por IP/cuenta/usuario).
+- **Evaluación 100 % en servidor**: banco congelado en `vm` aislado, calificación en `/submit` y
+  revisión bloqueada (`403`) hasta `release_at`; al cliente solo llegan enunciados y opciones.
+- MariaDB 12.3.4 endurecida: sin BD `test`, sin permisos `PUBLIC`, `simulador_app` limitado a
+  `SELECT, INSERT, UPDATE, DELETE ON simulador.*`.
+
+### Verificación
+
+```text
+node tools/verify-site.mjs          → 0 problemas
+node tools/api-security-test.mjs    → 16/16
+node tools/signup-progress-e2e.mjs  → 18/18
+```
+
+---
+
+## v2.3.0 — 2–3 de diciembre de 2026 · SimuCANBus (analizador y simulador CAN web)
+
+Módulo nuevo **SimuCANBus**, reconstrucción web multiplataforma de **ZLG CANTest v2.33** a partir de
+ingeniería inversa estática ([F66 · §21.8]), integrado como tarjeta protegida en el hub.
+
+### Rutas nuevas
+
+| Ruta | Qué es |
+|---|---|
+| `SimuCANBus/` | Proyecto React 19 + TypeScript 5.8 + Vite 6 (Vitest) |
+| `SimuCANBus/dist/` | Bundle IIFE de producción (`simucanbus.bundle.js` + CSS inyectado) |
+| `SimuCANBus/src/transports/` | HAL `ICanTransport` (paridad `ControlCAN.dll`) |
+| `SimuCANBus/src/modules/` | `dbcParser`, `fileFormats`, `busUsage` |
+
+### Funcionamiento
+
+- **HAL CAN**: Web Serial API con 5 codecs (SLCAN/Lawicel, Waveshare USB-CAN-A variable y fijo,
+  ZLG binario 13 B, ASCII Candump/CSV); **simulador de bus EV virtual** (J1939 `BSD`/`CSD`, inversor,
+  pack, `EMCY_118`, heartbeat, respuesta en `0x100` e inyección de 6 fallas); **WebSocket CANET-TCP 13 B**.
+- **Herramientas**: monitor con agrupación por ID y periodo, transmisión básica/avanzada, analizador
+  DBC/J1939 (Intel/Motorola, `M`/`m<N>`, `VAL_`, IEEE-754, PGN 18-bit), carga de bus 60 s, diagnóstico
+  SJA1000 (21 códigos ZLG + decodificador ECC/ALC), reproductor `.can` y grabación real-time con rotación.
+
+### Integración
+
+- `hub.html`: nuevo grupo **Bus CAN y telemetría** con tarjeta a `SimuCANBus/dist/index.html`
+  (claves `hub_group_can`, `demo_simucanbus`…); i18n `es/en/zh` sincronizada (240 claves).
+- Bundle **IIFE clásico sin CORS** (`didaktikosHubGatePlugin` en `vite.config.ts`), `data-site-root`
+  y puerta de sesión; opera offline (`file://`) y vía HTTP/HTTPS (habilita Web Serial API).
+
+### Verificación
+
+```text
+npm test                    → Vitest 11/11
+node tools/verify-site.mjs  → 8 páginas HTML, 0 problemas
+```
+
+Pendiente operativo: `C:\Program Files (x86)\CANTest\Informacion - Web Serial API.txt` resultó copia de
+`PROMPT.txt`; si existe un protocolo serial propietario, se añadirá como codec en `wireCodecs.ts`.
+
+---
+
 ## v2.2.0 — 30 de noviembre de 2026 · Evaluación de conceptos
 
 Nueva sección de validación de conocimiento dentro del hub de demos. Cada intento genera un examen
