@@ -1,19 +1,19 @@
 ---
 id: G14
 titulo: "Grafo de conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.4"
+version: "2.5"
 tipo: grafo
 cluster: integrador
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51]
-n_nodos: 353
-n_aristas: 511
-actualizado: 2026-11-30
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63]
+n_nodos: 384
+n_aristas: 551
+actualizado: 2026-12-02
 documento_hermano: "Conocimiento_acumulado.md"
 ---
 
 # G14 · Grafo de conocimiento acumulado
 
-**Propósito.** Consolidar en una sola estructura el conocimiento producido en toda la carpeta: el marco del seminario, la arquitectura del vehículo, la batería de potencia, la electrónica de taller, el mercado, la política, la normativa, el currículo y el método con que todo se construyó. Es el grafo que se consulta cuando se quiere **ver el sistema completo** y el que se actualiza cuando aparece evidencia nueva.
+**Propósito.** Consolidar en una sola estructura el conocimiento producido en toda la carpeta: el marco del seminario, la arquitectura del vehículo, la batería de potencia, la electrónica de taller, el mercado, la política, la normativa, el currículo, el bus CAN y el método con que todo se construyó. Es el grafo que se consulta cuando se quiere **ver el sistema completo** y el que se actualiza cuando aparece evidencia nueva.
 
 **Preguntas que responde**
 - ¿Qué sabemos y con qué evidencia?
@@ -27,7 +27,7 @@ documento_hermano: "Conocimiento_acumulado.md"
 
 ## 0 · Convenciones
 
-Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](Analisis_NEV/grafos/00_ontologia.md):
+Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV/grafos/00_ontologia.md):
 
 - **Tipos de nodo:** `CON-` concepto, `TEC-` tecnología, `CMP-` componente, `MAT-` material/química, `PRD-` producto, `EMP-` empresa, `ORG-` organización, `MKT-` mercado, `POL-` política/norma, `HIT-` hito, `DAT-` dato, `PER-` persona, `PRY-` proyecto, `PRG-` programa, `ESP-` especialidad, `ASG-` asignatura, `RIE-` reto, `EVT-` evento, `PROC-` procedimiento, `INS-` instrumento, `PREG-` pregunta, `INSG-` insight, `CLU-` clúster.
 - **Relaciones:** vocabulario cerrado de 20 relaciones. No se inventan relaciones ad hoc.
@@ -59,10 +59,22 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](Analisis_NEV/gr
 | **F47** | 15-16b. Enfriamiento, inspección y mantenimiento de la batería — versión didáctica (48 diapositivas + PDF) | `[F47·s01]`…`[F47·s48]` |
 | **F48** | 17-18b. Desmontaje y montaje del paquete de batería y seguridad — versión didáctica (48 diapositivas + PDF) | `[F48·s01]`…`[F48·s48]` |
 | **F49** | 1. Tecnología de motor de tracción y control de VNE — original complementario (55 diapositivas) | `[F49·s01]`…`[F49·s55]` |
-| **F50** | 8c. Tecnología de motor de tracción y control de VNE — versión didáctica completa desde F49 (35 diapositivas + PDF) | `[F50·s01]`…`[F50·s35]` |
-| **F51** | Arquitectura e implementación de base de datos relacional MariaDB (`BDD Design/`, 7 archivos + BD `simulador` en vivo en MariaDB 12.3.4) | `[F51·§1]`…`[F51·§6]` |
+| **F50** | 1b. Tecnología de motor de tracción y control de VNE — versión didáctica desde F49 (35 diapositivas + PDF) | `[F50·s01]`…`[F50·s35]` |
+| **F51** | 12. Motor de tracción - cableado y bus CAN (37 diapositivas) | `[F51·s01]`…`[F51·s37]` |
+| **F52** | Matriz de comunicación VCU-MCU (2 hojas: `Sheet1` + `Leyenda_ES`) | `[F52·Sheet1]`, `[F52·Leyenda_ES]`, `[F52·f1]`…`[F52·f25]` (fila de la señal) |
+| **F53** | Ejercicio de registros de identificador (DOCX: 82 párrafos + 3 tablas) | `[F53·p1]`…`[F53·p67]`, `[F53·T1]`, `[F53·T2]` |
+| **F54** | Software de laboratorio CANTest V2.33 + drivers USB-CAN (13 archivos, 11,05 MB) | `[F54·g1]`…`[F54·g16]` (guía), `[F54·m.1]`…`[F54·m.6.9]` (manual) |
+| **F55** | 15. Motor de CC con escobillas (36 diapositivas) | `[F55·s01]`…`[F55·s36]` |
+| **F56** | 16. Motor de CC sin escobillas / BLDC (24 diapositivas) | `[F56·s01]`…`[F56·s24]` |
+| **F57** | 17. Motor asíncrono de CA (43 diapositivas) | `[F57·s01]`…`[F57·s43]` |
+| **F58** | 18. Motor síncrono de imanes permanentes / PMSM (29 diapositivas) | `[F58·s01]`…`[F58·s29]` |
+| **F59** | 19. Prueba del aislamiento de devanados (30 diapositivas) | `[F59·s01]`…`[F59·s30]` |
+| **F60** | 20. Pruebas de circuitos del controlador (28 diapositivas) | `[F60·s01]`…`[F60·s28]` |
+| **F61** | 21. Desmontaje y montaje de componentes mecánicos (30 diapositivas) | `[F61·s01]`…`[F61·s30]` |
+| **F62** | 22. Reductor y diferencial (30 diapositivas) | `[F62·s01]`…`[F62·s30]` |
+| **F63** | 15b–22b versiones didácticas (8 decks `.pptx` + 8 `.pdf`) | `[F63]` (lote generado 03-12-2026) |
 
-### 0.2 Los once clústeres
+### 0.2 Los trece clústeres
 
 | Clúster | Nodos | Pregunta |
 |---|---|---|
@@ -78,6 +90,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](Analisis_NEV/gr
 | **J · BMS y patrón** | BMS, medición, ecualización, SOC y patrón didáctico | ¿Cómo se gobierna la batería y cómo se enseña? |
 | **K · Plataforma y proyecto** | Didaktikos, E-Prix, Battery Lab, REA, ingeniería inversa, licenciamiento y mapas de despliegue | ¿Cómo se convierte el conocimiento en software que se usa? |
 | **L · Tracción, térmica y desmontaje** | Motor/MCU/FOC, refrigeración (norma 2025), mantenimiento Diario/A/B y SOP desmontaje/montaje | ¿Cómo se controla y enfría el tren motriz y cómo se mantiene y desmonta el pack sin accidentes? |
+| **M · Bus CAN** | Física del bus, trama, IDR, matriz VCU-MCU, experimento de banco y CANTest | ¿Cómo hablan los ECUs entre sí y cómo se documenta y verifica esa conversación? |
 
 ---
 
@@ -443,18 +456,6 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](Analisis_NEV/gr
 | POL-GPL-HEUL | Licencia híbrida GPL v3 + HEUL v1.0 | Política | SPDX `GPL-3.0-only AND LicenseRef-HEUL-1.0`; uso educativo exclusivo | [F42·§22] |
 | CMP-MSD | Interruptor de mantenimiento (MSD) | Componente | abre la serie del pack; se guarda en el bolsillo del técnico | [F41·s21] |
 | DAT-AUDI-ETRON-108 | Módulo Audi e-tron 3S4P | Dato | 11,1 V por módulo; 36 módulos en serie; 108 resistencias de balanceo | [F40·s02] |
-| PRY-BDD-MARIADB | Arquitectura de base de datos MariaDB (`simulador`) | Proyecto | 87 tablas `InnoDB`, 5 vistas analíticas, 304 índices, 146 FK, 39 `CHECK` y 1 058 registros en `simulador_vehiculos_nuevas_energias` | [F51·§2] [F42·§27] |
-| PRY-EVAL-CONCEPTOS | Módulo de evaluación cronometrada de conceptos (`eval/`) | Proyecto | 60 conceptos, 60 preguntas fijas (50 `mc` + 10 `case`), 240 opciones con `why`, 10 plantillas dinámicas, tope 165 s y `maxInfractions = 2` | [F42·§21.8] [F51·§3] |
-| PRY-WIKI-NEV | Wiki verificable del curso (`wiki/`) | Proyecto | 12 artículos (`f01..f12`) con citas `[F#·s##]` auditadas y payload offline `wiki-data.js` | [F42·§21.8] [F51·§3] |
-| TEC-MARIADB-INNODB | Motor relacional MariaDB 12.3.4 con particionamiento temporal | Tecnología | contenedor `simulador_vehiculos_nuevas_energias` (`127.0.0.1:3306`), `utf8mb4_unicode_ci` y particiones trimestrales de telemetría | [F51·§2] [F42·§23.3] |
-| CON-RBAC-MULTIROL | Control de acceso multi-rol (RBAC) y segregación sensible | Concepto | 8 roles, 26 permisos, alcance global o por universidad y tabla segregada `user_sensitive_data` (`CURP`/`RFC`) | [F51·§1] [F42·§27.2] |
-| PROC-VERSIONADO-CMS | Flujo editorial versionado por Usuarios Mayores | Procedimiento | `draft → in_review → approved → published → archived` en cursos, lecciones y wiki con control de citas y licencias | [F51·§1] [F42·§27.2] |
-| PROC-SUBMUESTREO-TELEMETRIA | Submuestreo controlado de telemetría (`1–2 Hz` + eventos BMS) | Procedimiento | separa resumen (`simulation_runs`) de muestras temporales particionadas frente al paso físico `dt = 1/120 s` | [F51·§2] [F42·§27.3] |
-| PROC-TRANSICION-OFFLINE-API | Transición progresiva Frontend → API REST sin romper `file://` | Procedimiento | adaptador dual (`LocalStorageAdapter` offline vs. `/api/v1/*` con cookie `HttpOnly` y usuario `simulador_app`) | [F51·§6] [F42·§27.3] |
-| DAT-BDD-87-TABLAS | Métricas verificadas en vivo de la base `simulador` | Dato | 87 tablas base, 5 vistas, 304 índices, 146 FK, 39 `CHECK` (`JSON_VALID`) y 1 058 filas (100 % tablas pobladas) | [F51·§5] [F42·§27.2] |
-| DAT-BANCO-60-240 | Cobertura del banco de evaluación en base de datos | Dato | 60 conceptos, 50 `mc`, 10 `case`, 240 opciones justificadas con `why`, 10 plantillas dinámicas y 50 fuentes `F1..F50` | [F51·§3] [F42·§21.8] |
-| DAT-DIDAKTIKOS-5RANGOS | Sistema gamificado Didaktikos de 5 rangos y 3 idiomas | Dato | *Novato (Sky), Principiante (Golden), Intermedio (Coral), Avanzado (Aquamarine), Experto (Purple)*; idiomas `es`/`en`/`zh` | [F42·§21.8] [F51·§3] |
-| INSG-PERSISTENCIA-HIBRIDA | La base de datos audita el aprendizaje sin sacrificar el modo offline | Insight | MariaDB es la fuente de verdad editorial y transaccional, mientras un *publish hook* regenera los paquetes estáticos `file://` | [F51·§6] [F42·§27.3] |
 
 
 ### 1.12 Clúster L · Motor/control, gestión térmica y SOP de desmontaje
@@ -497,7 +498,55 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](Analisis_NEV/gr
 | INSG-F49-COMPLETA | F49 cierra el truncamiento de F43 | Insight | original completo de 55 diapositivas vs. 8 de F43 | [F49·s01] |
 | TEC-ASINCRONO | Motor asíncrono de CA (inducción) | Tecnología | 12 000–20 000 rpm; eficiencia 94–95 %; robusto | [F49·s20] |
 | TEC-SRM | Motor de reluctancia conmutada (SRM) | Tecnología | >15 000 rpm; robusto; factor de potencia 60–65 | [F49·s20] |
-| PRY-DECK-MOTOR-8C | Versión didáctica 8c (motor completo desde F49) | Proyecto | 35 diapositivas + PDF; 5 bloques; 35 notas; ejercicio y checklist | [F50·s01] |
+| PRY-DECK-MOTOR-1B | Versión didáctica 1b (motor completo desde F49) | Proyecto | 35 diapositivas + PDF; 5 bloques; 35 notas; ejercicio y checklist | [F50·s01] |
+| CON-MOTOR-CC-ESCOBILLAS | Motor de CC con escobillas | Concepto | Capítulo 2 del temario; construcción, principio y ecuación voltaje-velocidad | [F55·s01] [F55·s02] |
+| CON-MOTOR-BLDC | Motor de CC sin escobillas (BLDC) | Concepto | clasificación, estructura, principio y características | [F56·s02] |
+| PROC-PRUEBA-AISLAMIENTO | Prueba del aislamiento de devanados | Procedimiento | aislamiento, devanados y desempeño del motor | [F59·s01] |
+| PROC-PRUEBA-CONTROLADOR | Pruebas de circuitos del controlador (MCU) | Procedimiento | señales de falla y pruebas de circuitos | [F60·s01] |
+| PROC-DESMONTAJE-MOTOR | Desmontaje y montaje de componentes mecánicos del motor | Procedimiento | inspección y montaje de componentes mecánicos de tracción | [F61·s01] |
+| CON-REDUCTOR-DIFERENCIAL | Reductor y diferencial del VE | Concepto | estructura y principio; sistema de transmisión | [F62·s01] [F62·s02] |
+| PRY-DECKS-MOTOR-TALLER | Didácticas 15b–22b (motores y taller) | Proyecto | 8 decks .pptx + .pdf generados 03-12-2026 desde F55–F62 | [F63] |
+
+### 1.13 Clúster M · Bus CAN (F51–F54)
+
+| ID | Etiqueta | Tipo | Atributos clave | Fuente |
+|---|---|---|---|---|
+| DAT-CAN-ESPECIFICACION | Especificación del bus CAN | Dato | BOSCH, años 80; hasta 1 Mbps; alcance hasta 10 km; bajo costo y alta utilización | [F51·s11] |
+| CON-BUS-TRONCAL | Topología de bus (troncal con derivaciones) | Concepto | frente a estrella, árbol, malla y anillo; línea troncal pública | [F51·s09] [F51·s10] |
+| DAT-ARNES-SEDAN | Coste del cableado tradicional | Dato | ≈4 % de la masa; ≈300 conectores; ≈2 000 pines; >1,6 km de cable | [F51·s08] |
+| DAT-CAN-NIVELES | Niveles eléctricos del bus | Dato | reposo 2,5 V; dominante 3,5/1,5 V; recesivo 2,5/2,5 V | [F51·s12] |
+| CON-DOMINANTE-RECESIVO | Lógica dominante / recesivo | Concepto | 0 dominante gana; 1 recesivo cede el arbitraje | [F51·s12] [F51·s25] |
+| CON-TERMINACION-120 | Terminación de 120 Ω en los extremos | Concepto | solo en los dos extremos físicos; ≈60 Ω en paralelo; falta o exceso = inestabilidad | [F51·s33] |
+| TEC-TRAMA-CAN | Trama de datos de siete campos | Tecnología | SOF → arbitraje → control → datos → CRC → ACK → EOF | [F51·s21] |
+| CON-DLC | Código de longitud de datos | Concepto | 4 bits; solo {0…8} bytes; «no se admiten otros valores» | [F51·s27] |
+| CON-ARBITRAJE-ID | Arbitraje por identificador | Concepto | ID menor = mayor prioridad; ID base fija la prioridad base | [F51·s23] [F51·s24] |
+| CON-TRAMA-ESTANDAR | Trama estándar de 11 bits | Concepto | 11 bits + RTR; ID28…ID18 | [F51·s23] |
+| CON-TRAMA-EXTENDIDA | Trama extendida de 29 bits | Concepto | 11 base + SRR + IDE + 18 extendidos + RTR; SRR e IDE recesivos | [F51·s24] [F51·s25] |
+| CON-CUATRO-TRAMAS | Cuatro tipos de trama | Concepto | datos, remota, error y sobrecarga | [F51·s20] |
+| TEC-CRC-ACK-EOF | CRC, ACK y fin de trama | Tecnología | CRC 15 + delimitador; ACK de 2 bits; EOF de 7 recesivos | [F51·s29] [F51·s30] [F51·s31] |
+| PROC-CONVERSION-NUMERICA | Conversión binario / hexadecimal / decimal | Procedimiento | pesos de bit; agrupación de 4 bits; 49→110001; 37→100101; 10110011B→179 | [F51·s13]–[F51·s19] |
+| CON-J1939-21 | Protocolo J1939-21 sobre trama extendida | Concepto | capa de aplicación de 29 bits; baudios 500K/250K | [F51·s34] |
+| PROC-IDR-EXTENDIDO | Reparto del ID de 29 bits en IDR0–IDR3 | Procedimiento | ID28…ID0 con SRR/IDE/RTR intercalados en IDR1 e IDR3 | [F53·T1] [F51·s35] |
+| DAT-IDR-EAF96F5C | Ejercicio IDR resuelto | Dato | `0xEAF96F5C` → IDR0 `0x57`, IDR1 `0xDA`, IDR2 `0xDE`, IDR3 `0xB8` | [F53·T2] |
+| DAT-MATRIZ-VCU-MCU | Matriz de comunicación VCU-MCU | Dato | `VCU_MCU`; 20 ms; 8 bytes; `0xC07F0A7`/`0xC07F1A7`; 12 señales; J1939-21 | [F52·Sheet1] [F52·Leyenda_ES] |
+| DAT-SENAL-TRQREQ | Señal `VCU_TrqReq` | Dato | bit 0; 16 b; ×0,1; offset −3200; −3200…3353,5 Nm; SNA `0xFFFF` | [F52·f1] |
+| DAT-SENAL-SPDREQ | Señal `VCU_SpdReq` | Dato | bit 16; 16 b; ×1; offset −32000; −32000…33535 rpm | [F52·f3] |
+| DAT-SENAL-MODEREQ | Señal `VCU_ModeReq` | Dato | byte 4; 8 b; parada, marcha libre, tracción directa, frenado, inversa y control par/velocidad | [F52·f5] |
+| DAT-SENAL-CANLIFE | Señal `VCU_Canlife` | Dato | bits 60–63; contador secuencial 0–15 (latido de la VCU) | [F52·f25] |
+| PROC-FACTOR-OFFSET | Conversión factor / offset | Procedimiento | `real = bus × factor + offset`; `bus = (real − offset) / factor` | [F51·s34] [F51·s36] |
+| DAT-EXPERIMENTO-VCU-MCU | Experimento de banco VCU/MCU | Dato | VCU `0x5EE`, MCU `0x6FF`; 50 ms; estándar; 500 kb/s; pedal, velocidad, motor y temperatura | [F51·s36] |
+| DAT-CAN-MCU-DUAL | Doble canal CAN del MCU | Dato | CANA interno entre módulos; CANB externo con el vehículo (pines 9/16 y 10/11) | [F51·s05] |
+| DAT-CONECTOR-MOTOR | Conectores del motor y del MCU | Dato | TE 368537-1; EXC±, COS±, SIN±, temperatura; BAT±, WAKE_IN | [F51·s05] |
+| INS-ADAPTADOR-USB-CAN | Adaptador USB-CAN | Instrumento | USBCAN-1/2 y USBCAN-(2)-E-U; índice 0; canal 0; pin CAN1 | [F54·g1] [F54·m.2.1] |
+| TEC-CANTEST | CANTest V2.33/V2.34 (ZLG) | Tecnología | RX/TX, filtro por ID, 100 tramas, replay `.CAN`, DBC, carga de bus, tramas de error | [F54·m.1] [F54·m.6.9] |
+| PROC-INSTALACION-CANTEST | Instalación y diagnóstico de CANTest | Procedimiento | driver 32/64 + `ControlCAN.dll` + `CANTEST2`/dispositivo 0/canal 0/pin CAN1 | [F54·g9]–[F54·g16] |
+| TEC-DBC-DECODE | Decodificación con DBC | Tecnología | Intel y Motorola; solo dispositivos `-E-U`/`-2E-U`; tres DBC de serie; J1939; rojo = cambio | [F54·m.5] |
+| INSG-DOS-CULTURAS-TRAMA | Dos culturas de trama en el mismo curso | Insight | matriz extendida/8 B/20 ms frente a banco estándar/2 B/50 ms | [F52·Sheet1] [F51·s36] |
+| INSG-SNA-MAX-CAN | El SNA es el código de todos-unos en las 12 señales | Insight | el inválido coincide con el máximo: el tope queda reservado y el rango útil baja un paso | [F52·f1]–[F52·f25] |
+| RIE-SIN-DBC-MATRIZ | El corpus no trae el DBC de la matriz | Reto | hay matriz `.xls`, no `.dbc`; sin DBC, CANTest no decodifica `VCU_MCU` | [F52·Sheet1] [F54·m.5] |
+| RIE-VERSION-CANTEST | Versión de CANTest ambigua | Reto | instalador 2.33 frente a «Acerca de» 2.34 | [F54·m.1] [F54·m.6.9] |
+| PREG-TRAMAS-AUX | Faltan tramas reales de BMS, OBC, DC-DC, PDU y carrocería | Pregunta | solo se listan funciones; no hay IDs, ciclos ni señales | [F51·s07] |
+| PRY-CANBUS-SIM | Simulador de red y tramas CAN (Didaktikos) | Proyecto | lienzo de bus, editor de tramas, motor con arbitraje, traza, decodificación y exportación DBC; implementado como `Simulador/SimuCANBus/` (§21.8) | [F51·s34] |
 
 ## 2 · Catálogo de aristas
 
@@ -1068,28 +1117,78 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](Analisis_NEV/gr
 | E14-M18 | CON-POTENCIA-NOMINAL-MOTOR | PARTE_DE | CON-POTENCIA | A | [F49·s41] | caso nominal |
 | E14-M19 | INSG-MOTOR-VENTAJA | ABORDA | CON-PROPULSION-MOTOR | B | [F49·s04] [F49·s07] | ventaja frente a la combustión |
 | E14-M20 | INSG-F49-COMPLETA | ABORDA | RIE-TRUNCAMIENTO-F43 | A | [F49·s01] | original completo |
-| E14-N01 | PRY-DECK-MOTOR-8C | USA | PROC-PATRON-DIDACTICO | A | [F50·s01] | 35 láminas bajo estándar didáctico |
-| E14-N02 | PRY-DECK-MOTOR-8C | ABORDA | CON-PROPULSION-MOTOR | A | [F50·s15] | cubre motor, convertidor, controlador, sensores y batería |
-| E14-N03 | PRY-DECK-MOTOR-8C | ABORDA | RIE-TRUNCAMIENTO-F43 | A | [F50·s01] | el original completo F49 cierra el recorte |
-| E14-N04 | PRY-DECK-MOTOR-8C | EVIDENCIA | INSG-MOTOR-VENTAJA | B | [F50·s06] | la historia y las ventajas se enseñan con datos |
-| E14-P01 | PRY-BDD-MARIADB | PARTE_DE | PRY-DIDAKTIKOS | A | [F51·§1] | capa de persistencia relacional unificada |
-| E14-P02 | PRY-EVAL-CONCEPTOS | PARTE_DE | PRY-DIDAKTIKOS | A | [F42·§21.8] | ruta protegida `eval/index.html` |
-| E14-P03 | PRY-WIKI-NEV | PARTE_DE | PRY-DIDAKTIKOS | A | [F42·§21.8] | ruta pública `wiki/index.html` con 12 artículos |
-| E14-P04 | TEC-MARIADB-INNODB | HABILITA | PRY-BDD-MARIADB | A | [F51·§2] | motor 12.3.4 en contenedor `simulador_vehiculos_nuevas_energias` |
-| E14-P05 | PRY-BDD-MARIADB | USA | CON-RBAC-MULTIROL | A | [F51·§1] | 8 roles, 26 permisos y segregación `CURP`/`RFC` |
-| E14-P06 | PRY-BDD-MARIADB | HABILITA | PROC-VERSIONADO-CMS | A | [F51·§2] | versionado de cursos, lecciones y artículos wiki |
-| E14-P07 | PROC-VERSIONADO-CMS | HABILITA | PRY-WIKI-NEV | A | [F51·§3] | revisiones con citas `[F#·s##]` y confianza A/B/C |
-| E14-P08 | PRY-EVAL-CONCEPTOS | USA | TEC-MULBERRY32 | A | [F42·§21.8] | semilla de 32 bits para barajar y parametrizar reactivos dinámicos |
-| E14-P09 | DAT-BANCO-60-240 | EVIDENCIA | PRY-EVAL-CONCEPTOS | A | [F51·§3] | 60 conceptos, 60 preguntas, 240 opciones con `why` y 10 dinámicas |
-| E14-P10 | DAT-BDD-87-TABLAS | EVIDENCIA | PRY-BDD-MARIADB | A | [F51·§5] | 87 tablas, 5 vistas, 304 índices y 1 058 filas verificadas en vivo |
-| E14-P11 | PROC-SUBMUESTREO-TELEMETRIA | HABILITA | PRY-BDD-MARIADB | A | [F51·§2] | particionamiento trimestral a 1–2 Hz frente a `dt = 1/120 s` |
-| E14-P12 | PROC-SUBMUESTREO-TELEMETRIA | DEPENDE_DE | PROC-DT-FIJO | A | [F51·§2] | el motor físico corre a 120 Hz y la BD persiste muestras controladas |
-| E14-P13 | DAT-DIDAKTIKOS-5RANGOS | EVIDENCIA | PRY-DIDAKTIKOS | A | [F42·§21.8] | 5 rangos oficiales (*Novato→Experto*) y 3 idiomas (`es`/`en`/`zh`) |
-| E14-P14 | POL-GPL-HEUL | REGULA | PRY-BDD-MARIADB | A | [F51·§2] | cabecera SPDX en todo `.sql` y bitácora `license_agreements_log` |
-| E14-P15 | PROC-TRANSICION-OFFLINE-API | HABILITA | INSG-PERSISTENCIA-HIBRIDA | A | [F51·§6] | une API MariaDB con regeneración de paquetes estáticos `file://` |
-| E14-P16 | INSG-PERSISTENCIA-HIBRIDA | ABORDA | PRY-DIDAKTIKOS | B | [F51·§6] | resuelve la transición a servidor sin romper el modo offline |
-| E14-P17 | PRY-BDD-MARIADB | BENEFICIA_A | ORG-ITZ | A | [F51·§4] | control de cohortes, boletas, rúbricas y 150 asientos institucionales |
-| E14-P18 | PRY-BDD-MARIADB | BENEFICIA_A | ORG-ITP | A | [F51·§4] | gestión de cohorte y evaluación del seminario en sede Puebla |
+| E14-N01 | PRY-DECK-MOTOR-1B | USA | PROC-PATRON-DIDACTICO | A | [F50·s01] | 35 láminas bajo estándar didáctico |
+| E14-N02 | PRY-DECK-MOTOR-1B | ABORDA | CON-PROPULSION-MOTOR | A | [F50·s15] | cubre motor, convertidor, controlador, sensores y batería |
+| E14-N03 | PRY-DECK-MOTOR-1B | ABORDA | RIE-TRUNCAMIENTO-F43 | A | [F50·s01] | el original completo F49 cierra el recorte |
+| E14-N04 | PRY-DECK-MOTOR-1B | EVIDENCIA | INSG-MOTOR-VENTAJA | B | [F50·s06] | la historia y las ventajas se enseñan con datos |
+
+### 2.15 Clúster M · Bus CAN (F51–F54)
+
+| ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
+|---|---|---|---|---|---|---|
+| E14-CB01 | DAT-CAN-ESPECIFICACION | EVIDENCIA | TEC-CAN | A | [F51·s11] | 1 Mbps y 10 km definen el alcance del bus |
+| E14-CB02 | TEC-CAN | DEPENDE_DE | CON-TERMINACION-120 | A | [F51·s33] | sin las dos 120 Ω la comunicación es inestable |
+| E14-CB03 | CON-TERMINACION-120 | HABILITA | CON-BUS-TRONCAL | A | [F51·s33] | la impedancia se cierra solo en los extremos físicos |
+| E14-CB04 | DAT-CAN-NIVELES | EVIDENCIA | CON-DOMINANTE-RECESIVO | A | [F51·s12] | 3,5/1,5 V frente a 2,5/2,5 V |
+| E14-CB05 | CON-DOMINANTE-RECESIVO | HABILITA | CON-ARBITRAJE-ID | A | [F51·s12] [F51·s25] | el 0 dominante gana el arbitraje |
+| E14-CB06 | CON-ARBITRAJE-ID | PARTE_DE | TEC-TRAMA-CAN | A | [F51·s24] | campo de arbitraje de 12 o 32 bits |
+| E14-CB07 | TEC-TRAMA-CAN | DEPENDE_DE | CON-DLC | A | [F51·s27] | sin DLC válido no hay campo de datos |
+| E14-CB08 | TEC-TRAMA-CAN | USA | TEC-CRC-ACK-EOF | A | [F51·s29] [F51·s30] [F51·s31] | integridad y cierre de la trama |
+| E14-CB09 | CON-TRAMA-ESTANDAR | ES_UN | TEC-TRAMA-CAN | A | [F51·s23] | 11 bits de ID más RTR |
+| E14-CB10 | CON-TRAMA-EXTENDIDA | ES_UN | TEC-TRAMA-CAN | A | [F51·s24] | 29 bits con SRR e IDE |
+| E14-CB11 | CON-TRAMA-EXTENDIDA | REQUIERE | CON-J1939-21 | B | [F51·s34] | la matriz usa 29 bits y J1939-21 |
+| E14-CB12 | CON-CUATRO-TRAMAS | PARTE_DE | TEC-TRAMA-CAN | A | [F51·s20] | datos, remota, error y sobrecarga |
+| E14-CB13 | CON-BUS-TRONCAL | HABILITA | TEC-CAN | A | [F51·s09] [F51·s11] | troncal con derivaciones frente a otras topologías |
+| E14-CB14 | DAT-ARNES-SEDAN | EVIDENCIA | CON-BUS-TRONCAL | B | [F51·s08] | el cableado uno-a-uno es el problema que el bus resuelve |
+| E14-CB15 | PROC-CONVERSION-NUMERICA | HABILITA | PROC-IDR-EXTENDIDO | B | [F51·s19] [F53·p13] | agrupar de 4 bits es el paso previo al hex |
+| E14-CB16 | PROC-IDR-EXTENDIDO | PRODUCE | DAT-IDR-EAF96F5C | A | [F53·T2] | el procedimiento aplicado al ejemplo |
+| E14-CB17 | DAT-IDR-EAF96F5C | EVIDENCIA | PROC-IDR-EXTENDIDO | A | [F53·T2] | caso resuelto y verificado bit a bit |
+| E14-CB18 | DAT-MATRIZ-VCU-MCU | USA | PROC-FACTOR-OFFSET | A | [F52·Leyenda_ES] [F51·s34] | factor 0,1 / offset −3200 |
+| E14-CB19 | DAT-MATRIZ-VCU-MCU | PARTE_DE | CON-TRAMA-EXTENDIDA | A | [F52·Sheet1] [F51·s34] | `0xC07F0A7` es un ID de 29 bits |
+| E14-CB20 | DAT-MATRIZ-VCU-MCU | GENERA | DAT-SENAL-TRQREQ | A | [F52·f1] | primera señal de la trama |
+| E14-CB21 | DAT-MATRIZ-VCU-MCU | GENERA | DAT-SENAL-SPDREQ | A | [F52·f3] | segunda señal |
+| E14-CB22 | DAT-MATRIZ-VCU-MCU | GENERA | DAT-SENAL-MODEREQ | A | [F52·f5] | bitfield de modo |
+| E14-CB23 | DAT-MATRIZ-VCU-MCU | GENERA | DAT-SENAL-CANLIFE | A | [F52·f25] | latido de la VCU |
+| E14-CB24 | DAT-SENAL-TRQREQ | HABILITA | CMP-MCU | A | [F52·f1] | el par solicitado gobierna al MCU |
+| E14-CB25 | DAT-SENAL-MODEREQ | HABILITA | CMP-MCU | A | [F52·f5] | parada, tracción, frenado o inversa |
+| E14-CB26 | CMP-VCU | USA | DAT-MATRIZ-VCU-MCU | A | [F52·Sheet1] [F51·s34] | la VCU es la emisora de la trama |
+| E14-CB27 | CMP-MCU | USA | DAT-EXPERIMENTO-VCU-MCU | A | [F51·s36] | el MCU responde velocidad y temperatura |
+| E14-CB28 | DAT-EXPERIMENTO-VCU-MCU | EVIDENCIA | CON-ARBITRAJE-ID | B | [F51·s36] | dos nodos comparten bus con tramas estándar |
+| E14-CB29 | DAT-CAN-MCU-DUAL | EVIDENCIA | CMP-MCU | A | [F51·s05] | CANA interno y CANB externo en el conector |
+| E14-CB30 | DAT-CONECTOR-MOTOR | EVIDENCIA | CMP-MOTOR-TRACCION | A | [F51·s05] | resolutor, temperatura y potencia del motor |
+| E14-CB31 | INS-ADAPTADOR-USB-CAN | HABILITA | TEC-CANTEST | A | [F54·g1] [F54·m.2.1] | sin adaptador no hay CANTest |
+| E14-CB32 | PROC-INSTALACION-CANTEST | REQUIERE | INS-ADAPTADOR-USB-CAN | A | [F54·g9] [F54·g13] | driver y tarjeta antes de abrir el dispositivo |
+| E14-CB33 | TEC-CANTEST | USA | TEC-DBC-DECODE | A | [F54·m.5] | la decodificación vive dentro de CANTest |
+| E14-CB34 | TEC-DBC-DECODE | REQUIERE | INS-ADAPTADOR-USB-CAN | A | [F54·m.5] | solo `-E-U`/`-2E-U` admiten DBC |
+| E14-CB35 | TEC-CANTEST | ABORDA | RIE-VERSION-CANTEST | A | [F54·m.1] [F54·m.6.9] | 2.33 en el instalador, 2.34 en el binario |
+| E14-CB36 | RIE-SIN-DBC-MATRIZ | LIMITA | TEC-DBC-DECODE | A | [F52·Sheet1] [F54·m.5] | sin DBC de la matriz no se decodifica `VCU_MCU` |
+| E14-CB37 | PRY-CANBUS-SIM | ABORDA | RIE-SIN-DBC-MATRIZ | A | [F51·s34] | el simulador genera el DBC que falta |
+| E14-CB38 | PRY-CANBUS-SIM | USA | PROC-FACTOR-OFFSET | A | [F51·s34] | convierte código bruto a valor físico |
+| E14-CB39 | PRY-CANBUS-SIM | USA | DAT-MATRIZ-VCU-MCU | A | [F52·Sheet1] | red semilla del simulador |
+| E14-CB40 | PRY-CANBUS-SIM | ABORDA | PREG-TRAMAS-AUX | B | [F51·s07] | plantillas de carrocería marcadas como sintéticas |
+| E14-CB41 | PRY-CANBUS-SIM | PARTE_DE | PRY-DIDAKTIKOS | A | [F42·§21] | módulo nuevo de la plataforma |
+| E14-CB42 | PRY-CANBUS-SIM | USA | TEC-TRAMA-CAN | A | [F51·s21] | dibuja la trama campo a campo |
+| E14-CB43 | INSG-DOS-CULTURAS-TRAMA | ABORDA | DAT-MATRIZ-VCU-MCU | B | [F52·Sheet1] [F51·s36] | dos contratos de trama que no deben confundirse |
+| E14-CB44 | INSG-SNA-MAX-CAN | EVIDENCIA | DAT-MATRIZ-VCU-MCU | A | [F52·f1]–[F52·f25] | el inválido es el código de todos-unos |
+| E14-CB45 | INSG-SNA-MAX-CAN | ABORDA | PROC-FACTOR-OFFSET | B | [F52·f1] | trampa de conversión y de rango |
+| E14-CB46 | CMP-MCU | USA | TEC-CAN | A | [F51·s34] | recibe las órdenes de la VCU |
+| E14-CB47 | CMP-VCU | USA | TEC-CAN | A | [F51·s34] | gobierna el bus del tren motriz |
+| E14-CB48 | CON-J1939-21 | PARTE_DE | CON-TRAMA-EXTENDIDA | A | [F51·s34] | protocolo de aplicación sobre 29 bits |
+| E14-CB49 | CMP-BMS | DEPENDE_DE | TEC-CAN | A | [F35·s10] | sin bus no hay telemetría ni órdenes de carga |
+| E14-CB50 | CMP-OBC | USA | TEC-CAN | A | [F35·s10] | el cargador negocia con el BMS por el bus |
+
+### 2.16 Clúster L2 · Motores y taller (F55–F63)
+
+| ID | Origen | Relación | Destino | Conf. | Fuente | Nota |
+|---|---|---|---|---|---|---|
+| E14-MT01 | CON-MOTOR-CC-ESCOBILLAS | ES_UN | CMP-MOTOR-TRACCION | A | [F55·s01] | capítulo 2: el CC con escobillas como tipo de tracción |
+| E14-MT02 | CON-MOTOR-BLDC | ES_UN | CMP-MOTOR-TRACCION | A | [F56·s02] | el BLDC como tipo de tracción |
+| E14-MT03 | PROC-PRUEBA-AISLAMIENTO | USA | CMP-MOTOR-TRACCION | A | [F59·s01] | prueba de aislamiento y devanados del motor |
+| E14-MT04 | PROC-PRUEBA-CONTROLADOR | USA | CMP-MCU | A | [F60·s01] | diagnóstico de circuitos del controlador |
+| E14-MT05 | PROC-DESMONTAJE-MOTOR | USA | CMP-MOTOR-TRACCION | A | [F61·s01] | desmontaje y montaje mecánico del motor |
+| E14-MT06 | CON-REDUCTOR-DIFERENCIAL | PARTE_DE | CON-PROPULSION-MOTOR | A | [F62·s01] | cierra motor → reductor → ruedas |
+| E14-MT07 | PRY-DECKS-MOTOR-TALLER | USA | PROC-PATRON-DIDACTICO | A | [F63] | 8 decks compactos con notas en todas las láminas |
+| E14-MT08 | PRY-DECKS-MOTOR-TALLER | ABORDA | CMP-MOTOR-TRACCION | A | [F63] | cubre CC, BLDC, asíncrono, PMSM y su taller |
 
 ## 3 · Vistas Mermaid
 
@@ -1313,30 +1412,18 @@ flowchart TB
 
 ---
 
-### 3.7 Plataforma, evaluación y base de datos MariaDB
+### 3.7 Plataforma y proyecto
 
 ```mermaid
 flowchart TD
   DID[PRY-DIDAKTIKOS] --> EPX[PRY-EPRIX]
   DID --> LAB[PRY-MODULO-BATTERY-LAB]
-  DID --> EVL[PRY-EVAL-CONCEPTOS]
-  DID --> WIK[PRY-WIKI-NEV]
-  DID --> BDD[PRY-BDD-MARIADB]
   DID --> PAT[PROC-PATRON-DIDACTICO]
   REA[PRY-REA] --> INV[PROC-INGENIERIA-INVERSA]
   INV --> LEG[PRY-LEGACY-CS]
   LEG -.antecede.-> DID
   PATCH[PROC-REA-PARCHE] --> REA
   WEB[TEC-WEB-ESTATICA] --> DID
-  MDB[TEC-MARIADB-INNODB] --> BDD
-  BDD --> RBAC[CON-RBAC-MULTIROL]
-  BDD --> CMS[PROC-VERSIONADO-CMS]
-  CMS --> WIK
-  SUB[PROC-SUBMUESTREO-TELEMETRIA] --> BDD
-  API[PROC-TRANSICION-OFFLINE-API] --> HYB[INSG-PERSISTENCIA-HIBRIDA]
-  D87[DAT-BDD-87-TABLAS] -.evidencia.-> BDD
-  D60[DAT-BANCO-60-240] -.evidencia.-> EVL
-  D5R[DAT-DIDAKTIKOS-5RANGOS] -.evidencia.-> DID
   EPX --> C16[DAT-EPRIX-16-COMBOS]
   EPX --> P4[DAT-EPRIX-4-PISTAS]
   LAB --> V7[DAT-VALIDACION-7-CASOS]
@@ -1345,16 +1432,13 @@ flowchart TD
   LFDA[POL-LFDA] --> DID
   GH[PROC-PUBLICACION-GITHUB] --> DID
   HEUL[POL-GPL-HEUL] --> DID
-  HEUL --> BDD
   FHS[DAT-FHS-SERVIDOR] -.evidencia.-> GH
   SITEMAP[DAT-SITEMAP-SIMULADOR] --> DID
 ```
 
 **Lectura.** La plataforma es la traducción operativa del corpus: el simulador antiguo define el
-alcance, REA permite leerlo, el patrón didáctico ordena los módulos, el wiki y el motor de evaluación
-verifican los 60 conceptos con citas `[F#·s##]`, la base de datos MariaDB (`simulador`, 87 tablas y 5
-vistas) persiste la operación multi-rol sin romper el modo offline `file://`, y el licenciamiento
-híbrido fija sus límites legales.
+alcance, REA permite leerlo, el patrón didáctico ordena los módulos y el licenciamiento fija sus
+límites de uso.
 
 ### 3.8 Tracción, gestión térmica y desmontaje seguro (Clúster L)
 
@@ -1374,6 +1458,41 @@ flowchart TD
   MON --> VER[PROC-VERIF-ENCENDIDO-4]
   R7[POL-SIETE-LINEAS-ROJAS] --> DES
   R7 --> MON
+```
+
+### 3.9 Bus CAN: del cable a la trama y al banco (Clúster M)
+
+```mermaid
+flowchart TD
+  subgraph BUS["Física y trama (F51)"]
+    ESP[DAT-CAN-ESPECIFICACION] --> CAN[TEC-CAN]
+    TRN[CON-BUS-TRONCAL] --> CAN
+    TER[CON-TERMINACION-120] --> TRN
+    NIV[DAT-CAN-NIVELES] --> DOM[CON-DOMINANTE-RECESIVO]
+    DOM --> ARB[CON-ARBITRAJE-ID]
+    ARB --> TRA[TEC-TRAMA-CAN]
+    TRA --> DLC[CON-DLC]
+    TRA --> CRC[TEC-CRC-ACK-EOF]
+    EXT[CON-TRAMA-EXTENDIDA] --> TRA
+    J19[CON-J1939-21] --> EXT
+  end
+  subgraph IDR["Identificador (F53)"]
+    NUM[PROC-CONVERSION-NUMERICA] --> IDRP[PROC-IDR-EXTENDIDO] --> EAF[DAT-IDR-EAF96F5C]
+  end
+  subgraph MAT["Matriz VCU-MCU (F52)"]
+    VCU[CMP-VCU] --> MATRIZ[DAT-MATRIZ-VCU-MCU]
+    MATRIZ --> TRQ[DAT-SENAL-TRQREQ] --> MCU[CMP-MCU]
+    MATRIZ --> MOD[DAT-SENAL-MODEREQ] --> MCU
+    MATRIZ --> FO[PROC-FACTOR-OFFSET]
+    MATRIZ --> EXT
+  end
+  subgraph BANCO["Instrumento de banco (F54)"]
+    USB[INS-ADAPTADOR-USB-CAN] --> CT[TEC-CANTEST] --> DBC[TEC-DBC-DECODE]
+  end
+  RIE[RIE-SIN-DBC-MATRIZ] --> DBC
+  SIM[PRY-CANBUS-SIM] --> MATRIZ
+  SIM --> RIE
+  SIM --> FO
 ```
 
 ## 4 · Cadenas de inferencia
@@ -1464,6 +1583,8 @@ V7 = 142 kJ), el modelo se corrige antes de publicar.
 | Clúster I | G00 | Método, corpus, validación y didáctica como conocimiento |
 | Clúster J | G14 (nuevo) | **BMS**: funciones, medición, ecualización, SOC y patrón didáctico |
 | Clúster K | G14 (nuevo) | **Plataforma y proyecto**: Didaktikos, E-Prix, Battery Lab, REA, licenciamiento y mapas |
+| Clúster L | G14 (nuevo) | **Tracción, térmica y desmontaje**: motor/MCU/FOC, refrigeración, mantenimiento y SOP |
+| Clúster M | G14 (nuevo) | **Bus CAN**: física del bus, trama, IDR, matriz VCU-MCU, experimento de banco y CANTest |
 
 **Nodos que G14 redefine con más detalle:** `CMP-BMS`, `CMP-PDU`, `CMP-OBC`, `CMP-DCDC`, `CMP-VCU`, `CON-SOC`, `CON-CRATE`, `MAT-LFP`, `MAT-NCM`, `TEC-BLADE`, `CON-FUGA-TERMICA`. En caso de conflicto, **prevalece la fuente citada más específica** (F30/F31 para el vehículo y la batería; F35/F36 para el BMS y su versión didáctica).
 
@@ -1492,6 +1613,8 @@ V7 = 142 kJ), el modelo se corrige antes de publicar.
 | Alcance del prototipo | `PREG-EMB-ALCANCE` | Decisión académica |
 | Programas de asignaturas | `PREG-MI-CONTENIDO` | Documentos completos |
 | Validación de campo del simulador | `PREG-SIM-VALIDACION` | Pruebas con estudiantes reales; el clúster K documenta la arquitectura, no la eficacia didáctica |
+| Tramas reales de BMS, OBC, DC-DC, PDU y carrocería | `PREG-TRAMAS-AUX` | Solo se listan funciones ([F51·s07]); no hay IDs, ciclos ni señales de esos ECUs |
+| DBC de la matriz VCU-MCU | `RIE-SIN-DBC-MATRIZ` | El corpus trae la matriz `.xls`; el `.dbc` que CANTest necesita no existe y hay que generarlo |
 
 ### 6.3 Contradicciones registradas
 
@@ -1527,17 +1650,17 @@ V7 = 142 kJ), el modelo se corrige antes de publicar.
 
 ### 7.3 Cómo citarlo
 
-> «Grafo de conocimiento acumulado del Seminario de Electromovilidad ITZ 2026 (G14), v2.4, 30-11-2026», con la cita de la fuente original que corresponda.
+> «Grafo de conocimiento acumulado del Seminario de Electromovilidad ITZ 2026 (G14), v2.5, 03-12-2026», con la cita de la fuente original que corresponda.
 
 ---
 
 ## Enlaces
 
-- Ontología y reglas: [`Analisis_NEV/grafos/00_ontologia.md`](Analisis_NEV/grafos/00_ontologia.md)
-- Grafo integrador previo: [`Analisis_NEV/grafos/10_integrador.md`](Analisis_NEV/grafos/10_integrador.md)
-- Especialidades: [`Analisis_NEV/grafos/11_especialidades.md`](Analisis_NEV/grafos/11_especialidades.md)
-- Normatividad: [`Analisis_NEV/grafos/12_normatividad.md`](Analisis_NEV/grafos/12_normatividad.md)
-- Propuesta ISIC: [`Analisis_NEV/grafos/13_embebidos.md`](Analisis_NEV/grafos/13_embebidos.md)
+- Ontología y reglas: [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV/grafos/00_ontologia.md)
+- Grafo integrador previo: [`Analisis_NEV/grafos/10_integrador.md`](../Analisis_NEV/grafos/10_integrador.md)
+- Especialidades: [`Analisis_NEV/grafos/11_especialidades.md`](../Analisis_NEV/grafos/11_especialidades.md)
+- Normatividad: [`Analisis_NEV/grafos/12_normatividad.md`](../Analisis_NEV/grafos/12_normatividad.md)
+- Propuesta ISIC: [`Analisis_NEV/grafos/13_embebidos.md`](../Analisis_NEV/grafos/13_embebidos.md)
 - Documento narrativo hermano: [`Conocimiento_acumulado.md`](Conocimiento_acumulado.md) — §21 plataforma, §22 licenciamiento, §23 mapas
-- Datos y verificación: [`Analisis_NEV/03_datos.md`](Analisis_NEV/03_datos.md)
-- Calidad del corpus: [`Analisis_NEV/04_calidad.md`](Analisis_NEV/04_calidad.md)
+- Datos y verificación: [`Analisis_NEV/03_datos.md`](../Analisis_NEV/03_datos.md)
+- Calidad del corpus: [`Analisis_NEV/04_calidad.md`](../Analisis_NEV/04_calidad.md)
