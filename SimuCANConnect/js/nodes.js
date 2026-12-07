@@ -72,31 +72,34 @@
 
   class PowertrainNode extends CANNode {
     buildPayloadBytes(s) {
+      const drv = s.driver || {};
+      const gearMap = { P: 0x00, R: 0x01, N: 0x02, D: 0x03 };
       switch (this.id) {
         case "VCU": {
-          const torqueReq = Math.round(80 + 70 * Math.abs(Math.sin(s.phase * 0.7)));
-          const driveMode = 0x03; // D (Drive)
+          const torqueReq = Math.round((drv.throttlePct || 0) * 2.55);
+          const driveMode = gearMap[drv.gear] !== undefined ? gearMap[drv.gear] : 0x03;
           const hvReady = s.isNodeActive("BMS") && s.isNodeActive("MCU") ? 0x01 : 0x00;
-          return [hvReady, driveMode, toHexVal(torqueReq), 0x4A, 0x10, 0x00, 0x8F, s.seq & 0xFF];
+          const brakeFlag = (drv.brakePct || 0) > 5 ? 0x01 : 0x00;
+          return [hvReady, driveMode, toHexVal(torqueReq), brakeFlag, 0x10, 0x00, 0x8F, s.seq & 0xFF];
         }
         case "MCU": {
-          const rpm = Math.round(2800 + 1800 * Math.sin(s.phase * 0.8));
+          const rpm = Math.round(drv.rpm !== undefined ? drv.rpm : 2800);
           const rpmHi = (rpm >> 8) & 0xFF;
           const rpmLo = rpm & 0xFF;
-          const invTemp = Math.round(48 + 8 * Math.sin(s.phase * 0.2));
-          return [rpmHi, rpmLo, 0x64, invTemp, 0x1C, 0x80, 0x01, s.seq & 0xFF];
+          const pwrByte = toHexVal((drv.powerKw || 0) + 60); // offset +60 kW para regen
+          const invTemp = Math.round(45 + Math.abs(drv.powerKw || 0) * 0.15);
+          return [rpmHi, rpmLo, pwrByte, invTemp, 0x1C, 0x80, 0x01, s.seq & 0xFF];
         }
         case "BMS": {
-          // Voltaje pack (~392.4 V -> 3924 dV), SOC (~82%), Temp máx (~34°C)
-          const packDv = Math.round(3920 + 25 * Math.cos(s.phase * 0.3));
-          const soc = Math.round(82 - (s.tickCount % 6));
-          const maxTemp = Math.round(34 + 3 * Math.sin(s.phase * 0.15));
+          const soc = Math.round(drv.socPct !== undefined ? drv.socPct : 82);
+          const packDv = Math.round(3500 + soc * 5.2 - (drv.powerKw || 0) * 0.4);
+          const maxTemp = Math.round(32 + Math.abs(drv.powerKw || 0) * 0.08);
           return [(packDv >> 8) & 0xFF, packDv & 0xFF, soc, maxTemp, 0x01, 0xFA, 0x22, s.seq & 0xFF];
         }
         case "OBC":
           return [0x01, 0x16, 0x00, 0xDC, 0x2A, 0x00, 0x05, s.seq & 0xFF];
         case "DCDC": {
-          const lvDv = Math.round(142 + 2 * Math.sin(s.phase)); // 14.2 V
+          const lvDv = Math.round(142 + ((drv.lights && drv.lights !== "off") ? -1 : 1));
           return [lvDv, 0x28, 0x01, 0x30, 0x00, 0x11, 0x00, s.seq & 0xFF];
         }
         default:
@@ -107,17 +110,20 @@
 
   class ChassisNode extends CANNode {
     buildPayloadBytes(s) {
+      const drv = s.driver || {};
       switch (this.id) {
         case "EPS": {
-          const angle = Math.round(128 + 30 * Math.sin(s.phase * 0.9));
-          return [angle, 0x14, 0x02, 0x01, 0x50, 0x00, 0x00, s.seq & 0xFF];
+          // -450..+450° mapeado a 0..255 (128 = centro)
+          const angleByte = toHexVal(128 + ((drv.steeringDeg || 0) / 450) * 127);
+          return [angleByte, 0x14, 0x02, 0x01, 0x50, 0x00, 0x00, s.seq & 0xFF];
         }
         case "ESC": {
-          const speedKmh = Math.round(64 + 28 * Math.sin(s.phase * 0.5));
-          return [speedKmh, speedKmh, speedKmh, speedKmh, 0x01, 0x00, 0x12, s.seq & 0xFF];
+          const spd = Math.round(Math.abs(drv.speedKmh || 0));
+          const brk = toHexVal((drv.brakePct || 0) * 2.55);
+          return [spd, spd, spd, spd, brk > 10 ? 0x01 : 0x00, brk, 0x12, s.seq & 0xFF];
         }
         case "EPB":
-          return [0x00, 0x01, 0x10, 0x00, 0x00, 0x00, 0x02, s.seq & 0xFF];
+          return [drv.epb ? 0x01 : 0x00, 0x01, 0x10, 0x00, 0x00, 0x00, 0x02, s.seq & 0xFF];
         case "SUSP":
           return [0x32, 0x32, 0x2E, 0x2E, 0x01, 0x04, 0x00, s.seq & 0xFF];
         default:
@@ -128,22 +134,41 @@
 
   class BodyNode extends CANNode {
     buildPayloadBytes(s) {
+      const drv = s.driver || {};
+      const wiperMap = { off: 0x00, int: 0x01, low: 0x02, high: 0x03 };
+      const lightMap = { off: 0x00, park: 0x01, low: 0x02, high: 0x03 };
+      const turnMap = { off: 0x00, left: 0x01, right: 0x02 };
       switch (this.id) {
         case "BCM":
-          return [0x0F, 0x01, 0x00, 0x24, 0x80, 0x00, 0x01, s.seq & 0xFF];
+          return [
+            drv.doorsLocked ? 0x01 : 0x00,
+            drv.hazard ? 0x01 : 0x00,
+            wiperMap[drv.wipers] || 0x00,
+            drv.hornActive ? 0x01 : 0x00,
+            0x80, 0x00, 0x01, s.seq & 0xFF
+          ];
         case "CLUSTER": {
-          const speedDisp = s.isNodeActive("ESC") ? Math.round(64 + 28 * Math.sin(s.phase * 0.5)) : 0x00;
+          const speedDisp = (s.isNodeActive("ESC") && s.isNodeActive("CGW"))
+            ? Math.round(Math.abs(drv.speedKmh || 0))
+            : 0x00;
           const bmsWarn = s.isNodeActive("BMS") ? 0x00 : 0x04;
-          return [speedDisp, bmsWarn, 0x52, 0x00, 0x1A, 0x40, 0x00, s.seq & 0xFF];
+          const socDisp = s.isNodeActive("BMS") ? Math.round(drv.socPct || 0) : 0x00;
+          return [speedDisp, bmsWarn, socDisp, 0x00, 0x1A, 0x40, 0x00, s.seq & 0xFF];
         }
         case "HVAC": {
-          const cabinTemp = Math.round(22 + 2 * Math.sin(s.phase * 0.1));
-          return [cabinTemp, 0x04, 0x18, 0x01, 0x00, 0x33, 0x00, s.seq & 0xFF];
+          const cabinTemp = drv.hvacOn ? 22 : 27;
+          return [cabinTemp, drv.hvacOn ? 0x04 : 0x00, 0x18, drv.hvacOn ? 0x01 : 0x00, 0x00, 0x33, 0x00, s.seq & 0xFF];
         }
         case "PEPS":
           return [0xA5, 0x01, 0x01, 0x00, 0x7B, 0x00, 0x00, s.seq & 0xFF];
         case "LIGHT":
-          return [0x03, 0x01, 0x00, 0x64, 0x00, 0x00, 0x00, s.seq & 0xFF];
+          return [
+            lightMap[drv.lights] || 0x00,
+            turnMap[drv.turnSignal] || 0x00,
+            (drv.brakePct || 0) > 5 ? 0x01 : 0x00,
+            drv.hazard ? 0x01 : 0x00,
+            0x00, 0x00, 0x00, s.seq & 0xFF
+          ];
         default:
           return super.buildPayloadBytes(s);
       }

@@ -291,21 +291,279 @@
   font-weight: 700;
 }
 
-/* --- Columna Central: EV + Central Gateway --- */
+/* --- Columna Central: Vista del Conductor (Cabina EV) + Dataset + Central Gateway --- */
 .sc-center-hub {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
-.sc-ev-diagram {
+.sc-cockpit-view {
   width: 100%;
-  padding: 10px;
   border-radius: var(--ddk-radius-md);
-  background: radial-gradient(circle at 50% 45%, rgba(124, 219, 213, 0.16), transparent 72%);
-  border: 1px dashed var(--ddk-border-subtle);
+  padding: 10px;
+  background: linear-gradient(180deg, #161028 0%, #24193C 100%);
+  border: 2px solid var(--ddk-accent-strong);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sc-windshield {
+  position: relative;
+  border-radius: var(--ddk-radius-sm);
+  overflow: hidden;
+  border: 1.5px solid rgba(124, 219, 213, 0.35);
+  background: #0F172A;
+}
+
+.sc-headlight-beam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.sc-headlight-beam[data-mode="off"] { opacity: 0; }
+.sc-headlight-beam[data-mode="park"] {
+  opacity: 0.22;
+  background: radial-gradient(ellipse at 50% 100%, rgba(249, 190, 2, 0.5), transparent 65%);
+}
+.sc-headlight-beam[data-mode="low"] {
+  opacity: 0.42;
+  background: radial-gradient(ellipse at 50% 100%, rgba(254, 240, 138, 0.7), transparent 72%);
+}
+.sc-headlight-beam[data-mode="high"] {
+  opacity: 0.72;
+  background: radial-gradient(ellipse at 50% 95%, rgba(255, 255, 255, 0.85), rgba(124, 219, 213, 0.28) 55%, transparent 80%);
+}
+
+.sc-wipers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sc-wiper-blade {
+  position: absolute;
+  bottom: 0;
+  width: 3px;
+  height: 70px;
+  background: rgba(248, 250, 252, 0.78);
+  border-radius: 3px;
+  transform-origin: bottom center;
+  transform: rotate(-55deg);
+}
+
+.sc-wiper-l { left: 28%; }
+.sc-wiper-r { left: 68%; }
+
+.sc-wipers[data-speed="int"] .sc-wiper-blade { animation: scWipe 2.4s ease-in-out infinite; }
+.sc-wipers[data-speed="low"] .sc-wiper-blade { animation: scWipe 1.2s ease-in-out infinite; }
+.sc-wipers[data-speed="high"] .sc-wiper-blade { animation: scWipe 0.65s ease-in-out infinite; }
+
+@keyframes scWipe {
+  0%, 100% { transform: rotate(-55deg); }
+  50% { transform: rotate(45deg); }
+}
+
+.sc-cockpit-hints {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  right: 6px;
   text-align: center;
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: rgba(248, 250, 252, 0.85);
+  background: rgba(15, 23, 42, 0.65);
+  border-radius: 9999px;
+  padding: 2px 6px;
+}
+
+.sc-cluster-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.sc-cluster-card {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--ddk-radius-sm);
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sc-cluster-indicators {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+}
+
+.sc-ind {
+  opacity: 0.25;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.sc-ind.is-on {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.sc-cluster-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.sc-cluster-speed {
+  font-family: var(--ddk-font-display);
+  font-size: 1.45rem;
+  color: var(--ddk-sky);
+  line-height: 1;
+}
+
+.sc-cluster-speed small {
+  font-size: 0.65rem;
+  margin-left: 2px;
+  color: #CBD5E1;
+}
+
+.sc-cluster-gears {
+  display: inline-flex;
+  gap: 3px;
+  font-family: var(--ddk-font-display);
+  font-size: 0.68rem;
+}
+
+.sc-cluster-gears span {
+  padding: 2px 5px;
+  border-radius: 4px;
+  color: #64748B;
+}
+
+.sc-cluster-gears span.is-active {
+  background: var(--ddk-aquamarine);
+  color: #1A132B;
+}
+
+.sc-cluster-sub {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.66rem;
+  color: #CBD5E1;
+}
+
+.sc-wheel-pedals {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sc-steering-wrap svg {
+  transition: transform 0.08s linear;
+}
+
+.sc-pedals {
+  display: flex;
+  gap: 4px;
+  height: 54px;
+}
+
+.sc-pedal-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.58rem;
+  font-weight: 800;
+  color: #CBD5E1;
+}
+
+.sc-pedal-track {
+  width: 9px;
+  flex: 1;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.sc-pedal-track > div {
+  width: 100%;
+  transition: height 0.08s linear;
+}
+
+.sc-cabin-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.sc-cab-btn {
+  flex: 1 1 78px;
+  padding: 4px 6px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  color: #E2E8F0;
+  font-family: var(--ddk-font-body);
+  font-weight: 800;
+  font-size: 0.65rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.sc-cab-btn:hover {
+  border-color: var(--ddk-sky);
+}
+
+.sc-cab-btn.is-on {
+  background: rgba(2, 200, 167, 0.25);
+  border-color: var(--ddk-aquamarine);
+  color: #FFFFFF;
+}
+
+.sc-cab-btn.is-alert {
+  background: rgba(245, 50, 64, 0.28);
+  border-color: var(--ddk-coral);
+  color: #FFFFFF;
+}
+
+/* --- Grabador de Dataset (1-3 min) --- */
+.sc-dataset-bar {
+  width: 100%;
+  border-radius: var(--ddk-radius-md);
+  padding: 10px;
+  background: var(--ddk-bg-surface-soft);
+  border: 1.5px solid var(--ddk-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sc-dataset-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--ddk-font-display);
+  font-size: 0.72rem;
+  color: var(--ddk-text-primary);
+}
+
+.sc-dataset-actions {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr auto;
+  gap: 5px;
+  align-items: center;
 }
 
 .sc-cgw-box {

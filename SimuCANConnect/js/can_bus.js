@@ -39,6 +39,11 @@
       this.activeAutosarLayers = new Set();
       this.listeners = new Set();
       this.intervalId = null;
+      this.driver = null;
+    }
+
+    attachDriver(driverSim) {
+      this.driver = driverSim;
     }
 
     subscribe(fn) {
@@ -169,10 +174,15 @@
       this.seq += 1;
       this.phase += 0.18 * this.speedMultiplier;
 
+      if (this.driver) {
+        this.driver.stepPhysics(dt / 1000, this);
+      }
+
       const simState = {
         phase: this.phase,
         seq: this.seq,
         tickCount: this.tickCount,
+        driver: this.driver ? this.driver.state : null,
         isNodeActive: (id) => this.isNodeActive(id)
       };
 
@@ -192,6 +202,10 @@
 
         const routed = this.routeThroughGateway(frame);
         routed.forEach(rf => emitted.push(rf));
+      }
+
+      if (this.driver) {
+        this.driver.captureFrames(emitted);
       }
 
       this.pruneWindow();

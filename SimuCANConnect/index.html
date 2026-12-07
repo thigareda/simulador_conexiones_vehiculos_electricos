@@ -96,24 +96,110 @@
         <!-- Columna Izquierda: Powertrain, Chassis, Diagnostics -->
         <div class="sc-domain-col" id="sc_domains_left"></div>
 
-        <!-- Columna Central: Vehículo EV + Central Gateway -->
+        <!-- Columna Central: Vista del Conductor (Cabina EV) + Grabador Dataset + Central Gateway -->
         <div class="sc-center-hub">
-          <div class="sc-ev-diagram">
-            <svg viewBox="0 0 260 130" width="100%" aria-label="Vehículo Eléctrico EV">
-              <defs>
-                <linearGradient id="evBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#7CDBD5" stop-opacity="0.35"/>
-                  <stop offset="100%" stop-color="#914499" stop-opacity="0.45"/>
-                </linearGradient>
-              </defs>
-              <rect x="35" y="42" width="190" height="48" rx="18" fill="url(#evBodyGrad)" stroke="#7CDBD5" stroke-width="2"/>
-              <path d="M72 42 L102 18 L175 18 L205 42 Z" fill="rgba(124,219,213,0.18)" stroke="#7CDBD5" stroke-width="2"/>
-              <rect x="78" y="68" width="104" height="14" rx="4" fill="#F9BE02" fill-opacity="0.7" stroke="#F9BE02"/>
-              <circle cx="75" cy="92" r="16" fill="#1A132B" stroke="#02C8A7" stroke-width="3"/>
-              <circle cx="185" cy="92" r="16" fill="#1A132B" stroke="#02C8A7" stroke-width="3"/>
-              <text x="130" y="79" text-anchor="middle" fill="#1A132B" font-size="9" font-weight="800" font-family="Nunito">HV BATTERY PACK</text>
-            </svg>
-            <div class="sc-kpi-sub">Arquitectura Zonal EV · 5 Dominios CAN</div>
+          <div class="sc-cockpit-view" id="sc_cockpit_view" aria-label="Vista del conductor EV">
+            <!-- Parabrisas con carretera animada, luces y limpiaparabrisas -->
+            <div class="sc-windshield" id="sc_windshield">
+              <div class="sc-headlight-beam" id="sc_headlight_beam" data-mode="low"></div>
+              <svg viewBox="0 0 280 110" width="100%" height="110" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#140E24"/>
+                    <stop offset="100%" stop-color="#281D42"/>
+                  </linearGradient>
+                  <linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1E293B"/>
+                    <stop offset="100%" stop-color="#0F172A"/>
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="280" height="44" fill="url(#skyGrad)"/>
+                <polygon points="105,44 175,44 275,110 5,110" fill="url(#roadGrad)"/>
+                <line id="sc_road_edge_l" x1="105" y1="44" x2="5" y2="110" stroke="#7CDBD5" stroke-width="2" stroke-opacity="0.7"/>
+                <line id="sc_road_edge_r" x1="175" y1="44" x2="275" y2="110" stroke="#7CDBD5" stroke-width="2" stroke-opacity="0.7"/>
+                <line id="sc_road_center" x1="140" y1="44" x2="140" y2="110" stroke="#F9BE02" stroke-width="3" stroke-dasharray="10 8"/>
+              </svg>
+              <div class="sc-wipers" id="sc_wipers" data-speed="off" aria-hidden="true">
+                <span class="sc-wiper-blade sc-wiper-l"></span>
+                <span class="sc-wiper-blade sc-wiper-r"></span>
+              </div>
+              <div class="sc-cockpit-hints">W/S: Acelerar/Frenar · A/D: Volante · ↑/↓: Marcha</div>
+            </div>
+
+            <!-- Clúster Digital + Volante -->
+            <div class="sc-cluster-row">
+              <div class="sc-cluster-card">
+                <div class="sc-cluster-indicators">
+                  <span class="sc-ind" id="sc_ind_left" title="Direccional izquierda">◀</span>
+                  <span class="sc-ind" id="sc_ind_lights" title="Luces">💡</span>
+                  <span class="sc-ind" id="sc_ind_epb" title="Freno de mano EPB">🅿️</span>
+                  <span class="sc-ind" id="sc_ind_warn" title="Alerta CAN / ECU">⚠️</span>
+                  <span class="sc-ind" id="sc_ind_right" title="Direccional derecha">▶</span>
+                </div>
+                <div class="sc-cluster-main">
+                  <div class="sc-cluster-speed"><span id="sc_drv_speed">0</span><small>km/h</small></div>
+                  <div class="sc-cluster-gears" id="sc_drv_gears">
+                    <span data-gear="P">P</span><span data-gear="R">R</span><span data-gear="N">N</span><span data-gear="D" class="is-active">D</span>
+                  </div>
+                </div>
+                <div class="sc-cluster-sub">
+                  <span>⚡ <strong id="sc_drv_power">0</strong> kW</span>
+                  <span>🔋 <strong id="sc_drv_soc">86</strong>%</span>
+                  <span>⚙️ <strong id="sc_drv_rpm">0</strong> rpm</span>
+                </div>
+              </div>
+
+              <div class="sc-wheel-pedals">
+                <div class="sc-steering-wrap" title="Volante (A / D)">
+                  <svg id="sc_steering_wheel" viewBox="0 0 80 80" width="58" height="58">
+                    <circle cx="40" cy="40" r="32" fill="none" stroke="#7CDBD5" stroke-width="6"/>
+                    <circle cx="40" cy="40" r="10" fill="#281D42" stroke="#F9BE02" stroke-width="2"/>
+                    <line x1="10" y1="40" x2="30" y2="40" stroke="#7CDBD5" stroke-width="5"/>
+                    <line x1="50" y1="40" x2="70" y2="40" stroke="#7CDBD5" stroke-width="5"/>
+                    <line x1="40" y1="50" x2="40" y2="70" stroke="#7CDBD5" stroke-width="5"/>
+                  </svg>
+                </div>
+                <div class="sc-pedals">
+                  <div class="sc-pedal-bar"><small>W</small><div class="sc-pedal-track"><div id="sc_bar_throttle" style="height:0%;background:var(--ddk-aquamarine);"></div></div></div>
+                  <div class="sc-pedal-bar"><small>S</small><div class="sc-pedal-track"><div id="sc_bar_brake" style="height:0%;background:var(--ddk-coral);"></div></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tablero completo de controles del auto -->
+            <div class="sc-cabin-controls">
+              <button type="button" class="sc-cab-btn" id="sc_cab_gear_down" title="Marcha atrás / bajar (Flecha Abajo)">⬇ R/N</button>
+              <button type="button" class="sc-cab-btn" id="sc_cab_gear_up" title="Marcha adelante / subir (Flecha Arriba)">⬆ D</button>
+              <button type="button" class="sc-cab-btn" id="sc_cab_lights">💡 Luces: Bajas</button>
+              <button type="button" class="sc-cab-btn" id="sc_cab_turn_l">◀ Dir. Izq</button>
+              <button type="button" class="sc-cab-btn" id="sc_cab_turn_r">Dir. Der ▶</button>
+              <button type="button" class="sc-cab-btn" id="sc_cab_hazard">⚠️ Intermit.</button>
+              <button type="button" class="sc-cab-btn" id="sc_cab_wipers">🌧️ Limpia: OFF</button>
+              <button type="button" class="sc-cab-btn" id="sc_cab_epb">🅿️ EPB: OFF</button>
+              <button type="button" class="sc-cab-btn is-on" id="sc_cab_hvac">❄️ HVAC: ON</button>
+              <button type="button" class="sc-cab-btn is-on" id="sc_cab_doors">🔒 Seguros: ON</button>
+              <button type="button" class="sc-cab-btn" id="sc_cab_horn">📢 Claxon</button>
+            </div>
+          </div>
+
+          <!-- Grabador de Dataset (1 a 3 minutos) + BD / CSV -->
+          <div class="sc-dataset-bar" id="sc_dataset_bar">
+            <div class="sc-dataset-head">
+              <span>📊 Dataset Conducción CAN</span>
+              <span id="sc_rec_timer">00:00 / 01:00</span>
+            </div>
+            <div class="ddk-progress-track"><div class="ddk-progress-fill" id="sc_rec_progress" style="width:0%;background:var(--ddk-coral);"></div></div>
+            <div class="sc-dataset-actions">
+              <select id="sc_rec_duration" class="sc-select" aria-label="Duración de grabación">
+                <option value="60">1 min</option>
+                <option value="120">2 min</option>
+                <option value="180">3 min</option>
+              </select>
+              <button type="button" class="sc-action-mini" id="sc_btn_rec">🔴 Grabar</button>
+              <button type="button" class="sc-action-mini" id="sc_btn_save_db">💾 Guardar BD</button>
+              <button type="button" class="sc-action-mini" id="sc_btn_export_csv">⬇ CSV</button>
+            </div>
+            <div class="sc-kpi-sub" id="sc_rec_status">0 tramas capturadas</div>
           </div>
 
           <div class="sc-cgw-box" id="sc_cgw_box">
@@ -249,7 +335,9 @@
     <span id="sc_footer_status">Sistema Listo</span>
   </footer>
 
+  <script src="../site/js/api.js"></script>
   <script src="../web/js/theme.js"></script>
+  <script src="js/driver_sim.js"></script>
   <script src="js/nodes.js"></script>
   <script src="js/can_bus.js"></script>
   <script src="js/simucan_ui.js"></script>

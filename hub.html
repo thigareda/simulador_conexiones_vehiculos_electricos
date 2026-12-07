@@ -34,7 +34,6 @@
         <a href="index.html" data-i18n="nav_home">Inicio</a>
         <a href="hub.html" data-nav="hub" class="is-active" aria-current="page" data-i18n="nav_hub">Hub de demos</a>
         <a href="wiki/index.html" data-i18n="nav_wiki">Wiki</a>
-        <a href="web/index.html" data-i18n="nav_demos">Demos</a>
       </nav>
 
       <div class="site-theme" role="group" aria-label="Tema Didaktikos">
@@ -85,24 +84,33 @@
         <span data-i18n="hub_group_bev_desc">Cableado, principios de operación y autonomía.</span>
       </div>
       <div class="demo-grid">
-        <a class="demo-card" href="web/index.html?view=simulator&amp;module=bevWiring">
-          <span class="demo-icon" aria-hidden="true">🔌</span>
-          <h3 data-i18n="demo_bev_wiring">Cableado físico BEV</h3>
-          <p data-i18n="demo_bev_wiring_desc">Conecta batería, PDU, MCU, motor, OBC y DC-DC terminal a terminal y valida el circuito.</p>
-          <span class="demo-open" data-i18n="hub_open">Abrir demo</span>
-        </a>
-        <a class="demo-card" href="web/index.html?view=simulator&amp;module=bevPrinciples">
-          <span class="demo-icon" aria-hidden="true">🧭</span>
-          <h3 data-i18n="demo_bev_principles">Principios de operación</h3>
-          <p data-i18n="demo_bev_principles_desc">Diagrama de flujo de energía, señales VCU/BMS y enlaces mecánicos hacia las ruedas.</p>
-          <span class="demo-open" data-i18n="hub_open">Abrir demo</span>
-        </a>
-        <a class="demo-card" href="web/index.html?view=autonomy">
-          <span class="demo-icon" aria-hidden="true">🛣️</span>
-          <h3 data-i18n="demo_autonomy">Autonomía</h3>
-          <p data-i18n="demo_autonomy_desc">Calcula la autonomía con las cuatro resistencias, eficiencias en cascada y ventana útil de batería.</p>
-          <span class="demo-open" data-i18n="hub_open">Abrir demo</span>
-        </a>
+        <div class="module-card">
+          <img src="web/img/bg_electric_car.jpg" alt="Cableado físico BEV" class="card-img-preview">
+          <span class="card-tag" data-i18n="tag_bev">100% Eléctrico (BEV)</span>
+          <h3 class="card-title" data-i18n="demo_bev_wiring">Cableado físico BEV</h3>
+          <p class="card-desc" data-i18n="demo_bev_wiring_desc">Conecta batería, PDU, MCU, motor, OBC y DC-DC terminal a terminal y valida el circuito.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="web/index.html?view=simulator&amp;module=bevWiring" data-i18n="hub_open">Abrir demo ➔</a>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">🧭</div>
+          <span class="card-tag" data-i18n="tag_bev">100% Eléctrico (BEV)</span>
+          <h3 class="card-title" data-i18n="demo_bev_principles">Principios de operación</h3>
+          <p class="card-desc" data-i18n="demo_bev_principles_desc">Diagrama de flujo de energía, señales VCU/BMS y enlaces mecánicos hacia las ruedas.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="web/index.html?view=simulator&amp;module=bevPrinciples" data-i18n="hub_open">Abrir demo ➔</a>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">🛣️</div>
+          <span class="card-tag" data-i18n="tag_bev">100% Eléctrico (BEV)</span>
+          <h3 class="card-title" data-i18n="demo_autonomy">Autonomía</h3>
+          <p class="card-desc" data-i18n="demo_autonomy_desc">Calcula la autonomía con las cuatro resistencias, eficiencias en cascada y ventana útil de batería.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="web/index.html?view=autonomy" data-i18n="hub_open">Abrir demo ➔</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -112,24 +120,33 @@
         <span data-i18n="hub_group_hev_desc">Serie, paralelo y combinado con divisor planetario.</span>
       </div>
       <div class="demo-grid">
-        <a class="demo-card" href="web/index.html?view=simulator&amp;module=hybridSeries">
-          <span class="demo-icon" aria-hidden="true">🔁</span>
-          <h3 data-i18n="demo_hev_series">Híbrido en serie</h3>
-          <p data-i18n="demo_hev_series_desc">El motor térmico solo genera; el eléctrico mueve las ruedas.</p>
-          <span class="demo-open" data-i18n="hub_open">Abrir demo</span>
-        </a>
-        <a class="demo-card" href="web/index.html?view=simulator&amp;module=hybridParallel">
-          <span class="demo-icon" aria-hidden="true">🔀</span>
-          <h3 data-i18n="demo_hev_parallel">Híbrido en paralelo</h3>
-          <p data-i18n="demo_hev_parallel_desc">Térmico y eléctrico pueden entregar par a las ruedas a través de la transmisión.</p>
-          <span class="demo-open" data-i18n="hub_open">Abrir demo</span>
-        </a>
-        <a class="demo-card" href="web/index.html?view=simulator&amp;module=hybridCombined">
-          <span class="demo-icon" aria-hidden="true">⚙️</span>
-          <h3 data-i18n="demo_hev_combined">Híbrido combinado</h3>
-          <p data-i18n="demo_hev_combined_desc">Serie-paralelo con divisor planetario: tracción mecánica y generación simultáneas.</p>
-          <span class="demo-open" data-i18n="hub_open">Abrir demo</span>
-        </a>
+        <div class="module-card">
+          <img src="web/img/bg_hybrid_car.jpg" alt="Híbrido en serie" class="card-img-preview">
+          <span class="card-tag" data-i18n="tag_hev">Híbridos (HEV)</span>
+          <h3 class="card-title" data-i18n="demo_hev_series">Híbrido en serie</h3>
+          <p class="card-desc" data-i18n="demo_hev_series_desc">El motor térmico solo genera; el eléctrico mueve las ruedas.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="web/index.html?view=simulator&amp;module=hybridSeries" data-i18n="hub_open">Abrir demo ➔</a>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">🔀</div>
+          <span class="card-tag" data-i18n="tag_hev">Híbridos (HEV)</span>
+          <h3 class="card-title" data-i18n="demo_hev_parallel">Híbrido en paralelo</h3>
+          <p class="card-desc" data-i18n="demo_hev_parallel_desc">Térmico y eléctrico pueden entregar par a las ruedas a través de la transmisión.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="web/index.html?view=simulator&amp;module=hybridParallel" data-i18n="hub_open">Abrir demo ➔</a>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">⚙️</div>
+          <span class="card-tag" data-i18n="tag_hev">Híbridos (HEV)</span>
+          <h3 class="card-title" data-i18n="demo_hev_combined">Híbrido combinado</h3>
+          <p class="card-desc" data-i18n="demo_hev_combined_desc">Serie-paralelo con divisor planetario: tracción mecánica y generación simultáneas.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="web/index.html?view=simulator&amp;module=hybridCombined" data-i18n="hub_open">Abrir demo ➔</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -139,24 +156,25 @@
         <span data-i18n="hub_group_bat_desc">Diseño de packs, BMS y la carrera E-Prix.</span>
       </div>
       <div class="demo-grid">
-        <a class="demo-card" href="web/index.html?view=batteryLab">
-          <span class="demo-icon" aria-hidden="true">🔋</span>
-          <h3 data-i18n="demo_battery_lab">Battery Design Lab</h3>
-          <p data-i18n="demo_battery_lab_desc">Dimensiona Ns/Np, simula el modelo electrotérmico, inyecta fallas y lee la telemetría del BMS.</p>
-          <span class="demo-open" data-i18n="hub_open">Abrir demo</span>
-        </a>
-        <a class="demo-card" href="web/index.html?view=eprix">
-          <span class="demo-icon" aria-hidden="true">🏎️</span>
-          <h3 data-i18n="demo_eprix">E-Prix Didaktikos</h3>
-          <p data-i18n="demo_eprix_desc">Cuatro plataformas, cuatro químicas y cuatro vueltas: gana quien administra la energía.</p>
-          <span class="demo-open" data-i18n="hub_open">Abrir demo</span>
-        </a>
-        <a class="demo-card" href="web/eprix/eprix.html">
-          <span class="demo-icon" aria-hidden="true">🏁</span>
-          <h3 data-i18n="demo_eprix_full">E-Prix · pantalla completa</h3>
-          <p data-i18n="demo_eprix_desc">Cuatro plataformas, cuatro químicas y cuatro vueltas: gana quien administra la energía.</p>
-          <span class="demo-open" data-i18n="hub_open">Abrir demo</span>
-        </a>
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">🧪</div>
+          <span class="card-tag" data-i18n="tag_battery">Diseño &amp; Pruebas</span>
+          <h3 class="card-title" data-i18n="demo_battery_lab">Battery Design Lab</h3>
+          <p class="card-desc" data-i18n="demo_battery_lab_desc">Dimensiona Ns/Np, simula el modelo electrotérmico, inyecta fallas y lee la telemetría del BMS.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="web/index.html?view=batteryLab" data-i18n="hub_open">Abrir demo ➔</a>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">🏎️</div>
+          <span class="card-tag" data-i18n="tag_eprix">Competición &amp; Electroquímica</span>
+          <h3 class="card-title" data-i18n="demo_eprix">E-Prix Didaktikos</h3>
+          <p class="card-desc" data-i18n="demo_eprix_desc">Cuatro plataformas, cuatro químicas y cuatro vueltas: gana quien administra la energía.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="web/index.html?view=eprix" data-i18n="hub_open">Abrir demo ➔</a>
+            <a class="card-btn-ext" href="web/eprix/eprix.html" title="Abrir en pantalla completa independiente">↗</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -166,12 +184,24 @@
         <span data-i18n="hub_group_can_desc">Análisis de tramas, DBC/J1939, diagnóstico SJA1000 y Web Serial API.</span>
       </div>
       <div class="demo-grid">
-        <a class="demo-card" href="SimuCANBus/dist/index.html">
-          <span class="demo-icon" aria-hidden="true">📡</span>
-          <h3 data-i18n="demo_simucanbus">SimuCANBus (CANTest Web)</h3>
-          <p data-i18n="demo_simucanbus_desc">Analizador y simulador CAN con Web Serial API (SLCAN/Waveshare/ZLG), decodificador DBC/J1939, carga de bus y diagnóstico de errores SJA1000.</p>
-          <span class="demo-open" data-i18n="hub_open">Abrir demo</span>
-        </a>
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">📡</div>
+          <span class="card-tag" data-i18n="tag_can">Bus CAN &amp; Telemetría</span>
+          <h3 class="card-title" data-i18n="demo_simucanbus">SimuCANBus (CANTest Web)</h3>
+          <p class="card-desc" data-i18n="demo_simucanbus_desc">Analizador y simulador CAN con Web Serial API (SLCAN/Waveshare/ZLG), decodificador DBC/J1939, carga de bus y diagnóstico de errores SJA1000.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="SimuCANBus/dist/index.html" data-i18n="hub_open">Abrir demo ➔</a>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">🔌</div>
+          <span class="card-tag" data-i18n="tag_can">Bus CAN &amp; AUTOSAR</span>
+          <h3 class="card-title" data-i18n="demo_simucanconnect">SimuCANConnect (Red CAN EV)</h3>
+          <p class="card-desc" data-i18n="demo_simucanconnect_desc">Simulador interactivo multi-dominio (PT-CAN, CH-CAN, BD-CAN, ADAS-CAN, DIAG-CAN) con Central Gateway AUTOSAR, tráfico en vivo y UDS.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="SimuCANConnect/index.html" data-i18n="hub_open">Abrir demo ➔</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -181,12 +211,15 @@
         <span data-i18n="hub_group_eval_desc">Comprueba lo aprendido con un examen nuevo en cada intento.</span>
       </div>
       <div class="demo-grid demo-grid--eval">
-        <a class="demo-card" href="eval/index.html">
-          <span class="demo-icon" aria-hidden="true">🎯</span>
-          <h3 data-i18n="demo_eval">Evaluación de conceptos</h3>
-          <p data-i18n="demo_eval_desc">10 preguntas aleatorias, 2:45 y retroalimentación al cierre. Banco de 60 conceptos y 60 preguntas más plantillas dinámicas.</p>
-          <span class="demo-open" data-i18n="hub_open_eval">Comenzar evaluación</span>
-        </a>
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">🎯</div>
+          <span class="card-tag" data-i18n="tag_eval">Autoevaluación</span>
+          <h3 class="card-title" data-i18n="demo_eval">Evaluación de conceptos</h3>
+          <p class="card-desc" data-i18n="demo_eval_desc">10 preguntas aleatorias, 2:45 y retroalimentación al cierre. Banco de 60 conceptos y 60 preguntas más plantillas dinámicas.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="eval/index.html" data-i18n="hub_open_eval">Comenzar evaluación ➔</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -196,18 +229,24 @@
         <span data-i18n="hub_group_docs_desc">Anotaciones técnicas y wiki del curso.</span>
       </div>
       <div class="demo-grid">
-        <a class="demo-card" href="web/index.html?view=notes">
-          <span class="demo-icon" aria-hidden="true">📘</span>
-          <h3 data-i18n="demo_notes">Anotaciones de aprendizaje</h3>
-          <p data-i18n="demo_notes_desc">La referencia técnica canónica del motor de simulación y su topología.</p>
-          <span class="demo-open" data-i18n="hub_open_doc">Abrir documento</span>
-        </a>
-        <a class="demo-card" href="wiki/index.html">
-          <span class="demo-icon" aria-hidden="true">📚</span>
-          <h3 data-i18n="demo_wiki">Wiki del curso</h3>
-          <p data-i18n="demo_wiki_desc">Los diez temas del seminario con sus cifras citadas.</p>
-          <span class="demo-open" data-i18n="hub_open_doc">Abrir documento</span>
-        </a>
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">📘</div>
+          <span class="card-tag" data-i18n="tag_docs">Documentación</span>
+          <h3 class="card-title" data-i18n="demo_notes">Anotaciones de aprendizaje</h3>
+          <p class="card-desc" data-i18n="demo_notes_desc">La referencia técnica canónica del motor de simulación y su topología.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="web/index.html?view=notes" data-i18n="hub_open_doc">Abrir documento ➔</a>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">📚</div>
+          <span class="card-tag" data-i18n="tag_docs">Documentación</span>
+          <h3 class="card-title" data-i18n="demo_wiki">Wiki del curso</h3>
+          <p class="card-desc" data-i18n="demo_wiki_desc">Los diez temas del seminario con sus cifras citadas.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="wiki/index.html" data-i18n="hub_open_doc">Abrir documento ➔</a>
+          </div>
+        </div>
       </div>
     </section>
 
