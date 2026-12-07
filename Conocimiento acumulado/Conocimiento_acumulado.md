@@ -1,10 +1,10 @@
 ---
 titulo: "Conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.7"
-fecha: "2026-12-03"
+version: "2.9"
+fecha: "2026-12-04"
 sede: "Instituto Tecnológico de Zacatepec (ITZ) · Seminario en Instituto Tecnológico de Puebla (ITP)"
-alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN, ingeniería inversa de CANTest, simulador web SimuCANBus, proyecto de software, arquitectura MariaDB, despliegue productivo endurecido (SO, Nginx, API, evaluación 100 % servidor) y sistema de grafos"
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66]
+alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN, ingeniería inversa de CANTest, simulador web SimuCANBus, proyecto de software, arquitectura MariaDB, despliegue productivo endurecido (SO, Nginx, API, evaluación 100 % servidor), eje de tracción integrado, manual de diagramas del AITO M7, traducción editorial de los cuatro libros chinos con figuras generadas, biblioteca de skills, biblioteca documental y sistema de grafos"
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70]
 estado: "Síntesis de estudio e investigación; cifras fieles al corpus, no verificadas con fuente primaria"
 documento_hermano: "Conocimiento_acumulado_grafos.md"
 documento_simulador: "../canbus-sim.md"
@@ -72,6 +72,30 @@ La versión en grafo de este mismo conocimiento está en [`Conocimiento_acumulad
 > (1) esquema relacional **MariaDB 12.3.4** (`BDD Design/`, 87 tablas, 5 vistas, 1 058 filas verificadas en vivo) registrado como **F64** (§30);
 > (2) auditoría y endurecimiento integral en producción (`https://didaktikos.com.mx`: Ubuntu 26.04.1, UFW, Fail2ban, SSH solo llave, Nginx con CSP `script-src 'self'` y `session-gate.js`, API Node.js 22, banco de evaluación 100 % en servidor y MariaDB sin `test`) registrado como **F65** (§31);
 > (3) análisis estático de solo lectura sobre `C:\Program Files (x86)\CANTest` con REA `7.0.0` + Ghidra `12.2` (28 PE + 14 binarios descompilados, 1 194 registros REA, 26,97 MB), reconstrucción completa de **SimuCANBus** con Web Serial API (5 protocolos), bus EV virtual y compilación IIFE clásica integrada como tarjeta protegida en `Simulador/hub.html`, registrado como **F66** (§21.8 y §27.8.1).
+
+**Material incorporado en v2.8** (04-12-2026). Dos fuentes nuevas y una capa documental que ya existía
+en disco pero no estaba registrada:
+
+| Fuente | Qué es | Registro |
+|---|---|---|
+| `Diapositivas chinas/5.pptx` | **30 láminas**, 8,1 MB, docente Fu Wenjun: tecnología del conjunto de **eje de tracción eléctrica integrado** (motor + reductor + diferencial + eje) | **F67** (§32) |
+| `Diapositivas chinas/Diagrama eléctrico del Huawei AITO M7 (Versión de Conducción Inteligente).zip` | **278 PDF en 5 secciones**, 129,9 MB: manual oficial de diagramas eléctricos del AITO M7 2023 (versiones 2WD/4WD, estándar y 智驾) | **F68** (§33) |
+
+Además se documenta la **biblioteca de trabajo** que hasta ahora no aparecía en el inventario (§34):
+cuatro libros en chino, la primera muestra de traducción con figuras restauradas (hoy superada por la
+política de figuras generadas, §35), nueve prompts, 908 imágenes caracterizadas, 67 fotografías de campo,
+el manual propio Tomo 1 y el paquete de estilos globales.
+
+**Traducción editorial y biblioteca de skills en v2.9** (04-12-2026). El trabajo sobre los cuatro libros
+dejó de ser una muestra de estilo y se convirtió en un método con reglas propias (§35):
+
+| Qué | Resultado | Registro |
+|---|---|---|
+| Naturaleza real de los escaneos | 4 PDF bitonales, doble página, izquierda recortada 15 %, trama de 3–11 px | **F69** (§35.1) |
+| Política de imágenes | tablas → estilo X · figuras → **generadas nuevas en español** · lo ilegible → incidencia | §35.3 |
+| Muestra de `CHINO 3` | 5 páginas, 12 imágenes: 8 aprobadas, 1 excepción, 2 pendientes, 1 tabla VNE | §35.4 |
+| Biblioteca de skills | **7 skills** en formato `SKILL.md`, instaladas en DeepSeek y Antigravity | **F70** (§35.6) |
+| Prompt para Antigravity | brief de 11 fases para correr los 4 libros fuera de este entorno | §35.7 |
 
 ### 1.2 Cómo está organizado el conocimiento
 
@@ -144,6 +168,10 @@ La carpeta tiene **tres capas de conocimiento** y conviene no confundirlas:
 | **F64** | **Arquitectura e implementación de base de datos relacional MariaDB (`BDD Design/`)** | **7 archivos + BD `simulador` en vivo** | **Matriz de trazabilidad Sitio→BD, 9 diagramas ER, DDL de 87 tablas y 5 vistas en MariaDB 12.3.4 (`simulador_vehiculos_nuevas_energias`), catálogos reales (fuentes, 12 artículos wiki, 60 conceptos, 60 preguntas, 240 opciones, 10 dinámicas, Anexo D), datos congruentes (1 058 filas), 10 consultas de validación y plan de transición API (§30)** |
 | **F65** | **Despliegue productivo, auditoría y endurecimiento de seguridad integral (`didaktikos.com.mx`)** | **SO Ubuntu 26.04.1 + Nginx + `api/` + `SimuCANBus/` + `eval/` servidor + MariaDB** | **Nuevo (v2.6, 03-12-2026): firewall UFW, Fail2ban (`sshd`/`sshd-session` + Nginx), parches de seguridad, hardening SSH/sysctl/systemd, CSP estricta `script-src 'self'` con `session-gate.js` y `eprix-boot.js`, ocultamiento de cuentas privilegiadas en `login.html`, bloqueo Nginx de `SimuCANBus/src` y `/eval/data/`, migración del banco y calificación de exámenes 100 % al servidor (`api/lib/eval-bank.mjs`) y eliminación de la BD `test` y permisos `PUBLIC` en MariaDB (§31)** |
 | **F66** | **Ingeniería inversa estática de CANTest v2.33 y reconstrucción web `SimuCANBus`** | **14 Evidence Bundles REA (1 194 reg., 26,97 MB) + app React/TS/Vite** | **Arquitectura 5 capas, APIs `__stdcall` (`VCI_*`/`CI_*`/`PLUGIN_*`), protocolos USB/CANET-13B/`.can`/DBC/SJA1000, reconstrucción `SimuCANBus` con Web Serial API e integración protegida en `Simulador/hub.html` (§21.8 y §27.8.1)** |
+| **F67** | **5. Tecnología del conjunto de eje de tracción eléctrica integrado** | **30 diapositivas** | **Nuevo (Fu Wenjun): definición y ventajas del e-axle, cadena batería-inversor-motor-reductor-diferencial, componentes, integración «3 en 1» a «varios en uno», NVH, casos Tesla/BYD/Hande Axle, tendencias 800 V/SiC y salidas profesionales** |
+| **F68** | **Diagrama eléctrico del Huawei AITO M7 (versión de conducción inteligente, 2023)** | **278 PDF en 5 secciones · 129,9 MB** | **Nuevo: manual de producción con símbolos y códigos, 86 documentos de conectores, 28 de cajas y fusibles, 129 circuitos de sistema (BMS, PDU, GCU, motor, HVIL, AT, 6 buses CAN) y 28 puntos de masa** |
+| **F69** | **Los cuatro libros de texto chinos (`libros de chino/`)** | **4 PDF · 739 páginas · 136,9 MB** | **Nuevo (v2.9, 04-12-2026): CHINO 1 (204), chino 2 (286), CHINO 3 (99) y CHINO4 (150); escaneos bitonales a doble página; CHINO 3 = 新能源汽车动力蓄电池. Base de la traducción editorial y de la generación de figuras (§35)** |
+| **F70** | **Biblioteca de skills del proyecto (`SKILL/`)** | **7 skills · instalador dual** | **Nuevo (v2.9): traducción, escaneos, tablas VNE, figuras, glosario, diapositivas y generación de imágenes; formato `SKILL.md` compatible con DeepSeek (`.dsh/skills/`) y Antigravity (`.agents/skills/`) (§35.6)** |
 
 > **Nota de nomenclatura.** Los materiales originales no traían los IDs F30–F40; se asignaron en este documento para conservar la trazabilidad. Quedan integrados al sistema sin renumerar los F1–F29.
 
@@ -186,7 +214,7 @@ La carpeta fecha sus materiales principales el 19 de noviembre de 2026 (primer d
 - Vocabulario cerrado de 20 relaciones: `ES_UN`, `PARTE_DE`, `USA`, `REQUIERE`, `HABILITA`, `LIMITA`, `COMPITE_CON`, `PRODUCE`, `REGULA`, `DEPENDE_DE`, `ANTECEDE_A`, `EVIDENCIA`, `CONTRADICE`, `BENEFICIA_A`, `ENCARECE_A`, `UBICA_EN`, `FORMACION_PARA`, `COLABORA_CON`, `ABORDA`, `GENERA`.
 - **Regla de oro:** lo que no está en el catálogo de aristas, con cita, no forma parte del grafo.
 
-El grafo consolidado de esta carpeta es [Conocimiento_acumulado_grafos.md](Conocimiento_acumulado_grafos.md) (G14 v2.7): **408 nodos y 594 aristas**, validado con 0 errores.
+El grafo consolidado de esta carpeta es [Conocimiento_acumulado_grafos.md](Conocimiento_acumulado_grafos.md) (G14 v2.9): **430 nodos y 622 aristas**, validado con 0 errores.
 
 ### 3.3 Validación
 
@@ -1046,7 +1074,7 @@ Estos aprendizajes no están en las diapositivas: son el resultado de extraer, g
 | **Planos 3D** | 42 piezas SolidWorks + ensamblajes | Fabricación y réplica del banco ([F34]) |
 | **Versiones didácticas 4b, 9b y 12-14b** | 50, 69 y 59 diapositivas con guion | Docencia inmediata ([F30] [F31] [F36]) |
 | **Patrón didáctico** | 7 fases, 18 tipos de lámina, checklist y plantilla de notas | Producir nuevas versiones sin empezar de cero |
-| **Sistema de grafos** | 392 nodos y 534 aristas en G00–G13; 300 y 431 en G14 | Investigación y actualización ([G00]–[G14]) |
+| **Sistema de grafos** | 392 nodos y 534 aristas en G00–G13; 430 y 622 en G14 | Investigación y actualización ([G00]–[G14]) |
 | **DOCX de integración** | 28 páginas, formato institucional | Trámite de la especialidad ([09_integracion]) |
 
 ### 14.2 Oportunidades para el ITZ
@@ -1117,6 +1145,9 @@ Estos aprendizajes no están en las diapositivas: son el resultado de extraer, g
 | Revisar el licenciamiento | §22 |
 | Ubicar el despliegue del servidor | §23 |
 | Configurar el simulador de baterías | Anexo D |
+| Entender el eje de tracción integrado (e-axle) | §32 |
+| Consultar un diagrama eléctrico real | §33 (manual del AITO M7) |
+| Ubicar la biblioteca, los prompts y las imágenes | §34 |
 | Revisar los grafos originales | `Analisis_NEV/grafos/00_ontologia.md` |
 | Reextraer el corpus | `python Analisis_NEV/_trabajo/extraer_corpus.py` |
 | Validar los grafos | `python Analisis_NEV/_trabajo/validar_grafos.py --fix` |
@@ -2144,6 +2175,284 @@ probar, diagnosticar, desmontar y explicar hasta su transmisión.
 
 ---
 
+## 32 · Eje de tracción eléctrico integrado (F67)
+
+### 32.1 Qué es y por qué importa
+
+El **eje de tracción eléctrica integrado** (e-axle) reúne en una sola unidad el **motor, el reductor, el
+diferencial y el eje motriz**. Donde el vehículo de combustión lleva componentes distribuidos —motor,
+caja de velocidades, árbol de transmisión y eje—, el eléctrico empaqueta todo junto a las ruedas.
+
+Consecuencia directa: **se acorta la ruta de transmisión de potencia**. Menos piezas intermedias, menos
+pérdidas, menos peso y menos volumen ocupado en el chasis, que queda libre para la batería.
+
+### 32.2 La cadena, en seis eslabones
+
+`batería de tracción → inversor → motor → reductor → diferencial → ruedas`
+
+| Eslabón | Qué hace | Qué puede fallar |
+|---|---|---|
+| Batería de tracción | entrega CC de alta tensión | aislamiento, desequilibrio, temperatura |
+| Inversor | convierte CC en CA trifásica | IGBT/SiC, sensores de corriente, refrigeración |
+| Motor (PMSM) | convierte electricidad en par | devanados, imanes, rodamientos |
+| Reductor | baja velocidad y multiplica par | engranajes, rodamientos, lubricante |
+| Diferencial | reparte par entre ruedas | satélites, Coronas, ruido en curva |
+| Ruedas | transmiten la fuerza al suelo | adherencia, presión, desgaste |
+
+### 32.3 Las cuatro ventajas que el material destaca
+
+| Ventaja | Cómo se logra | Cifra o efecto |
+|---|---|---|
+| Estructura compacta | integración mecánica del conjunto | menos volumen; libera espacio para el pack |
+| Mayor eficiencia de transmisión | ruta de potencia corta | **más del 95 %** en el conjunto |
+| Menores pérdidas de energía | menos conversiones y rozamientos | más autonomía con la misma batería |
+| Mejor comportamiento NVH | menos fuentes y rutas de vibración | marcha más silenciosa y suave |
+
+### 32.4 De «tres en uno» a «varios en uno»
+
+La integración tiene escalones: primero se unen **motor + inversor + reductor** («tres en uno», la
+solución predominante) y después se suman el diferencial, la bomba de aceite, el DC/DC o el cargador
+(«varios en uno»). Cada escalón gana volumen y eficiencia, y pierde reparabilidad: un fallo del inversor
+puede obligar a sustituir el eje completo.
+
+### 32.5 Casos, tendencias y salidas profesionales
+
+- **Tesla:** PMSM de alta velocidad con reductor de una sola relación; referencia de eficiencia.
+- **BYD:** ejes integrados propios en toda su gama.
+- **Hande Axle:** ejes de alto par para camiones y autobuses de nueva energía.
+
+**Tendencias:** plataforma de **800 V** (más potencia de carga, menos pérdidas por corriente), dispositivos
+de potencia de **SiC** en lugar de IGBT, e integración con el control del vehículo y con los ADAS.
+
+**Salidas profesionales:** ingeniero de diseño de ejes, ingeniero de pruebas en banco y en vehículo
+completo, y técnico de reparación de vehículos de nueva energía.
+
+### 32.6 Lo que aporta al curso
+
+§29 cerró con el **reductor y el diferencial** (F62) como piezas separadas; este deck las coloca dentro de
+un mismo conjunto y explica **por qué** se integran. Es el puente entre «cómo funciona cada componente» y
+«cómo se empaqueta el tren motriz que se vende». Todavía **no tiene versión didáctica**: es el candidato
+natural al tema 23 de `Diapositivas didácticas/`.
+
+---
+
+## 33 · Manual de diagramas eléctricos del AITO M7 (F68)
+
+### 33.1 Qué es
+
+Manual oficial de **diagramas eléctricos del Huawei AITO M7 (2023)**, versión de conducción inteligente
+(智驾版). Son **317 entradas** —278 PDF y 39 carpetas— que ocupan **129,9 MB**, organizadas en cinco
+secciones y con variantes por configuración: **2WD y 4WD**, y acabado **estándar o 智驾**.
+
+No es material didáctico: es documentación de producción. Precisamente por eso vale: permite contrastar
+lo que el curso explica en abstracto contra un vehículo que se vende.
+
+### 33.2 Las cinco secciones
+
+| Sección | Documentos | Qué contiene |
+|---|---:|---|
+| 1 · Uso e instrucciones | 7 | símbolos eléctricos, códigos de circuito, cómo leer el manual, flujo de diagnóstico, detección y reparación de fallas |
+| 2 · Distribución eléctrica y conectores | 86 | vistas de mazos por zona (vano delantero, puertas, asientos, tablero, maletero) y la definición de **cada conector** |
+| 3 · Cajas eléctricas y distribución de energía | 28 | cajas de fusibles y relés del vano, maletero, cabina y caja de distribución; detalle de cada fusible |
+| 4 · Circuitos de sistema | 129 | BMS, PDU, GCU, control 2-en-1, motor 2WD/4WD, HVIL, alta tensión, gestión térmica del pack, EPS, EPB, ESC, ADAS, BCM, climatización, iluminación y los **buses CAN** |
+| 5 · Puntos de masa | 28 | ubicación física de las masas de la carrocería |
+
+### 33.3 Lo que se puede verificar con él
+
+- **Los seis buses del vehículo:** `BD CAN`, `CH CAN`, `EV CAN 1`, `EV CAN 2`, `INFO CAN`, `T-BOX/ADS CAN`
+  y dos canales `LIN`. Es el mapa de red real que el material chino solo menciona de pasada.
+- **La cadena de alta tensión completa:** BMS, PDU, GCU, control 2-en-1, motor de tracción, interbloqueo
+  (HVIL) y sistema de alta tensión, con variantes 2WD y 4WD.
+- **Las cinco cajas de fusibles y relés** con el detalle de cada fusible: la información que falta cuando
+  hay que cortar la energía en un vehículo concreto.
+- **Los puntos de masa**, que explican por qué un fallo de aislamiento o una lectura errática puede venir
+  de un tornillo flojo.
+
+### 33.4 Cómo leerlo, en cuatro pasos
+
+1. **Símbolos y códigos** (sección 1): sin entender la nomenclatura, el resto es ilegible.
+2. **Conector** (sección 2): localizar el mazo, el conector y el pin.
+3. **Circuito** (sección 4): seguir el hilo desde la alimentación hasta la masa.
+4. **Diagnóstico** (sección 1): aplicar el flujo de falla y comprobar con multímetro.
+
+### 33.5 Límites y valor
+
+Está **en chino** y no está indexado: no hay base de datos, ni búsqueda, ni integración con el hub. Hoy se
+consulta abriendo carpetas. Digitalizarlo es una línea de trabajo concreta (§34 y `PREG-M7-DIGITALIZACION`
+en el grafo), y sería la primera vez que el simulador se alimenta de un vehículo de producción real.
+
+---
+
+## 34 · Biblioteca, manuales e insumos de producción
+
+### 34.1 Qué hay
+
+| Carpeta | Archivos | Tamaño | Qué es |
+|---|---:|---:|---|
+| `libros de chino/` | 4 PDF | 136,9 MB | CHINO 1, 2, 3 y 4: los libros de texto que alimentan la traducción |
+| `libros de electromovilidad/` | 194 | 49,1 MB | carpeta editorial: muestra de `CHINO 3` (texto, recortes, **figuras generadas en español**, tabla VNE, inventarios e informes) y el **prompt de Antigravity** |
+| `SKILL/` | 26 | 0,07 MB | **biblioteca de 7 skills** (`SKILL.md` + scripts + ejemplos) e instalador dual DeepSeek/Antigravity (§35.6) |
+| `Prompts/` | 9 | 1,3 MB | prompts de trabajo: base de datos, SimuCANBus, diapositivas didácticas, E-Prix, landing, renombrado v1/v2, traducción de libros y pistas de carreras |
+| `Imagenes caracterizadas/` | 908 JPG | 130,6 MB | imágenes extraídas y nombradas `sNN_slug`, listas para las láminas |
+| `Fotografías del curso/` | 67 | 14,1 MB | fotos de campo del taller y los equipos |
+| `Manual_NEV/` | 16 | 35,2 MB | **Manual esencial de VNE · Tomo 1** (DOCX + PDF), su `build_manual.py`, el corpus de nuevos decks y el inventario de figuras |
+| `Estilos-globales/` | 62 | 0,4 MB | CSS, SVG y HTML compartidos por el sitio y el simulador |
+| `Manuales electromovilidad/` | 0 | — | carpeta vacía, reservada |
+| `Credentials/` | 1 | — | **excluida de este documento**: contiene un secreto de cliente OAuth; su contenido no se registra ni se cita |
+
+### 34.2 El pipeline de traducción
+
+```
+CHINO 1–4 ─► páginas ─► OCR por visión ─► clasificación (tabla | figura)
+          ─► traducción LATAM con marcadores ─► tablas VNE + figuras generadas
+          ─► reinserción ─► imagenes.csv + informe + checklist
+```
+
+La versión vigente de este pipeline, con sus reglas, su gate de calidad y sus límites medidos, está en
+**§35**. La muestra de `libros de electromovilidad/` fue la prueba de concepto; el método que salió de
+ella es el que se aplica ahora: **las tablas se reconstruyen con estilo X y las figuras se generan de
+nuevo**, nunca se entrega el recorte re-estilizado.
+
+### 34.3 El manual propio
+
+`Manual_NEV/` contiene el **Tomo 1 · Principios básicos** ya maquetado (24,9 MB en DOCX y 8,5 MB en PDF),
+construido con `build_manual.py` a partir del corpus de los decks nuevos (225 KB) y de un inventario de
+figuras con 9 imágenes verificadas. Es el primer entregable del curso que **no es una presentación**:
+sirve como texto de consulta y como base del Tomo 2.
+
+### 34.4 Los prompts como memoria del método
+
+Los nueve prompts no son apuntes sueltos: son la **memoria operativa** del proyecto. Cada uno fija reglas
+que después se aplicaron —el renombrado de diapositivas, el estilo de las didácticas, la arquitectura del
+simulador CAN o la generación de la base de datos—. Leídos en orden, cuentan cómo se produjo el corpus
+mejor que cualquier resumen.
+
+---
+## 35 · Traducción editorial de los cuatro libros: del escaneo a la figura generada (F69 · F70)
+
+Esta sección sustituye a la «muestra de estilo» de v2.8. Lo que empezó como una prueba de restauración
+terminó fijando un método editorial completo, con tres intentos de imagen de los que solo uno sobrevivió.
+
+### 35.1 Qué son realmente los cuatro PDF
+
+No son documentos digitales: son **fotografías de páginas** hechas con un Canon iR‑ADV C5051.
+
+| Archivo | Páginas | Tamaño | Texto embebido | Contenido identificado |
+|---|---:|---:|---|---|
+| `CHINO 1.pdf` | 204 | 41,7 MB | parcial | proyecto 1 y ss. (por identificar en detalle) |
+| `chino 2.pdf` | 286 | 45,4 MB | parcial | continuidad del temario |
+| `CHINO 3.pdf` | 99 | 17,4 MB | parcial | **新能源汽车动力蓄电池** (batería de potencia del NEV) |
+| `CHINO4.pdf` | 150 | 32,4 MB | **ninguno** | escaneo puro; OCR obligatorio |
+| **Total** | **739** | **136,9 MB** | — | — |
+
+Hechos medidos, que condicionan todo lo demás:
+
+1. **Bitonal (1 bit)**: solo hay negro y blanco. El gris de las fotos está codificado en una **trama de puntos**; no existe información tonal continua que «recuperar».
+2. **Doble página por PDF**: cada archivo contiene dos páginas del libro abierto. Resolución embebida 3396 × 4395 px (≈300 dpi).
+3. **La página izquierda está recortada ~15 %** por el borde de la platina. Hay texto y figuras cortados de origen; no se pueden completar sin inventar.
+4. **Periodo de trama medido**: 8,8 px en la página 7 de `CHINO 3`, con variación de 3,4 a 11,3 px entre figuras. Una trama de 8–9 px sobre un recorte de 611 px no deja detalle: la foto no se puede restaurar.
+5. **Anotaciones manuscritas** del dueño sobre el impreso (química de electrodos, subrayados): son marcas de uso, no fuente.
+
+### 35.2 Los tres intentos de imagen y por qué solo uno quedó
+
+| Intento | Qué se hizo | Resultado | Veredicto |
+|---|---|---|---|
+| 1 · Estilo «cómic» | planos + tinta, paleta VNE | cartel de alto contraste; rótulos deformados y fotos irreconocibles | **rechazado** |
+| 2 · Restauración realista | descreening adaptativo, NLM, CLAHE, tono p2–p98, enfoque modulado | aceptable en 7–8 de 10 fotos; blando y con moteado en las de trama gruesa | **insuficiente como figura final** |
+| 3 · Generación | describir → dibujar o generar → rotular en español | figuras limpias, texto correcto y consistente | **vigente** |
+
+La lección no es de herramientas sino de encuadre: *un recorte de escaneo es una prueba de procedencia, no una figura*. Y el texto generado por modelos de imagen se deforma, así que la regla práctica es **generar sin texto y rotular aparte**.
+
+### 35.3 La política vigente
+
+| Tipo de imagen | Tratamiento | Destino |
+|---|---|---|
+| **Tabla** (contenido tabular llegado como imagen) | reconstruir con **estilo X VNE** y traducir todas las celdas | `tablas_estilo_X/` |
+| **Figura** (diagrama, esquema, corte, ilustración, foto de producto) | describir en `<id>.desc.md` y **generar nueva** en español | `figuras_generadas/` |
+| **Ilegible o cortado por el escaneo** | no inventar; registrar incidencia y conservar el original | `imagenes_extraidas/` + informe |
+
+Gate de calidad (dos perfiles, porque una figura de línea no se mide como una foto):
+
+| Perfil | Exige |
+|---|---|
+| `foto` | nitidez (var. Laplaciano) ≥ 25 · contraste (sd) ≥ 45 · píxeles puros ≤ 70 % |
+| `linea` | nitidez ≥ 25 · cobertura de tinta entre 0,5 % y 45 % |
+| ambos | escala ≤ 3× respecto del original |
+
+El gate no detecta si cambió un borne, una flecha o un rótulo: **siempre hay revisión visual**.
+
+### 35.4 La muestra de `CHINO 3` (12 imágenes)
+
+Alcance: páginas 5–9 del PDF = páginas impresas 2–11. Resultado del lote:
+
+| Estado | Figuras | Detalle |
+|---|---|---|
+| Tabla con estilo X | 1 | `L3_p007_r05`: cuatro formatos de celda, celdas combinadas, todo en español |
+| Esquema generado | 1 | `L3_p005_r02`: corte del supercapacitor con llamadas numeradas y circuito C₁‑C₂ |
+| Figuras generadas | 10 | celdas cilíndricas, prismática, cuchilla, pouch, baterías plomo‑ácido y Fe‑Ni, autobús, supercapacitor, vehículo de 1908, celdas NiMH |
+| Excepción de gate | 1 | `L3_p005_r01`: nitidez 24,9 (umbral 25), aprobada por revisión visual |
+| Pendientes | 2 | `L3_p007_r01` (nitidez 10,8 · escala 3,31×) y `L3_p007_r02` (nitidez 14,6), con `.desc.md` |
+
+Ese lote dejó además el inventario `imagenes.csv` (tipo, estado, caption original y traducido, ruta) y el
+`informe_imagenes.md` con las métricas por figura.
+
+### 35.5 Reglas de traducción que ya no se negocian
+
+1. **Español latinoamericano**; siglas sin traducir (VCU, MCU, BMS, OBC, DC‑DC, PDU, SOC, C‑rate).
+2. **Marcador por imagen** en el texto (`[[IMG:L3_p007_r05_tabla]]`) y pie con procedencia: libro, página del PDF, página impresa, región.
+3. **Texto cortado** → `…[recorte]…`; **texto dudoso** → `⟨?⟩`; **nunca** reconstruir por inferencia.
+4. **Manuscrito** → `[nota manuscrita del ejemplar]`, sin traducir.
+5. **Cifras, unidades y símbolos idénticos**: `1.2 V`, `60 A·h/kg`, `3100 mA·h`, `85 kW·h`, `12 km/h`, `C₁/C₂`.
+6. Jerarquía de la batería fijada: **celda → módulo → paquete → sistema** (no «pila», no «pack»).
+
+### 35.6 La biblioteca de skills (`SKILL/`, F70)
+
+Siete skills en formato `SKILL.md` (frontmatter `name`, `description`, `whenToUse`), instalables en dos destinos: `.dsh/skills/` (DeepSeek) y `.agents/skills/` (Antigravity).
+
+| Skill | Qué encapsula |
+|---|---|
+| `traduccion-libros-electromovilidad` | pipeline completo, fases 0–6, reglas y trampas |
+| `escaneos-bitonal-doble-pagina` | forense del Canon, extracción, medición de trama, recorte |
+| `tablas-estilo-vne` | tokens VNE, celdas combinadas, renderizador desde JSON |
+| `figuras-tecnicas-es` | describir → generar/dibujar → rotular → gate |
+| `glosario-electromovilidad` | terminología LATAM y equivalencias chino→español |
+| `diapositivas-didacticas` | orden, nombres y versiones didácticas del seminario |
+| `generate-image` | generación con OpenAI o Gemini (requiere clave) |
+
+Instalación: `powershell -ExecutionPolicy Bypass -File SKILL\install.ps1` (o `-Target dsh` / `-Target antigravity`, y `-Link` para enlaces).
+
+### 35.7 El prompt de Antigravity
+
+`libros de electromovilidad/PROMPT_antigravity.md` es el brief de 11 fases para ejecutar los cuatro libros
+fuera de este entorno: hechos del material ya verificados, reglas de fidelidad, glosario, fases de OCR,
+traducción, tablas VNE, generación de figuras con gate, reinserción, informe y orden de trabajo
+(`CHINO 3` primero). Incluye la trampa del texto en imagen y la exigencia de autorizar el coste antes de
+generar en volumen.
+
+### 35.8 Lecciones (las caras de pagar dos veces)
+
+1. **La herramienta no arregla la fuente.** 8,8 px de trama sobre 611 px no se convierten en foto: se generan.
+2. **Encuadrar bien el problema ahorra iteraciones.** «Mejorar la imagen» era el problema equivocado; el correcto era «producir una figura editorial».
+3. **El texto es el punto frágil.** Cualquier cadena que lo deforme arruina la figura, aunque el dibujo sea perfecto.
+4. **Medir antes de opinar.** El periodo de trama y las métricas del gate dan criterio objetivo; sin ellas, todo es «se ve bien / se ve mal».
+5. **Un límite declarado vale más que una promesa.** Las dos figuras pendientes con su `.desc.md` son más útiles que dos figuras inventadas.
+6. **La trazabilidad es el producto.** Sin libro/página/región, una figura no sirve para un manual ni para una tesis.
+7. **El formato de skill es el activo reutilizable.** El conocimiento quedó en siete carpetas que cualquier agente puede cargar, no en una conversación.
+
+### 35.9 Cómo verificar
+
+```powershell
+# cobertura texto ↔ imágenes de un libro
+python .agents\skills\traduccion-libros-electromovilidad\scripts\verificar_cobertura.py "libros de electromovilidad\CHINO 3"
+
+# gate de una figura (perfil línea)
+python .agents\skills\figuras-tecnicas-es\scripts\gate.py "libros de electromovilidad\CHINO 3\figuras_generadas\L3_p005_r02_generada_es.png" --tipo linea
+
+# trama de una página escaneada
+python .agents\skills\escaneos-bitonal-doble-pagina\scripts\medir_trama.py "_work\paginas\p007.png"
+```
+
+---
 ## Anexo A · Cifras clave para consulta rápida
 
 | Tema | Cifra | Fuente |
@@ -2157,6 +2466,9 @@ probar, diagnosticar, desmontar y explicar hasta su transmisión.
 | Densidad litio / plomo | 150–250 / 30–40 Wh/kg | [F31·s16] |
 | Tensión de celda litio / plomo / NiMH | 3,7 / 2,0 / 1,2 V | [F31·s14] |
 | Ensayos de seguridad de batería | 12 en 4 categorías | [F31·s11] |
+| Trama de los escaneos de los libros | 8,8 px (medido en `CHINO 3` p. 7; rango 3,4–11,3) | [F69·§35.1] |
+| Umbral del gate de figuras (perfil foto) | nitidez ≥ 25 · contraste ≥ 45 · puros ≤ 70 % · escala ≤ 3× | [F70·§35.3] |
+| Muestra de `CHINO 3` | 12 imágenes: 8 aprobadas · 1 excepción · 2 pendientes · 1 tabla VNE | [F69·§35.4] |
 | Eficiencia de pila PEM | 40–60 % | [F31·s53] |
 | Presión de tanque de H₂ | 35 MPa (China) / 70 MPa (fuera) | [F31·s58] |
 | Ganancia de espacio de Blade | 40 → 60 % (+50 %) | [F31·s64] |
@@ -2219,6 +2531,14 @@ probar, diagnosticar, desmontar y explicar hasta su transmisión.
 | Seguridad en producción (`didaktikos.com.mx`) | UFW (22/80/443) · Fail2ban (3 jails) · CSP `script-src 'self'` · 16/16 API + 18/18 E2E | [F65·§31] |
 | Ingeniería inversa CANTest / `SimuCANBus` | 28 PE + 14 descompilados (1 194 reg. REA, 26,97 MB) · 5 codecs Web Serial · 21 códigos SJA1000 · Vitest 11/11 | [F66·§21.8] [F66·§27.8.1] |
 
+| Eficiencia del eje de tracción integrado | > 95 % (conjunto motor-reductor-diferencial) | [F67·s06] |
+| Integración del eje | «3 en 1» (motor + inversor + reductor) → «varios en uno» | [F67·s18] |
+| Manual del AITO M7 | 278 PDF · 5 secciones · 129,9 MB | [F68] |
+| Circuitos de sistema del M7 | 129 (BMS, PDU, GCU, motor, HVIL, AT, CAN) | [F68] |
+| Buses CAN del M7 | 6 + 2 LIN (BD, CH, EV1, EV2, INFO, T-BOX/ADS) | [F68] |
+| Cajas de fusibles del M7 | 5 (vano, maletero, cabina, distribución y batería) | [F68] |
+| Imágenes caracterizadas | 908 JPG (130,6 MB) | [F42·§34] |
+| Biblioteca en chino | 4 tomos · 136,9 MB | [F42·§34] |
 ## Anexo B · Glosario esencial
 
 | Término | Significado |
@@ -2269,6 +2589,17 @@ probar, diagnosticar, desmontar y explicar hasta su transmisión.
 | **Terminación** | Resistencia de 120 Ω en cada extremo físico del bus; ≈60 Ω entre CAN_H y CAN_L |
 | **SPDX** | Identificador estándar de licencia en la cabecera de cada archivo |
 
+| **Eje de tracción integrado (e-axle)** | Conjunto que reúne motor, reductor, diferencial y eje motriz en una sola unidad |
+| **«Tres en uno» / «varios en uno»** | Grados de integración del eje: motor+inversor+reductor, y luego más componentes |
+| **NVH** | Ruido, vibración y aspereza (*Noise, Vibration, Harshness*): confort acústico y vibratorio |
+| **GCU** | Unidad de control del cargador (*Ground/Charger Control Unit* según el fabricante): gobierna la carga |
+| **PDU** | Unidad de distribución de potencia: reparte la alta tensión entre los consumidores |
+| **HVIL** | Interbloqueo de alta tensión: bucle de señal que corta la AT antes de separar un conector |
+| **LIN** | Bus serie de bajo costo y una sola línea, para periféricos lentos |
+| **T-BOX** | Módulo de telemetría del vehículo: conecta el auto con la nube |
+| **智驾 (zhì jià)** | «Conducción inteligente»: acabado con asistentes avanzados y dominio de automatización |
+| **ESC / EPB / EPS** | Control de estabilidad / freno de estacionamiento eléctrico / dirección asistida eléctrica |
+| **IBOOSTER** | Servofreno eléctrico inteligente (Bosch) |
 ## Anexo C · Correspondencia con el sistema de grafos
 
 | Este documento | Grafo | Tema |
@@ -2292,6 +2623,9 @@ probar, diagnosticar, desmontar y explicar hasta su transmisión.
 | §29 | G14 (L) | Pruebas y mantenimiento del tren motriz: aislamiento, controlador, mecánica y reductor (F59–F62) |
 | §30 | G14 (K) | Arquitectura de base de datos relacional MariaDB (`simulador`), Wiki y Evaluación (F64) |
 | §31 | G14 (K) | Despliegue productivo, endurecimiento de seguridad (SO/Nginx/API/MariaDB), `SimuCANBus` y evaluación 100 % en servidor (F65) |
+| §32 | G14 (L) | Eje de tracción eléctrico integrado: e-axle, integración 3 en 1, NVH y tendencias (F67) |
+| §33 | G14 (N) | Manual de diagramas eléctricos del AITO M7: conectores, fusibles, circuitos y masas (F68) |
+| §34 | G14 (N) | Biblioteca, prompts, imágenes caracterizadas y manual propio (F42·§34) |
 | §8 | G05, G06 | Mercado y producto |
 | §9 | G07, G12 | Política y normatividad |
 | §10 | G11, G13 | Formación y propuesta ISIC |
@@ -2299,7 +2633,7 @@ probar, diagnosticar, desmontar y explicar hasta su transmisión.
 | §14 | G08, G09 | México, capacidades y activos |
 | Anexo D | G14 (C, K) | Motor de simulación, parámetros y casos de validación |
 
-**Estado del grafo hermano:** G14 v2.7, **408 nodos y 594 aristas**, 13 clústeres (A-M) y 9 vistas
+**Estado del grafo hermano:** G14 v2.9, **438 nodos y 631 aristas**, 15 clústeres (A–N + N2) y 10 vistas
 Mermaid. Cualquier cambio en las tablas de este documento debe reflejarse allí y viceversa; los conteos
 se recalculan, no se copian.
 

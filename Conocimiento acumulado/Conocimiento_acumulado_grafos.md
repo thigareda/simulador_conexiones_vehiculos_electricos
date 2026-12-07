@@ -1,13 +1,13 @@
 ---
 id: G14
 titulo: "Grafo de conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.7"
+version: "2.9"
 tipo: grafo
 cluster: integrador
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66]
-n_nodos: 408
-n_aristas: 594
-actualizado: 2026-12-03
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70]
+n_nodos: 438
+n_aristas: 631
+actualizado: 2026-12-04
 documento_hermano: "Conocimiento_acumulado.md"
 ---
 
@@ -76,6 +76,8 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | **F64** | Arquitectura e implementación de base de datos relacional MariaDB (`BDD Design/`, 7 archivos + BD `simulador` en vivo en MariaDB 12.3.4) | `[F64·§30]` |
 | **F65** | Despliegue productivo, auditoría y endurecimiento de seguridad integral (`didaktikos.com.mx`: SO Ubuntu 26.04.1, Nginx, API Node.js 22, `SimuCANBus`, evaluación 100 % servidor y MariaDB sin `test`) | `[F65·§31]` |
 | **F66** | Ingeniería inversa estática de CANTest v2.33 (REA 7.0 + Ghidra 12.2, 14 bundles) y reconstrucción web `SimuCANBus` | `[F66]` (`arquitectura-cantest.md`, `Simulador/SimuCANBus/`) |
+| **F67** | `5.pptx` — Tecnología del conjunto de eje de tracción eléctrica integrado (30 diapositivas, Fu Wenjun) | `[F67·s01]`…`[F67·s30]` |
+| **F68** | Diagrama eléctrico del Huawei AITO M7 · versión de conducción inteligente (2023) | `[F68]` (278 PDF en 5 secciones) |
 
 ### 0.2 Los trece clústeres
 
@@ -94,6 +96,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | **K · Plataforma y proyecto** | Didaktikos, E-Prix, Battery Lab, REA, ingeniería inversa, licenciamiento y mapas de despliegue | ¿Cómo se convierte el conocimiento en software que se usa? |
 | **L · Tracción, térmica y desmontaje** | Motor/MCU/FOC, refrigeración (norma 2025), mantenimiento Diario/A/B y SOP desmontaje/montaje | ¿Cómo se controla y enfría el tren motriz y cómo se mantiene y desmonta el pack sin accidentes? |
 | **M · Bus CAN** | Física del bus, trama, IDR, matriz VCU-MCU, experimento de banco y CANTest | ¿Cómo hablan los ECUs entre sí y cómo se documenta y verifica esa conversación? |
+| **N · Documentación técnica y biblioteca** | Manual de diagramas del AITO M7, biblioteca china, prompts, imágenes caracterizadas y manuales propios | ¿Con qué documentos reales se verifica y se produce todo lo anterior? |
 
 ---
 
@@ -528,6 +531,14 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | CON-REDUCTOR-DIFERENCIAL | Reductor y diferencial del VE | Concepto | estructura y principio; sistema de transmisión | [F62·s01] [F62·s02] |
 | PRY-DECKS-MOTOR-TALLER | Didácticas 15b–22b (motores y taller) | Proyecto | 8 decks .pptx + .pdf generados 03-12-2026 desde F55–F62 | [F63] |
 
+| CON-EJE-INTEGRADO | Eje de tracción eléctrica integrado (e-axle) | Concepto | motor + reductor + diferencial + eje en una sola unidad; sustituye la cadena distribuida del vehículo de combustión | [F67·s05] |
+| TEC-INTEGRACION-3EN1 | Integración «tres en uno» | Tecnología | motor + inversor + reductor; escalón previo al «varios en uno» | [F67·s18] |
+| CMP-DIFERENCIAL | Diferencial | Componente | reparte par entre ruedas y permite distinta velocidad en curva; evita deslizamiento | [F67·s11] |
+| CMP-CARCASA-EJE | Carcasa del eje | Componente | soporta el peso y protege la transmisión; aluminio de alta resistencia o acero estampado | [F67·s16] |
+| DAT-EJE-95 | Eficiencia de transmisión > 95 % | Dato | la ruta corta de potencia reduce las pérdidas mecánicas del conjunto | [F67·s06] |
+| DAT-EJE-NVH | Comportamiento NVH del eje integrado | Dato | menos fuentes y rutas de vibración; mejora el confort acústico | [F67·s06] [F67·s20] |
+| DAT-EJE-CASOS | Casos de aplicación: Tesla, BYD y Hande Axle | Dato | PMSM de alta velocidad con reductor de una relación; ejes de alto par para comerciales | [F67·s22] [F67·s23] |
+| CON-EJE-800V | Eje para plataforma de 800 V con SiC | Concepto | más potencia de carga y menos pérdidas por corriente que la plataforma de 400 V | [F67·s25] |
 ### 1.13 Clúster M · Bus CAN (F51–F54, F66)
 
 | ID | Etiqueta | Tipo | Atributos clave | Fuente |
@@ -574,6 +585,38 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | TEC-WEB-SERIAL-CAN | Transporte CAN sobre Web Serial API (`navigator.serial`) | Tecnología | 5 codecs (SLCAN, Waveshare Variable/Fijo 20 B, ZLG 13 B, ASCII CSV) + terminal crudo; requiere `http://localhost` o `https://` | [F66] |
 | PROC-IIFE-OFFLINE-GATE | Compilación IIFE clásica + gate de sesión build-time | Procedimiento | Plugin Vite `didaktikosHubGatePlugin`: bundle IIFE + CSS inyectado + puerta de sesión (`session-gate.js` CSP-safe en producción); dual `file://` y `http://` sin CORS | [F65·§31.2] [F66] |
 | INSG-CANTEST-RE-A-WEB | La ingeniería inversa estática habilita reconstrucción web fiel sin hardware propietario | Insight | desacopla DBC/J1939, `.can` y diagnóstico SJA1000 del requisito Windows + adaptador `-E-U` | [F66] |
+
+### 1.14 Clúster N · Documentación técnica y biblioteca
+
+| ID | Etiqueta | Tipo | Atributos clave | Fuente |
+|---|---|---|---|---|
+| INS-MANUAL-M7 | Manual de diagramas eléctricos del AITO M7 (2023) | Instrumento | 278 PDF en 5 secciones; 129,9 MB; variantes 2WD/4WD y estándar/智驾 | [F68] |
+| DAT-M7-SECCIONES | Las cinco secciones del manual | Dato | 7 de uso · 86 de conectores · 28 de cajas y fusibles · 129 circuitos · 28 masas | [F68] |
+| DAT-M7-BUSES | Los seis buses del M7 | Dato | BD, CH, EV 1, EV 2, INFO, T-BOX/ADS y dos LIN | [F68] |
+| DAT-M7-CADENA-AT | Cadena de alta tensión del M7 | Dato | BMS, PDU, GCU, control 2-en-1, motor 2WD/4WD, HVIL y gestión térmica del pack | [F68] |
+| CMP-CAJA-FUSIBLES | Caja de fusibles y relés | Componente | 5 ubicaciones: vano delantero, maletero, cabina, caja de distribución y fusible de batería | [F68] |
+| PROC-LECTURA-DIAGRAMAS | Lectura de diagramas eléctricos | Procedimiento | símbolos → códigos de circuito → conectores → circuito → diagnóstico | [F68] |
+| INS-BIBLIOTECA-CHINO | Biblioteca china (CHINO 1–4) | Instrumento | 4 PDF; 136,9 MB; fuente de traducción del material | [F42·§34] |
+| INS-PROMPTS | Biblioteca de prompts | Instrumento | 9 archivos: base de datos, SimuCANBus, didácticas, E-Prix, landing, renombrado v1/v2 y traducción | [F42·§34] |
+| DAT-IMAGENES-CARACTERIZADAS | Imágenes caracterizadas | Dato | 908 JPG (130,6 MB) nombradas `sNN_slug`, listas para las láminas | [F42·§34] |
+| DAT-FOTOS-CURSO | Fotografías del curso | Dato | 67 fotos de campo (14,1 MB) del taller y los equipos | [F42·§34] |
+| DAT-ESTILOS-GLOBALES | Estilos globales del sitio | Dato | 62 activos (CSS, SVG, HTML) compartidos por el simulador y el sitio | [F42·§34] |
+| PRY-MANUAL-NEV | Manual esencial de VNE · Tomo 1 | Proyecto | DOCX 24,9 MB + PDF 8,5 MB; `build_manual.py`, corpus de nuevos decks (225 KB) e inventario de figuras | [F42·§34] |
+| PROC-TRADUCCION-LIBROS | Traducción con figuras restauradas | Procedimiento | extracción → traducción → restauración de figuras → hoja de contacto e informe | [F42·§34] |
+| PREG-M7-DIGITALIZACION | ¿Se digitalizará el manual del M7 en la BD? | Pregunta | los 278 PDF no están indexados en MariaDB ni en el hub | [F42·§34] |
+
+### 1.20 Clúster N2 · Traducción editorial y figuras generadas (F69–F70, v2.9)
+
+| ID | Etiqueta | Tipo | Atributos clave | Fuente |
+|---|---|---|---|---|
+| DAT-ESCANEO-BITONAL | Escaneo bitonal a doble página | Dato | 739 páginas; 1 bit; 3396×4395 px; página izquierda recortada 15 %; trama de 3–11 px | [F69·§35.1] |
+| INS-PITCH-TRAMA | Medición del periodo de trama | Instrumento | autocorrelación + FFT; 8,8 px en `CHINO 3` p. 7 | [F69·§35.1] |
+| PROC-OCR-VISION | OCR por visión página a página | Procedimiento | columna por columna y por mitades; dudas marcadas ⟨?⟩; sin `tesseract` | [F69·§35.5] |
+| CON-ESTILO-X-TABLAS | Estilo X para tablas (VNE) | Concepto | solo tablas; `#F6F8FC`/`#0A1830`; celdas combinadas; español | [F70·§35.3] |
+| PROC-FIGURA-GENERADA | Figura generada desde descripción | Procedimiento | describir → generar o dibujar → rotular → gate | [F69·§35.3] |
+| INS-GATE-FIGURAS | Gate de calidad de figuras | Instrumento | perfiles foto/línea; nitidez ≥25, contraste ≥45, puros ≤70 %, escala ≤3× | [F70·§35.3] |
+| INS-SKILLS-EM | Biblioteca de skills `SKILL/` | Instrumento | 7 skills `SKILL.md`; instalación dual `.dsh` y `.agents` | [F70·§35.6] |
+| DAT-PROMPT-ANTIGRAVITY | Prompt de 11 fases para Antigravity | Dato | brief completo para correr los 4 libros fuera del entorno | [F70·§35.7] |
 
 ## 2 · Catálogo de aristas
 
@@ -1120,35 +1163,6 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-L31 | DAT-UMBRAL-36V-TALLER | CONTRADICE | DAT-LIMITE-SEGURIDAD | B | [F45·s07] [F38·s31] | taller exige <36 V frente a <60 V CC general (prevalece <36 V) |
 | E14-L32 | PRY-DECK-DESMONTAJE | ABORDA | POL-SIETE-LINEAS-ROJAS | A | [F48·s38] [F48·s39] | cubre los 6+6+4 pasos y la responsabilidad conjunta |
 
-### 2.13 Motor de tracción: tipos, tendencias y coincidencia (F49)
-
-| ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
-|---|---|---|---|---|---|---|
-| E14-M01 | CON-PROPULSION-MOTOR | PARTE_DE | CON-ARQUITECTURA-BEV | A | [F49·s15] | subsistema de tracción |
-| E14-M02 | CMP-MOTOR-TRACCION | PARTE_DE | CON-PROPULSION-MOTOR | A | [F49·s15] | fuente de par |
-| E14-M03 | CMP-MCU | PARTE_DE | CON-PROPULSION-MOTOR | A | [F49·s15] | controlador del sistema |
-| E14-M04 | CMP-CONVERTIDOR-POTENCIA | PARTE_DE | CON-PROPULSION-MOTOR | A | [F49·s16] | acondiciona la energía |
-| E14-M05 | CMP-MOTOR-TRACCION | REQUIERE | CON-IP67-MOTOR | A | [F49·s12] | protección polvo/agua |
-| E14-M06 | CON-PAR-POTENCIA | PARTE_DE | CON-PROPULSION-MOTOR | A | [F49·s13] | curvas de operación |
-| E14-M07 | DAT-COMPARATIVA-MOTORES | EVIDENCIA | TEC-PMSM | A | [F49·s20] | 95–97 % de eficiencia |
-| E14-M08 | DAT-COMPARATIVA-MOTORES | EVIDENCIA | TEC-ASINCRONO | A | [F49·s20] | 94–95 % y relación 1:5 |
-| E14-M09 | DAT-COMPARATIVA-MOTORES | EVIDENCIA | TEC-SRM | A | [F49·s20] | >15 000 rpm |
-| E14-M10 | DAT-NIVELES-POTENCIA-MOTOR | EVIDENCIA | CON-POTENCIA-NOMINAL-MOTOR | A | [F49·s41] | catálogo 1–200 kW |
-| E14-M11 | DAT-NIVELES-VOLTAJE-MOTOR | EVIDENCIA | CON-VOLTAJE | A | [F49·s43] | 36–600 V |
-| E14-M12 | HIT-MOTOR-ELECTRICO | ANTECEDE_A | CMP-MOTOR-TRACCION | A | [F49·s03] | 1821→1888 precede al motor de tracción |
-| E14-M13 | TEC-HUB-MOTOR | ES_UN | CMP-MOTOR-TRACCION | A | [F49·s23] | variante en rueda |
-| E14-M14 | TEC-HUB-MOTOR | HABILITA | CON-PROPULSION-MOTOR | B | [F49·s23] | propulsión distribuida |
-| E14-M15 | TEC-TODO-EN-UNO | PARTE_DE | CON-ARQUITECTURA-BEV | A | [F49·s30] | integración 3/4/6/7 en uno |
-| E14-M16 | TEC-TODO-EN-UNO | USA | CMP-MOTOR-TRACCION | A | [F49·s32] | EM dentro del conjunto |
-| E14-M17 | PROC-MATCHING-MOTOR | REQUIERE | CON-POTENCIA-NOMINAL-MOTOR | A | [F49·s48] | dimensiona la potencia |
-| E14-M18 | CON-POTENCIA-NOMINAL-MOTOR | PARTE_DE | CON-POTENCIA | A | [F49·s41] | caso nominal |
-| E14-M19 | INSG-MOTOR-VENTAJA | ABORDA | CON-PROPULSION-MOTOR | B | [F49·s04] [F49·s07] | ventaja frente a la combustión |
-| E14-M20 | INSG-F49-COMPLETA | ABORDA | RIE-TRUNCAMIENTO-F43 | A | [F49·s01] | original completo |
-| E14-N01 | PRY-DECK-MOTOR-1B | USA | PROC-PATRON-DIDACTICO | A | [F50·s01] | 35 láminas bajo estándar didáctico |
-| E14-N02 | PRY-DECK-MOTOR-1B | ABORDA | CON-PROPULSION-MOTOR | A | [F50·s15] | cubre motor, convertidor, controlador, sensores y batería |
-| E14-N03 | PRY-DECK-MOTOR-1B | ABORDA | RIE-TRUNCAMIENTO-F43 | A | [F50·s01] | el original completo F49 cierra el recorte |
-| E14-N04 | PRY-DECK-MOTOR-1B | EVIDENCIA | INSG-MOTOR-VENTAJA | B | [F50·s06] | la historia y las ventajas se enseñan con datos |
-
 ### 2.15 Clúster M · Bus CAN (F51–F54)
 
 | ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
@@ -1259,6 +1273,87 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-Q11 | DAT-PRUEBAS-SEGURIDAD-2026 | EVIDENCIA | PROC-EVAL-SERVIDOR | A | [F65·§31.3] | 18/18 pruebas E2E confirman calificación en servidor y bloqueo previo a `release_at` |
 | E14-Q12 | DAT-PRUEBAS-SEGURIDAD-2026 | EVIDENCIA | PROC-HARDENING-WEB-API | A | [F65·§31.3] | 16/16 pruebas API/seguridad + 0 problemas estáticos verificados en vivo |
 | E14-Q13 | INSG-SEGURIDAD-CAPAS | ABORDA | PRY-DIDAKTIKOS | B | [F65·§31] | defensa en profundidad SO + Nginx/CSP + API + MariaDB para producción académica |
+
+### 2.17 Motor de tracción: tipos, tendencias y coincidencia (F49)
+
+| ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
+|---|---|---|---|---|---|---|
+| E14-M01 | CON-PROPULSION-MOTOR | PARTE_DE | CON-ARQUITECTURA-BEV | A | [F49·s15] | subsistema de tracción |
+| E14-M02 | CMP-MOTOR-TRACCION | PARTE_DE | CON-PROPULSION-MOTOR | A | [F49·s15] | fuente de par |
+| E14-M03 | CMP-MCU | PARTE_DE | CON-PROPULSION-MOTOR | A | [F49·s15] | controlador del sistema |
+| E14-M04 | CMP-CONVERTIDOR-POTENCIA | PARTE_DE | CON-PROPULSION-MOTOR | A | [F49·s16] | acondiciona la energía |
+| E14-M05 | CMP-MOTOR-TRACCION | REQUIERE | CON-IP67-MOTOR | A | [F49·s12] | protección polvo/agua |
+| E14-M06 | CON-PAR-POTENCIA | PARTE_DE | CON-PROPULSION-MOTOR | A | [F49·s13] | curvas de operación |
+| E14-M07 | DAT-COMPARATIVA-MOTORES | EVIDENCIA | TEC-PMSM | A | [F49·s20] | 95–97 % de eficiencia |
+| E14-M08 | DAT-COMPARATIVA-MOTORES | EVIDENCIA | TEC-ASINCRONO | A | [F49·s20] | 94–95 % y relación 1:5 |
+| E14-M09 | DAT-COMPARATIVA-MOTORES | EVIDENCIA | TEC-SRM | A | [F49·s20] | >15 000 rpm |
+| E14-M10 | DAT-NIVELES-POTENCIA-MOTOR | EVIDENCIA | CON-POTENCIA-NOMINAL-MOTOR | A | [F49·s41] | catálogo 1–200 kW |
+| E14-M11 | DAT-NIVELES-VOLTAJE-MOTOR | EVIDENCIA | CON-VOLTAJE | A | [F49·s43] | 36–600 V |
+| E14-M12 | HIT-MOTOR-ELECTRICO | ANTECEDE_A | CMP-MOTOR-TRACCION | A | [F49·s03] | 1821→1888 precede al motor de tracción |
+| E14-M13 | TEC-HUB-MOTOR | ES_UN | CMP-MOTOR-TRACCION | A | [F49·s23] | variante en rueda |
+| E14-M14 | TEC-HUB-MOTOR | HABILITA | CON-PROPULSION-MOTOR | B | [F49·s23] | propulsión distribuida |
+| E14-M15 | TEC-TODO-EN-UNO | PARTE_DE | CON-ARQUITECTURA-BEV | A | [F49·s30] | integración 3/4/6/7 en uno |
+| E14-M16 | TEC-TODO-EN-UNO | USA | CMP-MOTOR-TRACCION | A | [F49·s32] | EM dentro del conjunto |
+| E14-M17 | PROC-MATCHING-MOTOR | REQUIERE | CON-POTENCIA-NOMINAL-MOTOR | A | [F49·s48] | dimensiona la potencia |
+| E14-M18 | CON-POTENCIA-NOMINAL-MOTOR | PARTE_DE | CON-POTENCIA | A | [F49·s41] | caso nominal |
+| E14-M19 | INSG-MOTOR-VENTAJA | ABORDA | CON-PROPULSION-MOTOR | B | [F49·s04] [F49·s07] | ventaja frente a la combustión |
+| E14-M20 | INSG-F49-COMPLETA | ABORDA | RIE-TRUNCAMIENTO-F43 | A | [F49·s01] | original completo |
+| E14-N01 | PRY-DECK-MOTOR-1B | USA | PROC-PATRON-DIDACTICO | A | [F50·s01] | 35 láminas bajo estándar didáctico |
+| E14-N02 | PRY-DECK-MOTOR-1B | ABORDA | CON-PROPULSION-MOTOR | A | [F50·s15] | cubre motor, convertidor, controlador, sensores y batería |
+| E14-N03 | PRY-DECK-MOTOR-1B | ABORDA | RIE-TRUNCAMIENTO-F43 | A | [F50·s01] | el original completo F49 cierra el recorte |
+| E14-N04 | PRY-DECK-MOTOR-1B | EVIDENCIA | INSG-MOTOR-VENTAJA | B | [F50·s06] | la historia y las ventajas se enseñan con datos |
+
+### 2.18 Clúster L3 · Eje integrado (F67)
+
+| ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
+|---|---|---|---|---|---|---|
+| E14-EJ01 | CMP-MOTOR-TRACCION | PARTE_DE | CON-EJE-INTEGRADO | A | [F67·s05] | el motor deja de ser un bloque suelto |
+| E14-EJ02 | CMP-REDUCTOR | PARTE_DE | CON-EJE-INTEGRADO | A | [F67·s05] | reductor planetario de una relación |
+| E14-EJ03 | CMP-DIFERENCIAL | PARTE_DE | CON-EJE-INTEGRADO | A | [F67·s11] | reparto de par entre ruedas |
+| E14-EJ04 | CMP-INVERSOR | PARTE_DE | CON-EJE-INTEGRADO | A | [F67·s13] | controlador integrado en la carcasa |
+| E14-EJ05 | CMP-CARCASA-EJE | PARTE_DE | CON-EJE-INTEGRADO | A | [F67·s16] | soporte estructural y protección |
+| E14-EJ06 | TEC-INTEGRACION-3EN1 | HABILITA | CON-EJE-INTEGRADO | A | [F67·s18] | primer nivel de integración |
+| E14-EJ07 | TEC-INTEGRACION-3EN1 | PRODUCE | DAT-EJE-95 | B | [F67·s06] | ruta corta de potencia |
+| E14-EJ08 | DAT-EJE-95 | EVIDENCIA | CON-EJE-INTEGRADO | A | [F67·s06] | eficiencia global superior al 95 % |
+| E14-EJ09 | DAT-EJE-NVH | EVIDENCIA | CON-EJE-INTEGRADO | A | [F67·s20] | menos fuentes de vibración |
+| E14-EJ10 | CON-EJE-800V | DEPENDE_DE | CON-EJE-INTEGRADO | A | [F67·s25] | el eje debe soportar la plataforma |
+| E14-EJ11 | CON-EJE-800V | DEPENDE_DE | CON-ALTA-TENSION | A | [F67·s25] | 800 V exige aislamiento y SiC |
+| E14-EJ12 | DAT-EJE-CASOS | EVIDENCIA | CON-EJE-INTEGRADO | A | [F67·s22] | Tesla, BYD y Hande Axle en producción |
+
+### 2.19 Clúster N · Documentación técnica y biblioteca (F67–F68)
+
+| ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
+|---|---|---|---|---|---|---|
+| E14-DOC01 | INS-MANUAL-M7 | EVIDENCIA | DAT-M7-SECCIONES | A | [F68] | 278 PDF organizados en 5 secciones |
+| E14-DOC02 | INS-MANUAL-M7 | ABORDA | CMP-CAJA-FUSIBLES | A | [F68] | 28 documentos de cajas y distribución |
+| E14-DOC03 | INS-MANUAL-M7 | ABORDA | PROC-DESENERGIZACION | A | [F68] | el circuito de AT y sus fusibles ubican el corte |
+| E14-DOC04 | DAT-M7-BUSES | EVIDENCIA | TEC-CAN | A | [F68] | seis buses reales en un vehículo de producción |
+| E14-DOC05 | DAT-M7-CADENA-AT | EVIDENCIA | CON-ALTA-TENSION | A | [F68] | BMS, PDU, GCU, control 2-en-1 y HVIL |
+| E14-DOC06 | CMP-CAJA-FUSIBLES | HABILITA | PROC-DESENERGIZACION | A | [F68] | sin ubicar el fusible no se corta con seguridad |
+| E14-DOC07 | PROC-LECTURA-DIAGRAMAS | HABILITA | INS-MANUAL-M7 | A | [F68] | sin método de lectura el manual es ilegible |
+| E14-DOC08 | INS-PROMPTS | HABILITA | PROC-PATRON-DIDACTICO | A | [F42·§34] | los prompts formalizan el método |
+| E14-DOC09 | INS-BIBLIOTECA-CHINO | HABILITA | PROC-TRADUCCION-LIBROS | A | [F42·§34] | los cuatro tomos son la materia prima |
+| E14-DOC10 | PROC-TRADUCCION-LIBROS | PRODUCE | DAT-IMAGENES-CARACTERIZADAS | B | [F42·§34] | figuras restauradas y caracterizadas |
+| E14-DOC11 | DAT-IMAGENES-CARACTERIZADAS | EVIDENCIA | PROC-PATRON-DIDACTICO | A | [F42·§34] | 908 imágenes listas por lámina |
+| E14-DOC12 | DAT-FOTOS-CURSO | EVIDENCIA | PRY-MANUAL-NEV | A | [F42·§34] | fotos de campo del manual |
+| E14-DOC13 | PRY-MANUAL-NEV | USA | PROC-TRADUCCION-LIBROS | A | [F42·§34] | el manual reutiliza el corpus traducido |
+| E14-DOC14 | PRY-MANUAL-NEV | PARTE_DE | PRY-DIDAKTIKOS | A | [F42·§34] | material de consulta de la plataforma |
+| E14-DOC15 | DAT-ESTILOS-GLOBALES | HABILITA | PRY-DIDAKTIKOS | A | [F42·§34] | un solo sistema visual para sitio y simulador |
+| E14-DOC16 | PREG-M7-DIGITALIZACION | ABORDA | INS-MANUAL-M7 | C | [F42·§34] | propuesta de indexar el manual en la BD |
+
+### 2.20 Clúster N2 · Traducción editorial y figuras generadas (F69–F70)
+
+| ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
+|---|---|---|---|---|---|---|
+| E14-TR01 | DAT-ESCANEO-BITONAL | EVIDENCIA | PROC-OCR-VISION | A | [F69·§35.1] | sin capa de texto utilizable, el OCR es por visión |
+| E14-TR02 | PROC-OCR-VISION | HABILITA | PROC-TRADUCCION-LIBROS | A | [F69·§35.5] | no hay traducción sin transcripción previa |
+| E14-TR03 | CON-ESTILO-X-TABLAS | PARTE_DE | PROC-TRADUCCION-LIBROS | A | [F70·§35.3] | las tablas se reconstruyen con VNE |
+| E14-TR04 | PROC-FIGURA-GENERADA | PARTE_DE | PROC-TRADUCCION-LIBROS | A | [F69·§35.3] | las figuras se generan, no se re-estilizan |
+| E14-TR05 | PROC-FIGURA-GENERADA | REQUIERE | INS-GATE-FIGURAS | A | [F70·§35.3] | sin gate no se entrega una figura |
+| E14-TR06 | INS-PITCH-TRAMA | EVIDENCIA | DAT-ESCANEO-BITONAL | A | [F69·§35.1] | 8,8 px de trama explican por qué no se restaura |
+| E14-TR07 | INS-SKILLS-EM | HABILITA | PROC-FIGURA-GENERADA | A | [F70·§35.6] | la skill fija el procedimiento y el gate |
+| E14-TR08 | INS-SKILLS-EM | HABILITA | PROC-TRADUCCION-LIBROS | A | [F70·§35.6] | orquesta las fases 0–6 del pipeline |
+| E14-TR09 | DAT-PROMPT-ANTIGRAVITY | HABILITA | PROC-TRADUCCION-LIBROS | A | [F70·§35.7] | permite ejecutar el pipeline fuera de este entorno |
 
 ## 3 · Vistas Mermaid
 
@@ -1586,6 +1681,36 @@ flowchart TD
   SIM --> WSER[TEC-WEB-SERIAL-CAN] --> USB
 ```
 
+### 3.10 Eje integrado y documentación técnica (Clústeres L3 y N)
+
+```mermaid
+flowchart TD
+  MOT[CMP-MOTOR-TRACCION] --> EJE[CON-EJE-INTEGRADO]
+  RED[CMP-REDUCTOR] --> EJE
+  DIF[CMP-DIFERENCIAL] --> EJE
+  INV[CMP-INVERSOR] --> EJE
+  CAR[CMP-CARCASA-EJE] --> EJE
+  T31[TEC-INTEGRACION-3EN1] --> EJE
+  EJE --> E95[DAT-EJE-95]
+  EJE --> NVH[DAT-EJE-NVH]
+  EJE --> V8[CON-EJE-800V]
+  V8 --> AT[CON-ALTA-TENSION]
+  M7[INS-MANUAL-M7] --> SEC[DAT-M7-SECCIONES]
+  M7 --> CAJ[CMP-CAJA-FUSIBLES]
+  M7 --> LEC[PROC-LECTURA-DIAGRAMAS]
+  M7 --> BUS[DAT-M7-BUSES]
+  BUS --> CAN[TEC-CAN]
+  CAJ --> DES[PROC-DESENERGIZACION]
+  CH[INS-BIBLIOTECA-CHINO] --> TR[PROC-TRADUCCION-LIBROS]
+  TR --> IMG[DAT-IMAGENES-CARACTERIZADAS]
+  PR[INS-PROMPTS] --> PPD[PROC-PATRON-DIDACTICO]
+  MAN[PRY-MANUAL-NEV] --> TR
+  EST[DAT-ESTILOS-GLOBALES] --> DID[PRY-DIDAKTIKOS]
+```
+
+**Lectura.** Arriba, el eje integrado explica cómo se empaqueta la tracción; abajo, el manual del M7 y
+la biblioteca explican **con qué documentos** se verifica. Sin la segunda mitad, la primera sería
+literatura: el manual da conectores, fusibles y masas reales; la biblioteca da la materia prima traducida.
 ## 4 · Cadenas de inferencia
 
 Estas rutas no las muestra ningún nodo aislado; son el valor del grafo.
@@ -1659,6 +1784,17 @@ La cadena importa porque el simulador **no inventa física**: hereda del corpus 
 mismos ejercicios que se resolvieron en clase. Si un caso deja de reproducirse (V1 = 40 kWh/125S,
 V7 = 142 kJ), el modelo se corrige antes de publicar.
 
+### 4.9 Del diagrama de producción al simulador
+
+```
+manual M7 [F68] ─► conectores y pines ─► cajas de fusibles ─► masas ─► circuito de AT
+        └─► bus CAN real (6 canales) ─► SimuCANBus ─► práctica de lectura de tramas
+        └─► eje integrado [F67] ─► cadena motor-reductor-diferencial ─► maqueta del banco
+```
+
+La cadena cierra el circuito del conocimiento: lo que el corpus enseña en abstracto se puede contrastar
+contra un vehículo de producción documento en mano, y esa comparación es la que detecta las erratas y los
+vacíos que el material chino no explicita.
 ## 5 · Correspondencia con G01–G13
 
 | G14 | Grafos previos | Qué añade G14 |
@@ -1676,6 +1812,7 @@ V7 = 142 kJ), el modelo se corrige antes de publicar.
 | Clúster K | G14 (nuevo) | **Plataforma y proyecto**: Didaktikos, E-Prix, Battery Lab, REA, licenciamiento y mapas |
 | Clúster L | G14 (nuevo) | **Tracción, térmica y desmontaje**: motor/MCU/FOC, refrigeración, mantenimiento y SOP |
 | Clúster M | G14 (nuevo) | **Bus CAN**: física del bus, trama, IDR, matriz VCU-MCU, experimento de banco y CANTest |
+| Clúster N | G14 (nuevo) | **Documentación técnica**: manual del M7, biblioteca china, prompts, imágenes y manual propio |
 
 **Nodos que G14 redefine con más detalle:** `CMP-BMS`, `CMP-PDU`, `CMP-OBC`, `CMP-DCDC`, `CMP-VCU`, `CON-SOC`, `CON-CRATE`, `MAT-LFP`, `MAT-NCM`, `TEC-BLADE`, `CON-FUGA-TERMICA`. En caso de conflicto, **prevalece la fuente citada más específica** (F30/F31 para el vehículo y la batería; F35/F36 para el BMS y su versión didáctica).
 
@@ -1707,6 +1844,7 @@ V7 = 142 kJ), el modelo se corrige antes de publicar.
 | Tramas reales de BMS, OBC, DC-DC, PDU y carrocería | `PREG-TRAMAS-AUX` | Solo se listan funciones ([F51·s07]); no hay IDs, ciclos ni señales de esos ECUs |
 | DBC de la matriz VCU-MCU | `RIE-SIN-DBC-MATRIZ` | El corpus trae la matriz `.xls`; el `.dbc` que CANTest necesita no existe y hay que generarlo |
 
+| Manual del M7 sin indexar | `PREG-M7-DIGITALIZACION` | Cargar los 278 PDF a la BD y al hub |
 ### 6.3 Contradicciones registradas
 
 | Par | Tipo | Tratamiento |
@@ -1741,7 +1879,7 @@ V7 = 142 kJ), el modelo se corrige antes de publicar.
 
 ### 7.3 Cómo citarlo
 
-> «Grafo de conocimiento acumulado del Seminario de Electromovilidad ITZ 2026 (G14), v2.7, 03-12-2026», con la cita de la fuente original que corresponda.
+> «Grafo de conocimiento acumulado del Seminario de Electromovilidad ITZ 2026 (G14), v2.8, 04-12-2026», con la cita de la fuente original que corresponda.
 
 ---
 

@@ -42,6 +42,7 @@
       <button class="nav-btn" id="nav_hev" data-i18n="nav_hev">Vehículos Híbridos (HEV)</button>
       <button class="nav-btn" id="nav_notes" data-i18n="nav_notes">📘 Anotaciones</button>
       <button class="nav-btn" id="nav_eprix" data-i18n="nav_eprix">🏎️ E-Prix</button>
+      <a class="nav-btn nav-btn--link" id="nav_can" href="../SimuCANConnect/index.html" data-i18n="nav_can">🔌 Red CAN EV</a>
       <a class="nav-btn nav-btn--link" href="../hub.html" data-i18n="nav_hub">Hub de demos</a>
       <a class="nav-btn nav-btn--link" href="../wiki/index.html" data-i18n="nav_wiki">Wiki</a>
       <button class="nav-btn" id="nav_back" style="display: none;" data-i18n="nav_back">⬅ Volver</button>
@@ -151,6 +152,19 @@
             <a href="eprix/eprix.html" class="action-btn" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center; padding: 0 0.85rem; border-radius: var(--radius-sm); font-size: 0.9rem;" title="Abrir en pantalla completa independiente" onclick="event.stopPropagation();">
               ↗
             </a>
+          </div>
+        </div>
+
+        <!-- Tarjeta SimuCANConnect (Simulador de Red CAN Bus EV) -->
+        <div class="module-card" id="card_goto_can">
+          <div class="card-icon-banner" aria-hidden="true">🔌</div>
+          <span class="card-tag" data-i18n="card_can_tag">Redes CAN & AUTOSAR</span>
+          <h2 class="card-title" data-i18n="card_can_title">SimuCANConnect (Red CAN EV)</h2>
+          <p class="card-desc" data-i18n="card_can_desc">
+            Simulador interactivo de red CAN Bus multi-dominio (PT-CAN, CH-CAN, BD-CAN, ADAS-CAN, DIAG-CAN) con Central Gateway AUTOSAR, tráfico en vivo y diagnóstico UDS.
+          </p>
+          <div class="card-btn" data-i18n="card_can_btn">
+            Abrir Simulador CAN ➔
           </div>
         </div>
       </div>

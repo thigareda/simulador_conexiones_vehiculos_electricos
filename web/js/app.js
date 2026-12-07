@@ -332,6 +332,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("card_goto_hev")?.addEventListener("click", () => switchView("hevMenu"));
   document.getElementById("card_goto_notes")?.addEventListener("click", () => switchView("notes"));
   document.getElementById("card_goto_eprix")?.addEventListener("click", () => switchView("eprix"));
+  document.getElementById("card_goto_can")?.addEventListener("click", () => {
+    window.location.href = "../SimuCANConnect/index.html";
+  });
 
   // Controles del Laboratorio de Baterías
   document.getElementById("btn_battery_back")?.addEventListener("click", () => switchView("bevMenu"));

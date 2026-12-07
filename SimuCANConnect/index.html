@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="purple" data-mode="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Didaktikos — SimuCANConnect (Simulador de Red CAN Bus EV)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web/css/style.css">
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-tokens.css">
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-components.css">
+  <link rel="stylesheet" href="../web/css/didaktikos-theme-bridge.css">
+  <link rel="stylesheet" href="css/simucan.css">
+  <link rel="icon" href="../web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg" type="image/svg+xml">
+</head>
+<body class="sc-page">
+
+  <!-- HUD Superior Didaktikos -->
+  <header class="top-navbar">
+    <div class="brand">
+      <div class="brand-icon--didaktikos">
+        <img src="../web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg" alt="Didaktikos">
+      </div>
+      <div>
+        <div class="brand-title">Electric Vehicle CAN Bus Simulator</div>
+        <div class="brand-subtitle">Simulación · Redes CAN · AUTOSAR · Diagnóstico</div>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <a class="nav-btn" href="../web/index.html">⬅ Volver a Didaktikos</a>
+      <a class="nav-btn active" href="#topologia">🔗 Red CAN</a>
+      <a class="nav-btn" href="#trafico">📡 Live Traffic</a>
+      <a class="nav-btn" href="#autosar">🧱 AUTOSAR</a>
+
+      <div class="ddk-theme-controls" role="group" aria-label="Temas y modo Didaktikos">
+        <div class="ddk-theme-dots">
+          <button class="ddk-dot-btn" data-ddk-theme="sky" title="Novato (Sky)" style="background:#7CDBD5;" aria-pressed="false"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="golden" title="Principiante (Golden)" style="background:#F9BE02;" aria-pressed="false"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="coral" title="Intermedio (Coral)" style="background:#F53240;" aria-pressed="false"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" style="background:#02C8A7;" aria-pressed="false"></button>
+          <button class="ddk-dot-btn" data-ddk-theme="purple" title="Experto (Purple)" style="background:#914499;" aria-pressed="true"></button>
+        </div>
+        <button class="ddk-mode-btn" id="ddk_mode_toggle" aria-pressed="true" title="Cambiar modo claro/oscuro">🌙 Oscuro</button>
+      </div>
+
+      <div class="sc-header-gamified">
+        <span class="sc-xp-pill">🏆 XP <strong id="sc_hud_xp">12,460</strong></span>
+        <span class="sc-pts-pill"><span class="sc-pts-plus">+</span> Puntos <strong id="sc_hud_pts">9,750</strong></span>
+      </div>
+    </nav>
+  </header>
+
+  <main class="sc-container" id="topologia">
+    <!-- Fila de 5 KPIs -->
+    <section class="sc-kpi-grid" aria-label="Indicadores de Red CAN">
+      <div class="sc-kpi-card">
+        <div class="sc-kpi-head">🧩 ECUs Activos</div>
+        <div class="sc-kpi-value"><span id="sc_kpi_active">19 / 23</span><span class="sc-kpi-sub" id="sc_kpi_active_pct">83%</span></div>
+        <div class="ddk-progress-track"><div class="ddk-progress-fill" id="sc_kpi_active_bar" style="width:83%; background:var(--ddk-aquamarine);"></div></div>
+      </div>
+
+      <div class="sc-kpi-card">
+        <div class="sc-kpi-head">✉️ Mensajes CAN</div>
+        <div class="sc-kpi-value" id="sc_kpi_msg_rate">0 msg/s</div>
+        <div class="sc-mini-bars" id="sc_kpi_msg_bars" aria-hidden="true">
+          <span class="sc-mini-bar"></span><span class="sc-mini-bar"></span><span class="sc-mini-bar"></span>
+          <span class="sc-mini-bar"></span><span class="sc-mini-bar"></span><span class="sc-mini-bar"></span>
+          <span class="sc-mini-bar"></span><span class="sc-mini-bar"></span>
+        </div>
+      </div>
+
+      <div class="sc-kpi-card">
+        <div class="sc-kpi-head">⏱️ Carga de Bus (Bus Load)</div>
+        <div class="sc-kpi-value" id="sc_kpi_load">0.0 %</div>
+        <div class="ddk-progress-track"><div class="ddk-progress-fill" id="sc_kpi_load_bar" style="width:0%; background:var(--ddk-sky);"></div></div>
+      </div>
+
+      <div class="sc-kpi-card">
+        <div class="sc-kpi-head">💓 Salud de Red</div>
+        <div class="sc-health-badge" id="sc_kpi_health">✔ ÓPTIMA</div>
+        <div class="sc-kpi-sub" id="sc_cgw_status_tag">Ruteo CGW: ACTIVO</div>
+      </div>
+
+      <div class="sc-kpi-card">
+        <div class="sc-kpi-head">🎮 Puntuación de Simulación</div>
+        <div class="sc-kpi-value" id="sc_kpi_score">9,750 pts</div>
+        <div class="sc-stars" aria-hidden="true">★★★★★</div>
+      </div>
+    </section>
+
+    <!-- Topología Multi-Dominio + CAN Node Manager -->
+    <section class="sc-main-grid">
+      <div class="sc-topology-board">
+        <!-- Columna Izquierda: Powertrain, Chassis, Diagnostics -->
+        <div class="sc-domain-col" id="sc_domains_left"></div>
+
+        <!-- Columna Central: Vehículo EV + Central Gateway -->
+        <div class="sc-center-hub">
+          <div class="sc-ev-diagram">
+            <svg viewBox="0 0 260 130" width="100%" aria-label="Vehículo Eléctrico EV">
+              <defs>
+                <linearGradient id="evBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#7CDBD5" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#914499" stop-opacity="0.45"/>
+                </linearGradient>
+              </defs>
+              <rect x="35" y="42" width="190" height="48" rx="18" fill="url(#evBodyGrad)" stroke="#7CDBD5" stroke-width="2"/>
+              <path d="M72 42 L102 18 L175 18 L205 42 Z" fill="rgba(124,219,213,0.18)" stroke="#7CDBD5" stroke-width="2"/>
+              <rect x="78" y="68" width="104" height="14" rx="4" fill="#F9BE02" fill-opacity="0.7" stroke="#F9BE02"/>
+              <circle cx="75" cy="92" r="16" fill="#1A132B" stroke="#02C8A7" stroke-width="3"/>
+              <circle cx="185" cy="92" r="16" fill="#1A132B" stroke="#02C8A7" stroke-width="3"/>
+              <text x="130" y="79" text-anchor="middle" fill="#1A132B" font-size="9" font-weight="800" font-family="Nunito">HV BATTERY PACK</text>
+            </svg>
+            <div class="sc-kpi-sub">Arquitectura Zonal EV · 5 Dominios CAN</div>
+          </div>
+
+          <div class="sc-cgw-box" id="sc_cgw_box">
+            <div class="sc-cgw-title">CENTRAL GATEWAY (AUTOSAR)</div>
+            <div class="sc-cgw-funcs">
+              <div class="sc-cgw-func">🔀 CAN Routing</div>
+              <div class="sc-cgw-func">🧹 Signal Filter</div>
+              <div class="sc-cgw-func">🧱 PDU Routing</div>
+              <div class="sc-cgw-func">🩺 Diag UDS</div>
+              <div class="sc-cgw-func">🌐 Net Mgmt</div>
+              <div class="sc-cgw-func">🔒 Isolator</div>
+            </div>
+            <div class="sc-cgw-actions">
+              <button type="button" class="ddk-btn-pill ddk-btn-pill--golden" id="sc_btn_uds_ping" style="padding:5px 10px;font-size:0.72rem;">🩺 Ping UDS 0x7DF</button>
+              <button type="button" class="ddk-btn-pill ddk-btn-pill--purple" id="sc_btn_toggle_cgw" style="padding:5px 10px;font-size:0.72rem;">🔀 Toggle CGW</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: ADAS, Body -->
+        <div class="sc-domain-col" id="sc_domains_right"></div>
+      </div>
+
+      <!-- Panel Derecho: CAN Node Manager -->
+      <aside class="sc-manager-panel" aria-label="CAN Node Manager">
+        <div class="sc-manager-title">⚙️ CAN NODE MANAGER</div>
+        <div class="sc-kpi-sub">Gestión en tiempo real de ECUs (ON/OFF)</div>
+
+        <div class="sc-manager-list" id="sc_node_manager_list"></div>
+
+        <button type="button" class="ddk-btn-play" id="sc_btn_play">
+          <span>▶ INICIAR SIMULACIÓN</span><span>➔</span>
+        </button>
+
+        <div class="sc-manager-actions">
+          <button type="button" class="sc-action-mini" id="sc_btn_reset">↺ Reset</button>
+          <button type="button" class="sc-action-mini" id="sc_btn_save">💾 Guardar</button>
+          <button type="button" class="sc-action-mini" id="sc_btn_load">📂 Cargar</button>
+          <button type="button" class="sc-action-mini" id="sc_btn_config">⚙️ Config.</button>
+        </div>
+
+        <div class="sc-config-drawer" id="sc_config_drawer" hidden>
+          <label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;">
+            <span>Aislamiento/Ruteo CGW</span>
+            <input type="checkbox" id="sc_chk_cgw_routing" checked>
+          </label>
+          <label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;">
+            <span>Velocidad Simulación</span>
+            <select id="sc_sel_speed" class="sc-select">
+              <option value="0.5">0.5x</option>
+              <option value="1" selected>1x</option>
+              <option value="2">2x</option>
+            </select>
+          </label>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Fila Inferior: Ruta Gamificada + Mini Topología + Live CAN Traffic + AUTOSAR -->
+    <section class="sc-bottom-grid">
+      <div class="sc-panel-card">
+        <div class="sc-panel-title">🎓 Ruta de Aprendizaje Gamificada</div>
+        <div class="sc-levels-row">
+          <div class="sc-level-step is-unlocked">🌱<br>Novato<br>Lv.1</div>
+          <div class="sc-level-step is-unlocked">⭐<br>Princip.<br>Lv.2</div>
+          <div class="sc-level-step is-unlocked">🏅<br>Interm.<br>Lv.3</div>
+          <div class="sc-level-step is-unlocked">🏆<br>Avanz.<br>Lv.4</div>
+          <div class="sc-level-step">👑<br>Experto<br>Lv.5</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:0.74rem;font-weight:800;">
+          <span>Progreso general del curso</span>
+          <span id="sc_learning_pct">82%</span>
+        </div>
+        <div class="ddk-progress-track">
+          <div class="ddk-progress-fill" id="sc_learning_bar" style="width:82%;"></div>
+        </div>
+      </div>
+
+      <div class="sc-panel-card">
+        <div class="sc-panel-title">🔗 Topología de Red (Multi-Dominio)</div>
+        <div class="sc-mini-topo">
+          <div class="sc-mini-node" style="background:var(--ddk-coral);color:#fff;">PT-CAN<br>(500k–1M)</div>
+          <div class="sc-mini-node" style="background:var(--ddk-sky);grid-row:span 2;padding:14px 10px;">CGW</div>
+          <div class="sc-mini-node" style="background:var(--ddk-purple);color:#fff;">ADAS<br>(0.5–2M)</div>
+          <div class="sc-mini-node" style="background:var(--ddk-sky);">CH-CAN<br>(250–500k)</div>
+          <div class="sc-mini-node" style="background:var(--ddk-aquamarine);">BD-CAN<br>(125–500k)</div>
+          <div class="sc-mini-node" style="background:var(--ddk-golden);grid-column:span 3;">DIAG-CAN (500k · OBD-II / UDS)</div>
+        </div>
+      </div>
+
+      <div class="sc-panel-card" id="trafico">
+        <div class="sc-panel-title">📡 Live CAN Traffic & Trama CAN / CAN FD</div>
+        <div class="sc-console-controls">
+          <select id="sc_filter_domain" class="sc-select" aria-label="Filtrar dominio">
+            <option value="ALL">Todos los dominios</option>
+            <option value="PT-CAN">PT-CAN</option>
+            <option value="CH-CAN">CH-CAN</option>
+            <option value="BD-CAN">BD-CAN</option>
+            <option value="ADAS-CAN">ADAS-CAN</option>
+            <option value="DIAG-CAN">DIAG-CAN</option>
+            <option value="CGW">Solo ruteo CGW</option>
+          </select>
+          <button type="button" class="sc-action-mini" id="sc_btn_pause_log">⏸ Pausar log</button>
+          <button type="button" class="sc-action-mini" id="sc_btn_clear_log">🧹 Limpiar</button>
+        </div>
+        <div class="sc-traffic-console" id="sc_traffic_console" aria-live="polite"></div>
+        <div class="sc-frame-anatomy" id="sc_frame_anatomy">
+          <div class="sc-frame-cell"><strong>SOF</strong>0</div>
+          <div class="sc-frame-cell"><strong>ID (11b)</strong>0x120</div>
+          <div class="sc-frame-cell"><strong>DLC</strong>0x08</div>
+          <div class="sc-frame-cell"><strong>DATA</strong>Inicia simulación para inspeccionar</div>
+          <div class="sc-frame-cell"><strong>CRC</strong>OK</div>
+          <div class="sc-frame-cell"><strong>ACK</strong>0</div>
+          <div class="sc-frame-cell"><strong>EOF</strong>7b</div>
+        </div>
+      </div>
+
+      <div class="sc-panel-card" id="autosar">
+        <div class="sc-panel-title">🧱 Capas de Comunicación AUTOSAR</div>
+        <div class="sc-autosar-stack" id="sc_autosar_stack">
+          <div class="sc-autosar-layer" data-layer="COM" style="background:#5B4B9E;">COM (Communication)</div>
+          <div class="sc-autosar-layer" data-layer="PduR" style="background:#2A76B8;">PduR (PDU Routing · CGW)</div>
+          <div class="sc-autosar-layer" data-layer="CanIf" style="background:#0B93A3;">CanIf (CAN Interface)</div>
+          <div class="sc-autosar-layer" data-layer="CanDrv" style="background:#159C68;">CanDrv (CAN Driver)</div>
+          <div class="sc-autosar-layer" data-layer="CAN_HW" style="background:#C98A1A;">CAN HW (Controller)</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sc-footer-bar">
+    <span>EV CAN Bus Simulator · Simulación de Red Vehicular · Diagnóstico UDS · AUTOSAR · CAN / CAN FD</span>
+    <span id="sc_footer_status">Sistema Listo</span>
+  </footer>
+
+  <script src="../web/js/theme.js"></script>
+  <script src="js/nodes.js"></script>
+  <script src="js/can_bus.js"></script>
+  <script src="js/simucan_ui.js"></script>
+</body>
+</html>
