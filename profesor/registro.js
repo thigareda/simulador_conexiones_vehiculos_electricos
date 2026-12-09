@@ -25,7 +25,7 @@
       var sel = byId("pr_institution");
       if (!sel) return;
       sel.innerHTML = institutions.map(function (i) {
-        return '<option value="' + i.id + '">' + i.short_name + " (" + i.institution_code + ")</option>";
+        return '<option value="' + i.id + '">' + i.name + " (" + i.code + ")</option>";
       }).join("");
       if (institutions[0]) renderCampuses(institutions[0].id);
     });

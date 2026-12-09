@@ -1,12 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0
 /**
  * Didaktikos · Rutas REST del Módulo Profesor Multi-Universidad e Invitaciones QR
- * Endpoints B.2:
- *   - Catálogo de universidades y auto-registro docente inmediato
- *   - Grupos, cotitulares y generación/revocación de QR / enlaces de invitación
- *   - Aceptación de invitación por alumnos (creación de contraseña propia o unión directa)
- *   - Administración de alumnos (asignar, mover, dar de baja lógica)
- *   - Evaluaciones del grupo, detalle de intentos y exportación CSV
+ * Endpoints B.2 alineados exactamente con el esquema MariaDB (02_ddl + 09_migracion).
  */
 import crypto from "node:crypto";
 import {
@@ -33,6 +28,14 @@ function csvCell(v) {
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
+function splitFullName(fullName) {
+  const parts = String(fullName || "").trim().split(/\s+/).filter(Boolean);
+  const firstName = (parts[0] || "Usuario").slice(0, 120);
+  const lastName = (parts[1] || firstName).slice(0, 120);
+  const secondLastName = parts.length > 2 ? parts.slice(2).join(" ").slice(0, 120) : null;
+  return { firstName, lastName, secondLastName };
+}
+
 async function assertTeacherOwnsGroup(db, authUser, groupId) {
   if (hasRole(authUser, "admin_global")) {
     const g = await db.queryOne("SELECT * FROM course_groups WHERE id = ? AND deleted_at IS NULL", [groupId]);
@@ -56,7 +59,7 @@ export async function handleTeacherRoutes(ctx) {
     COOKIE_NAME, SESSION_TTL,
     registerLimiter,
     sendJson, readJsonBody, authenticateRequest,
-    isHttpsRequest, toUtcIso, parseUtcDateMs, parseJsonSafe,
+    isHttpsRequest, toUtcIso, parseUtcDateMs,
     writeAuditLog, loadFrozenAttemptQuestions,
   } = ctx;
 
@@ -65,11 +68,11 @@ export async function handleTeacherRoutes(ctx) {
   // ---------------------------------------------------------------------------
   if (method === "GET" && path === "/api/v1/institutions") {
     const institutions = await db.query(
-      `SELECT id, institution_code, short_name, legal_name, institution_type, network_name
-       FROM institutions WHERE is_active = 1 ORDER BY short_name ASC`
+      `SELECT id, code, name, institution_type, network_name
+       FROM institutions WHERE is_active = 1 AND deleted_at IS NULL ORDER BY name ASC`
     );
     const campuses = await db.query(
-      `SELECT id, institution_id, campus_code, name, city, state_name
+      `SELECT id, institution_id, code, name, city, state_region
        FROM campuses WHERE is_active = 1 ORDER BY name ASC`
     );
     return sendJson(res, 200, { ok: true, institutions, campuses });
@@ -98,11 +101,11 @@ export async function handleTeacherRoutes(ctx) {
     if (password.length < 8) {
       return sendJson(res, 400, { ok: false, error: "password_too_short" });
     }
-    if (!curp || curp.length < 10 || !rfc || rfc.length < 10) {
-      return sendJson(res, 400, { ok: false, error: "curp_and_rfc_required" });
+    if (curp.length !== 18 || rfc.length < 12 || rfc.length > 13) {
+      return sendJson(res, 400, { ok: false, error: "curp_and_rfc_invalid" });
     }
 
-    const dup = await db.queryOne("SELECT id FROM users WHERE email = ? LIMIT 1", [email]);
+    const dup = await db.queryOne("SELECT id FROM users WHERE LOWER(email) = ? AND deleted_at IS NULL LIMIT 1", [email]);
     if (dup) {
       return sendJson(res, 409, { ok: false, error: "email_already_registered" });
     }
@@ -110,18 +113,19 @@ export async function handleTeacherRoutes(ctx) {
     const baseUser = email.split("@")[0].replace(/[^a-z0-9._-]/gi, "").slice(0, 28) || "profesor";
     const username = `${baseUser}.${randomTokenHex(2)}`;
     const publicId = crypto.randomUUID();
-    const passHash = await hashPassword(password);
-    const sid = randomTokenHex(32);
-    const sidHash = sha256Hex(sid);
+    const passHash = hashPassword(password);
+    const rawToken = randomTokenHex(32);
+    const tokenHash = sha256Hex(rawToken);
+    const sessionUuid = crypto.randomUUID();
+    const { firstName, lastName, secondLastName } = splitFullName(fullName);
 
     let createdUserId = null;
     let resolvedInstitutionId = null;
     let resolvedCampusId = null;
 
     await db.withTransaction(async (tx) => {
-      // Resolver institución y campus existente o crear nueva universidad al vuelo
       if (body.institutionId) {
-        const inst = await tx.queryOne("SELECT id FROM institutions WHERE id = ? AND is_active = 1", [Number(body.institutionId)]);
+        const inst = await tx.queryOne("SELECT id FROM institutions WHERE id = ? AND is_active = 1 AND deleted_at IS NULL", [Number(body.institutionId)]);
         if (!inst) throw Object.assign(new Error("institution_not_found"), { statusCode: 404 });
         resolvedInstitutionId = inst.id;
         if (body.campusId) {
@@ -131,8 +135,8 @@ export async function handleTeacherRoutes(ctx) {
         if (!resolvedCampusId && body.newCampusName) {
           const cCode = `CAMP-${randomTokenHex(3).toUpperCase()}`;
           const insC = await tx.query(
-            `INSERT INTO campuses (institution_id, campus_code, name, is_active) VALUES (?, ?, ?, 1)`,
-            [resolvedInstitutionId, cCode, String(body.newCampusName).trim().slice(0, 120)]
+            `INSERT INTO campuses (institution_id, code, name, city, state_region, is_active) VALUES (?, ?, ?, 'Por definir', 'México', 1)`,
+            [resolvedInstitutionId, cCode, String(body.newCampusName).trim().slice(0, 160)]
           );
           resolvedCampusId = insC.insertId;
         }
@@ -145,54 +149,69 @@ export async function handleTeacherRoutes(ctx) {
         if (newInstName.length < 3) {
           throw Object.assign(new Error("institution_required"), { statusCode: 400 });
         }
-        const instCode = String(body.newInstitutionCode || `UNI-${randomTokenHex(3).toUpperCase()}`).trim().toUpperCase().slice(0, 32);
-        const networkName = String(body.networkName || "Red Universitaria").trim().slice(0, 120);
+        const instCode = String(body.newInstitutionCode || `UNI-${randomTokenHex(3).toUpperCase()}`).trim().toUpperCase().slice(0, 30);
+        const networkName = String(body.networkName || "Red Universitaria").trim().slice(0, 100);
         const insI = await tx.query(
-          `INSERT INTO institutions (institution_code, short_name, legal_name, institution_type, network_name, is_active)
-           VALUES (?, ?, ?, 'universidad', ?, 1)`,
-          [instCode, newInstName.slice(0, 80), newInstName.slice(0, 200), networkName]
+          `INSERT INTO institutions (code, name, network_name, institution_type, is_active)
+           VALUES (?, ?, ?, 'public_university', 1)`,
+          [instCode, newInstName.slice(0, 190), networkName]
         );
         resolvedInstitutionId = insI.insertId;
-        const campusName = String(body.newCampusName || "Campus Principal").trim().slice(0, 120);
+        const campusName = String(body.newCampusName || "Campus Principal").trim().slice(0, 160);
         const insC = await tx.query(
-          `INSERT INTO campuses (institution_id, campus_code, name, is_active) VALUES (?, ?, ?, 1)`,
-          [resolvedInstitutionId, `${instCode}-01`.slice(0, 32), campusName]
+          `INSERT INTO campuses (institution_id, code, name, city, state_region, is_active) VALUES (?, ?, ?, 'Por definir', 'México', 1)`,
+          [resolvedInstitutionId, `${instCode}-01`.slice(0, 40), campusName]
         );
         resolvedCampusId = insC.insertId;
       }
 
       const insU = await tx.query(
-        `INSERT INTO users (public_id, username, email, password_hash, status, email_verified_at)
-         VALUES (?, ?, ?, ?, 'active', UTC_TIMESTAMP(3))`,
+        `INSERT INTO users (public_id, username, email, password_hash, password_algo, primary_role_hint, account_status, last_login_at)
+         VALUES (?, ?, ?, ?, 'scrypt', 'profesor_evaluador', 'active', UTC_TIMESTAMP(3))`,
         [publicId, username, email, passHash]
       );
       createdUserId = insU.insertId;
 
       await tx.query(
-        `INSERT INTO user_profiles (user_id, full_name, display_name, academic_title, preferred_lang, preferred_theme, preferred_mode)
-         VALUES (?, ?, ?, ?, 'es', 'sky', 'dark')`,
-        [createdUserId, fullName, fullName.split(/\s+/)[0] || fullName, academicTitle]
+        `INSERT INTO user_profiles (user_id, display_name, first_name, last_name, second_last_name, academic_title)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+        [createdUserId, fullName.slice(0, 120), firstName, lastName, secondLastName, academicTitle]
       );
 
       await tx.query(
-        `INSERT INTO user_sensitive_data (user_id, curp, rfc, personal_phone, institutional_verified)
+        `INSERT INTO user_preferences (user_id, lang_code, theme_code, dark_mode, sound_enabled)
+         VALUES (?, 'es', 'sky', 1, 1)`,
+        [createdUserId]
+      );
+
+      await tx.query(
+        `INSERT INTO user_sensitive_data (user_id, curp, rfc, mobile_phone, institutional_verified)
          VALUES (?, ?, ?, ?, 0)`,
         [createdUserId, curp, rfc, phone || null]
       );
 
-      const roleRow = await tx.queryOne("SELECT id FROM roles WHERE role_code = 'profesor_evaluador' LIMIT 1");
+      const roleRow = await tx.queryOne("SELECT id FROM roles WHERE code = 'profesor_evaluador' LIMIT 1");
       if (roleRow) {
         await tx.query(
-          `INSERT INTO user_roles (user_id, role_id, institution_id, campus_id, is_active)
-           VALUES (?, ?, ?, ?, 1)`,
-          [createdUserId, roleRow.id, resolvedInstitutionId, resolvedCampusId]
+          `INSERT INTO user_roles (user_id, role_id, institution_id, assignment_note, is_active)
+           VALUES (?, ?, ?, 'Auto-registro docente multi-universidad', 1)`,
+          [createdUserId, roleRow.id, resolvedInstitutionId]
+        );
+      }
+
+      const noviceRank = await tx.queryOne("SELECT id FROM gamification_ranks WHERE rank_code = 'novato' LIMIT 1");
+      if (noviceRank) {
+        await tx.query(
+          `INSERT INTO user_gamification_state (user_id, current_rank_id, current_level, total_xp_points, spendable_coins, current_streak_days, best_streak_days, last_activity_date)
+           VALUES (?, ?, 1, 0, 0, 1, 1, UTC_DATE())`,
+          [createdUserId, noviceRank.id]
         );
       }
 
       await tx.query(
-        `INSERT INTO user_sessions (session_token_hash, user_id, ip_address, user_agent, expires_at)
-         VALUES (?, ?, ?, ?, DATE_ADD(UTC_TIMESTAMP(3), INTERVAL ? SECOND))`,
-        [sidHash, createdUserId, ip, String(req.headers["user-agent"] || "").slice(0, 255), SESSION_TTL]
+        `INSERT INTO user_sessions (session_token_id, user_id, token_sha256, auth_method, ip_address, user_agent, next_redirect_path, expires_at)
+         VALUES (?, ?, ?, 'local_password', ?, ?, '/profesor/index.html', DATE_ADD(UTC_TIMESTAMP(3), INTERVAL ? SECOND))`,
+        [sessionUuid, createdUserId, tokenHash, ip, String(req.headers["user-agent"] || "").slice(0, 255), SESSION_TTL]
       );
 
       await writeAuditLog(tx, {
@@ -218,7 +237,7 @@ export async function handleTeacherRoutes(ctx) {
         campusId: resolvedCampusId,
       },
     }, {
-      "Set-Cookie": serializeSessionCookie(COOKIE_NAME, sid, { maxAgeSec: SESSION_TTL, secure: isHttpsRequest(req) }),
+      "Set-Cookie": serializeSessionCookie(COOKIE_NAME, rawToken, SESSION_TTL, isHttpsRequest(req)),
     });
   }
 
@@ -232,9 +251,9 @@ export async function handleTeacherRoutes(ctx) {
       `SELECT gil.id, gil.token, gil.join_code, gil.label, gil.expires_at, gil.max_uses, gil.uses_count, gil.is_active, gil.revoked_at,
               cg.id AS group_id, cg.group_code, cg.name AS group_name, cg.max_students, cg.allow_self_enroll,
               c.title_es AS course_title,
-              inst.short_name AS institution_name,
+              inst.name AS institution_name,
               camp.name AS campus_name,
-              COALESCE(up.full_name, u.username) AS teacher_name
+              COALESCE(up.display_name, u.username) AS teacher_name
        FROM group_invite_links gil
        JOIN course_groups cg ON cg.id = gil.group_id
        JOIN courses c ON c.id = cg.course_id
@@ -312,7 +331,7 @@ export async function handleTeacherRoutes(ctx) {
       return sendJson(res, 409, { ok: false, error: "invite_full" });
     }
 
-    const dup = await db.queryOne("SELECT id FROM users WHERE email = ? LIMIT 1", [email]);
+    const dup = await db.queryOne("SELECT id FROM users WHERE LOWER(email) = ? AND deleted_at IS NULL LIMIT 1", [email]);
     if (dup) {
       return sendJson(res, 409, { ok: false, error: "email_already_registered" });
     }
@@ -328,31 +347,48 @@ export async function handleTeacherRoutes(ctx) {
     const baseUser = email.split("@")[0].replace(/[^a-z0-9._-]/gi, "").slice(0, 28) || "alumno";
     const username = `${baseUser}.${randomTokenHex(2)}`;
     const publicId = crypto.randomUUID();
-    const passHash = await hashPassword(password);
-    const sid = randomTokenHex(32);
-    const sidHash = sha256Hex(sid);
+    const passHash = hashPassword(password);
+    const rawToken = randomTokenHex(32);
+    const tokenHash = sha256Hex(rawToken);
+    const sessionUuid = crypto.randomUUID();
+    const { firstName, lastName, secondLastName } = splitFullName(fullName);
     let createdUserId = null;
 
     await db.withTransaction(async (tx) => {
       const insU = await tx.query(
-        `INSERT INTO users (public_id, username, email, password_hash, status, email_verified_at)
-         VALUES (?, ?, ?, ?, 'active', UTC_TIMESTAMP(3))`,
+        `INSERT INTO users (public_id, username, email, password_hash, password_algo, primary_role_hint, account_status, last_login_at)
+         VALUES (?, ?, ?, ?, 'scrypt', 'alumno', 'active', UTC_TIMESTAMP(3))`,
         [publicId, username, email, passHash]
       );
       createdUserId = insU.insertId;
 
       await tx.query(
-        `INSERT INTO user_profiles (user_id, full_name, display_name, student_id_code, preferred_lang, preferred_theme, preferred_mode)
-         VALUES (?, ?, ?, ?, 'es', 'sky', 'dark')`,
-        [createdUserId, fullName, fullName.split(/\s+/)[0] || fullName, matricula || null]
+        `INSERT INTO user_profiles (user_id, display_name, first_name, last_name, second_last_name, student_enrollment_code)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+        [createdUserId, fullName.slice(0, 120), firstName, lastName, secondLastName, matricula || null]
       );
 
-      const roleRow = await tx.queryOne("SELECT id FROM roles WHERE role_code = 'alumno' LIMIT 1");
+      await tx.query(
+        `INSERT INTO user_preferences (user_id, lang_code, theme_code, dark_mode, sound_enabled)
+         VALUES (?, 'es', 'sky', 1, 1)`,
+        [createdUserId]
+      );
+
+      const roleRow = await tx.queryOne("SELECT id FROM roles WHERE code = 'alumno' LIMIT 1");
       if (roleRow) {
         await tx.query(
-          `INSERT INTO user_roles (user_id, role_id, institution_id, campus_id, is_active)
-           VALUES (?, ?, ?, ?, 1)`,
-          [createdUserId, roleRow.id, invite.institution_id, invite.campus_id]
+          `INSERT INTO user_roles (user_id, role_id, institution_id, assignment_note, is_active)
+           VALUES (?, ?, ?, 'Auto-registro vía invitación QR/enlace', 1)`,
+          [createdUserId, roleRow.id, invite.institution_id]
+        );
+      }
+
+      const noviceRank = await tx.queryOne("SELECT id FROM gamification_ranks WHERE rank_code = 'novato' LIMIT 1");
+      if (noviceRank) {
+        await tx.query(
+          `INSERT INTO user_gamification_state (user_id, current_rank_id, current_level, total_xp_points, spendable_coins, current_streak_days, best_streak_days, last_activity_date)
+           VALUES (?, ?, 1, 0, 0, 1, 1, UTC_DATE())`,
+          [createdUserId, noviceRank.id]
         );
       }
 
@@ -370,9 +406,9 @@ export async function handleTeacherRoutes(ctx) {
       );
 
       await tx.query(
-        `INSERT INTO user_sessions (session_token_hash, user_id, ip_address, user_agent, expires_at)
-         VALUES (?, ?, ?, ?, DATE_ADD(UTC_TIMESTAMP(3), INTERVAL ? SECOND))`,
-        [sidHash, createdUserId, ip, String(req.headers["user-agent"] || "").slice(0, 255), SESSION_TTL]
+        `INSERT INTO user_sessions (session_token_id, user_id, token_sha256, auth_method, ip_address, user_agent, next_redirect_path, expires_at)
+         VALUES (?, ?, ?, 'local_password', ?, ?, '/hub.html', DATE_ADD(UTC_TIMESTAMP(3), INTERVAL ? SECOND))`,
+        [sessionUuid, createdUserId, tokenHash, ip, String(req.headers["user-agent"] || "").slice(0, 255), SESSION_TTL]
       );
     });
 
@@ -381,7 +417,7 @@ export async function handleTeacherRoutes(ctx) {
       joinedGroupId: invite.group_id,
       user: { publicId, username, displayName: fullName, email, primaryRole: "alumno" },
     }, {
-      "Set-Cookie": serializeSessionCookie(COOKIE_NAME, sid, { maxAgeSec: SESSION_TTL, secure: isHttpsRequest(req) }),
+      "Set-Cookie": serializeSessionCookie(COOKIE_NAME, rawToken, SESSION_TTL, isHttpsRequest(req)),
     });
   }
 
@@ -464,7 +500,7 @@ export async function handleTeacherRoutes(ctx) {
     const isAdmin = hasRole(authUser, "admin_global");
     const groups = await db.query(
       `SELECT cg.id, cg.group_code, cg.name, cg.schedule_summary, cg.max_students, cg.group_status, cg.allow_self_enroll,
-              c.title_es AS course_title, camp.name AS campus_name, inst.short_name AS institution_name,
+              c.title_es AS course_title, camp.name AS campus_name, inst.name AS institution_name,
               (SELECT COUNT(*) FROM enrollments e WHERE e.group_id = cg.id AND e.academic_status = 'active' AND e.deleted_at IS NULL) AS active_students
        FROM course_groups cg
        JOIN courses c ON c.id = cg.course_id
@@ -492,13 +528,17 @@ export async function handleTeacherRoutes(ctx) {
     }
 
     const teacherRole = await db.queryOne(
-      `SELECT campus_id, institution_id FROM user_roles WHERE user_id = ? AND is_active = 1 ORDER BY id ASC LIMIT 1`,
+      `SELECT institution_id FROM user_roles WHERE user_id = ? AND is_active = 1 AND institution_id IS NOT NULL ORDER BY id ASC LIMIT 1`,
       [authUser.userId]
     );
-    let campusId = body.campusId ? Number(body.campusId) : teacherRole?.campus_id;
+    let campusId = body.campusId ? Number(body.campusId) : null;
+    if (!campusId && teacherRole?.institution_id) {
+      const c = await db.queryOne("SELECT id FROM campuses WHERE institution_id = ? AND is_active = 1 ORDER BY id ASC LIMIT 1", [teacherRole.institution_id]);
+      campusId = c?.id || null;
+    }
     if (!campusId) {
       const c = await db.queryOne("SELECT id FROM campuses WHERE is_active = 1 ORDER BY id ASC LIMIT 1");
-      campusId = c?.id;
+      campusId = c?.id || null;
     }
     const course = await db.queryOne("SELECT id FROM courses WHERE is_active = 1 ORDER BY id ASC LIMIT 1");
     const term = await db.queryOne("SELECT id FROM academic_terms ORDER BY is_current DESC, id DESC LIMIT 1");
@@ -755,7 +795,7 @@ export async function handleTeacherRoutes(ctx) {
       `SELECT ea.attempt_code, ea.student_user_id, ea.bank_version, ea.status, ea.total_questions,
               ea.correct_count, ea.score_partial, ea.auto_score_pct, ea.teacher_override_score_pct,
               ea.infractions_count, ea.started_at, ea.finished_at,
-              COALESCE(up.full_name, u.username) AS student_name, up.student_id_code AS matricula
+              COALESCE(up.display_name, u.username) AS student_name, up.student_enrollment_code AS matricula
        FROM eval_attempts ea
        JOIN enrollments e ON e.student_user_id = ea.student_user_id AND e.group_id = ? AND e.deleted_at IS NULL
        JOIN users u ON u.id = ea.student_user_id

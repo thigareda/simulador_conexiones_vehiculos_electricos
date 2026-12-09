@@ -87,14 +87,14 @@ SELECT
   cg.name AS group_name,
   cg.evaluator_teacher_id AS titular_teacher_id,
   inst.id AS institution_id,
-  inst.short_name AS institution_name,
+  inst.name AS institution_name,
   camp.name AS campus_name,
   e.id AS enrollment_id,
   e.student_user_id,
   u.username,
   u.email,
-  up.full_name,
-  up.student_id_code AS matricula,
+  up.display_name AS full_name,
+  up.student_enrollment_code AS matricula,
   e.academic_status,
   e.progress_pct,
   e.enrolled_at,
@@ -136,6 +136,6 @@ WHERE cg.deleted_at IS NULL
 GROUP BY cg.id, cg.group_code, ee.id, ee.exam_code, ee.title, ee.exam_mode, COALESCE(ea.bank_version, '1.0'), COALESCE(eaa.question_type, eaa.item_kind);
 
 -- 6 · Registro de migración ---------------------------------------------------
-INSERT INTO schema_migrations_log (version, description)
-VALUES ('09_migracion_modulo_profesor', 'Módulo Profesor multi-universidad, invitaciones QR/enlace y vistas docentes')
-ON DUPLICATE KEY UPDATE description = VALUES(description);
+INSERT INTO schema_migrations_log (migration_version, script_filename, checksum_sha256, executed_by, status)
+VALUES ('09_modulo_profesor', '09_migracion_modulo_profesor.sql', REPEAT('0', 64), CURRENT_USER(), 'applied')
+ON DUPLICATE KEY UPDATE status = VALUES(status), applied_at = UTC_TIMESTAMP(3);
