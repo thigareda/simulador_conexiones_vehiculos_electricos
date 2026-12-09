@@ -1,0 +1,311 @@
+/* SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0 */
+/* Rediseño Split-Card Glassmorphism basado en "Interfaz sign in professor.webp" */
+
+.pr-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #131022;
+  background-image:
+    radial-gradient(circle at 12% 82%, rgba(56, 189, 248, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 86% 24%, rgba(249, 190, 2, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(145, 68, 153, 0.14) 0%, transparent 60%);
+  color: #F8FAFC;
+  font-family: var(--ddk-font-body);
+}
+
+.pr-topbar {
+  background: rgba(24, 20, 44, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 24px;
+}
+
+.pr-topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pr-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.pr-nav a {
+  color: #CBD5E1;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: color 0.15s ease;
+}
+
+.pr-nav a:hover {
+  color: #FFFFFF;
+}
+
+.pr-nav-pill {
+  padding: 7px 16px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.pr-nav-pill:hover {
+  border-color: #7CDBD5;
+  background: rgba(124, 219, 213, 0.12);
+}
+
+.pr-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 18px 42px;
+}
+
+.pr-split {
+  width: 100%;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.pr-glass-card {
+  position: relative;
+  border-radius: 20px;
+  background: rgba(34, 29, 54, 0.78);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+/* --- Panel Izquierdo: Ilustración y Branding --- */
+.pr-showcase {
+  padding: 32px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(124, 219, 213, 0.14), transparent 45%),
+    radial-gradient(circle at 15% 88%, rgba(249, 190, 2, 0.14), transparent 45%),
+    rgba(30, 26, 48, 0.85);
+}
+
+.pr-showcase-illu {
+  width: 100%;
+  max-width: 280px;
+}
+
+.pr-showcase-title {
+  margin: 0;
+  font-family: var(--ddk-font-body);
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: #FFFFFF;
+}
+
+.pr-showcase-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #94A3B8;
+}
+
+/* --- Panel Derecho: Formulario --- */
+.pr-form-panel {
+  padding: 30px 32px;
+}
+
+.pr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: #F9BE02;
+  color: #1A132B;
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pr-title {
+  margin: 12px 0 6px;
+  font-family: var(--ddk-font-body);
+  font-weight: 800;
+  font-size: 1.65rem;
+  color: #FFFFFF;
+}
+
+.pr-desc {
+  margin: 0 0 20px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: #94A3B8;
+}
+
+.pr-form {
+  display: grid;
+  gap: 14px;
+}
+
+.pr-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.pr-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pr-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #CBD5E1;
+}
+
+.pr-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.pr-input-wrap:focus-within {
+  border-color: #22D3EE;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.pr-input-icon {
+  padding-left: 12px;
+  font-size: 0.92rem;
+  opacity: 0.72;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.pr-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #F8FAFC;
+  font-family: var(--ddk-font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 10px 12px;
+}
+
+.pr-input::placeholder {
+  color: #64748B;
+}
+
+.pr-select {
+  appearance: auto;
+  cursor: pointer;
+}
+
+.pr-select option {
+  background: #1E1A30;
+  color: #F8FAFC;
+}
+
+.pr-eye-btn {
+  background: transparent;
+  border: none;
+  color: #94A3B8;
+  cursor: pointer;
+  padding: 0 12px;
+  font-size: 0.95rem;
+}
+
+.pr-eye-btn:hover {
+  color: #FFFFFF;
+}
+
+.pr-check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: #CBD5E1;
+}
+
+.pr-new-inst-box {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(124, 219, 213, 0.35);
+}
+
+.pr-new-inst-box[hidden] {
+  display: none;
+}
+
+.pr-submit-btn {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  background: linear-gradient(90deg, #1ED4B7 0%, #3B82F6 100%);
+  color: #FFFFFF;
+  font-family: var(--ddk-font-body);
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(30, 212, 183, 0.25);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.pr-submit-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.pr-login-footer {
+  text-align: center;
+  font-size: 0.82rem;
+  color: #94A3B8;
+  margin: 4px 0 0;
+}
+
+.pr-login-footer a {
+  color: #38BDF8;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pr-login-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .pr-split { grid-template-columns: 1fr; }
+  .pr-showcase { padding: 24px 20px; }
+}
+
+@media (max-width: 620px) {
+  .pr-row-2 { grid-template-columns: 1fr; }
+  .pr-form-panel { padding: 22px 18px; }
+}

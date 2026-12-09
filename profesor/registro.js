@@ -39,6 +39,16 @@
     var newBox = byId("pr_new_inst_box");
     var campWrap = byId("pr_campus_wrap");
     var statusEl = byId("pr_status");
+    var togglePw = byId("pr_toggle_pw");
+    var pwInput = byId("pr_password");
+
+    if (togglePw && pwInput) {
+      togglePw.addEventListener("click", function () {
+        var isPw = pwInput.type === "password";
+        pwInput.type = isPw ? "text" : "password";
+        togglePw.textContent = isPw ? "🙈" : "👁️";
+      });
+    }
 
     if (instSel) {
       instSel.addEventListener("change", function () {
