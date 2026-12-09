@@ -125,6 +125,9 @@
 
     return {
       id: payload.attemptCode,
+      bankVersion: payload.bankVersion || "1.0",
+      examMode: payload.examMode || "graded_exam",
+      streak: 0,
       startedAt: startedMs,
       deadline: deadlineMs,
       questionStartedAt: nowServerMs(),
@@ -303,6 +306,105 @@
     });
   }
 
+  function isV2AnswerComplete(question, val) {
+    if (!question.tipo) return val != null;
+    if (question.tipo === "multiple_choice" || question.tipo === "negative_choice") {
+      return Array.isArray(val) && val.length === 3;
+    }
+    if (question.tipo === "matching_columns") {
+      var left = question.columna_izquierda || [];
+      return val && typeof val === "object" && left.every(function (term) { return val[term] !== undefined && val[term] !== null; });
+    }
+    if (question.tipo === "image_hotspot") {
+      return val && typeof val === "object" && typeof val.x === "number" && typeof val.y === "number";
+    }
+    return typeof val === "string" && val.length > 0;
+  }
+
+  function difficultyBadgeHtml(dif) {
+    if (dif === "basica" || dif === "basic") {
+      return '<span class="eval-diff-badge is-basic">🌱 Calentamiento · Básica</span>';
+    }
+    if (dif === "avanzada" || dif === "advanced") {
+      return '<span class="eval-diff-badge is-advanced">🔥 Reto · Avanzada</span>';
+    }
+    return '<span class="eval-diff-badge">⚡ Intermedia</span>';
+  }
+
+  function renderExamV2Body(question, selected) {
+    var tipo = question.tipo;
+    var metaHtml = '<div class="eval-v2-meta">' + difficultyBadgeHtml(question.dificultad);
+    if (tipo === "negative_choice") {
+      metaHtml += '<span class="eval-neg-badge">⚠️ Enunciado en negativo · Selecciona 3 que NO aplican</span>';
+    }
+    if (tipo === "multiple_choice" || tipo === "negative_choice") {
+      var countSel = Array.isArray(selected) ? selected.length : 0;
+      metaHtml += '<span class="eval-sel-counter" id="eval_sel_counter" aria-live="polite">' + countSel + ' de 3</span>';
+    }
+    if (current && current.examMode === "practice" && current.streak > 0) {
+      metaHtml += '<span class="eval-streak-badge">🔥 Racha: ' + current.streak + '</span>';
+    }
+    metaHtml += "</div>";
+
+    var mediaHtml = (question.imagen && tipo !== "image_hotspot")
+      ? '<div class="eval-question-media"><img src="' + esc(question.imagen) + '" alt="' + esc(question.imagen_alt || question.enunciado) + '"></div>'
+      : "";
+
+    if (tipo === "multiple_choice" || tipo === "negative_choice") {
+      var arr = Array.isArray(selected) ? selected : [];
+      var optsHtml = (question.opciones || []).map(function (opt, i) {
+        var isOn = arr.indexOf(i) !== -1;
+        return '<button type="button" class="exam-option' + (isOn ? " is-selected" : "") +
+          '" role="checkbox" aria-checked="' + isOn + '" data-index="' + i + '">' +
+          '<span class="exam-letter">' + (isOn ? "✓" : String.fromCharCode(65 + i)) + "</span>" +
+          '<span class="exam-option-text">' + esc(opt.texto) + "</span></button>";
+      }).join("");
+      return metaHtml + mediaHtml + '<p class="exam-prompt" id="eval_prompt" tabindex="-1">' + esc(question.enunciado) + "</p>" +
+        '<div class="eval-options-v2" id="eval_options">' + optsHtml + "</div>";
+    }
+
+    if (tipo === "matching_columns") {
+      var mapVal = (selected && typeof selected === "object") ? selected : {};
+      var leftHtml = (question.columna_izquierda || []).map(function (term) {
+        var assignedIdx = mapVal[term];
+        var assignedText = (assignedIdx !== undefined && question.columna_derecha[assignedIdx]) ? question.columna_derecha[assignedIdx] : "Sin asignar (clic o arrastra)";
+        return '<button type="button" class="eval-match-term' + (assignedIdx !== undefined ? " is-paired" : "") + '" data-term="' + esc(term) + '">' +
+          esc(term) + '<span class="eval-match-assigned">→ ' + esc(assignedText) + "</span></button>";
+      }).join("");
+      var rightHtml = (question.columna_derecha || []).map(function (item, idx) {
+        return '<button type="button" class="eval-match-right" draggable="true" data-ridx="' + idx + '">' +
+          (idx + 1) + ". " + esc(item) + "</button>";
+      }).join("");
+      return metaHtml + mediaHtml + '<p class="exam-prompt" id="eval_prompt" tabindex="-1">' + esc(question.enunciado) + "</p>" +
+        '<div class="eval-match-grid" id="eval_match_grid">' +
+          '<div class="eval-match-col" id="eval_match_left">' + leftHtml + "</div>" +
+          '<div class="eval-match-col" id="eval_match_right">' + rightHtml + "</div>" +
+        "</div>";
+    }
+
+    if (tipo === "image_hotspot") {
+      var hasPin = selected && typeof selected === "object" && typeof selected.x === "number";
+      var pinStyle = hasPin ? ' style="left:' + (selected.x * 100).toFixed(2) + "%;top:" + (selected.y * 100).toFixed(2) + '%;"' : ' hidden';
+      return metaHtml + '<p class="exam-prompt" id="eval_prompt" tabindex="-1">' + esc(question.enunciado) + "</p>" +
+        '<div style="text-align:center;"><div class="eval-hotspot-wrap" id="eval_hotspot_wrap">' +
+          '<img src="' + esc(question.imagen) + '" alt="' + esc(question.imagen_alt || question.enunciado) + '" id="eval_hotspot_img">' +
+          '<span class="eval-hotspot-pin" id="eval_hotspot_pin"' + pinStyle + "></span>" +
+        "</div></div>";
+    }
+
+    // scenario_branching
+    var decHtml = (question.decisiones || []).map(function (d, i) {
+      var isSel = selected === d.id;
+      return '<button type="button" class="exam-option' + (isSel ? " is-selected" : "") + '" data-dec-id="' + esc(d.id) + '">' +
+        '<span class="exam-letter">' + String.fromCharCode(65 + i) + "</span>" +
+        '<span class="exam-option-text">' + esc(d.texto) + "</span></button>";
+    }).join("");
+    return metaHtml + mediaHtml +
+      (question.contexto ? '<div class="eval-scenario-ctx">' + esc(question.contexto) + "</div>" : "") +
+      '<p class="exam-prompt" id="eval_prompt" tabindex="-1">' + esc(question.enunciado) + "</p>" +
+      '<div class="exam-options" id="eval_options">' + decHtml + "</div>";
+  }
+
   function renderExam() {
     VIEW = "exam";
     document.body.classList.add("eval-locked");
@@ -313,16 +415,31 @@
     if (!question) { submit("finished"); return; }
     var selected = a.answers[index];
     var total = a.questions.length;
+    var isV2 = Boolean(question.tipo);
     var infractionLabel = a.infractions
       ? '<span class="eval-infraction">' + esc(t("eval_infractions", a.infractions, a.maxInfractions)) + "</span>"
       : "";
+    var readyNext = isV2AnswerComplete(question, selected);
+
+    var cardBodyHtml = isV2
+      ? renderExamV2Body(question, selected)
+      : ('<p class="exam-prompt" id="eval_prompt" tabindex="-1">' + esc(question.prompt) + "</p>" +
+         '<div class="exam-options" id="eval_options" role="radiogroup" aria-labelledby="eval_prompt">' +
+           question.options.map(function (option, i) {
+             var optText = typeof option === "string" ? option : option.text;
+             return '<button type="button" class="exam-option' + (selected === i ? " is-selected" : "") +
+               '" role="radio" aria-checked="' + (selected === i) + '" data-index="' + i + '">' +
+               '<span class="exam-letter">' + String.fromCharCode(65 + i) + "</span>" +
+               '<span class="exam-option-text">' + esc(optText) + "</span></button>";
+           }).join("") +
+         "</div>");
 
     app().innerHTML =
       '<div class="exam-shell">' +
         '<div class="exam-head">' +
           '<div class="exam-progress-label">' +
             '<span class="exam-counter">' + esc(t("eval_question_of", index + 1, total)) + "</span>" +
-            '<span class="exam-kind">' + esc(kindLabel(question.kind)) + "</span>" +
+            '<span class="exam-kind">' + esc(kindLabel(question.tipo || question.kind)) + "</span>" +
             infractionLabel +
           "</div>" +
           '<div class="exam-clock">' +
@@ -333,40 +450,163 @@
           "</div>" +
         "</div>" +
         '<div class="exam-progress"><div class="exam-progress-fill" id="eval_progress"></div></div>' +
-        '<section class="exam-card">' +
-          '<p class="exam-prompt" id="eval_prompt" tabindex="-1">' + esc(question.prompt) + "</p>" +
-          '<div class="exam-options" id="eval_options" role="radiogroup" aria-labelledby="eval_prompt">' +
-            question.options.map(function (option, i) {
-              var optText = typeof option === "string" ? option : option.text;
-              return '<button type="button" class="exam-option' + (selected === i ? " is-selected" : "") +
-                '" role="radio" aria-checked="' + (selected === i) + '" data-index="' + i + '">' +
-                '<span class="exam-letter">' + String.fromCharCode(65 + i) + "</span>" +
-                '<span class="exam-option-text">' + esc(optText) + "</span></button>";
-            }).join("") +
-          "</div>" +
+        '<section class="exam-card' + (isV2 ? " exam-card--v2" : "") + '">' +
+          cardBodyHtml +
+          '<div id="eval_practice_fb_box"></div>' +
         "</section>" +
         '<div class="exam-foot">' +
           '<p class="exam-hint">' + esc(t("eval_no_back")) + "</p>" +
-          '<button type="button" class="site-btn site-btn--play eval-next" id="eval_next"' +
-            (selected == null ? " disabled" : "") + ">" +
-            esc(index + 1 === total ? t("eval_finish") : t("eval_next")) + "</button>" +
+          '<div style="display:flex;gap:8px;">' +
+            (a.examMode === "practice" && isV2 ? '<button type="button" class="site-btn site-btn--ghost" id="eval_check_practice"' + (readyNext ? "" : " disabled") + '>Comprobar</button>' : "") +
+            '<button type="button" class="site-btn site-btn--play eval-next" id="eval_next"' +
+              (readyNext ? "" : " disabled") + ">" +
+              esc(index + 1 === total ? t("eval_finish") : t("eval_next")) + "</button>" +
+          "</div>" +
         "</div>" +
       "</div>";
 
-    var options = node("eval_options");
-    options.addEventListener("click", function (event) {
-      var button = event.target.closest(".exam-option");
-      if (!button) return;
-      var chosen = Number(button.getAttribute("data-index"));
-      a.answers[a.index] = chosen;
-      options.querySelectorAll(".exam-option").forEach(function (item) {
-        var active = Number(item.getAttribute("data-index")) === chosen;
-        item.classList.toggle("is-selected", active);
-        item.setAttribute("aria-checked", String(active));
+    var next = node("eval_next");
+    var practiceBtn = node("eval_check_practice");
+
+    function refreshNextBtn() {
+      var ok = isV2AnswerComplete(question, a.answers[a.index]);
+      if (next) next.disabled = !ok;
+      if (practiceBtn) practiceBtn.disabled = !ok;
+    }
+
+    if (!isV2) {
+      var options = node("eval_options");
+      options.addEventListener("click", function (event) {
+        var button = event.target.closest(".exam-option");
+        if (!button) return;
+        var chosen = Number(button.getAttribute("data-index"));
+        a.answers[a.index] = chosen;
+        options.querySelectorAll(".exam-option").forEach(function (item) {
+          var active = Number(item.getAttribute("data-index")) === chosen;
+          item.classList.toggle("is-selected", active);
+          item.setAttribute("aria-checked", String(active));
+        });
+        refreshNextBtn();
       });
-      var next = node("eval_next");
-      if (next) next.disabled = false;
-    });
+    } else if (question.tipo === "multiple_choice" || question.tipo === "negative_choice") {
+      var optsBox = node("eval_options");
+      optsBox.addEventListener("click", function (event) {
+        var button = event.target.closest(".exam-option");
+        if (!button) return;
+        var idx = Number(button.getAttribute("data-index"));
+        var arr = Array.isArray(a.answers[a.index]) ? a.answers[a.index].slice() : [];
+        var pos = arr.indexOf(idx);
+        if (pos !== -1) {
+          arr.splice(pos, 1);
+        } else if (arr.length < 3) {
+          arr.push(idx);
+        } else {
+          return; // Bloquea la 4ta selección
+        }
+        a.answers[a.index] = arr;
+        optsBox.querySelectorAll(".exam-option").forEach(function (item) {
+          var i = Number(item.getAttribute("data-index"));
+          var on = arr.indexOf(i) !== -1;
+          item.classList.toggle("is-selected", on);
+          item.setAttribute("aria-checked", String(on));
+          var letter = item.querySelector(".exam-letter");
+          if (letter) letter.textContent = on ? "✓" : String.fromCharCode(65 + i);
+        });
+        var cnt = node("eval_sel_counter");
+        if (cnt) cnt.textContent = arr.length + " de 3";
+        refreshNextBtn();
+      });
+    } else if (question.tipo === "matching_columns") {
+      var activeTerm = null;
+      var leftBox = node("eval_match_left");
+      var rightBox = node("eval_match_right");
+      if (!a.answers[a.index] || typeof a.answers[a.index] !== "object") a.answers[a.index] = {};
+
+      function assignPair(term, ridx) {
+        a.answers[a.index][term] = Number(ridx);
+        var termBtn = leftBox.querySelector('[data-term="' + CSS.escape(term) + '"]');
+        if (termBtn) {
+          termBtn.classList.add("is-paired");
+          termBtn.classList.remove("is-active");
+          var span = termBtn.querySelector(".eval-match-assigned");
+          if (span) span.textContent = "→ " + (question.columna_derecha[ridx] || "");
+        }
+        activeTerm = null;
+        refreshNextBtn();
+      }
+
+      leftBox.addEventListener("click", function (e) {
+        var btn = e.target.closest(".eval-match-term");
+        if (!btn) return;
+        leftBox.querySelectorAll(".eval-match-term").forEach(function (b) { b.classList.remove("is-active"); });
+        btn.classList.add("is-active");
+        activeTerm = btn.getAttribute("data-term");
+      });
+      rightBox.addEventListener("click", function (e) {
+        var btn = e.target.closest(".eval-match-right");
+        if (!btn || !activeTerm) return;
+        assignPair(activeTerm, Number(btn.getAttribute("data-ridx")));
+      });
+      rightBox.addEventListener("dragstart", function (e) {
+        var btn = e.target.closest(".eval-match-right");
+        if (btn && e.dataTransfer) e.dataTransfer.setData("text/plain", btn.getAttribute("data-ridx"));
+      });
+      leftBox.addEventListener("dragover", function (e) { e.preventDefault(); });
+      leftBox.addEventListener("drop", function (e) {
+        e.preventDefault();
+        var btn = e.target.closest(".eval-match-term");
+        if (!btn || !e.dataTransfer) return;
+        assignPair(btn.getAttribute("data-term"), Number(e.dataTransfer.getData("text/plain")));
+      });
+    } else if (question.tipo === "image_hotspot") {
+      var wrap = node("eval_hotspot_wrap");
+      var pin = node("eval_hotspot_pin");
+      wrap.addEventListener("click", function (e) {
+        var rect = wrap.getBoundingClientRect();
+        var x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        var y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+        a.answers[a.index] = { x: Number(x.toFixed(4)), y: Number(y.toFixed(4)) };
+        if (pin) {
+          pin.hidden = false;
+          pin.style.left = (x * 100).toFixed(2) + "%";
+          pin.style.top = (y * 100).toFixed(2) + "%";
+        }
+        refreshNextBtn();
+      });
+    } else if (question.tipo === "scenario_branching") {
+      var decBox = node("eval_options");
+      decBox.addEventListener("click", function (e) {
+        var btn = e.target.closest(".exam-option");
+        if (!btn) return;
+        var decId = btn.getAttribute("data-dec-id");
+        a.answers[a.index] = decId;
+        decBox.querySelectorAll(".exam-option").forEach(function (item) {
+          item.classList.toggle("is-selected", item.getAttribute("data-dec-id") === decId);
+        });
+        refreshNextBtn();
+      });
+    }
+
+    if (practiceBtn) {
+      practiceBtn.addEventListener("click", function () {
+        practiceBtn.disabled = true;
+        window.DidakApi.post("eval/attempts/" + encodeURIComponent(a.id) + "/check-item", {
+          questionOrder: a.index,
+          answer: a.answers[a.index]
+        }).then(function (res) {
+          var fbBox = node("eval_practice_fb_box");
+          if (!res || !res.ok || !res.data || !res.data.ok || !fbBox) return;
+          var d = res.data;
+          a.streak = d.isCorrect ? (a.streak + 1) : 0;
+          fbBox.innerHTML =
+            '<div class="eval-practice-fb' + (d.isCorrect ? "" : " is-wrong") + '">' +
+              "<strong>" + (d.isCorrect ? "✅ ¡Correcto!" : "💡 Retroalimentación") + " (" + Math.round(d.score * 100) + "%)</strong><br>" +
+              (d.consequence ? "<p>" + esc(d.consequence) + "</p>" : "") +
+              "<p>" + esc(d.feedback) + " <span class=\"cite\">" + esc(d.source) + "</span></p>" +
+            "</div>";
+        });
+      });
+    }
 
     node("eval_next").addEventListener("click", function () { advance("answered"); });
     node("eval_prompt").focus({ preventScroll: true });
@@ -374,6 +614,11 @@
   }
 
   function kindLabel(kind) {
+    if (kind === "multiple_choice") return "Opción múltiple (3/10)";
+    if (kind === "negative_choice") return "Negativo estratégico (3/10)";
+    if (kind === "matching_columns") return "Relacionar columnas";
+    if (kind === "image_hotspot") return "Zona en imagen";
+    if (kind === "scenario_branching") return "Micro-escenario";
     if (kind === "case") return t("eval_kind_case");
     if (kind === "dynamic") return t("eval_kind_dynamic");
     return t("eval_kind_mc");
@@ -429,7 +674,8 @@
     if (!isLast && window.DidakApi && window.DidakApi.isHttpOrigin()) {
       window.DidakApi.post("eval/attempts/" + encodeURIComponent(current.id) + "/answer", {
         questionOrder: answeredOrder,
-        selectedIndex: selectedValue,
+        selectedIndex: typeof selectedValue === "number" ? selectedValue : null,
+        answer: selectedValue,
         advance: true
       });
     }
@@ -484,8 +730,12 @@
   function renderReceipt(record) {
     VIEW = "receipt";
     var isReleased = Boolean(record.released) || released();
+    var passedConfetti = (isReleased && !record.invalidated && Number(record.scorePct || 0) >= 70)
+      ? '<div class="eval-confetti-burst" aria-hidden="true">🎉 ⚡ 🏆 ⚡ 🎉</div>'
+      : "";
     var body =
       '<div class="panel eval-receipt">' +
+        passedConfetti +
         '<span class="section-badge">' + esc(t("eval_submitted")) + "</span>" +
         '<h1 class="eval-title">' + esc(record.invalidated ? t("eval_invalidated_title") : t("eval_submitted_title")) + "</h1>" +
         '<p class="eval-lead">' + esc(record.invalidated ? t("eval_invalidated_body") : t("eval_submitted_body")) + "</p>" +

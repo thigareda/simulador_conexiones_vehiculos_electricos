@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="sky" data-mode="dark" data-doc-title="unirse_doc_title" data-site-root="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unirse a clase · Didaktikos Electromovilidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-tokens.css">
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-components.css">
+  <link rel="stylesheet" href="site/css/site.css">
+  <link rel="icon" type="image/svg+xml" href="web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
+  <script src="site/js/api.js"></script>
+  <script src="site/js/session.js"></script>
+</head>
+<body class="site">
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="site-brand" href="index.html">
+        <img src="web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-coral.svg" alt="Didaktikos">
+        <span class="site-brand-text">
+          <span class="site-brand-title">DIDAKTIKOS</span>
+          <span class="site-brand-sub" data-i18n="site_brand_sub">Electromovilidad</span>
+        </span>
+      </a>
+      <nav class="site-nav">
+        <a href="index.html" data-i18n="nav_home">Inicio</a>
+        <a href="login.html" data-i18n="nav_login">Iniciar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width:540px;margin:30px auto;padding:0 16px;">
+    <section class="panel" style="padding:26px;">
+      <span class="hero-badge" data-i18n="unirse_badge">Invitación a Grupo</span>
+      <h1 style="margin:10px 0 8px;" data-i18n="unirse_title">Unirse a la clase</h1>
+      <div id="unirse_meta" style="padding:12px;border-radius:12px;background:var(--ddk-bg-surface-soft);margin-bottom:16px;font-size:0.9rem;">
+        Cargando información de la invitación...
+      </div>
+
+      <div id="unirse_join_logged" hidden style="margin-bottom:14px;">
+        <button type="button" class="site-btn site-btn--play" id="unirse_btn_join_existing" style="width:100%;">
+          Unirme con mi sesión actual
+        </button>
+      </div>
+
+      <form id="unirse_reg_form" hidden style="display:grid;gap:12px;">
+        <label>
+          <span data-i18n="unirse_full_name">Nombre completo</span>
+          <input class="field-input" type="text" id="un_name" required minlength="3">
+        </label>
+        <label>
+          <span data-i18n="unirse_email">Correo electrónico</span>
+          <input class="field-input" type="email" id="un_email" required>
+        </label>
+        <label>
+          <span data-i18n="unirse_matricula">Matrícula / Número de control</span>
+          <input class="field-input" type="text" id="un_matricula" required>
+        </label>
+        <label>
+          <span data-i18n="unirse_password">Crea tu contraseña (mín. 8 caracteres)</span>
+          <input class="field-input" type="password" id="un_password" required minlength="8">
+        </label>
+        <label>
+          <span data-i18n="unirse_password_confirm">Confirmar contraseña</span>
+          <input class="field-input" type="password" id="un_password2" required minlength="8">
+        </label>
+        <button type="submit" class="site-btn site-btn--play" data-i18n="unirse_submit">Crear mi cuenta y unirme al grupo</button>
+      </form>
+
+      <div id="unirse_status" role="status" aria-live="polite" style="margin-top:12px;font-weight:700;font-size:0.86rem;"></div>
+    </section>
+  </main>
+
+  <script src="web/js/i18n.js"></script>
+  <script src="site/js/site-i18n.js"></script>
+  <script src="web/js/theme.js"></script>
+  <script src="site/js/site.js"></script>
+  <script src="site/js/unirse.js"></script>
+</body>
+</html>

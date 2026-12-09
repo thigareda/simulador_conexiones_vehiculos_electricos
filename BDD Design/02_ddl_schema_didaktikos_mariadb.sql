@@ -522,6 +522,8 @@ CREATE TABLE IF NOT EXISTS course_groups (
   schedule_summary VARCHAR(160) NULL,
   max_students SMALLINT UNSIGNED NOT NULL DEFAULT 40,
   group_status ENUM('planned', 'open', 'in_progress', 'grading', 'closed') NOT NULL DEFAULT 'in_progress',
+  allow_self_enroll TINYINT(1) NOT NULL DEFAULT 1 COMMENT '1 = permite inscripción vía QR o enlace de invitación',
+  default_invite_expires_days SMALLINT UNSIGNED NOT NULL DEFAULT 30 COMMENT 'Vigencia por defecto en días para nuevos enlaces',
   created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   deleted_at DATETIME(3) NULL,
@@ -812,11 +814,17 @@ CREATE TABLE IF NOT EXISTS eval_questions (
   course_id BIGINT UNSIGNED NOT NULL,
   module_number TINYINT UNSIGNED NOT NULL COMMENT '1..10',
   question_kind ENUM('mc', 'case') NOT NULL DEFAULT 'mc',
+  bank_version VARCHAR(10) NOT NULL DEFAULT '1.0' COMMENT '1.0 = 4 opciones / 1 correcta; 2.0 = 10 opciones / 3 correctas',
+  question_type VARCHAR(32) NULL COMMENT 'v2: multiple_choice, negative_choice, matching_columns, image_hotspot, scenario_branching',
+  correct_count TINYINT UNSIGNED NOT NULL DEFAULT 1 COMMENT 'Número de opciones que el alumno debe marcar (3 en v2)',
   prompt_es TEXT NOT NULL,
   explanation_es TEXT NOT NULL,
+  media_path VARCHAR(255) NULL COMMENT 'Ruta relativa de la imagen del reactivo (media/eval/...)',
+  payload_json LONGTEXT NULL COMMENT 'Datos del tipo v2: columnas, zona hotspot, decisiones y consecuencias',
   citation_anchor VARCHAR(120) NOT NULL,
   concept_codes_json LONGTEXT NOT NULL COMMENT 'Arreglo JSON de concept_code evaluados, ej. ["c1-1"]',
-  difficulty_level ENUM('basic', 'intermediate', 'advanced') NOT NULL DEFAULT 'intermediate',
+  difficulty_level ENUM('basic', 'intermediate', 'advanced', 'basica', 'intermedia', 'avanzada') NOT NULL DEFAULT 'intermediate',
+  cognitive_level ENUM('comprender', 'aplicar', 'analizar') NULL,
   version_number SMALLINT UNSIGNED NOT NULL DEFAULT 1,
   author_user_id BIGINT UNSIGNED NULL COMMENT 'Usuario Mayor autor o revisor del reactivo',
   is_active TINYINT(1) NOT NULL DEFAULT 1,
@@ -827,7 +835,9 @@ CREATE TABLE IF NOT EXISTS eval_questions (
   KEY idx_eval_questions_mod_kind (course_id, module_number, question_kind, is_active),
   CONSTRAINT fk_eval_questions_course FOREIGN KEY (course_id) REFERENCES courses (id) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT fk_eval_questions_author FOREIGN KEY (author_user_id) REFERENCES users (id) ON DELETE SET NULL ON UPDATE CASCADE,
-  CONSTRAINT chk_eval_questions_concepts_json CHECK (JSON_VALID(concept_codes_json))
+  CONSTRAINT chk_eval_questions_concepts_json CHECK (JSON_VALID(concept_codes_json)),
+  CONSTRAINT chk_eval_questions_payload CHECK (payload_json IS NULL OR JSON_VALID(payload_json)),
+  CONSTRAINT chk_eval_questions_correct_count CHECK (correct_count BETWEEN 1 AND 5)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
   COMMENT='Banco de 60 reactivos fijos (opción múltiple y estudio de caso) con trazabilidad';
 
@@ -844,7 +854,7 @@ CREATE TABLE IF NOT EXISTS eval_question_options (
   UNIQUE KEY uq_eval_options_q_order (question_id, option_order),
   KEY idx_eval_options_correct (question_id, is_correct),
   CONSTRAINT fk_eval_options_question FOREIGN KEY (question_id) REFERENCES eval_questions (id) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT chk_eval_options_order CHECK (option_order BETWEEN 1 AND 4)
+  CONSTRAINT chk_eval_options_order CHECK (option_order BETWEEN 1 AND 10)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
   COMMENT='240 opciones de respuesta con justificación explícita de cada distractor';
 
@@ -884,6 +894,11 @@ CREATE TABLE IF NOT EXISTS eval_exams (
   seconds_per_question SMALLINT UNSIGNED NOT NULL DEFAULT 16,
   total_seconds SMALLINT UNSIGNED NOT NULL DEFAULT 165 COMMENT '2:45 tope duro (< 3 min)',
   composition_json LONGTEXT NOT NULL COMMENT '{"mc": 6, "case": 2, "dynamic": 2}',
+  composition_v2_json LONGTEXT NULL COMMENT '{"multiple_choice":5,"negative_choice":2,"matching_columns":1,"image_hotspot":1,"scenario_branching":1}',
+  exam_mode ENUM('graded_exam', 'practice') NOT NULL DEFAULT 'graded_exam',
+  progressive_order TINYINT(1) NOT NULL DEFAULT 1,
+  seconds_per_question_v2 SMALLINT UNSIGNED NOT NULL DEFAULT 30,
+  total_seconds_v2 SMALLINT UNSIGNED NOT NULL DEFAULT 300,
   max_infractions TINYINT UNSIGNED NOT NULL DEFAULT 2 COMMENT 'A la 2da infracción se anula el intento',
   release_at DATETIME(3) NOT NULL COMMENT 'Fecha diferida de liberación de calificación y respuestas (releaseAt)',
   grade_weight_pct DECIMAL(5,2) NOT NULL DEFAULT 40.00,
@@ -906,6 +921,7 @@ CREATE TABLE IF NOT EXISTS eval_attempts (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   attempt_code VARCHAR(30) NOT NULL COMMENT 'Ej. EV-1Z8X9A generado desde la semilla',
   exam_id BIGINT UNSIGNED NOT NULL,
+  bank_version VARCHAR(10) NOT NULL DEFAULT '1.0' COMMENT 'Versión del banco con la que se generó el intento',
   student_user_id BIGINT UNSIGNED NOT NULL,
   enrollment_id BIGINT UNSIGNED NULL,
   prng_seed INT UNSIGNED NOT NULL COMMENT 'Semilla de 32 bits para Mulberry32 reproducible',
@@ -913,6 +929,7 @@ CREATE TABLE IF NOT EXISTS eval_attempts (
   current_question_index TINYINT UNSIGNED NOT NULL DEFAULT 0,
   total_questions TINYINT UNSIGNED NOT NULL DEFAULT 10,
   correct_count TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  score_partial DECIMAL(6,3) NULL COMMENT 'Suma de puntajes parciales (0..total_questions)',
   infractions_count TINYINT UNSIGNED NOT NULL DEFAULT 0,
   auto_score_pct DECIMAL(5,2) NOT NULL DEFAULT 0.00,
   teacher_override_score_pct DECIMAL(5,2) NULL COMMENT 'Calificación ajustada manualmente por Profesor Evaluador',
@@ -940,14 +957,22 @@ CREATE TABLE IF NOT EXISTS eval_attempt_answers (
   attempt_id BIGINT UNSIGNED NOT NULL,
   question_order TINYINT UNSIGNED NOT NULL COMMENT '0..9 orden presentado al alumno',
   item_kind ENUM('mc', 'case', 'dynamic') NOT NULL,
+  question_type VARCHAR(32) NULL,
+  item_kind_v2 VARCHAR(32) NULL,
   question_id BIGINT UNSIGNED NULL COMMENT 'FK cuando item_kind es mc o case',
   dynamic_template_id BIGINT UNSIGNED NULL COMMENT 'FK cuando item_kind es dynamic',
   frozen_prompt_es TEXT NOT NULL,
-  frozen_options_json LONGTEXT NOT NULL COMMENT 'Las 4 opciones barajadas con sus textos y justificaciones why',
+  media_path VARCHAR(255) NULL,
+  frozen_options_json LONGTEXT NOT NULL COMMENT 'Las opciones barajadas con sus textos',
+  payload_json LONGTEXT NULL COMMENT 'Copia congelada de columnas, zona hotspot o decisiones de escenario',
   dynamic_params_json LONGTEXT NULL COMMENT 'Parámetros numéricos exactos generados por Mulberry32 en preguntas dinámicas',
   correct_option_index TINYINT UNSIGNED NOT NULL COMMENT '0..3 índice correcto tras barajar',
+  correct_indices_json TEXT NULL COMMENT 'v2: índices correctos congelados, p. ej. [1,4,9]',
   selected_option_index TINYINT NULL COMMENT '0..3 opción elegida por el alumno; NULL si expiró el tiempo de la pregunta',
+  selected_indices_json TEXT NULL COMMENT 'v2: arreglo JSON o mapa de respuestas seleccionadas',
   is_correct TINYINT(1) NOT NULL DEFAULT 0,
+  score_partial DECIMAL(5,4) NULL COMMENT 'Puntaje del reactivo 0.0000–1.0000',
+  max_score DECIMAL(4,2) NOT NULL DEFAULT 1.00,
   time_spent_ms INT UNSIGNED NOT NULL DEFAULT 0,
   answered_at DATETIME(3) NULL,
   PRIMARY KEY (id),
@@ -2136,3 +2161,129 @@ GROUP BY
   ea.id, ea.attempt_code, ex.exam_code, ex.title, u.username,
   up.display_name, ea.status, ea.infractions_count, ex.max_infractions,
   ea.started_at, ea.finished_at;
+
+-- ============================================================================
+-- AMPLIACIÓN v2.6.0 · MÓDULO PROFESOR MULTI-UNIVERSIDAD E INVITACIONES QR
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS course_group_teachers (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  group_id BIGINT UNSIGNED NOT NULL,
+  teacher_user_id BIGINT UNSIGNED NOT NULL,
+  assignment_role ENUM('titular', 'cotitular', 'evaluador_invitado') NOT NULL DEFAULT 'cotitular',
+  assigned_by_user_id BIGINT UNSIGNED NULL,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_cgt_group_teacher (group_id, teacher_user_id),
+  KEY idx_cgt_teacher_active (teacher_user_id, is_active),
+  CONSTRAINT fk_cgt_group FOREIGN KEY (group_id) REFERENCES course_groups (id) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT fk_cgt_teacher FOREIGN KEY (teacher_user_id) REFERENCES users (id) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT fk_cgt_assigned_by FOREIGN KEY (assigned_by_user_id) REFERENCES users (id) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  COMMENT='Asignación multi-docente a grupos escolares';
+
+CREATE TABLE IF NOT EXISTS group_invite_links (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  group_id BIGINT UNSIGNED NOT NULL,
+  created_by_teacher_id BIGINT UNSIGNED NOT NULL,
+  token CHAR(36) NOT NULL,
+  join_code VARCHAR(16) NOT NULL,
+  label VARCHAR(120) NULL,
+  expires_at DATETIME(3) NULL,
+  max_uses SMALLINT UNSIGNED NULL,
+  uses_count SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  revoked_at DATETIME(3) NULL,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_gil_token (token),
+  UNIQUE KEY uq_gil_join_code (join_code),
+  KEY idx_gil_group_active (group_id, is_active),
+  CONSTRAINT fk_gil_group FOREIGN KEY (group_id) REFERENCES course_groups (id) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT fk_gil_teacher FOREIGN KEY (created_by_teacher_id) REFERENCES users (id) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  COMMENT='Invitaciones por QR o enlace para auto-inscripción de alumnos';
+
+CREATE TABLE IF NOT EXISTS group_invite_redemptions (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  invite_id BIGINT UNSIGNED NOT NULL,
+  student_user_id BIGINT UNSIGNED NOT NULL,
+  enrollment_id BIGINT UNSIGNED NULL,
+  was_new_account TINYINT(1) NOT NULL DEFAULT 1,
+  redeemed_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  ip_hash CHAR(64) NULL,
+  PRIMARY KEY (id),
+  KEY idx_gir_invite (invite_id, redeemed_at),
+  KEY idx_gir_student (student_user_id),
+  CONSTRAINT fk_gir_invite FOREIGN KEY (invite_id) REFERENCES group_invite_links (id) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT fk_gir_student FOREIGN KEY (student_user_id) REFERENCES users (id) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT fk_gir_enrollment FOREIGN KEY (enrollment_id) REFERENCES enrollments (id) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  COMMENT='Bitácora de registros e inscripciones vía QR o enlace';
+
+CREATE OR REPLACE VIEW vw_eval_bank_v2_status AS
+SELECT
+  q.bank_version,
+  COALESCE(q.question_type, q.question_kind) AS tipo,
+  COUNT(*) AS reactivos,
+  SUM(q.correct_count) AS marcas_esperadas,
+  SUM(CASE WHEN q.media_path IS NOT NULL THEN 1 ELSE 0 END) AS con_imagen,
+  SUM(CASE WHEN q.is_active = 1 THEN 1 ELSE 0 END) AS activos
+FROM eval_questions q
+GROUP BY q.bank_version, COALESCE(q.question_type, q.question_kind);
+
+CREATE OR REPLACE VIEW vw_teacher_group_roster AS
+SELECT
+  cg.id AS group_id,
+  cg.group_code,
+  cg.name AS group_name,
+  cg.evaluator_teacher_id AS titular_teacher_id,
+  inst.id AS institution_id,
+  inst.short_name AS institution_name,
+  camp.name AS campus_name,
+  e.id AS enrollment_id,
+  e.student_user_id,
+  u.username,
+  u.email,
+  up.full_name,
+  up.student_id_code AS matricula,
+  e.academic_status,
+  e.progress_pct,
+  e.enrolled_at,
+  CASE WHEN EXISTS (
+    SELECT 1 FROM group_invite_redemptions gir WHERE gir.enrollment_id = e.id
+  ) THEN 'qr_enlace' ELSE 'manual' END AS origen_alta,
+  (SELECT COUNT(*) FROM eval_attempts ea WHERE ea.student_user_id = u.id) AS total_intentos,
+  (SELECT MAX(ea.auto_score_pct) FROM eval_attempts ea WHERE ea.student_user_id = u.id AND ea.status IN ('submitted','timed_out')) AS mejor_puntaje_pct,
+  (SELECT SUM(ea.infractions_count) FROM eval_attempts ea WHERE ea.student_user_id = u.id) AS infracciones_acumuladas,
+  (SELECT COUNT(*) FROM simulation_runs sr WHERE sr.user_id = u.id AND sr.completion_status = 'completed') AS sims_completadas
+FROM enrollments e
+JOIN course_groups cg ON cg.id = e.group_id
+JOIN campuses camp ON camp.id = cg.campus_id
+JOIN institutions inst ON inst.id = camp.institution_id
+JOIN users u ON u.id = e.student_user_id
+LEFT JOIN user_profiles up ON up.user_id = u.id
+WHERE e.deleted_at IS NULL AND cg.deleted_at IS NULL;
+
+CREATE OR REPLACE VIEW vw_teacher_eval_summary AS
+SELECT
+  cg.id AS group_id,
+  cg.group_code,
+  ee.id AS exam_id,
+  ee.exam_code,
+  ee.title AS exam_title,
+  ee.exam_mode,
+  COALESCE(ea.bank_version, '1.0') AS bank_version,
+  COALESCE(eaa.question_type, eaa.item_kind) AS tipo_reactivo,
+  COUNT(DISTINCT ea.id) AS intentos_totales,
+  COUNT(eaa.id) AS respuestas_totales,
+  ROUND(AVG(COALESCE(eaa.score_partial, eaa.is_correct)) * 100, 2) AS promedio_acierto_pct
+FROM course_groups cg
+LEFT JOIN eval_exams ee ON ee.group_id = cg.id OR ee.group_id IS NULL
+LEFT JOIN eval_attempts ea ON ea.exam_id = ee.id AND ea.enrollment_id IN (
+  SELECT e.id FROM enrollments e WHERE e.group_id = cg.id AND e.deleted_at IS NULL
+)
+LEFT JOIN eval_attempt_answers eaa ON eaa.attempt_id = ea.id
+WHERE cg.deleted_at IS NULL
+GROUP BY cg.id, cg.group_code, ee.id, ee.exam_code, ee.title, ee.exam_mode, COALESCE(ea.bank_version, '1.0'), COALESCE(eaa.question_type, eaa.item_kind);

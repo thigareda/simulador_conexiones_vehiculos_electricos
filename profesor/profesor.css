@@ -1,0 +1,109 @@
+/* SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0 */
+.prof-main {
+  max-width: var(--site-max);
+  margin: 0 auto;
+  padding: 20px var(--site-gutter) 50px;
+  display: grid;
+  gap: 18px;
+}
+
+.prof-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.prof-tab-btn {
+  padding: 9px 18px;
+  border-radius: var(--ddk-radius-pill);
+  border: 1.5px solid var(--ddk-border-subtle);
+  background: var(--ddk-bg-surface);
+  color: var(--ddk-text-primary);
+  font-family: var(--ddk-font-body);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.prof-tab-btn.is-active {
+  background: var(--ddk-accent-strong);
+  color: #1A132B;
+  border-color: var(--ddk-accent-strong);
+}
+
+.prof-panel {
+  background: var(--ddk-bg-surface);
+  border: 2px solid var(--ddk-border-subtle);
+  border-radius: var(--ddk-radius-lg);
+  padding: 20px;
+  box-shadow: var(--ddk-shadow-card);
+}
+
+.prof-panel[hidden] { display: none; }
+
+.prof-grid-2 {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .prof-grid-2 { grid-template-columns: 1fr; }
+}
+
+.prof-table-wrap {
+  overflow-x: auto;
+}
+
+.prof-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.prof-table th,
+.prof-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--ddk-border-subtle);
+  text-align: left;
+}
+
+.prof-table th {
+  font-weight: 800;
+  color: var(--ddk-text-secondary);
+}
+
+.prof-qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--ddk-radius-md);
+  background: var(--ddk-bg-surface-soft);
+  border: 1.5px solid var(--ddk-border-subtle);
+}
+
+.prof-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(10, 14, 23, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.prof-modal[hidden] { display: none; }
+
+.prof-modal-card {
+  width: 100%;
+  max-width: 540px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--ddk-bg-surface);
+  border: 2px solid var(--ddk-accent-strong);
+  border-radius: var(--ddk-radius-lg);
+  padding: 22px;
+  box-shadow: var(--ddk-shadow-card);
+}

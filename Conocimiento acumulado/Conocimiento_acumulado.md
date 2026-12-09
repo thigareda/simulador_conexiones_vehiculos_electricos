@@ -2801,3 +2801,16 @@ parásita de 50 mA consume **1,2 Ah al día**: 36 Ah en un mes, más de la mitad
 `self_discharge_diario = (tasa_mensual / 30) · 2^{(T-25)/10}`
 
 **Ejemplo:** LFP al 2 %/mes a 45 °C → $2 \times 2^2 = 8$ %/mes.
+
+
+---
+
+## §36 · Actualización de Plataforma Didaktikos `v2.6.0` (9 de diciembre de 2026)
+
+1. **SimuCANConnect (`SimuCANConnect/`):** simulador interactivo multi-dominio (`PT-CAN`, `CH-CAN`, `BD-CAN`, `ADAS-CAN`, `DIAG-CAN` + `Central Gateway` AUTOSAR) con Vista del Conductor (`W`/`S`/`A`/`D`, `↑`/`↓` marcha `P/R/N/D`), tablero completo de cabina, física EV en tiempo real y grabador de datasets de 1 a 3 minutos exportable a CSV o guardado híbrido (`/api/v1/simucan/datasets` + `localStorage`).
+2. **Unificación de Hub de demos (`hub.html`) y Mapa del Sitio (`MAPA_DEL_SITIO.md`):** consolidación de todos los simuladores, evaluación y documentos en `hub.html` con tarjetas `.module-card` y árbol editable en `MAPA_DEL_SITIO.md`.
+3. **Evaluación v2 ("Efecto Antigravity", `eval/` + `api/lib/eval-bank-v2.mjs`):**
+   - Banco de **177 reactivos** (`108 multiple_choice`, `37 negative_choice`, `12 image_hotspot`, `10 matching_columns`, `10 scenario_branching`), 10 opciones / 3 correctas en selección, orden progresivo (`basica → intermedia → avanzada`), `30 s` por reactivo (`300 s` totales), `95` imágenes en `/media/eval/` y soporte a modo `practice` (`POST /api/v1/eval/attempts/:code/check-item`), detrás de `feature_flags.eval_banco_v2`.
+4. **Sección Profesor Multi-Universidad e Invitaciones QR (`profesor/`, `unirse.html`, `api/lib/teacher-routes.mjs`):**
+   - Auto-registro docente multi-universidad (`POST /api/v1/teachers/register`), gestión de grupos (`course_group_teachers`), invitaciones por enlace/QR SVG local (`group_invite_links`, `site/js/vendor/qrcode-svg.js`), auto-registro de alumnos con contraseña propia (`/unirse.html`), administración de altas/movimientos/bajas y exportación de boletas CSV.
+   - Esquema actualizado en `BDD Design/02_ddl_schema_didaktikos_mariadb.sql`, migraciones `08` y `09`, y paquete autocontenido en `Prompts servidor/`.

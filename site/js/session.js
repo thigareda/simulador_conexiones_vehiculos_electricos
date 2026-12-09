@@ -360,6 +360,14 @@
     document.querySelectorAll("[data-session-member]").forEach(function (el) {
       el.hidden = !user;
     });
+    var isStaff = Boolean(user && (
+      user.primaryRole === "profesor_evaluador" ||
+      user.primaryRole === "admin_global" ||
+      (Array.isArray(user.roles) && (user.roles.indexOf("profesor_evaluador") !== -1 || user.roles.indexOf("admin_global") !== -1))
+    ));
+    document.querySelectorAll("[data-role-staff]").forEach(function (el) {
+      el.hidden = !isStaff;
+    });
 
     document.querySelectorAll("[data-session-logout]").forEach(function (btn) {
       if (btn.dataset.sessionBound === "1") return;

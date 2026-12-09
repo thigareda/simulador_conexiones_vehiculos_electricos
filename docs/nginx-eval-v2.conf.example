@@ -1,0 +1,10 @@
+# Fragmento Nginx para publicar las 95 imágenes del banco v2 sin exponer `Conocimiento acumulado/`
+# Añadir dentro del bloque `server {}` de didaktikos.com.mx y recargar Nginx.
+
+location /media/eval/ {
+  alias /var/www/didaktikos/site/media/eval/;
+  access_log off;
+  expires 30d;
+  add_header Cache-Control "public, max-age=2592000, immutable";
+  try_files $uri =404;
+}

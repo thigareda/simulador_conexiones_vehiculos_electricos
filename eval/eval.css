@@ -422,6 +422,186 @@
   background: var(--ddk-bg-surface);
   border: 1.5px solid var(--ddk-border-subtle);
   font-family: var(--ddk-font-display);
+  font-size: 0.78rem;
+}
+
+/* --- Fase C: Efecto Antigravity y 5 tipos de reactivo v2 --- */
+@keyframes evalAntigravityIn {
+  0% { opacity: 0; transform: translateY(14px) scale(0.985); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.exam-card--v2 {
+  animation: evalAntigravityIn 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exam-card--v2 { animation: none; }
+}
+
+.eval-v2-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.eval-diff-badge,
+.eval-neg-badge,
+.eval-sel-counter,
+.eval-streak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--ddk-radius-pill);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.eval-diff-badge { background: var(--ddk-bg-surface-soft); color: var(--ddk-text-primary); border: 1px solid var(--ddk-border-subtle); }
+.eval-diff-badge.is-basic { border-color: var(--ddk-aquamarine); color: var(--ddk-aquamarine); }
+.eval-diff-badge.is-advanced { border-color: var(--ddk-coral); color: var(--ddk-coral); }
+.eval-neg-badge { background: rgba(249, 190, 2, 0.16); border: 1px solid var(--ddk-golden); color: var(--ddk-golden); }
+.eval-sel-counter { background: rgba(124, 219, 213, 0.14); border: 1px solid var(--ddk-sky); color: var(--ddk-sky); margin-left: auto; }
+.eval-streak-badge { background: rgba(34, 197, 94, 0.16); border: 1px solid var(--ddk-success); color: var(--ddk-success); }
+
+.eval-question-media {
+  margin: 0 0 14px;
+  text-align: center;
+}
+
+.eval-question-media img {
+  max-width: 100%;
+  max-height: 260px;
+  border-radius: var(--ddk-radius-md);
+  border: 1.5px solid var(--ddk-border-subtle);
+  object-fit: contain;
+}
+
+.eval-options-v2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+@media (max-width: 720px) {
+  .eval-options-v2 { grid-template-columns: 1fr; }
+}
+
+.eval-match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 720px) {
+  .eval-match-grid { grid-template-columns: 1fr; }
+}
+
+.eval-match-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eval-match-term,
+.eval-match-right {
+  padding: 10px 12px;
+  border-radius: var(--ddk-radius-sm);
+  border: 2px solid var(--ddk-border-subtle);
+  background: var(--ddk-bg-surface-soft);
+  color: var(--ddk-text-primary);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.eval-match-term.is-active {
+  border-color: var(--ddk-golden);
+  box-shadow: 0 0 0 2px rgba(249, 190, 2, 0.25);
+}
+
+.eval-match-term.is-paired {
+  border-color: var(--ddk-aquamarine);
+}
+
+.eval-match-assigned {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.76rem;
+  color: var(--ddk-sky);
+}
+
+.eval-hotspot-wrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  cursor: crosshair;
+  border-radius: var(--ddk-radius-md);
+  overflow: hidden;
+  border: 2px solid var(--ddk-border-subtle);
+}
+
+.eval-hotspot-wrap img {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  user-select: none;
+}
+
+.eval-hotspot-pin {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(245, 50, 64, 0.85);
+  border: 3px solid #FFFFFF;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  box-shadow: 0 0 12px rgba(245, 50, 64, 0.8);
+}
+
+.eval-scenario-ctx {
+  padding: 12px 14px;
+  border-radius: var(--ddk-radius-md);
+  background: var(--ddk-bg-surface-soft);
+  border-left: 4px solid var(--ddk-purple);
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.eval-practice-fb {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--ddk-radius-md);
+  border: 1.5px solid var(--ddk-aquamarine);
+  background: rgba(2, 200, 167, 0.12);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.eval-practice-fb.is-wrong {
+  border-color: var(--ddk-coral);
+  background: rgba(245, 50, 64, 0.12);
+}
+
+.eval-confetti-burst {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+  animation: evalAntigravityIn 0.4s ease;
+}
+  border-radius: 50%;
+  background: var(--ddk-bg-surface);
+  border: 1.5px solid var(--ddk-border-subtle);
+  font-family: var(--ddk-font-display);
   font-size: 0.72rem;
 }
 

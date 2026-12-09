@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="sky" data-mode="dark" data-doc-title="prof_doc_title" data-site-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Panel del Profesor · Didaktikos Electromovilidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-tokens.css">
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-components.css">
+  <link rel="stylesheet" href="../site/css/site.css">
+  <link rel="stylesheet" href="profesor.css">
+  <link rel="icon" type="image/svg+xml" href="../web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
+  <script src="../site/js/api.js"></script>
+  <script src="../site/js/session.js"></script>
+  <script src="../site/js/session-gate.js" data-login-path="../login.html"></script>
+</head>
+<body class="site">
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="site-brand" href="../index.html">
+        <img src="../web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-coral.svg" alt="Didaktikos">
+        <span class="site-brand-text">
+          <span class="site-brand-title">DIDAKTIKOS</span>
+          <span class="site-brand-sub" data-i18n="prof_panel_sub">Panel del Profesor</span>
+        </span>
+      </a>
+      <nav class="site-nav">
+        <a href="../index.html" data-i18n="nav_home">Inicio</a>
+        <a href="../hub.html" data-i18n="nav_hub">Hub de demos</a>
+        <a href="index.html" class="is-active" aria-current="page" data-i18n="nav_profesor">Profesor</a>
+        <a href="../wiki/index.html" data-i18n="nav_wiki">Wiki</a>
+      </nav>
+      <div class="session-chip">
+        <span class="session-initials" data-session-initials aria-hidden="true"></span>
+        <span class="session-name" data-session-user></span>
+        <button type="button" class="session-logout" data-session-logout="../login.html" data-i18n="nav_logout">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="prof-main">
+    <div id="prof_forbidden" class="prof-panel" hidden>
+      <h1 data-i18n="prof_forbidden_title">Acceso exclusivo para Profesor Evaluador</h1>
+      <p data-i18n="prof_forbidden_desc">Inicia sesión con una cuenta docente o regístrate en el portal de profesores.</p>
+      <a class="site-btn site-btn--play" href="registro.html" data-i18n="prof_reg_link">Registrarme como Profesor</a>
+    </div>
+
+    <div id="prof_workspace" hidden>
+      <div class="prof-tabs" role="tablist">
+        <button type="button" class="prof-tab-btn is-active" data-tab="groups" data-i18n="prof_tab_groups">Mis Grupos e Invitaciones QR</button>
+        <button type="button" class="prof-tab-btn" data-tab="students" data-i18n="prof_tab_students">Administración de Alumnos</button>
+        <button type="button" class="prof-tab-btn" data-tab="evals" data-i18n="prof_tab_evals">Evaluaciones y Calificaciones</button>
+      </div>
+
+      <!-- Pestaña 1: Grupos e Invitaciones QR -->
+      <section class="prof-panel" id="tab_groups">
+        <div class="prof-grid-2">
+          <form id="prof_create_group_form" style="display:grid;gap:10px;align-content:start;">
+            <h2 data-i18n="prof_new_group_title">Crear nuevo grupo</h2>
+            <input class="field-input" type="text" id="pg_name" required placeholder="Nombre (Ej. Electromovilidad 8A)">
+            <input class="field-input" type="text" id="pg_code" placeholder="Código (Ej. ITZ-EV-2026)">
+            <input class="field-input" type="text" id="pg_schedule" placeholder="Horario (Ej. Lun-Mie 10:00)">
+            <input class="field-input" type="number" id="pg_max" value="40" min="1" max="500">
+            <button type="submit" class="site-btn site-btn--play" data-i18n="prof_create_group_btn">Crear grupo</button>
+            <div id="pg_status" style="font-size:0.82rem;font-weight:700;"></div>
+          </form>
+
+          <div>
+            <h2 data-i18n="prof_groups_list_title">Grupos asignados</h2>
+            <div class="prof-table-wrap">
+              <table class="prof-table">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Grupo</th>
+                    <th>Universidad</th>
+                    <th>Alumnos</th>
+                    <th>Invitación QR / Enlace</th>
+                  </tr>
+                </thead>
+                <tbody id="prof_groups_tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pestaña 2: Administración de Alumnos -->
+      <section class="prof-panel" id="tab_students" hidden>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center;">
+          <input class="field-input" type="search" id="ps_search" placeholder="Buscar por nombre, correo o matrícula..." style="max-width:300px;">
+          <select class="field-input" id="ps_filter_group" style="max-width:240px;"></select>
+          <button type="button" class="site-btn site-btn--ghost site-btn--sm" id="ps_refresh">Actualizar</button>
+        </div>
+        <div class="prof-table-wrap">
+          <table class="prof-table">
+            <thead>
+              <tr>
+                <th>Alumno</th>
+                <th>Matrícula</th>
+                <th>Grupo</th>
+                <th>Origen</th>
+                <th>Mejor %</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="prof_students_tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Pestaña 3: Evaluaciones y Calificaciones -->
+      <section class="prof-panel" id="tab_evals" hidden>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center;">
+          <select class="field-input" id="pe_group_select" style="max-width:260px;"></select>
+          <a class="site-btn site-btn--play site-btn--sm" id="pe_download_csv" href="#">⬇ Descargar boleta CSV</a>
+        </div>
+        <div id="pe_exam_config" style="margin-bottom:14px;"></div>
+        <div class="prof-table-wrap">
+          <table class="prof-table">
+            <thead>
+              <tr>
+                <th>Intento</th>
+                <th>Alumno</th>
+                <th>Versión</th>
+                <th>Estado</th>
+                <th>Puntaje %</th>
+                <th>Infracciones</th>
+                <th>Detalle</th>
+              </tr>
+            </thead>
+            <tbody id="prof_evals_tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal QR / Invitaciones -->
+  <div class="prof-modal" id="prof_qr_modal" hidden>
+    <div class="prof-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 id="pq_title" style="margin:0;">Invitar alumnos</h2>
+        <button type="button" class="site-btn site-btn--ghost site-btn--sm" id="pq_close">✕</button>
+      </div>
+      <div id="pq_body"></div>
+    </div>
+  </div>
+
+  <!-- Modal Detalle / Reasignación -->
+  <div class="prof-modal" id="prof_detail_modal" hidden>
+    <div class="prof-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 id="pd_title" style="margin:0;">Detalle</h2>
+        <button type="button" class="site-btn site-btn--ghost site-btn--sm" id="pd_close">✕</button>
+      </div>
+      <div id="pd_body"></div>
+    </div>
+  </div>
+
+  <script src="../web/js/i18n.js"></script>
+  <script src="../site/js/site-i18n.js"></script>
+  <script src="../web/js/theme.js"></script>
+  <script src="../site/js/site.js"></script>
+  <script src="../site/js/vendor/qrcode-svg.js"></script>
+  <script src="profesor.js"></script>
+</body>
+</html>

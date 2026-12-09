@@ -1893,3 +1893,14 @@ vacíos que el material chino no explicita.
 - Documento narrativo hermano: [`Conocimiento_acumulado.md`](Conocimiento_acumulado.md) — §21 plataforma, §22 licenciamiento, §23 mapas
 - Datos y verificación: [`Analisis_NEV/03_datos.md`](../Analisis_NEV/03_datos.md)
 - Calidad del corpus: [`Analisis_NEV/04_calidad.md`](../Analisis_NEV/04_calidad.md)
+
+
+---
+
+## 8 · Extensión `v2.6.0` (09-12-2026) — Eval v2, Profesor Multi-Universidad y SimuCANConnect
+
+| ID | Etiqueta | Tipo | Atributos clave | Fuente |
+|---|---|---|---|---|
+| `PRY-EVAL-V2` | Banco de evaluación v2 | Proyecto | 177 reactivos, 5 tipos, 30 s/reactivo (300 s), orden progresivo, `/media/eval/`, detrás de `eval_banco_v2` | `CHANGELOG.md` (`v2.6.0`) |
+| `PRY-MOD-PROFESOR` | Sección Profesor multi-universidad | Proyecto | Auto-registro docente, `course_group_teachers`, QR SVG local (`qrcode-svg.js`), `unirse.html`, boletas CSV | `BDD Design/09_migracion_modulo_profesor.sql` |
+| `PRY-SIMUCANCONNECT` | SimuCANConnect | Proyecto | 23 ECUs en 5 dominios + CGW AUTOSAR, cabina conductor `W/A/S/D`, dataset 1–3 min CSV/BD | `SimuCANConnect/index.html` |

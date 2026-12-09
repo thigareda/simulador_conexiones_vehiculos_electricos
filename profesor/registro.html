@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="sky" data-mode="dark" data-doc-title="prof_reg_doc_title" data-site-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Profesor · Didaktikos Electromovilidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-tokens.css">
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-components.css">
+  <link rel="stylesheet" href="../site/css/site.css">
+  <link rel="icon" type="image/svg+xml" href="../web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
+  <script src="../site/js/api.js"></script>
+  <script src="../site/js/session.js"></script>
+</head>
+<body class="site">
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="site-brand" href="../index.html">
+        <img src="../web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-coral.svg" alt="Didaktikos">
+        <span class="site-brand-text">
+          <span class="site-brand-title">DIDAKTIKOS</span>
+          <span class="site-brand-sub" data-i18n="site_brand_sub">Electromovilidad</span>
+        </span>
+      </a>
+      <nav class="site-nav">
+        <a href="../index.html" data-i18n="nav_home">Inicio</a>
+        <a href="../login.html" data-i18n="nav_login">Iniciar sesión</a>
+        <a href="../wiki/index.html" data-i18n="nav_wiki">Wiki</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width:680px;margin:28px auto;padding:0 16px;">
+    <section class="panel" style="padding:26px;">
+      <span class="hero-badge" data-i18n="prof_reg_badge">Docentes Multi-Universidad</span>
+      <h1 style="margin:10px 0 8px;" data-i18n="prof_reg_title">Registro de Profesor Evaluador</h1>
+      <p style="color:var(--ddk-text-secondary);margin-bottom:18px;" data-i18n="prof_reg_desc">
+        Crea tu cuenta docente de inmediato, selecciona tu universidad o registra una nueva institución y comienza a gestionar grupos e invitaciones QR.
+      </p>
+
+      <form id="prof_reg_form" style="display:grid;gap:12px;">
+        <label>
+          <span data-i18n="prof_full_name">Nombre completo</span>
+          <input class="field-input" type="text" id="pr_name" required minlength="3" placeholder="Ej. Dr. Tomás Higareda">
+        </label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <label>
+            <span data-i18n="prof_email">Correo institucional</span>
+            <input class="field-input" type="email" id="pr_email" required placeholder="docente@universidad.edu.mx">
+          </label>
+          <label>
+            <span data-i18n="prof_phone">Celular</span>
+            <input class="field-input" type="tel" id="pr_phone" placeholder="4430000000">
+          </label>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <label>
+            <span>CURP</span>
+            <input class="field-input" type="text" id="pr_curp" required minlength="10" maxlength="18">
+          </label>
+          <label>
+            <span>RFC</span>
+            <input class="field-input" type="text" id="pr_rfc" required minlength="10" maxlength="13">
+          </label>
+        </div>
+
+        <label>
+          <span data-i18n="prof_institution">Universidad / Institución</span>
+          <select class="field-input" id="pr_institution"></select>
+        </label>
+        <label id="pr_campus_wrap">
+          <span data-i18n="prof_campus">Campus</span>
+          <select class="field-input" id="pr_campus"></select>
+        </label>
+
+        <div style="display:flex;align-items:center;gap:8px;">
+          <input type="checkbox" id="pr_new_inst_chk">
+          <label for="pr_new_inst_chk" style="cursor:pointer;font-weight:700;" data-i18n="prof_new_inst_toggle">Mi universidad no está en la lista (dar de alta)</label>
+        </div>
+
+        <div id="pr_new_inst_box" hidden style="display:grid;gap:10px;padding:12px;border-radius:12px;background:var(--ddk-bg-surface-soft);">
+          <label>
+            <span data-i18n="prof_new_inst_name">Nombre de la universidad</span>
+            <input class="field-input" type="text" id="pr_new_inst_name" placeholder="Instituto Tecnológico de...">
+          </label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <label>
+              <span data-i18n="prof_new_inst_code">Siglas / Código</span>
+              <input class="field-input" type="text" id="pr_new_inst_code" placeholder="ITZ">
+            </label>
+            <label>
+              <span data-i18n="prof_new_campus_name">Nombre del campus</span>
+              <input class="field-input" type="text" id="pr_new_campus_name" placeholder="Campus Central">
+            </label>
+          </div>
+        </div>
+
+        <label>
+          <span data-i18n="prof_password">Contraseña (mínimo 8 caracteres)</span>
+          <input class="field-input" type="password" id="pr_password" required minlength="8">
+        </label>
+
+        <div id="pr_status" role="status" aria-live="polite" style="font-size:0.86rem;font-weight:700;"></div>
+
+        <button type="submit" class="site-btn site-btn--play" id="pr_submit" data-i18n="prof_reg_submit">Crear cuenta docente e ingresar</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="../web/js/i18n.js"></script>
+  <script src="../site/js/site-i18n.js"></script>
+  <script src="../web/js/theme.js"></script>
+  <script src="../site/js/site.js"></script>
+  <script src="registro.js"></script>
+</body>
+</html>

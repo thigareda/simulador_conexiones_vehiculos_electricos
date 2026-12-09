@@ -1,5 +1,22 @@
 # CHANGELOG · Didaktikos Electromovilidad
 
+## v2.6.0 — 9 de diciembre de 2026 · Banco de evaluación v2 ("Efecto Antigravity") y Sección Profesor multi-universidad
+
+### Base de datos y medios (`BDD Design/`, `site/media/eval/`)
+- Ampliada `BDD Design/08_migracion_banco_v2.sql` con `cognitive_level`, copia congelada v2 en `eval_attempt_answers` (`correct_indices_json`, `question_type`, `payload_json`, `media_path`) y modos/tiempos en `eval_exams` (`exam_mode`, `progressive_order`, `seconds_per_question_v2 = 30`, `total_seconds_v2 = 300`).
+- Creada `BDD Design/09_migracion_modulo_profesor.sql` con `course_group_teachers`, `group_invite_links`, `group_invite_redemptions`, `vw_teacher_group_roster` y `vw_teacher_eval_summary`.
+- Publicadas 95 imágenes de reactivos en `site/media/eval/` y fragmento Nginx en `docs/nginx-eval-v2.conf.example`.
+
+### Backend (`api/server.mjs`, `api/lib/eval-bank-v2.mjs`, `api/lib/teacher-routes.mjs`)
+- Integrado motor v2 detrás de `feature_flags.eval_banco_v2` (orden progresivo, `imagen_alt`, rutas `/media/eval/`, calificación parcial en servidor, modo `practice` vía `POST /api/v1/eval/attempts/:code/check-item` y preservación intacta de v1).
+- Añadidas rutas RBAC multi-tenant para auto-registro docente multi-universidad (`GET /api/v1/institutions`, `POST /api/v1/teachers/register`), gestión de grupos, QR/enlaces de invitación (`GET/POST/DELETE /api/v1/teacher/groups/:id/invites`, `GET/POST /api/v1/invites/:token/*`), administración de alumnos y boletas CSV.
+
+### Frontend (`eval/`, `profesor/`, `unirse.html`, `site/js/vendor/qrcode-svg.js`)
+- Actualizados `eval/eval.js` y `eval/eval.css` con tarjetas "Efecto Antigravity" y los 5 tipos de reactivo (`multiple_choice`, `negative_choice`, `matching_columns` Drag & Drop + clic, `image_hotspot`, `scenario_branching`).
+- Creada Sección Profesor (`profesor/index.html`, `profesor/registro.html`) y página de invitación por QR (`unirse.html`, `site/js/unirse.js`) con generador SVG QR 100 % local y traducciones `es`/`en`/`zh`.
+
+---
+
 ## v2.4.0 — 3 de diciembre de 2026 · Endurecimiento de seguridad y despliegue productivo
 
 Postura de seguridad en producción sobre `https://didaktikos.com.mx` en cuatro capas (auditoría y

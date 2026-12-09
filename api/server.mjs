@@ -4,6 +4,8 @@
  * Conectado a MariaDB 12.3.4 (base `simulador`) con Node.js 22 Zero-Dependency.
  */
 import http from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import crypto from "node:crypto";
 import { MariaPool } from "./lib/mariadb-client.mjs";
 import {
@@ -12,6 +14,15 @@ import {
   generateExamQuestions,
   sanitizeQuestionsForClient,
 } from "./lib/eval-bank.mjs";
+import {
+  loadBankV2,
+  composeExamV2,
+  sanitizeV2,
+  gradeQuestionV2,
+  gradeAttemptV2,
+  normalizeMediaPathV2,
+} from "./lib/eval-bank-v2.mjs";
+import { handleTeacherRoutes } from "./lib/teacher-routes.mjs";
 import {
   hashPassword,
   verifyPassword,
@@ -53,6 +64,49 @@ const registerLimiter = new RateLimiter(8, 60_000);
 const simRunLimiter = new RateLimiter(20, 60_000);
 const evalAttemptLimiter = new RateLimiter(10, 300_000);
 const apiLimiter = new RateLimiter(120, 60_000);
+
+// Carga segura del banco v2 al iniciar (degrada a v1 si falla)
+const HERE_DIR = path.dirname(fileURLToPath(import.meta.url));
+let BANK_V2 = null;
+try {
+  BANK_V2 = loadBankV2(path.resolve(HERE_DIR, "../Conocimiento acumulado/banco_preguntas.json"));
+  console.log(`[didaktikos-api] Banco v2 cargado: ${BANK_V2.total_reactivos} reactivos`);
+} catch (err) {
+  console.error("[didaktikos-api] Banco v2 no disponible (degradando a v1):", err.message);
+  BANK_V2 = null;
+}
+
+async function isEvalV2Enabled(dbPool, authUser) {
+  if (!BANK_V2) return false;
+  try {
+    const flag = await dbPool.queryOne(
+      "SELECT is_enabled, rollout_rules_json FROM feature_flags WHERE flag_key = 'eval_banco_v2' LIMIT 1"
+    );
+    if (!flag || !Number(flag.is_enabled)) return false;
+    const rules = parseJsonSafe(flag.rollout_rules_json, null);
+    if (!rules || typeof rules !== "object") return true;
+    if (Array.isArray(rules.usuarios) && rules.usuarios.length > 0 && authUser) {
+      if (rules.usuarios.includes(authUser.userId) || rules.usuarios.includes(authUser.username)) {
+        return true;
+      }
+      if (!rules.porcentaje) return false;
+    }
+    if (Array.isArray(rules.instituciones) && rules.instituciones.length > 0 && authUser) {
+      const roleRow = await dbPool.queryOne(
+        "SELECT institution_id FROM user_roles WHERE user_id = ? AND is_active = 1 LIMIT 1",
+        [authUser.userId]
+      );
+      if (roleRow && rules.instituciones.includes(Number(roleRow.institution_id))) return true;
+      if (!rules.porcentaje) return false;
+    }
+    if (typeof rules.porcentaje === "number" && rules.porcentaje > 0 && rules.porcentaje < 100 && authUser) {
+      return (Number(authUser.userId) % 100) < rules.porcentaje;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 function sendJson(res, statusCode, payload, extraHeaders = {}) {
   const body = JSON.stringify(payload);
@@ -122,8 +176,10 @@ function parseJsonSafe(raw, fallback) {
 
 async function loadFrozenAttemptQuestions(dbOrTx, attemptId) {
   const rows = await dbOrTx.query(
-    `SELECT question_order, item_kind, module_number, question_code, frozen_prompt_es,
-            frozen_options_json, dynamic_params_json, correct_option_index, selected_option_index, is_correct
+    `SELECT question_order, item_kind, question_type, module_number, question_code, frozen_prompt_es,
+            media_path, frozen_options_json, payload_json, dynamic_params_json,
+            correct_option_index, correct_indices_json, selected_option_index, selected_indices_json,
+            is_correct, score_partial
      FROM eval_attempt_answers
      WHERE attempt_id = ?
      ORDER BY question_order ASC`,
@@ -132,19 +188,56 @@ async function loadFrozenAttemptQuestions(dbOrTx, attemptId) {
   return rows.map((r) => {
     const opts = parseJsonSafe(r.frozen_options_json, []);
     const meta = parseJsonSafe(r.dynamic_params_json, {});
-    return {
+    const payload = parseJsonSafe(r.payload_json, null);
+    const correctIndices = parseJsonSafe(r.correct_indices_json, null);
+    const selectedIndices = parseJsonSafe(r.selected_indices_json, null);
+    const tipo = r.question_type || null;
+
+    const base = {
       order: Number(r.question_order),
       id: r.question_code || `q-${r.question_order}`,
       kind: r.item_kind || "mc",
+      tipo,
+      dificultad: payload?.dificultad || "intermedia",
       module: r.module_number != null ? Number(r.module_number) : null,
       prompt: r.frozen_prompt_es || "",
+      enunciado: r.frozen_prompt_es || "",
+      imagen: r.media_path || null,
+      imagen_alt: payload?.alt || "",
+      alt: payload?.alt || "",
       options: Array.isArray(opts) ? opts : [],
+      opciones: Array.isArray(opts) ? opts : [],
       correctIndex: Number(r.correct_option_index),
+      correctIndices,
+      respuesta_correcta: correctIndices,
       selectedIndex: r.selected_option_index != null ? Number(r.selected_option_index) : null,
+      selectedIndices,
       isCorrect: Boolean(r.is_correct),
-      explanation: meta?.explanation || "",
-      source: meta?.source || "",
+      scorePartial: r.score_partial != null ? Number(r.score_partial) : (r.is_correct ? 1 : 0),
+      explanation: meta?.explanation || payload?.feedback || "",
+      feedback: payload?.feedback || meta?.explanation || "",
+      source: meta?.source || payload?.fuente || "",
+      fuente: payload?.fuente || meta?.source || "",
+      payload,
     };
+
+    if (tipo === "multiple_choice" || tipo === "negative_choice") {
+      base.clave = new Set(Array.isArray(correctIndices) ? correctIndices.map(Number) : []);
+    } else if (tipo === "matching_columns" && payload) {
+      base.columna_izquierda = payload.columna_izquierda || [];
+      base.columna_derecha = payload.columna_derecha || [];
+    } else if (tipo === "image_hotspot" && payload) {
+      base.imagen_ancho = payload.imagen_ancho;
+      base.imagen_alto = payload.imagen_alto;
+      base.zona_correcta = payload.zona_correcta;
+      base.tolerancia = payload.tolerancia || 0;
+    } else if (tipo === "scenario_branching" && payload) {
+      base.contexto = payload.contexto || "";
+      base.decisiones = payload.decisiones || [];
+      base.consecuencias = payload.consecuencias || {};
+      base.optima = payload.optima || "";
+    }
+    return base;
   });
 }
 
@@ -159,7 +252,61 @@ async function finalizeAttemptServerSide(dbPool, { attempt, authUser, submittedA
     ? "voided_by_infractions"
     : ((reason === "timeout" || pastDeadline) ? "timed_out" : "submitted");
 
+  const isV2 = attempt.bank_version === "2.0" || frozen.some((q) => Boolean(q.tipo));
+
   let correctCount = 0;
+  let totalPartial = 0;
+  let autoScorePct = 0;
+
+  if (isV2) {
+    const resolvedAnswers = frozen.map((q, idx) => {
+      if (Array.isArray(submittedAnswers) && idx < submittedAnswers.length && submittedAnswers[idx] !== undefined && submittedAnswers[idx] !== null) {
+        return submittedAnswers[idx];
+      }
+      return q.selectedIndices !== null && q.selectedIndices !== undefined ? q.selectedIndices : null;
+    });
+    const resV2 = gradeAttemptV2(frozen, resolvedAnswers);
+    correctCount = resV2.correctasPlenas;
+    totalPartial = Number(resV2.total.toFixed(3));
+    autoScorePct = invalidated || totalQ === 0 ? 0 : resV2.pct;
+
+    await dbPool.withTransaction(async (tx) => {
+      await tx.query(
+        `UPDATE eval_attempts
+         SET status = ?, current_question_index = ?, total_questions = ?, correct_count = ?,
+             score_partial = ?, infractions_count = GREATEST(infractions_count, ?),
+             auto_score_pct = ?, finished_at = UTC_TIMESTAMP(3)
+         WHERE id = ?`,
+        [finalStatus, totalQ, totalQ, correctCount, totalPartial, infractions, autoScorePct, attempt.id]
+      );
+      for (let i = 0; i < frozen.length; i++) {
+        const q = frozen[i];
+        const det = resV2.detalle[i];
+        const ansVal = resolvedAnswers[i];
+        await tx.query(
+          `UPDATE eval_attempt_answers
+           SET selected_indices_json = ?, is_correct = ?, score_partial = ?,
+               answered_at = COALESCE(answered_at, UTC_TIMESTAMP(3))
+           WHERE attempt_id = ? AND question_order = ?`,
+          [JSON.stringify(ansVal ?? null), det.score === 1 ? 1 : 0, Number(det.score.toFixed(4)), attempt.id, q.order]
+        );
+      }
+      if (!invalidated && autoScorePct >= 70 && authUser) {
+        const xp = Math.round(autoScorePct * 3);
+        await tx.query(
+          `INSERT INTO gamification_xp_ledger (user_id, source_type, reference_id, xp_delta, coins_delta, reason_es)
+           VALUES (?, 'exam_completed', ?, ?, ?, ?)`,
+          [authUser.userId, attempt.id, xp, Math.round(xp / 5), `Evaluación v2 ${attempt.attempt_code} completada (${autoScorePct}%)`]
+        );
+        await tx.query(
+          `UPDATE user_gamification_state SET total_xp_points = total_xp_points + ?, spendable_coins = spendable_coins + ? WHERE user_id = ?`,
+          [xp, Math.round(xp / 5), authUser.userId]
+        );
+      }
+    });
+    return { finalStatus, totalQ, correctCount, totalPartial, infractions, invalidated, autoScorePct };
+  }
+
   const graded = frozen.map((q, idx) => {
     let chosen = q.selectedIndex;
     if (Array.isArray(submittedAnswers) && idx < submittedAnswers.length) {
@@ -178,7 +325,7 @@ async function finalizeAttemptServerSide(dbPool, { attempt, authUser, submittedA
     return { order: q.order, chosen, isCorr };
   });
 
-  const autoScorePct = invalidated || totalQ === 0 ? 0 : Number(((correctCount / totalQ) * 100).toFixed(2));
+  autoScorePct = invalidated || totalQ === 0 ? 0 : Number(((correctCount / totalQ) * 100).toFixed(2));
 
   await dbPool.withTransaction(async (tx) => {
     await tx.query(
@@ -859,8 +1006,11 @@ const server = http.createServer(async (req, res) => {
       const authUser = await authenticateRequest(req, db, COOKIE_NAME);
       if (!authUser) return sendJson(res, 401, { ok: false, error: "unauthorized" });
 
+      const useV2 = await isEvalV2Enabled(db, authUser);
       const exam = await db.queryOne(
-        `SELECT id, exam_code, title, question_count, seconds_per_question, total_seconds, composition_json, max_infractions, release_at
+        `SELECT id, exam_code, title, question_count, seconds_per_question, total_seconds, composition_json,
+                composition_v2_json, exam_mode, progressive_order, seconds_per_question_v2, total_seconds_v2,
+                max_infractions, release_at
          FROM eval_exams WHERE is_active = 1 ORDER BY id ASC LIMIT 1`
       );
       const releaseMs = exam ? parseUtcDateMs(exam.release_at) : NaN;
@@ -870,8 +1020,9 @@ const server = http.createServer(async (req, res) => {
       // Revisar si existe un intento en progreso: si expiró, cerrarlo y calificarlo en servidor
       let activeAttempt = null;
       const inProgress = await db.queryOne(
-        `SELECT ea.id, ea.attempt_code, ea.status, ea.current_question_index, ea.total_questions,
-                ea.infractions_count, ea.started_at, ea.deadline_at, ex.max_infractions, ex.seconds_per_question, ex.release_at
+        `SELECT ea.id, ea.attempt_code, ea.bank_version, ea.status, ea.current_question_index, ea.total_questions,
+                ea.infractions_count, ea.started_at, ea.deadline_at, ex.max_infractions, ex.seconds_per_question,
+                ex.seconds_per_question_v2, ex.exam_mode, ex.release_at
          FROM eval_attempts ea
          JOIN eval_exams ex ON ex.id = ea.exam_id
          WHERE ea.student_user_id = ? AND ea.status = 'in_progress'
@@ -888,18 +1039,21 @@ const server = http.createServer(async (req, res) => {
             reason: "timeout",
           });
         } else {
+          const isAttemptV2 = inProgress.bank_version === "2.0" || frozen.some((q) => Boolean(q.tipo));
           activeAttempt = {
             attemptCode: inProgress.attempt_code,
+            bankVersion: isAttemptV2 ? "2.0" : "1.0",
+            examMode: inProgress.exam_mode || "graded_exam",
             startedAt: toUtcIso(inProgress.started_at),
             deadlineAt: toUtcIso(inProgress.deadline_at),
             serverNow: new Date().toISOString(),
             currentIndex: Math.min(Number(inProgress.current_question_index || 0), frozen.length - 1),
             infractionsCount: Number(inProgress.infractions_count || 0),
             maxInfractions: Number(inProgress.max_infractions || 2),
-            secondsPerQuestion: Number(inProgress.seconds_per_question || 16),
+            secondsPerQuestion: isAttemptV2 ? Number(inProgress.seconds_per_question_v2 || 30) : Number(inProgress.seconds_per_question || 16),
             totalQuestions: frozen.length,
-            answers: frozen.map((q) => q.selectedIndex),
-            questions: sanitizeQuestionsForClient(frozen),
+            answers: frozen.map((q) => (isAttemptV2 ? q.selectedIndices : q.selectedIndex)),
+            questions: isAttemptV2 ? sanitizeV2(frozen) : sanitizeQuestionsForClient(frozen),
           };
         }
       }
@@ -936,10 +1090,14 @@ const server = http.createServer(async (req, res) => {
             id: exam.id,
             examCode: exam.exam_code,
             title: exam.title,
+            bankVersion: useV2 ? "2.0" : "1.0",
+            examMode: exam.exam_mode || "graded_exam",
             questionCount: Number(exam.question_count || 10),
-            secondsPerQuestion: Number(exam.seconds_per_question || 16),
-            totalSeconds: Number(exam.total_seconds || 165),
-            composition: parseJsonSafe(exam.composition_json, { mc: 6, case: 2, dynamic: 2 }),
+            secondsPerQuestion: useV2 ? Number(exam.seconds_per_question_v2 || 30) : Number(exam.seconds_per_question || 16),
+            totalSeconds: useV2 ? Number(exam.total_seconds_v2 || 300) : Number(exam.total_seconds || 165),
+            composition: useV2
+              ? parseJsonSafe(exam.composition_v2_json, { multiple_choice: 5, negative_choice: 2, matching_columns: 1, image_hotspot: 1, scenario_branching: 1 })
+              : parseJsonSafe(exam.composition_json, { mc: 6, case: 2, dynamic: 2 }),
             maxInfractions: Number(exam.max_infractions || 2),
             releaseAt: toUtcIso(exam.release_at),
           }
@@ -948,9 +1106,12 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, {
         ok: true,
         serverNow: new Date().toISOString(),
+        bankVersion: useV2 ? "2.0" : "1.0",
         exam: examPayload,
         isReleased: canSeeScores,
-        bankStats: getEvalBankStats(),
+        bankStats: useV2
+          ? { conceptsCount: getEvalBankStats().conceptsCount, totalBankCount: BANK_V2.total_reactivos }
+          : getEvalBankStats(),
         concepts: getEvalConcepts(),
         activeAttempt,
         attempts: safeAttempts,
@@ -965,15 +1126,18 @@ const server = http.createServer(async (req, res) => {
       }
       await readJsonBody(req);
 
+      const useV2 = await isEvalV2Enabled(db, authUser);
       const exam = await db.queryOne(
-        `SELECT id, question_count, seconds_per_question, total_seconds, composition_json, max_infractions, release_at
+        `SELECT id, question_count, seconds_per_question, total_seconds, composition_json,
+                composition_v2_json, exam_mode, progressive_order, seconds_per_question_v2, total_seconds_v2,
+                max_infractions, release_at
          FROM eval_exams WHERE is_active = 1 ORDER BY id ASC LIMIT 1`
       );
       if (!exam) return sendJson(res, 404, { ok: false, error: "exam_not_found" });
 
       // Si ya hay un intento vigente en progreso, reanudarlo (no permitir reiniciar para cambiar preguntas)
       const active = await db.queryOne(
-        `SELECT id, attempt_code, status, current_question_index, total_questions, infractions_count, started_at, deadline_at
+        `SELECT id, attempt_code, bank_version, status, current_question_index, total_questions, infractions_count, started_at, deadline_at
          FROM eval_attempts
          WHERE student_user_id = ? AND status = 'in_progress'
          ORDER BY started_at DESC LIMIT 1`,
@@ -983,9 +1147,12 @@ const server = http.createServer(async (req, res) => {
         const frozen = await loadFrozenAttemptQuestions(db, active.id);
         const deadlineMs = parseUtcDateMs(active.deadline_at);
         if (frozen.length > 0 && Number.isFinite(deadlineMs) && Date.now() < deadlineMs) {
+          const isAttemptV2 = active.bank_version === "2.0" || frozen.some((q) => Boolean(q.tipo));
           return sendJson(res, 200, {
             ok: true,
             resumed: true,
+            bankVersion: isAttemptV2 ? "2.0" : "1.0",
+            examMode: exam.exam_mode || "graded_exam",
             attemptCode: active.attempt_code,
             startedAt: toUtcIso(active.started_at),
             deadlineAt: toUtcIso(active.deadline_at),
@@ -993,10 +1160,10 @@ const server = http.createServer(async (req, res) => {
             currentIndex: Math.min(Number(active.current_question_index || 0), frozen.length - 1),
             infractionsCount: Number(active.infractions_count || 0),
             maxInfractions: Number(exam.max_infractions || 2),
-            secondsPerQuestion: Number(exam.seconds_per_question || 16),
+            secondsPerQuestion: isAttemptV2 ? Number(exam.seconds_per_question_v2 || 30) : Number(exam.seconds_per_question || 16),
             totalQuestions: frozen.length,
-            answers: frozen.map((q) => q.selectedIndex),
-            questions: sanitizeQuestionsForClient(frozen),
+            answers: frozen.map((q) => (isAttemptV2 ? q.selectedIndices : q.selectedIndex)),
+            questions: isAttemptV2 ? sanitizeV2(frozen) : sanitizeQuestionsForClient(frozen),
           });
         }
         await finalizeAttemptServerSide(db, {
@@ -1008,13 +1175,104 @@ const server = http.createServer(async (req, res) => {
 
       const seed = crypto.randomBytes(4).readUInt32BE(0) >>> 0;
       const attemptCode = `EV-${randomTokenHex(4).toUpperCase()}`;
-      const composition = parseJsonSafe(exam.composition_json, { mc: 6, case: 2, dynamic: 2 });
-      const frozenQuestions = generateExamQuestions(seed, composition);
-      const totalSeconds = Number(exam.total_seconds || 165);
       const enrollment = await db.queryOne(
         "SELECT id FROM enrollments WHERE student_user_id = ? AND deleted_at IS NULL ORDER BY id ASC LIMIT 1",
         [authUser.userId]
       );
+
+      if (useV2) {
+        const compV2 = parseJsonSafe(exam.composition_v2_json, {
+          multiple_choice: 5,
+          negative_choice: 2,
+          matching_columns: 1,
+          image_hotspot: 1,
+          scenario_branching: 1,
+        });
+        const frozenV2 = composeExamV2(BANK_V2, {
+          seed,
+          composition: compV2,
+          progressiveOrder: exam.progressive_order !== 0,
+        });
+        const totalSecondsV2 = Number(exam.total_seconds_v2 || 300);
+
+        let startedAtIso = null;
+        let deadlineAtIso = null;
+        await db.withTransaction(async (tx) => {
+          const ins = await tx.query(
+            `INSERT INTO eval_attempts (attempt_code, exam_id, bank_version, student_user_id, enrollment_id, prng_seed, status, current_question_index, total_questions, deadline_at, client_ip)
+             VALUES (?, ?, '2.0', ?, ?, ?, 'in_progress', 0, ?, DATE_ADD(UTC_TIMESTAMP(3), INTERVAL ? SECOND), ?)`,
+            [attemptCode, exam.id, authUser.userId, enrollment?.id || null, seed, frozenV2.length, totalSecondsV2, ip]
+          );
+          const attemptId = ins.insertId;
+          for (const q of frozenV2) {
+            const modulo = /^\d+$/.test(String(q.modulo || "")) ? Number(q.modulo) : 1;
+            const itemKind = q.tipo === "scenario_branching" ? "case" : "mc";
+            const mediaPath = normalizeMediaPathV2(q.imagen);
+            const frozenOpts = Array.isArray(q.opciones) ? q.opciones.map((o) => ({ texto: o.texto })) : [];
+            const payloadObj = {
+              dificultad: q.dificultad || "intermedia",
+              alt: q.alt || "",
+              fuente: q.fuente || "",
+              feedback: q.feedback || "",
+              columna_izquierda: q.columna_izquierda || null,
+              columna_derecha: q.columna_derecha || null,
+              imagen_ancho: q.imagen_ancho || null,
+              imagen_alto: q.imagen_alto || null,
+              zona_correcta: q.zona_correcta || null,
+              tolerancia: q.tolerancia || 0,
+              contexto: q.contexto || null,
+              decisiones: q.decisiones ? q.decisiones.map((d) => ({ id: d.id, texto: d.texto, optima: Boolean(d.optima) })) : null,
+              consecuencias: q.consecuencias || null,
+              optima: q.optima || null,
+            };
+            await tx.query(
+              `INSERT INTO eval_attempt_answers
+               (attempt_id, question_order, item_kind, question_type, module_number, question_code,
+                frozen_prompt_es, media_path, frozen_options_json, payload_json,
+                correct_option_index, correct_indices_json, selected_option_index, is_correct)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, NULL, 0)`,
+              [
+                attemptId,
+                q.order,
+                itemKind,
+                q.tipo,
+                modulo,
+                String(q.id).slice(0, 40),
+                q.enunciado,
+                mediaPath,
+                JSON.stringify(frozenOpts),
+                JSON.stringify(payloadObj),
+                JSON.stringify(q.respuesta_correcta ?? null),
+              ]
+            );
+          }
+          const timestamps = await tx.queryOne("SELECT started_at, deadline_at FROM eval_attempts WHERE id = ?", [attemptId]);
+          startedAtIso = toUtcIso(timestamps?.started_at);
+          deadlineAtIso = toUtcIso(timestamps?.deadline_at);
+        });
+
+        return sendJson(res, 201, {
+          ok: true,
+          resumed: false,
+          bankVersion: "2.0",
+          examMode: exam.exam_mode || "graded_exam",
+          attemptCode,
+          startedAt: startedAtIso,
+          deadlineAt: deadlineAtIso,
+          serverNow: new Date().toISOString(),
+          currentIndex: 0,
+          infractionsCount: 0,
+          maxInfractions: Number(exam.max_infractions || 2),
+          secondsPerQuestion: Number(exam.seconds_per_question_v2 || 30),
+          totalQuestions: frozenV2.length,
+          answers: new Array(frozenV2.length).fill(null),
+          questions: sanitizeV2(frozenV2),
+        });
+      }
+
+      const composition = parseJsonSafe(exam.composition_json, { mc: 6, case: 2, dynamic: 2 });
+      const frozenQuestions = generateExamQuestions(seed, composition);
+      const totalSeconds = Number(exam.total_seconds || 165);
 
       let startedAtIso = null;
       let deadlineAtIso = null;
@@ -1071,7 +1329,7 @@ const server = http.createServer(async (req, res) => {
       const attemptCode = ansMatch[1];
       const body = await readJsonBody(req);
       const attempt = await db.queryOne(
-        `SELECT id, student_user_id, status, current_question_index, total_questions, deadline_at
+        `SELECT id, bank_version, student_user_id, status, current_question_index, total_questions, deadline_at
          FROM eval_attempts WHERE attempt_code = ?`,
         [attemptCode]
       );
@@ -1085,9 +1343,31 @@ const server = http.createServer(async (req, res) => {
       if (!Number.isInteger(order) || order < Number(attempt.current_question_index || 0) || order >= Number(attempt.total_questions || 10)) {
         return sendJson(res, 400, { ok: false, error: "invalid_question_order" });
       }
+      const nextIndex = Math.min(Number(attempt.total_questions || 10), order + (body.advance ? 1 : 0));
+
+      if (attempt.bank_version === "2.0") {
+        const frozen = await loadFrozenAttemptQuestions(db, attempt.id);
+        const qRow = frozen.find((q) => q.order === order);
+        if (!qRow) return sendJson(res, 404, { ok: false, error: "question_not_found" });
+        const ansVal = body.answer !== undefined ? body.answer : body.selectedIndex;
+        const graded = gradeQuestionV2(qRow, ansVal);
+        await db.withTransaction(async (tx) => {
+          await tx.query(
+            `UPDATE eval_attempt_answers
+             SET selected_indices_json = ?, is_correct = ?, score_partial = ?, answered_at = UTC_TIMESTAMP(3)
+             WHERE attempt_id = ? AND question_order = ?`,
+            [JSON.stringify(ansVal ?? null), graded.score === 1 ? 1 : 0, Number(graded.score.toFixed(4)), attempt.id, order]
+          );
+          await tx.query(
+            `UPDATE eval_attempts SET current_question_index = GREATEST(current_question_index, ?) WHERE id = ?`,
+            [nextIndex, attempt.id]
+          );
+        });
+        return sendJson(res, 200, { ok: true, questionOrder: order, currentIndex: nextIndex });
+      }
+
       const selected = body.selectedIndex === null || body.selectedIndex === undefined ? null : Number(body.selectedIndex);
       const safeSelected = selected !== null && Number.isInteger(selected) && selected >= 0 && selected <= 3 ? selected : null;
-      const nextIndex = Math.min(Number(attempt.total_questions || 10), order + (body.advance ? 1 : 0));
 
       const qRow = await db.queryOne(
         `SELECT correct_option_index FROM eval_attempt_answers WHERE attempt_id = ? AND question_order = ?`,
@@ -1109,6 +1389,57 @@ const server = http.createServer(async (req, res) => {
         );
       });
       return sendJson(res, 200, { ok: true, questionOrder: order, currentIndex: nextIndex });
+    }
+
+    // Validación inmediata en servidor para modo práctica (`exam_mode = 'practice'`)
+    const checkMatch = path.match(/^\/api\/v1\/eval\/attempts\/([A-Za-z0-9\-_]+)\/check-item$/);
+    if (method === "POST" && checkMatch) {
+      const authUser = await authenticateRequest(req, db, COOKIE_NAME);
+      if (!authUser) return sendJson(res, 401, { ok: false, error: "unauthorized" });
+      const attemptCode = checkMatch[1];
+      const body = await readJsonBody(req);
+      const attempt = await db.queryOne(
+        `SELECT ea.id, ea.bank_version, ea.student_user_id, ea.status, ex.exam_mode
+         FROM eval_attempts ea JOIN eval_exams ex ON ex.id = ea.exam_id
+         WHERE ea.attempt_code = ?`,
+        [attemptCode]
+      );
+      if (!attempt || attempt.student_user_id !== authUser.userId) {
+        return sendJson(res, 404, { ok: false, error: "attempt_not_found" });
+      }
+      if (attempt.exam_mode !== "practice") {
+        return sendJson(res, 403, { ok: false, error: "practice_mode_required" });
+      }
+      if (attempt.status !== "in_progress") {
+        return sendJson(res, 409, { ok: false, error: "attempt_already_closed" });
+      }
+      const order = Number(body.questionOrder);
+      const frozen = await loadFrozenAttemptQuestions(db, attempt.id);
+      const qRow = frozen.find((q) => q.order === order);
+      if (!qRow) return sendJson(res, 404, { ok: false, error: "question_not_found" });
+
+      const ansVal = body.answer !== undefined ? body.answer : body.selectedIndex;
+      const graded = gradeQuestionV2(qRow, ansVal);
+      const consequence = qRow.tipo === "scenario_branching" && qRow.consecuencias
+        ? (qRow.consecuencias[String(ansVal || "")] || null)
+        : null;
+
+      await db.query(
+        `UPDATE eval_attempt_answers
+         SET selected_indices_json = ?, is_correct = ?, score_partial = ?, answered_at = UTC_TIMESTAMP(3)
+         WHERE attempt_id = ? AND question_order = ?`,
+        [JSON.stringify(ansVal ?? null), graded.score === 1 ? 1 : 0, Number(graded.score.toFixed(4)), attempt.id, order]
+      );
+
+      return sendJson(res, 200, {
+        ok: true,
+        questionOrder: order,
+        score: Number(graded.score.toFixed(4)),
+        isCorrect: graded.score === 1,
+        feedback: qRow.feedback || qRow.explanation || "",
+        consequence,
+        source: qRow.fuente || qRow.source || "",
+      });
     }
 
     const infMatch = path.match(/^\/api\/v1\/eval\/attempts\/([A-Za-z0-9\-_]+)\/infraction$/);
@@ -1172,7 +1503,7 @@ const server = http.createServer(async (req, res) => {
       const attemptCode = submitMatch[1];
       const body = await readJsonBody(req);
       const attempt = await db.queryOne(
-        `SELECT ea.id, ea.attempt_code, ea.student_user_id, ea.status, ea.total_questions,
+        `SELECT ea.id, ea.attempt_code, ea.bank_version, ea.student_user_id, ea.status, ea.total_questions,
                 ea.correct_count, ea.infractions_count, ea.auto_score_pct, ea.started_at, ea.deadline_at, ea.finished_at,
                 ex.max_infractions, ex.release_at
          FROM eval_attempts ea JOIN eval_exams ex ON ex.id = ea.exam_id
@@ -1247,8 +1578,8 @@ const server = http.createServer(async (req, res) => {
       if (!authUser) return sendJson(res, 401, { ok: false, error: "unauthorized" });
       const attemptCode = reviewMatch[1];
       const attempt = await db.queryOne(
-        `SELECT ea.id, ea.attempt_code, ea.student_user_id, ea.status, ea.total_questions,
-                ea.correct_count, ea.infractions_count, ea.auto_score_pct, ea.teacher_override_score_pct,
+        `SELECT ea.id, ea.attempt_code, ea.bank_version, ea.student_user_id, ea.status, ea.total_questions,
+                ea.correct_count, ea.score_partial, ea.infractions_count, ea.auto_score_pct, ea.teacher_override_score_pct,
                 ea.started_at, ea.finished_at, ex.release_at
          FROM eval_attempts ea JOIN eval_exams ex ON ex.id = ea.exam_id
          WHERE ea.attempt_code = ?`,
@@ -1269,14 +1600,17 @@ const server = http.createServer(async (req, res) => {
       }
 
       const frozen = await loadFrozenAttemptQuestions(db, attempt.id);
+      const isV2 = attempt.bank_version === "2.0" || frozen.some((q) => Boolean(q.tipo));
       return sendJson(res, 200, {
         ok: true,
         attempt: {
           attemptCode: attempt.attempt_code,
+          bankVersion: isV2 ? "2.0" : "1.0",
           status: attempt.status,
           invalidated: attempt.status === "voided_by_infractions",
           totalQuestions: Number(attempt.total_questions || frozen.length),
           correctCount: Number(attempt.correct_count || 0),
+          scorePartial: attempt.score_partial != null ? Number(attempt.score_partial) : null,
           infractionsCount: Number(attempt.infractions_count || 0),
           scorePct: Number(attempt.teacher_override_score_pct ?? attempt.auto_score_pct ?? 0),
           startedAt: toUtcIso(attempt.started_at),
@@ -1285,14 +1619,23 @@ const server = http.createServer(async (req, res) => {
             order: q.order,
             id: q.id,
             kind: q.kind,
+            tipo: q.tipo,
+            dificultad: q.dificultad,
             module: q.module,
             prompt: q.prompt,
+            imagen: q.imagen,
+            imagen_alt: q.imagen_alt,
             options: q.options,
             correctIndex: q.correctIndex,
+            correctIndices: q.correctIndices,
             selectedIndex: q.selectedIndex,
+            selectedAnswer: isV2 ? q.selectedIndices : q.selectedIndex,
             isCorrect: q.isCorrect,
+            scorePartial: q.scorePartial,
             explanation: q.explanation,
             source: q.source,
+            consecuencias: q.consecuencias || null,
+            optima: q.optima || null,
           })),
         },
       });
@@ -1645,6 +1988,19 @@ const server = http.createServer(async (req, res) => {
       });
       return sendJson(res, 200, { ok: true, flagKey, isEnabled: Boolean(isEnabled) });
     }
+
+    // -------------------------------------------------------------------------
+    // 8. MÓDULO PROFESOR MULTI-UNIVERSIDAD E INVITACIONES QR (B.2)
+    // -------------------------------------------------------------------------
+    const handledTeacher = await handleTeacherRoutes({
+      req, res, method, path, reqUrl, db,
+      COOKIE_NAME, SESSION_TTL,
+      registerLimiter,
+      sendJson, readJsonBody, authenticateRequest,
+      isHttpsRequest, toUtcIso, parseUtcDateMs, parseJsonSafe,
+      writeAuditLog, loadFrozenAttemptQuestions,
+    });
+    if (handledTeacher) return;
 
     return sendJson(res, 404, { ok: false, error: "endpoint_not_found" });
   } catch (err) {
