@@ -17,6 +17,25 @@
 
 ---
 
+## v2.5.0-preview — 8 de diciembre de 2026 · Motor de evaluación v2 (preparado, no activado)
+
+Sin cambios de comportamiento. Se añaden artefactos para evaluar con **10 opciones y 3 correctas** y
+cinco tipos de reactivo, detrás de la bandera `eval_banco_v2` (apagada por defecto).
+
+- `api/lib/eval-bank-v2.mjs`: carga y valida el banco v2, compone exámenes por tipo, sanea sin filtrar
+  claves y califica con crédito parcial (+1 acierto, −0.5 error, mínimo 0).
+- `tools/eval-v2-test.mjs`: 33 pruebas (composición determinista, saneado, parcial, tipos e intento
+  completo). Ejecutar con `node tools/eval-v2-test.mjs`.
+- `BDD Design/08_migracion_banco_v2.sql`: DDL aditiva (bank_version, question_type, correct_count,
+  media_path, payload_json, selected_indices_json, score_partial) y vista de control.
+- `tools/import-eval-bank-v2.mjs`: importador con simulación por defecto; escribe solo con `--apply`.
+- `docs/banco-v2-integracion.md`: puntos de parche en `server.mjs` y `eval.js`, fases de despliegue,
+  criterios de aceptación y rollback.
+
+El motor v1 (`eval-bank.mjs`) no se modifica y sigue sirviendo 60 conceptos, 60 reactivos y 10 plantillas.
+
+---
+
 ## v2.4.0 — 3 de diciembre de 2026 · Endurecimiento de seguridad y despliegue productivo
 
 Postura de seguridad en producción sobre `https://didaktikos.com.mx` en cuatro capas (auditoría y
