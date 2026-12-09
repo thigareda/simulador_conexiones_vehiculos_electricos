@@ -1,10 +1,10 @@
 ---
 titulo: "Conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.9"
-fecha: "2026-12-04"
+version: "2.13"
+fecha: "2026-12-08"
 sede: "Instituto Tecnológico de Zacatepec (ITZ) · Seminario en Instituto Tecnológico de Puebla (ITP)"
-alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN, ingeniería inversa de CANTest, simulador web SimuCANBus, proyecto de software, arquitectura MariaDB, despliegue productivo endurecido (SO, Nginx, API, evaluación 100 % servidor), eje de tracción integrado, manual de diagramas del AITO M7, traducción editorial de los cuatro libros chinos con figuras generadas, biblioteca de skills, biblioteca documental y sistema de grafos"
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70]
+alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN, ingeniería inversa de CANTest, simulador web SimuCANBus, proyecto de software, arquitectura MariaDB, despliegue productivo endurecido (SO, Nginx, API, evaluación 100 % servidor), eje de tracción integrado, gestión del vehículo y electrónica de potencia (VCU, energía, PDU, alta tensión, carga y CC/CC), manual de diagramas del AITO M7, traducción editorial de los cuatro libros chinos con figuras generadas, biblioteca de skills, biblioteca documental, sistema de grafos, corpus visual de las diapositivas (892 imágenes) y banco de preguntas con imágenes asociadas"
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80]
 estado: "Síntesis de estudio e investigación; cifras fieles al corpus, no verificadas con fuente primaria"
 documento_hermano: "Conocimiento_acumulado_grafos.md"
 documento_simulador: "../canbus-sim.md"
@@ -97,6 +97,33 @@ dejó de ser una muestra de estilo y se convirtió en un método con reglas prop
 | Biblioteca de skills | **7 skills** en formato `SKILL.md`, instaladas en DeepSeek y Antigravity | **F70** (§35.6) |
 | Prompt para Antigravity | brief de 11 fases para correr los 4 libros fuera de este entorno | §35.7 |
 
+**Bloque de gestión del vehículo y electrónica de potencia, y renumeración 00–31 en v2.10**
+(07-12-2026). Llegaron nueve decks del curso de Fu Wenjun y con ellos se cerró el hueco que había
+entre la batería y el motor:
+
+| Qué | Resultado | Registro |
+|---|---|---|
+| Decks nuevos | **9**: VCU, gestión de energía, PDU, seguridad de alta tensión, OBC, carga rápida, CC/CC y 12 V, eje integrado y fallas del sistema de tracción | **F71–F78** (§36, §37) |
+| Didácticas del bloque | **9 nuevas** `12b`–`18b`, `26b`, `27b` (`.pptx` + `.pdf`), notas en el 100 % de las láminas | **F79** |
+| Renumeración | ambas carpetas pasan a **00–31 sin huecos**, ordenadas por tema; los 23 originales y las 17 didácticas se renumeraron con `_work/renombrado_v3.py` | §1.3 · Anexo E |
+| Limpieza | 7 duplicados chinos de `7`–`13` y la copia cortada del manual del M7, a `_work/_papelera_20261207/`; la carpeta del manual pasa a `Manual AITO M7 2023 - diagrama eléctrico (ES)` | §33 |
+| Cartera didáctica | **26 didácticas** (17 renumeradas y revisadas + 9 nuevas), todas con `.pptx` y `.pdf` y notas en el 100 % | Anexo E · §37.8 |
+
+**Corpus visual puesto al día en v2.11** (08-12-2026). La biblioteca de imágenes dejó de ser parcial y de
+estar descrita a ciegas:
+
+| Qué | Resultado | Registro |
+|---|---|---|
+| Cobertura | **32 decks** (00–31) en **32 carpetas**; antes 14 carpetas para 14 decks | §34.5 |
+| Archivos | **892** indexados (824 únicas vigentes + 68 heredadas) y **2 574 ocurrencias** | §34.5 |
+| Caracterización | **224** imágenes descritas con visión (confianza A) y **96** marcadas `candidata_didactica` | §34.5 |
+| Depuración | 28 archivos renombrados a la convención `s{slide}_{nn}_{slug}`; 20 grupos de repetidas entre decks registrados | §34.5 |
+| Verificación | siete puertas automáticas en `_work/verificar_imagenes.py`, todas en verde | §34.5 |
+
+**Material incorporado en v2.12** (08-12-2026): el deck **«Equipos e instrumentos para talleres»**
+(13 láminas, 13 notas), que no estaba registrado y que cierra el inventario de taller con los equipos
+comunes, los de combustión y los específicos de electrificados (**F80**); y el **banco de preguntas**
+(§38) con su JSON, sus imágenes asociadas y su manifiesto de medios.
 ### 1.2 Cómo está organizado el conocimiento
 
 ```
@@ -172,7 +199,17 @@ La carpeta tiene **tres capas de conocimiento** y conviene no confundirlas:
 | **F68** | **Diagrama eléctrico del Huawei AITO M7 (versión de conducción inteligente, 2023)** | **278 PDF en 5 secciones · 129,9 MB** | **Nuevo: manual de producción con símbolos y códigos, 86 documentos de conectores, 28 de cajas y fusibles, 129 circuitos de sistema (BMS, PDU, GCU, motor, HVIL, AT, 6 buses CAN) y 28 puntos de masa** |
 | **F69** | **Los cuatro libros de texto chinos (`libros de chino/`)** | **4 PDF · 739 páginas · 136,9 MB** | **Nuevo (v2.9, 04-12-2026): CHINO 1 (204), chino 2 (286), CHINO 3 (99) y CHINO4 (150); escaneos bitonales a doble página; CHINO 3 = 新能源汽车动力蓄电池. Base de la traducción editorial y de la generación de figuras (§35)** |
 | **F70** | **Biblioteca de skills del proyecto (`SKILL/`)** | **7 skills · instalador dual** | **Nuevo (v2.9): traducción, escaneos, tablas VNE, figuras, glosario, diapositivas y generación de imágenes; formato `SKILL.md` compatible con DeepSeek (`.dsh/skills/`) y Antigravity (`.agents/skills/`) (§35.6)** |
+| **F71** | **27 Estructuras y fallas del sistema de tracción** | **30 diapositivas + 30 notas** | **Nuevo (v2.10, Fu Wenjun): composición del sistema de tracción (motor, MCU, reductor, enfriamiento), mapa de fallas por componente, proceso de diagnóstico, multímetro y cuatro casos resueltos (§36)** |
+| **F72** | **12 VCU - funciones y estrategias de control** | **31 diapositivas + 31 notas** | **Nuevo (v2.10, Fu Wenjun): la VCU como centro de decisión, hardware (AURIX/S32K), cinco funciones (intención del conductor, energía, tracción y frenado, energización, diagnóstico), estrategias EMS y de par en lazo cerrado, red CAN y tendencias (§37.1)** |
+| **F73** | **13 Gestión de la energía y modos de funcionamiento** | **29 diapositivas + 29 notas** | **Nuevo (v2.10, Fu Wenjun): EMS, los tres sistemas eléctricos, modo EV, frenado regenerativo, casos Tesla (pedal único) y BYD DM-i, estimación de SOC, balanceo y diagnóstico (§37.2)** |
+| **F74** | **14 PDU - estructura y circuito de alta tensión** | **32 diapositivas + 32 notas** | **Nuevo (v2.10, Fu Wenjun): la PDU como «corazón eléctrico», barras colectoras, relés, fusibles, HVIL y shunt; secuencia de precarga, curvas V1–V3 y diagnóstico de fallas (§37.3)** |
+| **F75** | **15 Seguridad del sistema de alta tensión** | **35 diapositivas + 35 notas** | **Nuevo (v2.10, Fu Wenjun): umbral de alta tensión (CC > 60 V / CA > 38 V), relés K1/K2/K3, fusibles de 500–1 000 V y > 20 kA, red de protección, caso de desenergización tras colisión y EPP (§37.4)** |
+| **F76** | **16 OBC y sistema de carga lenta** | **28 diapositivas + 28 notas** | **Nuevo (v2.10, Fu Wenjun): diferencia CA/CC, seis pasos de la carga lenta, OBC de 3,3/6,6/11 kW con 94–96 % de eficiencia, PFC, LLC, PWM y protocolo CAN/CP (§37.5)** |
+| **F77** | **17 Carga rápida de CC** | **25 diapositivas + 25 notas** | **Nuevo (v2.10, Fu Wenjun): el cargador fuera del vehículo, módulo de potencia, «diálogo de energía» BMS↔cargador, GB/T 20234.3, GB/T 27930, CCS y CHAdeMO (§37.6)** |
+| **F78** | **18 Convertidor CC-CC y red de 12 V** | **29 diapositivas + 29 notas** | **Nuevo (v2.10, Fu Wenjun): los dos equipos (AT de 300–800 V y BT de 12 V), buck aislado de cuatro pasos, > 95 % de eficiencia, 13,5–14,5 V, BCM y las cuatro condiciones de operación (§37.7)** |
+| **F79** | **12b–18b, 26b, 27b — didácticas del bloque nuevo** | **9 decks `.pptx` + 9 `.pdf`** | **Nuevo (v2.10): versión didáctica compacta de F72–F78 y de F71, con portada, mapa, 7–8 láminas de contenido, errores, autoevaluación y cierre; notas en el 100 % (§37.8)** |
 
+| **F80** | **Equipos e instrumentos para talleres de vehículos de combustión y electrificados** | **13 diapositivas + 13 notas** | **Nuevo: cuatro categorías (comunes, combustión, electrificados y resumen) con elevador, escáner OBD, alineador 3D, recuperadora de refrigerante, manómetros, analizador de gases, medidor de aislamiento, escáner de batería y ecualizador de celdas** |
 > **Nota de nomenclatura.** Los materiales originales no traían los IDs F30–F40; se asignaron en este documento para conservar la trazabilidad. Quedan integrados al sistema sin renumerar los F1–F29.
 
 ---
@@ -214,7 +251,7 @@ La carpeta fecha sus materiales principales el 19 de noviembre de 2026 (primer d
 - Vocabulario cerrado de 20 relaciones: `ES_UN`, `PARTE_DE`, `USA`, `REQUIERE`, `HABILITA`, `LIMITA`, `COMPITE_CON`, `PRODUCE`, `REGULA`, `DEPENDE_DE`, `ANTECEDE_A`, `EVIDENCIA`, `CONTRADICE`, `BENEFICIA_A`, `ENCARECE_A`, `UBICA_EN`, `FORMACION_PARA`, `COLABORA_CON`, `ABORDA`, `GENERA`.
 - **Regla de oro:** lo que no está en el catálogo de aristas, con cita, no forma parte del grafo.
 
-El grafo consolidado de esta carpeta es [Conocimiento_acumulado_grafos.md](Conocimiento_acumulado_grafos.md) (G14 v2.9): **430 nodos y 622 aristas**, validado con 0 errores.
+El grafo consolidado de esta carpeta es [Conocimiento_acumulado_grafos.md](Conocimiento_acumulado_grafos.md) (G14 v2.12): **478 nodos y 683 aristas**, validado con 0 errores.
 
 ### 3.3 Validación
 
@@ -1018,6 +1055,13 @@ Estos aprendizajes no están en las diapositivas: son el resultado de extraer, g
 
 ---
 
+### 12.4 Erratas del corpus y del catálogo (v2.12)
+
+| Errata | Lo que dice una fuente | Lo que se verificó | Decisión |
+|---|---|---|---|
+| Conteo de láminas del deck 11 | El catálogo visual le asigna **0 láminas** | `python-pptx` abre el archivo: **30 láminas y 30 notas** | Prevalece el conteo verificado; se corrigen las citas a `[F45·s01]`–`[F45·s30]` |
+| Deck sin registro | No aparecía en §1.3 ni en el catálogo visual | 13 láminas, 13 notas, 2,5 MB, cuatro categorías de equipos | Se registra como **F80** |
+| Deck sin imágenes | El corpus visual no tiene carpeta para «Equipos e instrumentos» | El deck es texto y tablas; no aporta figuras | Los ítems de F80 van sin imagen, con motivo declarado |
 ## 13 · Vacíos y preguntas abiertas
 
 ### 13.1 Vacíos del corpus original
@@ -1074,7 +1118,7 @@ Estos aprendizajes no están en las diapositivas: son el resultado de extraer, g
 | **Planos 3D** | 42 piezas SolidWorks + ensamblajes | Fabricación y réplica del banco ([F34]) |
 | **Versiones didácticas 4b, 9b y 12-14b** | 50, 69 y 59 diapositivas con guion | Docencia inmediata ([F30] [F31] [F36]) |
 | **Patrón didáctico** | 7 fases, 18 tipos de lámina, checklist y plantilla de notas | Producir nuevas versiones sin empezar de cero |
-| **Sistema de grafos** | 392 nodos y 534 aristas en G00–G13; 430 y 622 en G14 | Investigación y actualización ([G00]–[G14]) |
+| **Sistema de grafos** | 392 nodos y 534 aristas en G00–G13; 478 y 683 en G14 | Investigación y actualización ([G00]–[G14]) |
 | **DOCX de integración** | 28 páginas, formato institucional | Trámite de la especialidad ([09_integracion]) |
 
 ### 14.2 Oportunidades para el ITZ
@@ -2231,8 +2275,9 @@ completo, y técnico de reparación de vehículos de nueva energía.
 
 §29 cerró con el **reductor y el diferencial** (F62) como piezas separadas; este deck las coloca dentro de
 un mismo conjunto y explica **por qué** se integran. Es el puente entre «cómo funciona cada componente» y
-«cómo se empaqueta el tren motriz que se vende». Todavía **no tiene versión didáctica**: es el candidato
-natural al tema 23 de `Diapositivas didácticas/`.
+«cómo se empaqueta el tren motriz que se vende». Desde v2.10 **ya tiene versión didáctica**: es el
+**tema 26** de `Diapositivas didácticas/` (F79), y el tema 27 (F71) añade el mapa de fallas del sistema
+completo.
 
 ---
 
@@ -2241,8 +2286,11 @@ natural al tema 23 de `Diapositivas didácticas/`.
 ### 33.1 Qué es
 
 Manual oficial de **diagramas eléctricos del Huawei AITO M7 (2023)**, versión de conducción inteligente
-(智驾版). Son **317 entradas** —278 PDF y 39 carpetas— que ocupan **129,9 MB**, organizadas en cinco
-secciones y con variantes por configuración: **2WD y 4WD**, y acabado **estándar o 智驾**.
+(智驾版). En disco (v2.10) ocupa **279 PDF y 250,2 MB** en cinco secciones y con variantes por
+configuración: **2WD y 4WD**, y acabado **estándar o 智驾**. La cifra anterior (278 PDF · 129,9 MB) era la
+del ZIP comprimido del que se extrajo; el conteo real de páginas no cambia. Los nombres de los 279 PDF
+siguen en chino: solo se tradujo el nombre de la carpeta contenedora, hoy
+`Manual AITO M7 2023 - diagrama eléctrico (ES)`.
 
 No es material didáctico: es documentación de producción. Precisamente por eso vale: permite contrastar
 lo que el curso explica en abstracto contra un vehículo que se vende.
@@ -2294,6 +2342,7 @@ en el grafo), y sería la primera vez que el simulador se alimenta de un vehícu
 | `SKILL/` | 26 | 0,07 MB | **biblioteca de 7 skills** (`SKILL.md` + scripts + ejemplos) e instalador dual DeepSeek/Antigravity (§35.6) |
 | `Prompts/` | 9 | 1,3 MB | prompts de trabajo: base de datos, SimuCANBus, diapositivas didácticas, E-Prix, landing, renombrado v1/v2, traducción de libros y pistas de carreras |
 | `Imagenes caracterizadas/` | 908 JPG | 130,6 MB | imágenes extraídas y nombradas `sNN_slug`, listas para las láminas |
+| `Imagenes diapositivas chinas/` | 892 | 340,1 MB | **corpus v2** de imágenes de los 32 decks 00–31, una carpeta por deck, con catálogo, índice y caracterización visual (§34.5) |
 | `Fotografías del curso/` | 67 | 14,1 MB | fotos de campo del taller y los equipos |
 | `Manual_NEV/` | 16 | 35,2 MB | **Manual esencial de VNE · Tomo 1** (DOCX + PDF), su `build_manual.py`, el corpus de nuevos decks y el inventario de figuras |
 | `Estilos-globales/` | 62 | 0,4 MB | CSS, SVG y HTML compartidos por el sitio y el simulador |
@@ -2320,16 +2369,53 @@ construido con `build_manual.py` a partir del corpus de los decks nuevos (225 KB
 figuras con 9 imágenes verificadas. Es el primer entregable del curso que **no es una presentación**:
 sirve como texto de consulta y como base del Tomo 2.
 
-### 34.4 Los prompts como memoria del método
-
-Los nueve prompts no son apuntes sueltos: son la **memoria operativa** del proyecto. Cada uno fija reglas
+### 34.4 Los prompts como memoria del métodoLos nueve prompts no son apuntes sueltos: son la **memoria operativa** del proyecto. Cada uno fija reglas
 que después se aplicaron —el renombrado de diapositivas, el estilo de las didácticas, la arquitectura del
 simulador CAN o la generación de la base de datos—. Leídos en orden, cuentan cómo se produjo el corpus
 mejor que cualquier resumen.
 
 ---
-## 35 · Traducción editorial de los cuatro libros: del escaneo a la figura generada (F69 · F70)
+### 34.5 El corpus de imágenes de las diapositivas (v2, 08-12-2026)
 
+`Imagenes diapositivas chinas/` es la biblioteca visual del seminario: una imagen por archivo, una carpeta
+por deck, con dos ficheros de consulta (`catalogo_imagenes.md` e `indice_imagenes.csv`). La versión de
+diciembre de 2026 sustituye al corpus anterior, que cubría 10 decks y describía las imágenes **sin verlas**.
+
+| Cifra | Valor |
+|---|---|
+| Decks cubiertos | **32** (00–31), una carpeta por deck |
+| Archivos indexados | **892** (824 únicas vigentes + 68 heredadas del corpus v1) |
+| Ocurrencias contadas en los decks | **2 574** |
+| Peso en disco | **340,1 MB** |
+| Caracterizadas con visión (confianza A) | **224** |
+| Candidatas para didácticas | **96** |
+| Grupos de imágenes repetidas entre decks | **20** |
+
+**Cómo se construyó.** Extracción del paquete por **relación `r:embed`** (no por volcado de `ppt/media`), de
+modo que se sabe en qué lámina y en qué forma aparece cada imagen; deduplicación por `sha1` **dentro** de cada
+deck; nombre `s{slide}_{nn}_{slug}.{ext}` con el slug tomado del título de la lámina; filtro de ruido
+(< 120 px o < 6 KB) y caracterización en dos niveles: **hojas de contacto rotuladas** para los decks
+conceptuales (12–20, 26 y 27) y descripción por contexto de lámina para el resto.
+
+**Qué cambia respecto al corpus v1.**
+
+1. Deja de ser parcial: antes faltaban 18 decks (todo el bloque de electrónica de potencia, los tipos de motor
+   y el taller).
+2. La descripción deja de ser una suposición: 224 imágenes tienen descripción **observada**, con tipo y
+   banderas (`con_texto_cjk`, `repetida_cross`, `candidata_didactica`, `baja_resolucion`).
+3. Las repetidas entre decks se **registran**, no se borran: 20 grupos con su mejor copia.
+4. Los 68 archivos heredados que la re-extracción ya no produce se conservan marcados `legado`, para no perder
+   material sin inventariarlo.
+
+**Para qué sirve.** Es la fuente natural de las láminas didácticas (§28–§29, §36–§37): permite buscar por
+tema (`NN`), por concepto (`descripcion`) o por utilidad (`candidata_didactica`) sin abrir los `.pptx`. Las
+imágenes con texto en chino quedan marcadas para el pipeline de traducción (§35).
+
+**Verificación.** Siete puertas automáticas con `_work/verificar_imagenes.py`: cobertura de 32 decks,
+integridad disco↔índice, nombres conformes sin CJK, trazabilidad `sha1`+lámina, descripciones y confianza,
+totales del catálogo y **idempotencia** (una segunda extracción escribe 0 archivos).
+
+## 35 · Traducción editorial de los cuatro libros: del escaneo a la figura generada (F69 · F70)
 Esta sección sustituye a la «muestra de estilo» de v2.8. Lo que empezó como una prueba de restauración
 terminó fijando un método editorial completo, con tres intentos de imagen de los que solo uno sobrevivió.
 
@@ -2453,6 +2539,344 @@ python .agents\skills\escaneos-bitonal-doble-pagina\scripts\medir_trama.py "_wor
 ```
 
 ---
+## 36 · Estructuras y puntos de falla del sistema de tracción (F71)
+
+### 36.1 Qué es y de qué se compone
+
+El **sistema de tracción eléctrica** es el tren motriz que convierte la energía eléctrica de la batería en
+movimiento: es la cadena que ya se dibujó en §5 y §32, pero vista desde el taller. Se compone de **motor
+de tracción (DM)**, **controlador del motor (MCU)**, **reductor y transmisión** y **sistema de
+enfriamiento** ([F71·s05]).
+
+Lo importante de este deck no es la arquitectura —ya conocida— sino el **mapa de fallas**: qué se rompe,
+cómo se manifiesta y en qué orden se diagnostica. Es el eslabón que faltaba entre «cómo funciona» (§19–§32)
+y «cómo se repara» (§28–§31).
+
+### 36.2 El motor: dos tecnologías en contraste
+
+| Criterio | PMSM | Asíncrono (ASM) |
+|---|---|---|
+| Imán en el rotor | sí (tierras raras) | no (jaula o devanado) |
+| Eficiencia y densidad | alta | buena |
+| Costo y cadena de suministro | depende del imán | independiente de tierras raras |
+| Uso actual | predominante en turismos | presente en modelos de costo |
+
+El contraste importa en diagnóstico: en el PMSM el imán no se «excita» y su desmagnetización no se mide con
+multímetro; en el ASM el rotor se puede inspeccionar sin el riesgo del imán ([F71·s07] [F71·s08]).
+
+### 36.3 El MCU: qué hace y de qué está hecho
+
+El controlador **convierte energía y controla con precisión**: inversor de potencia, etapa de
+accionamiento, sensores de corriente y de posición, y lógica de control. Es el componente que más falla por
+calor y por sobretensión, y el que más códigos de falla genera ([F71·s09]).
+
+### 36.4 Reductor y enfriamiento
+
+El **reductor** cambia alta velocidad y bajo par por baja velocidad y par alto; el **sistema de
+enfriamiento** mantiene la temperatura del motor y del MCU en su ventana. Son los dos subsistemas cuya
+falla se anuncia primero por **ruido** (reductor) o por **alarma de temperatura** (enfriamiento)
+([F71·s10] [F71·s11]).
+
+### 36.5 El mapa de fallas, componente por componente
+
+| Componente | Falla típica | Síntoma que la delata |
+|---|---|---|
+| Motor | devanado: cortocircuito, circuito abierto, aislamiento | pérdida de par, olor, corriente desequilibrada |
+| Motor | rodamiento: desgaste | ruido que crece con la velocidad, sobrecalentamiento |
+| MCU | módulo de potencia (IGBT) | el vehículo no arranca; «falla del sistema de tracción» |
+| MCU | sensores y alimentación de 12 V | códigos incoherentes, modo degradado |
+| Reductor | engranajes y rodamientos | ruido periódico, pérdida de eficiencia |
+| Enfriamiento | fugas y bomba de agua | alarma de alta temperatura, derivación de potencia |
+
+La lectura correcta es por **síntoma → componente → prueba**, no al revés ([F71·s13]–[F71·s16]).
+
+### 36.6 El proceso de diagnóstico
+
+1. **Confirmar el síntoma** (pérdida de potencia, ruido, testigo, olor).
+2. **Leer códigos de falla (DTC)** y datos en vivo con el equipo de diagnóstico ([F71·s19]).
+3. **Medir**: resistencia de devanados, aislamiento, continuidad de sensores ([F71·s20]).
+4. **Comprobar alimentación** de 12 V y de alta tensión del MCU antes de culpar al módulo ([F71·s21]).
+
+El error más caro es sustituir el MCU sin haber medido la alimentación y el aislamiento del motor.
+
+### 36.7 Los cuatro casos resueltos
+
+Falla de IGBT del controlador ([F71·s23]), rodamientos del motor ([F71·s24]), desgaste del engranaje
+reductor ([F71·s25]) y bomba de agua del enfriamiento ([F71·s26]). Los cuatro siguen el mismo guion:
+síntoma → prueba → causa → intervención → verificación.
+
+### 36.8 Qué aporta al curso
+
+Es el deck que convierte al alumno en **diagnosticador**: cada componente de §19–§31 aparecía explicado por
+separado y aquí aparece con su modo de falla. Su didáctica es el **tema 27** (F79).
+
+---
+
+## 37 · Gestión del vehículo, distribución de energía y carga (F72–F78)
+
+Siete decks de Fu Wenjun que cubren lo que ocurre **entre la batería y el motor**: quién decide, cómo se
+reparte la energía, cómo se protege y cómo se carga. Es el hueco que quedaba entre §6 (batería) y §24–§32
+(motor y eje).
+
+### 37.1 La VCU: el centro de decisión (F72)
+
+La **unidad de control del vehículo** es el órgano de decisión del sistema electrónico: recoge las acciones
+del conductor, el estado del vehículo y el entorno, calcula en tiempo real y ordena al tren motriz, al
+chasis y a la carrocería ([F72·s05]). Se conecta por CAN/LIN con BMS, MCU, BCM, OBC, TMCU y ADCU
+([F72·s06]) y su hardware típico usa procesadores como **Infineon AURIX** o **NXP S32K**, con conversión de
+12 V a 5 V y 3,3 V ([F72·s07]).
+
+| Función | Qué resuelve | Evidencia |
+|---|---|---|
+| 1 · Intención del conductor | pedal, freno, marcha (P/R/N/D) y modo ECO/SPORT/NORMAL | [F72·s09] |
+| 2 · Gestión de energía | reparto entre tracción, accesorios de AT y carga; frenado regenerativo | [F72·s10] [F72·s11] |
+| 3 · Tracción y frenado | cálculo, limitación y suavizado del par; coordinación con ESP/ABS | [F72·s12] [F72·s13] |
+| 4 · Energización | llave ON, READY, precarga, cierre de contactores y corte ordenado | [F72·s14] [F72·s15] |
+| 5 · Diagnóstico | monitoreo, DTC, MIL, modo degradado, *limp home* y corte de emergencia | [F72·s16] [F72·s17] |
+
+**Estrategias.** La gestión de energía se resuelve con reglas «si… entonces» (la más usada en ingeniería),
+con optimización (programación dinámica, MPC) o con IA ([F72·s19]). El par se controla **en lazo cerrado**
+en cuatro pasos: demanda del pedal → corrección por modo → límites por SOC, temperatura y seguridad →
+orden final al MCU ([F72·s20]).
+
+**Cifras del deck** ([F72·s30]): hasta **30 %** de recuperación de energía, **15–20 %** de mejora de
+autonomía combinada, **50 ms** de tiempo de respuesta, **500 kbps / 1 Mbps** de CAN, **20–50 km/h** en modo
+de emergencia, más de **200 millones de líneas de código** por vehículo y **ASIL-D** de seguridad funcional.
+
+### 37.2 El sistema de gestión de energía: modos y flujos (F73)
+
+El **EMS** es el «cerebro del ahorro»: decide de dónde sale la energía en cada instante ([F73·s06]). Se
+apoya en los **tres sistemas eléctricos** (batería, inversor-motor y red de 12 V) y en el trabajo
+colaborativo de VCU, BMS y MCU ([F73·s08]–[F73·s10]).
+
+- **Modo EV**: SOC > 20–25 %, ciudad y tráfico; cero emisiones y respuesta inmediata ([F73·s13]).
+- **Frenado regenerativo**: el motor pasa a generador y devuelve energía a la batería ([F73·s14]).
+- **Caso Tesla**: el «pedal único» convierte el acelerador en acelerador y freno, con freno mecánico solo
+  en emergencia ([F73·s15]).
+- **Caso BYD DM-i**: alterna EV, serie, paralelo y tracción directa según velocidad y SOC ([F73·s16]
+  [F73·s17]).
+
+**Estimación de SOC** como piedra angular: integración de amperios-hora (simple, con error acumulativo),
+voltaje de circuito abierto y fusión de ambos ([F73·s20]). **Balanceo** de celdas por la dispersión natural
+de cientos de celdas ([F73·s21]). Fallas típicas: sensores de tensión, corriente y temperatura
+([F73·s23]).
+
+### 37.3 La PDU: el «corazón eléctrico» (F74)
+
+La **unidad de distribución de alta tensión** reparte la corriente continua de la batería entre MCU, OBC,
+compresor y PTC, y concentra las protecciones ([F74·s04] [F74·s05]). Se monta en el centro del chasis,
+bajo el túnel ([F74·s06]).
+
+| Elemento | Función | Dato del deck |
+|---|---|---|
+| Barras colectoras | conducción de alta corriente | cobre, con aislamiento y sujeción |
+| Contactores | abren y cierran el circuito de AT | K1 positivo, K2 negativo, K3 de precarga |
+| Fusible | última línea de defensa | Ue ≥ tensión máxima; IR > Icc del sistema |
+| HVIL | verifica que todo está conectado | lazo de baja tensión en serie con las tapas |
+| Shunt | mide la corriente del paquete | señal al BMS |
+
+**Precarga** ([F74·s14] [F74·s15]): el capacitor del MCU se comporta como cortocircuito al energizar y
+provocaría miles de amperios; la resistencia de precarga limita la irrupción y el BMS cierra el contactor
+principal cuando el voltaje llega al **90–95 %** del de la batería. **Diagnóstico por curva de voltaje**
+(V1 batería, V2 precarga, V3 capacitor): si V3 no sube, falla la precarga; si el contactor queda pegado, hay
+AT después de apagar ([F74·s22]–[F74·s24]).
+
+### 37.4 Seguridad del sistema de alta tensión (F75)
+
+Se considera **alta tensión** por encima de **60 V CC o 38 V CA**; la plataforma dominante es **400 V** y la
+gama alta migra a **800 V** ([F75·s06]). Componentes: paquete de tracción, PDU, MCU, OBC, compresor y PTC
+([F75·s07] [F75·s08]).
+
+- **Relés**: contactor principal positivo (K1), negativo (K2) y de precarga (K3); secuencia de cierre
+  K2+K3 → subida de tensión → K1 → apertura de K3 ([F75·s13]).
+- **Fusibles de AT**: 500–1 000 V y capacidad de ruptura **> 20 kA**, frente a los < 100 V y < 10 kA de los
+  de 12 V; extinción de arco con arena de cuarzo ([F75·s17] [F75·s18]).
+- **Red de protección**: relé, fusible y BMS colaboran; la sobrecorriente la detecta el BMS y ordena abrir
+  ([F75·s21]–[F75·s23]).
+- **Caso de colisión**: la ECU de airbags avisa, la VCU corta la AT y se abre el circuito de forma
+  controlada ([F75·s27]).
+- **Trabajo seguro**: cinco pasos de desenergización, EPP con guantes de clase adecuada y prohibiciones
+  explícitas ([F75·s30]–[F75·s33]).
+
+### 37.5 El OBC y la carga lenta (F76)
+
+La batería **solo almacena CC**; la red entrega CA. Por eso la carga lenta necesita un cargador **a bordo**
+que convierta CA en CC, y la rápida no, porque la conversión ya ocurrió en la estación ([F76·s04]
+[F76·s05]).
+
+| Dato | Carga lenta (CA) | Carga rápida (CC) |
+|---|---|---|
+| Potencia | 3,3 / 7 / 22 kW | 50–360 kW |
+| Tiempo | 6–8 h (toda la noche) | 30 min → 80 % (120 kW) |
+| Conversión | a bordo (OBC) | en la estación |
+
+**Indicadores del OBC** ([F76·s12]): potencia **3,3 / 6,6 / 11 kW**, eficiencia **94–96 %**, factor de
+potencia **> 0,95** y THD bajo. **Cadena de potencia**: filtro EMI → rectificador → **PFC** (eleva y
+corrige) → **convertidor resonante LLC** (aisla y regula) → rectificación de salida ([F76·s13]–[F76·s16]);
+la tensión de la batería va de **280 V con SOC bajo a 420 V cargada** ([F76·s16]). El control usa **PWM** y
+conmutación suave ([F76·s18] [F76·s19]). La comunicación con el BMS es por **CAN** más las señales
+**CC/CP** ([F76·s20]–[F76·s22]). Fallas típicas: no carga, carga lenta y protecciones por temperatura
+([F76·s25] [F76·s26]).
+
+### 37.6 La carga rápida de CC (F77)
+
+El cargador de alta potencia está **fuera** del vehículo; dentro solo hay adaptación de tensión y el
+**BMS manda** ([F77·s04] [F77·s11]). Comparación con batería de 60 kWh: **7 kW → 8–10 h**; **120 kW →
+30 min al 80 %** ([F77·s05]). La promesa comercial es «15 minutos, 300 km» y la tendencia sube de 60 kW a
+180/360/480 kW ([F77·s06]).
+
+**El «diálogo de energía»** tiene fases: conexión física → verificación de aislamiento y de CC/CP →
+intercambio de parámetros (SOC, tensión, temperatura) → carga con corriente y tensión impuestas por el BMS →
+cierre y facturación ([F77·s08]–[F77·s10]).
+
+**Protocolos**: **GB/T 20234** (interfaz física, 9 pines en la toma de CC), **GB/T 27930** (comunicación
+digital) y **GB/T 18487** (requisitos generales y seguridad) ([F77·s18] [F77·s19]); enfrente, **CCS**
+(combinado) y **CHAdeMO** ([F77·s20] [F77·s21]). El circuito **CC/CP** es el primer intercambio antes de
+cerrar los contactores ([F77·s22]).
+
+### 37.7 El convertidor CC/CC y la red de 12 V (F78)
+
+El vehículo tiene **dos equipos**: alta tensión (**300–800 V**) que mueve, y baja tensión (**12 V**, 48 V en
+algunos modelos) que controla ([F78·s03]). El **CC/CC** sustituye al generador: pasa de AT a 12 V con
+eficiencia **> 95 %** y salida estabilizada en **13,5–14,5 V** ([F78·s06]).
+
+Funcionamiento en cuatro pasos: **CC → CA** (puente completo) → **CA → CA** (transformador de alta
+frecuencia, que aísla) → **CA → CC** (rectificador) → filtrado ([F78·s11]); se compara con el *buck* simple,
+que no aísla ([F78·s12]). Componentes: IGBT/MOSFET, transformador, capacitores, inductores y disipador
+([F78·s13]–[F78·s15]).
+
+La red de 12 V la forman el CC/CC como fuente principal, la **batería de 12 V** (AGM/EFB o litio) como
+amortiguador y apoyo de arranque, la caja de fusibles y el **BCM** como gestor ([F78·s16] [F78·s17]).
+Cargas: control, alumbrado, infoentretenimiento y confort ([F78·s19] [F78·s20]). Cuatro condiciones de
+operación: arranque, conducción, carga lenta y estacionamiento con riesgo de descarga ([F78·s21]–[F78·s24]).
+Fallas: el vehículo no enciende, 12 V bajo, ruido o sobrecalentamiento ([F78·s25]–[F78·s27]).
+
+### 37.8 La versión didáctica del bloque (F79)
+
+Nueve decks compactos (11–14 láminas) con portada, mapa, 7–8 láminas de contenido, errores frecuentes,
+autoevaluación y cierre, **notas en el 100 %** y PDF de revisión: **12b** (VCU), **13b** (energía), **14b**
+(PDU), **15b** (seguridad AT), **16b** (OBC), **17b** (carga rápida), **18b** (CC/CC), **26b** (eje) y
+**27b** (fallas).
+
+### 37.9 Qué cambia en el conocimiento
+
+1. **La cadena de energía ya tiene dueño.** §5 la dibujaba; ahora se sabe **quién decide** (VCU), **quién
+   reparte** (PDU), **quién protege** (relés, fusibles, HVIL) y **quién convierte** (OBC y CC/CC).
+2. **Encaja con §27.** El bus CAN y la matriz VCU-MCU de F51–F54 se explican aquí desde el lado del
+   controlador: qué mensaje manda la VCU y qué espera de vuelta ([F72·s23] [F72·s24]).
+3. **Encaja con §18 y §20.** La seguridad de alta tensión de F38 y el balanceo de F40 aparecen ahora con el
+   detalle de componentes y de diagnóstico de F74 y F75.
+4. **Lo que falta.** Este bloque no cubre la batería (F31, §6) ni el motor (F49, §24); los cruza, no los
+   repite. Las cifras de potencia de carga son del material chino y dependen del estándar del país.
+
+---
+
+## 38 · Banco de preguntas y evaluación del conocimiento (v2.0)
+
+### 38.1 Qué es
+
+El banco es la traducción del corpus a **reactivos verificables**. Desde la versión 2.0 cada pregunta
+lleva **10 opciones con exactamente 3 correctas**, admite **cinco tipos** de reactivo y declara su
+cobertura, su imagen, su fuente y su validación automática. Vive en `banco_preguntas.json`, con sus
+figuras en `media/preguntas/` y su contrato en `tipos_pregunta.xml`.
+
+**Contrato del ítem:** `id`, `num`, `módulo`, `tipo`, `enunciado` (60–280 caracteres), `imagen` o
+`sin_imagen`, `fuente` con ancla `[F##·s##]`, `concepto`, `dificultad`, `nivel`, `feedback` (≥ 25
+palabras), `puntuación` y, según el tipo, `opciones` (10 objetos con `texto`, `correcta`, `why`),
+`respuesta_correcta` (3 índices), columnas, zona caliente o decisiones.
+
+### 38.2 Cobertura y composición
+
+| Métrica | Valor |
+|---|---:|
+| Reactivos totales | **177** |
+| Decks cubiertos | **32 de 32** + `EQ` + `TR` |
+| Opción múltiple positiva | 108 |
+| Opción múltiple negativa | 37 |
+| Relacionar columnas | 10 |
+| Zona caliente en imagen | 12 |
+| Micro-escenario con ramificación | 10 |
+| Reactivos con imagen | **115 (65,0 %)** |
+| Imágenes en `media/preguntas/` | 95 archivos · 12,2 MB |
+| Conceptos | 34 (uno por deck) |
+| Plantillas dinámicas | 12 |
+| Proyección de compatibilidad (4 opciones / 1 correcta) | **145** |
+
+**Dificultad:** básica 30 % · intermedia 52 % · avanzada 18 %.
+**Nivel:** comprender 24 % · aplicar 40 % · analizar 36 %.
+
+### 38.3 La clave triple
+
+- El alumno marca **exactamente 3** de 10; `correcta: true` significa «debe marcarse».
+- En los reactivos negativos, las 3 correctas son las que **cumplen** la condición (`NO` / `EXCEPTO`),
+  con una sola negación por enunciado.
+- **Puntuación:** +1 por acierto, −0.5 por error, mínimo 0. Acertar las tres al azar tiene probabilidad
+  **1 / C(10,3) = 1/120 (0,83 %)** y el valor esperado de marcar sin saber es negativo.
+- **Anti-copia:** el orden de las 10 opciones se **permuta de forma determinista** por reactivo (semilla
+  derivada del `id`) y `respuesta_correcta` se recalcula; la clave no depende de la posición. Las tres
+  correctas quedaron repartidas entre las 10 posiciones (36–53 usos por posición).
+
+### 38.4 Imágenes
+
+- Una imagen por ítem como máximo, con `rol` implícito: evidencia o contexto.
+- Selección desde `indice_imagenes.csv` y de las ya usadas en v1; se descartan `requiere_traduccion`,
+  `legado` y formatos `emf/wmf/gif`; ancho mínimo 640 px.
+- Normalizadas a PNG/JPG, ≤ 400 KB, deduplicadas por `sha1`, nombradas `q{ID}_{slug}`.
+- **62 reactivos sin imagen** con `sin_imagen` motivado: los 20 de matching/ramificación (no la
+  necesitan), 4 de F80 (deck sin corpus visual) y el resto por falta de figura pertinente o por riesgo
+  de revelar la respuesta.
+
+### 38.5 Tipos nuevos
+
+| Tipo | Cómo funciona | Validación |
+|---|---|---|
+| `matching_columns` | 4–5 pares; la columna derecha se baraja en ejecución y nunca se guarda barajada | biyección completa y sin definiciones repetidas |
+| `image_hotspot` | zona normalizada 0–1 sobre una imagen del banco; tolerancia 0,02 | `x+w ≤ 1`, `y+h ≤ 1`, dimensiones iguales al archivo |
+| `scenario_branching` | 3–4 decisiones con consecuencia narrativa; se valida después de la consecuencia | exactamente una decisión óptima y una consecuencia por decisión |
+
+### 38.6 Contrato y validación
+
+`tipos_pregunta.xml` es la **fuente de verdad**: declara campos comunes, campos por tipo y restricciones
+(`min`, `max`, `enum`, `patron`). `_work/validate_banco_v2.py` comprueba: JSON válido, IDs y `num`
+únicos, 10 opciones y 3 correctas coherentes, `why` ≥ 8 palabras en las diez, `feedback` ≥ 25, sin
+comodines ni duplicados, sin CJK, coordenadas dentro de imagen, biyecciones, una sola decisión óptima,
+`fuente` y `concepto` válidos y cobertura ≥ 4 por deck. **Resultado: 0 errores y 0 avisos con 177
+reactivos.**
+
+### 38.7 Compatibilidad con el motor del sitio
+
+El motor (`eval/api/lib/eval-bank.mjs`) exige 4 opciones y **una sola** correcta; el formato v2 usa 10 y
+tres. Por eso se genera `export/eval_compat.json` con **145 reactivos válidos** en el formato antiguo
+(proyección 1 correcta + 3 incorrectas, barajadas). El banco v2 **no se puede cargar** en el sitio hasta
+que el motor soporte selección múltiple de tres; además, `build-bank.mjs` sigue cableado a 10 módulos y
+`eval_questions` no tiene columna de imagen (`media_path` o tabla `eval_question_media`).
+
+**Cambio preparado (08-12-2026).** El motor v2 ya esta escrito y probado sin conectarse al sitio:
+`api/lib/eval-bank-v2.mjs` (carga, valida, compone, sanea y califica con credito parcial),
+`tools/eval-v2-test.mjs` (33 pruebas en verde), `BDD Design/08_migracion_banco_v2.sql` (DDL aditiva y
+bandera `eval_banco_v2`), `tools/import-eval-bank-v2.mjs` (simulacion por defecto) y
+`docs/banco-v2-integracion.md` (puntos de parche, fases y rollback). El motor v1 sigue intacto y
+cargando sus 60 reactivos.
+
+### 38.8 Erratas detectadas durante la migración
+
+| Tema | Fuente A | Fuente B | Decisión |
+|---|---|---|---|
+| Clave de q21-4 | [F43·s07] (NCM ≤ 60 °C) | reactivo v1 | la lectura de 62 °C incumple: hay dos no conformidades, no una |
+| Unidades de aislamiento | [F60·s20] | cálculo | 500 Ω/V × 400 V = **200 kΩ**, no 200 MΩ |
+| Umbral de AT | [F75·s06] (38 V CA) | ISO 6469-3 (30 V CA) | se cita el valor del deck y se advierte la diferencia |
+| Fin de precarga | [F74·s15] (90–95 %) | [F75·s13] (90–98 %) | se conservan ambos rangos con su fuente |
+
+### 38.9 Límites
+
+- Sin piloto psicométrico: no hay índice de dificultad ni discriminación medida en grupo.
+- 65 % de reactivos con imagen; los tipos de relacionar y ramificación van sin figura por diseño.
+- Varias figuras conservan rótulos en chino no marcados por el índice; se usaron como contexto cuando el
+  rótulo no revela la respuesta.
+- El banco no se integra al sitio hasta que el motor admita 3 correctas de 10.
+
+---
+
 ## Anexo A · Cifras clave para consulta rápida
 
 | Tema | Cifra | Fuente |
@@ -2539,6 +2963,35 @@ python .agents\skills\escaneos-bitonal-doble-pagina\scripts\medir_trama.py "_wor
 | Cajas de fusibles del M7 | 5 (vano, maletero, cabina, distribución y batería) | [F68] |
 | Imágenes caracterizadas | 908 JPG (130,6 MB) | [F42·§34] |
 | Biblioteca en chino | 4 tomos · 136,9 MB | [F42·§34] |
+| Umbral de alta tensión | CC > 60 V · CA > 38 V | [F75·s06] |
+| Los dos equipos del vehículo | AT 300–800 V+ · BT 12 V (48 V en algunos modelos) | [F78·s03] |
+| Recuperación de energía en frenado | hasta 30 % | [F72·s30] |
+| Mejora de autonomía combinada | 15–20 % | [F72·s30] |
+| Tiempo de respuesta de la VCU | 50 ms | [F72·s30] |
+| Velocidad en modo de emergencia (*limp home*) | 20–50 km/h | [F72·s30] |
+| Código de control por vehículo | más de 200 millones de líneas | [F72·s30] |
+| Seguridad funcional de la VCU | ISO 26262 · ASIL-D | [F72·s29] |
+| Irrupción sin precarga | varios miles de amperios | [F74·s14] |
+| Fin de la precarga | V3 al 90–95 % del voltaje de batería | [F74·s15] |
+| Fusibles de alta tensión | 500–1 000 V · ruptura > 20 kA | [F75·s17] |
+| Modo EV: umbral de SOC | > 20–25 % | [F73·s13] |
+| OBC: potencia, eficiencia y PF | 3,3 / 6,6 / 11 kW · 94–96 % · PF > 0,95 | [F76·s12] |
+| Tensión de batería vista por el OBC | 280 V (SOC bajo) → 420 V (llena) | [F76·s16] |
+| Carga lenta vs rápida (batería de 60 kWh) | 7 kW: 8–10 h · 120 kW: 30 min → 80 % | [F77·s05] |
+| Normas chinas de carga de CC | GB/T 20234.3 · GB/T 27930 · GB/T 18487 | [F77·s18] |
+| Toma de CC GB/T | 9 pines: DC+, DC−, PE y señales CC1/CC2 | [F77·s19] |
+| Convertidor CC/CC | eficiencia > 95 % · salida 13,5–14,5 V | [F78·s06] |
+| Corpus de imágenes de las diapositivas | 892 archivos · 824 únicas · 2 574 ocurrencias · 340,1 MB | §34.5 |
+| Imágenes caracterizadas con visión | 224 de 824 (confianza A) | §34.5 |
+| Imágenes candidatas para didácticas | 96 | §34.5 |
+| Repetidas entre decks | 20 grupos con su mejor copia | §34.5 |
+| Banco de preguntas | 177 reactivos · 115 con imagen (65 %) · 12 dinámicas | §38 |
+| Cobertura del banco | 4 reactivos por deck en los 32 decks (00–31) | §38.2 |
+| Opciones por reactivo | 10 opciones · 3 correctas · azar 1/120 | §38.3 |
+| Tipos de reactivo | 5: múltiple, negativa, relacionar, hotspot y ramificación | §38.5 |
+| Imágenes del banco | 95 archivos · 12,2 MB · deduplicadas por sha1 | §38.4 |
+| Pares gemelos | 31 (misma situación, respuesta invertida) | §38.3 |
+| Equipos de taller | 4 categorías: comunes, combustión, electrificados y resumen (F80) | [F80] |
 ## Anexo B · Glosario esencial
 
 | Término | Significado |
@@ -2600,6 +3053,14 @@ python .agents\skills\escaneos-bitonal-doble-pagina\scripts\medir_trama.py "_wor
 | **智驾 (zhì jià)** | «Conducción inteligente»: acabado con asistentes avanzados y dominio de automatización |
 | **ESC / EPB / EPS** | Control de estabilidad / freno de estacionamiento eléctrico / dirección asistida eléctrica |
 | **IBOOSTER** | Servofreno eléctrico inteligente (Bosch) |
+| **Reactivo** | Pregunta de examen con opciones, clave y justificación por opción |
+| **Polaridad (P / N)** | Enunciado positivo («cuál es») o negativo («cuál NO es») |
+| **P1V / N1F** | Una sola verdadera entre tres falsas / una sola falsa entre tres verdaderas |
+| **Par gemelo** | Dos reactivos de la misma situación con la respuesta invertida |
+| **Blueprint** | Distribución planificada de reactivos por nivel cognitivo y dificultad |
+| **Distractor** | Opción falsa que encarna un malentendido documentado |
+| **Banco dinámico** | Plantilla que genera cifras distintas en cada intento |
+| **Cobertura** | Reactivos por deck; mínimo exigido en este banco |
 ## Anexo C · Correspondencia con el sistema de grafos
 
 | Este documento | Grafo | Tema |
@@ -2625,7 +3086,10 @@ python .agents\skills\escaneos-bitonal-doble-pagina\scripts\medir_trama.py "_wor
 | §31 | G14 (K) | Despliegue productivo, endurecimiento de seguridad (SO/Nginx/API/MariaDB), `SimuCANBus` y evaluación 100 % en servidor (F65) |
 | §32 | G14 (L) | Eje de tracción eléctrico integrado: e-axle, integración 3 en 1, NVH y tendencias (F67) |
 | §33 | G14 (N) | Manual de diagramas eléctricos del AITO M7: conectores, fusibles, circuitos y masas (F68) |
-| §34 | G14 (N) | Biblioteca, prompts, imágenes caracterizadas y manual propio (F42·§34) |
+| §34 | G14 (N, N3) | Biblioteca, prompts, imágenes caracterizadas, corpus visual v2 y manual propio (F42·§34) |
+| §36 | G14 (O) | Estructuras y puntos de falla del sistema de tracción (F71) |
+| §37 | G14 (O) | VCU, gestión de energía, PDU, seguridad de AT, OBC, carga rápida y CC/CC (F72–F79) |
+| §38 | G14 (O) | Banco de preguntas: cobertura, polaridad, imágenes, dinámicas y validación |
 | §8 | G05, G06 | Mercado y producto |
 | §9 | G07, G12 | Política y normatividad |
 | §10 | G11, G13 | Formación y propuesta ISIC |
@@ -2633,12 +3097,12 @@ python .agents\skills\escaneos-bitonal-doble-pagina\scripts\medir_trama.py "_wor
 | §14 | G08, G09 | México, capacidades y activos |
 | Anexo D | G14 (C, K) | Motor de simulación, parámetros y casos de validación |
 
-**Estado del grafo hermano:** G14 v2.9, **438 nodos y 631 aristas**, 15 clústeres (A–N + N2) y 10 vistas
+**Estado del grafo hermano:** G14 v2.12, **478 nodos y 683 aristas**, 16 clústeres (A–P) y 11 vistas
 Mermaid. Cualquier cambio en las tablas de este documento debe reflejarse allí y viceversa; los conteos
 se recalculan, no se copian.
 
 > **Cómo citar este documento:** «Conocimiento acumulado del Seminario de Electromovilidad ITZ 2026,
-> v2.7, 03-12-2026», con la cita de la fuente original que corresponda. No sustituye a la fuente ni a
+> v2.11, 08-12-2026», con la cita de la fuente original que corresponda. No sustituye a la fuente ni a
 > la verificación primaria.
 
 ---
@@ -2801,3 +3265,58 @@ parásita de 50 mA consume **1,2 Ah al día**: 36 Ah en un mes, más de la mitad
 `self_discharge_diario = (tasa_mensual / 30) · 2^{(T-25)/10}`
 
 **Ejemplo:** LFP al 2 %/mes a 45 °C → $2 \times 2^2 = 8$ %/mes.
+
+---
+
+## Anexo E · Renumeración 00–31 (diciembre 2026)
+
+Las dos carpetas del seminario se renumeraron para que el orden de los archivos sea el orden del temario.
+Las citas de este documento usan los **IDs F** (estables); esta tabla traduce de número viejo a número nuevo
+y dice qué didáctica corresponde a cada tema. Ejecutado con `_work/renombrado_v3.py` (28 movimientos de
+originales y 27 de didácticas, en dos fases).
+
+| NN | Título del original | Antes | Didáctica |
+|---|---|---|---|
+| 00 | Perfil profesional - Liu Xinlei | 00 | — |
+| 01 | Conceptos básicos y desarrollo industrial | 01 | — |
+| 02 | Fundamentos de electricidad y electrónica | 02 | — |
+| 03 | Modelos de NEV | 03 | — |
+| 04 | Vehículos eléctricos de baja velocidad | **14** | — |
+| 05 | Estructura y funcionamiento del vehículo completo | 04 | 05 |
+| 06 | Sistema de alta tensión y operación segura | 05 | 06-07 (fusión) |
+| 07 | Balanceo de celdas | 06 | 06-07 (fusión) |
+| 08 | Batería de potencia | 07 | 08 |
+| 09 | Sistema de gestión de batería (BMS) | 08 | 09 |
+| 10 | Enfriamiento y mantenimiento de la batería | 09 | 10 |
+| 11 | Desmontaje y montaje del paquete de batería | 10 | 11 |
+| 12 | VCU - funciones y estrategias de control | **nuevo** | 12 |
+| 13 | Gestión de la energía y modos de funcionamiento | **nuevo** | 13 |
+| 14 | PDU - estructura y circuito de alta tensión | **nuevo** | 14 |
+| 15 | Seguridad del sistema de alta tensión | **nuevo** | 15 |
+| 16 | OBC y sistema de carga lenta | **nuevo** | 16 |
+| 17 | Carga rápida de CC | **nuevo** | 17 |
+| 18 | Convertidor CC-CC y red de 12 V | **nuevo** | 18 |
+| 19 | Motor de tracción - tecnología y control | 11 | 19 |
+| 20 | Motor de tracción - cableado y bus CAN | 12 | 20 (CAN BUS) |
+| 21 | Motor de tracción - refrigeración | 13 | 21 |
+| 22 | Motor de CC con escobillas | 15 | 22 |
+| 23 | Motor de CC sin escobillas | 16 | 23 |
+| 24 | Motor asíncrono de CA | 17 | 24 |
+| 25 | Motor síncrono de imanes permanentes | 18 | 25 |
+| 26 | Eje de tracción eléctrico integrado | **nuevo** | 26 |
+| 27 | Estructuras y fallas del sistema de tracción | **nuevo** | 27 |
+| 28 | Prueba del aislamiento de devanados | 19 | 28 |
+| 29 | Pruebas de circuitos del controlador | 20 | 29 |
+| 30 | Desmontaje y montaje de componentes mecánicos | 21 | 30 |
+| 31 | Reductor y diferencial | 22 | 31 |
+
+**Bloques del temario:** 00–03 contexto y fundamentos · 04–11 vehículo y batería · 12–18 gestión,
+distribución y carga · 19–27 cadena de tracción · 28–31 pruebas y mantenimiento.
+
+**Cartera didáctica:** 26 decks en `Diapositivas didácticas/` (17 renumerados y revisados + 9 nuevos), cada
+uno con `.pptx` y `.pdf`, notas en el 100 % de las láminas y auditoría con `_work/audit_didacticas.py`.
+La carpeta `Diapositivas chinas/` quedó con **32 originales** y dos carpetas ajenas al temario: `CAN BUS/` y
+`Manual AITO M7 2023 - diagrama eléctrico (ES)`.
+
+**Histórico.** Los 7 decks `7电动汽车…`–`13电动汽车…` eran copias idénticas de los decks `7.`–`13.` (mismo
+texto, mismas notas, mismas imágenes) y se movieron a `_work/_papelera_20261207/`.

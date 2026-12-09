@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Contrato del banco de preguntas v2 · Seminario de Electromovilidad ITZ 2026
+     Fuente de verdad: todo campo del JSON debe estar declarado aquí. -->
+<banco_preguntas version="2.0" opciones_por_reactivo="10" correctas_por_reactivo="3">
+
+  <global>
+    <campo nombre="modulo" tipo="string" requerido="true" patron="^(0[0-9]|[12][0-9]|3[01]|EQ|TR)$"/>
+    <campo nombre="version" tipo="string" requerido="true" valor="2.0"/>
+    <campo nombre="total_reactivos" tipo="integer" requerido="true" min="1"/>
+    <campo nombre="media" tipo="array" requerido="true" descripcion="Manifiesto de imágenes"/>
+    <campo nombre="compat" tipo="object" requerido="true" descripcion="Proyección al motor de 4 opciones"/>
+  </global>
+
+  <campos_comunes>
+    <campo nombre="id" tipo="string" requerido="true" patron="^q[A-Z0-9]{1,3}-[0-9]+[a-z]?$"/>
+    <campo nombre="num" tipo="integer" requerido="true" min="1" descripcion="Consecutivo global, único"/>
+    <campo nombre="modulo" tipo="string" requerido="true"/>
+    <campo nombre="tipo" tipo="enum" requerido="true"
+           valores="multiple_choice,negative_choice,matching_columns,image_hotspot,scenario_branching"/>
+    <campo nombre="enunciado" tipo="string" requerido="true" min="60" max="280"/>
+    <campo nombre="imagen" tipo="string" requerido="false" patron="^media/preguntas/[A-Za-z0-9_\-]+\.(png|jpg)$"/>
+    <campo nombre="sin_imagen" tipo="string" requerido="false" descripcion="Motivo cuando imagen es null"/>
+    <campo nombre="fuente" tipo="string" requerido="true" patron="^\[F[0-9]{1,2}·s[0-9]{1,3}\]$"/>
+    <campo nombre="concepto" tipo="string" requerido="true" patron="^c[A-Z0-9]{1,3}-[0-9]+$"/>
+    <campo nombre="dificultad" tipo="enum" requerido="true" valores="basica,intermedia,avanzada"/>
+    <campo nombre="nivel" tipo="enum" requerido="true" valores="comprender,aplicar,analizar"/>
+    <campo nombre="feedback" tipo="string" requerido="true" min_palabras="25"/>
+    <campo nombre="explicacion" tipo="string" requerido="false"/>
+    <campo nombre="malentendido" tipo="string" requerido="false"/>
+    <campo nombre="tags" tipo="array" requerido="false"/>
+    <campo nombre="puntuacion" tipo="object" requerido="true"
+           esquema="{acierto: 1, error: -0.5, minimo: 0}"/>
+  </campos_comunes>
+
+  <!-- 1 · Opción múltiple positiva: 10 opciones, exactamente 3 correctas -->
+  <tipo_pregunta id="multiple_choice">
+    <nombre>Opción Múltiple (Positiva)</nombre>
+    <campo nombre="opciones" tipo="array" requerido="true" min="10" max="10">
+      <item tipo="object" esquema="{texto: string, correcta: boolean, why: string}"/>
+      <regla>exactamente 3 con correcta=true</regla>
+      <regla>textos únicos, sin «todas/ninguna de las anteriores»</regla>
+      <regla>why con 8 palabras o más en las 10</regla>
+    </campo>
+    <campo nombre="respuesta_correcta" tipo="array" requerido="true" min="3" max="3"
+           descripcion="Índices 0-9 de las tres opciones correctas, coherentes con correcta=true"/>
+  </tipo_pregunta>
+
+  <!-- 2 · Opción múltiple en negativo -->
+  <tipo_pregunta id="negative_choice">
+    <nombre>Opción Múltiple en Negativo</nombre>
+    <campo nombre="enunciado" tipo="string" requerido="true">
+      <regla>contiene NO o EXCEPTO en mayúsculas, una sola vez</regla>
+    </campo>
+    <campo nombre="opciones" tipo="array" requerido="true" min="10" max="10">
+      <item tipo="object" esquema="{texto: string, correcta: boolean, why: string}"/>
+      <regla>exactamente 3 con correcta=true; son las que cumplen la condición negativa</regla>
+    </campo>
+    <campo nombre="respuesta_correcta" tipo="array" requerido="true" min="3" max="3"/>
+  </tipo_pregunta>
+
+  <!-- 3 · Relacionar columnas -->
+  <tipo_pregunta id="matching_columns">
+    <nombre>Relacionar Columnas</nombre>
+    <campo nombre="columna_izquierda" tipo="array" requerido="true" min="4" max="6"/>
+    <campo nombre="columna_derecha" tipo="array" requerido="true" min="4" max="6"
+           descripcion="Orden canónico; se baraja en ejecución, nunca se guarda barajada"/>
+    <campo nombre="respuesta_correcta" tipo="object" requerido="true"
+           descripcion="Mapa término → índice de la definición en columna_derecha (biyección)"/>
+    <regla>misma longitud en ambas columnas; sin definiciones repetidas</regla>
+  </tipo_pregunta>
+
+  <!-- 4 · Zona caliente en imagen -->
+  <tipo_pregunta id="image_hotspot">
+    <nombre>Zona Caliente en Imagen</nombre>
+    <campo nombre="imagen" tipo="string" requerido="true"/>
+    <campo nombre="imagen_ancho" tipo="integer" requerido="true" min="640"/>
+    <campo nombre="imagen_alto" tipo="integer" requerido="true" min="200"/>
+    <campo nombre="zona_correcta" tipo="object" requerido="true"
+           esquema="{tipo: rect, x: 0..1, y: 0..1, w: 0..1, h: 0..1}"/>
+    <campo nombre="tolerancia" tipo="number" requerido="false" min="0" max="0.05"/>
+    <campo nombre="zonas_distractoras" tipo="array" requerido="false"/>
+    <regla>x+w ≤ 1 y y+h ≤ 1; zona no vacía; dimensiones iguales al archivo</regla>
+  </tipo_pregunta>
+
+  <!-- 5 · Micro-escenario con ramificación -->
+  <tipo_pregunta id="scenario_branching">
+    <nombre>Micro-escenario con Ramificación</nombre>
+    <campo nombre="contexto" tipo="string" requerido="true" min="60" max="400"/>
+    <campo nombre="decisiones" tipo="array" requerido="true" min="3" max="4"
+           esquema="{id: string, texto: string, optima: boolean}"/>
+    <campo nombre="consecuencias" tipo="object" requerido="true"
+           descripcion="Una entrada por decisión: {estado: correcto|incorrecto, texto: string}"/>
+    <regla>exactamente una decisión con optima=true</regla>
+  </tipo_pregunta>
+
+</banco_preguntas>

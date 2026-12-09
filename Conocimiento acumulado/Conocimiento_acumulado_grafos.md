@@ -1,13 +1,13 @@
 ---
 id: G14
 titulo: "Grafo de conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.9"
+version: "2.12"
 tipo: grafo
 cluster: integrador
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70]
-n_nodos: 438
-n_aristas: 631
-actualizado: 2026-12-04
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80]
+n_nodos: 478
+n_aristas: 683
+actualizado: 2026-12-08
 documento_hermano: "Conocimiento_acumulado.md"
 ---
 
@@ -77,9 +77,26 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | **F65** | Despliegue productivo, auditoría y endurecimiento de seguridad integral (`didaktikos.com.mx`: SO Ubuntu 26.04.1, Nginx, API Node.js 22, `SimuCANBus`, evaluación 100 % servidor y MariaDB sin `test`) | `[F65·§31]` |
 | **F66** | Ingeniería inversa estática de CANTest v2.33 (REA 7.0 + Ghidra 12.2, 14 bundles) y reconstrucción web `SimuCANBus` | `[F66]` (`arquitectura-cantest.md`, `Simulador/SimuCANBus/`) |
 | **F67** | `5.pptx` — Tecnología del conjunto de eje de tracción eléctrica integrado (30 diapositivas, Fu Wenjun) | `[F67·s01]`…`[F67·s30]` |
-| **F68** | Diagrama eléctrico del Huawei AITO M7 · versión de conducción inteligente (2023) | `[F68]` (278 PDF en 5 secciones) |
+| **F68** | Diagrama eléctrico del Huawei AITO M7 · versión de conducción inteligente (2023) | `[F68]` (279 PDF en 5 secciones) |
+| **F71** | 27 Estructuras y fallas del sistema de tracción (30 diapositivas + 30 notas, Fu Wenjun) | `[F71·s01]`…`[F71·s30]` |
+| **F72** | 12 VCU - funciones y estrategias de control (31 diapositivas + 31 notas) | `[F72·s01]`…`[F72·s31]` |
+| **F73** | 13 Gestión de la energía y modos de funcionamiento (29 diapositivas + 29 notas) | `[F73·s01]`…`[F73·s29]` |
+| **F74** | 14 PDU - estructura y circuito de alta tensión (32 diapositivas + 32 notas) | `[F74·s01]`…`[F74·s32]` |
+| **F75** | 15 Seguridad del sistema de alta tensión (35 diapositivas + 35 notas) | `[F75·s01]`…`[F75·s35]` |
+| **F76** | 16 OBC y sistema de carga lenta (28 diapositivas + 28 notas) | `[F76·s01]`…`[F76·s28]` |
+| **F77** | 17 Carga rápida de CC (25 diapositivas + 25 notas) | `[F77·s01]`…`[F77·s25]` |
+| **F78** | 18 Convertidor CC-CC y red de 12 V (29 diapositivas + 29 notas) | `[F78·s01]`…`[F78·s29]` |
+| **F79** | 12b–18b, 26b y 27b — didácticas del bloque nuevo (9 `.pptx` + 9 `.pdf`) | `[F79·s01]`…`[F79·s14]` |
+| **F80** | Equipos e instrumentos para talleres de vehículos de combustión y electrificados (13 diapositivas) | `[F80]` |
 
-### 0.2 Los trece clústeres
+> **Nomenclatura (v2.10).** En diciembre de 2026 las dos carpetas se renumeraron **00–31** para que el orden
+> de archivo coincida con el temario (tabla completa en el `Anexo E` del documento hermano). Los **IDs F no
+> cambian**: los rótulos de arriba conservan el número con que llegó cada deck y esta es su equivalencia
+> actual — F43 y F46 → `21 Motor de tracción - refrigeración`; F49 → `19 Motor de tracción - tecnología y
+> control`; F51 → `20 Motor de tracción - cableado y bus CAN`; F55–F58 → `22`–`25`; F59–F62 → `28`–`31`;
+> F67 → `26`; F30 → `05`; F31 → `08`; F36 → `09`; F41 → `06-07`; F47 → `10`; F48 → `11`; F50 → `19`.
+
+### 0.2 Los dieciséis clústeres
 
 | Clúster | Nodos | Pregunta |
 |---|---|---|
@@ -97,6 +114,9 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | **L · Tracción, térmica y desmontaje** | Motor/MCU/FOC, refrigeración (norma 2025), mantenimiento Diario/A/B y SOP desmontaje/montaje | ¿Cómo se controla y enfría el tren motriz y cómo se mantiene y desmonta el pack sin accidentes? |
 | **M · Bus CAN** | Física del bus, trama, IDR, matriz VCU-MCU, experimento de banco y CANTest | ¿Cómo hablan los ECUs entre sí y cómo se documenta y verifica esa conversación? |
 | **N · Documentación técnica y biblioteca** | Manual de diagramas del AITO M7, biblioteca china, prompts, imágenes caracterizadas y manuales propios | ¿Con qué documentos reales se verifica y se produce todo lo anterior? |
+| **N2 · Traducción editorial** | Escaneos bitonales, OCR, figuras generadas, gate de calidad y skills | ¿Cómo se convierte un libro chino en material en español? |
+| **O · Gestión del vehículo y electrónica de potencia** | VCU, EMS, PDU, seguridad de AT, OBC, carga rápida y CC/CC, más el mapa de fallas del sistema de tracción | ¿Quién decide, quién reparte, quién protege y quién carga? |
+| **P · Evaluación y banco de preguntas** | Reactivos, cobertura, polaridad, imágenes asociadas, plantillas dinámicas y validación | ¿Cómo se comprueba que el conocimiento se adquirió y no se memorizó? |
 
 ---
 
@@ -259,6 +279,11 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | PROC-CORTE-ENERGIA | Operación estándar de corte de energía | Procedimiento | 4 pasos: apagar, 12 V, service switch 5–10 min, desconectar mazo | [F38·s32] |
 | PROC-PPE | Colocación e inspección de PPE | Procedimiento | casco→traje→calzado→gafas→guantes; trabajo en pareja | [F38·s28] |
 
+| DAT-EQUIPOS-TALLER | Equipos e instrumentos de taller | Dato | cuatro categorías: comunes, combustión, electrificados y resumen; 13 láminas | [F80] |
+| CMP-MEDIDOR-AISLAMIENTO | Medidor de resistencia de aislamiento | Componente | mide el aislamiento entre el circuito de AT y la carrocería; prueba con el sistema desenergizado | [F80] |
+| CMP-ESCANER-BATERIA | Escáner de diagnóstico de batería de tracción | Componente | lee el BMS: tensión, temperatura y diferencia entre celdas; detecta desequilibrios | [F80] |
+| CMP-ECUALIZADOR-CELDAS | Cargador-descargador ecualizador | Componente | varios canales; iguala tensión y capacidad de celdas o módulos | [F80] |
+| PROC-SELECCION-EQUIPOS | Selección de equipos de taller | Procedimiento | define modelo, cantidad y distribución por puestos según la estructura del vehículo | [F80] |
 ### 1.5 Clúster E · Mercado, producto y datos
 
 | ID | Etiqueta | Tipo | Atributos clave | Fuente |
@@ -618,6 +643,55 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | INS-SKILLS-EM | Biblioteca de skills `SKILL/` | Instrumento | 7 skills `SKILL.md`; instalación dual `.dsh` y `.agents` | [F70·§35.6] |
 | DAT-PROMPT-ANTIGRAVITY | Prompt de 11 fases para Antigravity | Dato | brief completo para correr los 4 libros fuera del entorno | [F70·§35.7] |
 
+### 1.21 Clúster O · Gestión del vehículo y electrónica de potencia (F71–F79, v2.10)
+
+| ID | Etiqueta | Tipo | Atributos clave | Fuente |
+|---|---|---|---|---|
+| CON-EMS | Sistema de gestión de la energía (EMS) | Concepto | decide el reparto entre batería, tracción y accesorios; coordina VCU, BMS y MCU | [F73·s06] |
+| CON-MODO-EV | Modo eléctrico puro | Concepto | SOC > 20–25 %; cero emisiones; motor de combustión fuera de juego | [F73·s13] |
+| CON-ARQUITECTURA-DOMINIO | Arquitectura de control por dominios | Concepto | agrupa VCU, MCU y BMS en el dominio del tren motriz; paso previo a la computadora central | [F72·s26] |
+| CON-CONTACTOR-AT | Contactor de alta tensión | Componente | K1 positivo, K2 negativo y K3 de precarga; apertura con arco, mando del BMS | [F75·s13] |
+| CON-FUSIBLE-AT | Fusible de alta tensión | Componente | 500–1 000 V; ruptura > 20 kA; arena de cuarzo para extinguir el arco | [F75·s17] |
+| CON-ESTACION-CARGA | Estación de carga de CC | Concepto | el cargador de alta potencia está fuera del vehículo; el OBC queda fuera de servicio | [F77·s04] |
+| CON-CCDC | Convertidor CC/CC | Componente | sustituye al generador; eficiencia > 95 %; salida 13,5–14,5 V; aislamiento galvánico | [F78·s06] |
+| CON-RED-12V | Red de baja tensión de 12 V | Concepto | CC/CC, batería de 12 V, caja de fusibles y BCM; alimenta control, alumbrado y confort | [F78·s16] |
+| TEC-SECUENCIA-PRECARGA | Secuencia de precarga | Tecnología | cierran K2 y K3; V3 sube al 90–95 %; cierra K1 y abre K3 | [F74·s15] |
+| TEC-DIAGNOSTICO-V1V3 | Diagnóstico por curvas V1–V3 | Tecnología | V1 estable, V2 de precarga y V3 del capacitor delatan precarga fallida o contactor pegado | [F74·s22] |
+| PROC-DIAGNOSTICO-TRACCION | Diagnóstico del sistema de tracción | Procedimiento | síntoma → DTC → medición de devanado y aislamiento → alimentación → causa | [F71·s18] |
+| FAL-DEVANADO-MOTOR | Falla de devanado del motor | Falla | cortocircuito, circuito abierto o aislamiento bajo; pérdida de par y corriente desequilibrada | [F71·s13] |
+| FAL-IGBT-MCU | Falla del IGBT del controlador | Falla | el vehículo no arranca y el tablero marca «falla del sistema de tracción» | [F71·s14] |
+| FAL-RODAMIENTO-MOTOR | Falla de rodamiento del motor | Falla | ruido que crece con la velocidad y sobrecalentamiento | [F71·s13] |
+| FAL-REDUCTOR | Falla del reductor | Falla | ruido periódico y pérdida de eficiencia por desgaste de engranajes | [F71·s15] |
+| FAL-ENFRIAMIENTO | Falla del sistema de enfriamiento | Falla | fugas o bomba de agua dañada; alarma de temperatura y derivación de potencia | [F71·s16] |
+| DAT-VCU-50MS | Tiempo de respuesta de la VCU: 50 ms | Dato | ciclo de cálculo en tiempo real de las estrategias de par y energía | [F72·s30] |
+| DAT-OBC-94 | Eficiencia del OBC: 94–96 % | Dato | potencias 3,3 / 6,6 / 11 kW; factor de potencia > 0,95 | [F76·s12] |
+| DAT-FUSIBLE-AT-20KA | Ruptura del fusible de AT: > 20 kA | Dato | frente a < 10 kA de los fusibles de 12 V | [F75·s17] |
+| DAT-GBT-27930 | GB/T 27930 | Dato | protocolo digital cargador-vehículo; GB/T 20234.3 define la toma de 9 pines | [F77·s18] |
+| DAT-CARGA-120KW | Carga rápida: 30 min al 80 % con 120 kW | Dato | batería de 60 kWh; la carga lenta de 7 kW tarda 8–10 h | [F77·s05] |
+| PRY-DECK-BLOQUE-NUEVO | Versiones didácticas 12b–18b, 26b y 27b | Proyecto | 9 decks compactos, notas en el 100 % y PDF de revisión | [F79·s01] |
+
+### 1.22 Clúster N3 · Corpus visual de las diapositivas (v2.11)
+
+| ID | Etiqueta | Tipo | Atributos clave | Fuente |
+|---|---|---|---|---|
+| INS-CORPUS-IMAGENES | Corpus visual de las diapositivas | Instrumento | 32 decks · 892 archivos · 824 únicas · 2 574 ocurrencias · 340,1 MB | [F42·§34.5] |
+| DAT-CORPUS-IMAGENES | Cifras del corpus v2 | Dato | 224 imágenes con confianza A, 96 candidatas, 20 grupos repetidos entre decks | [F42·§34.5] |
+| PROC-EXTRACCION-IMAGENES | Extracción por relación `r:embed` | Procedimiento | lee el paquete y la lámina, deduplica por `sha1` y nombra `s{slide}_{nn}_{slug}` | [F42·§34.5] |
+| PROC-CARACTERIZACION-VISUAL | Caracterización con hojas de contacto | Procedimiento | 30 miniaturas rotuladas por hoja; tipo, descripción y banderas por imagen | [F42·§34.5] |
+
+### 1.15 Clúster P · Evaluación y banco de preguntas
+
+| ID | Etiqueta | Tipo | Atributos clave | Fuente |
+|---|---|---|---|---|
+| PRY-BANCO-PREGUNTAS | Banco de preguntas del seminario | Proyecto | 177 reactivos; 10 opciones con 3 correctas; 5 tipos; validación automática | [F42·§38] |
+| DAT-BANCO-COBERTURA | Cobertura del banco | Dato | 32 decks × 4 reactivos + 4 de equipos + 13 transversales + 32 de tipos nuevos | [F42·§38] |
+| DAT-BANCO-IMAGENES | Imágenes del banco | Dato | 115 ítems con imagen (65 %); 95 archivos; 12,2 MB | [F42·§38] |
+| CON-POLARIDAD-REACTIVO | Polaridad del reactivo | Concepto | P, N, P1V y N1F; 31 pares gemelos | [F42·§38] |
+| DAT-BLUEPRINT-BANCO | Blueprint cognitivo del banco | Dato | comprender 37 · aplicar 51 · analizar 57 · recordar 0 | [F42·§38] |
+| INS-PLANTILLAS-DINAMICAS | Plantillas dinámicas | Instrumento | 12 plantillas con fórmula, parámetros y tres distractores por error | [F42·§38] |
+| PROC-VALIDACION-BANCO | Validación del banco | Procedimiento | 0 errores y 0 avisos sobre 177 reactivos | [F42·§38] |
+| INS-MEDIA-PREGUNTAS | Repositorio de medios del banco | Instrumento | `media/preguntas/`; deduplicado por sha1; ≤ 400 KB; alt ≤ 140 caracteres | [F42·§38] |
+| PREG-PILOTO-PSI | ¿Existe un piloto psicométrico? | Pregunta | sin índice de dificultad ni discriminación medida en grupo | [F42·§38] |
 ## 2 · Catálogo de aristas
 
 **Convención:** `Conf.` = A/B/C; `Evidencia` = cita. Las aristas con confianza C son propuestas o interpretaciones y no deben citarse como hechos.
@@ -1324,22 +1398,22 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 
 | ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
 |---|---|---|---|---|---|---|
-| E14-DOC01 | INS-MANUAL-M7 | EVIDENCIA | DAT-M7-SECCIONES | A | [F68] | 278 PDF organizados en 5 secciones |
-| E14-DOC02 | INS-MANUAL-M7 | ABORDA | CMP-CAJA-FUSIBLES | A | [F68] | 28 documentos de cajas y distribución |
-| E14-DOC03 | INS-MANUAL-M7 | ABORDA | PROC-DESENERGIZACION | A | [F68] | el circuito de AT y sus fusibles ubican el corte |
-| E14-DOC04 | DAT-M7-BUSES | EVIDENCIA | TEC-CAN | A | [F68] | seis buses reales en un vehículo de producción |
-| E14-DOC05 | DAT-M7-CADENA-AT | EVIDENCIA | CON-ALTA-TENSION | A | [F68] | BMS, PDU, GCU, control 2-en-1 y HVIL |
-| E14-DOC06 | CMP-CAJA-FUSIBLES | HABILITA | PROC-DESENERGIZACION | A | [F68] | sin ubicar el fusible no se corta con seguridad |
-| E14-DOC07 | PROC-LECTURA-DIAGRAMAS | HABILITA | INS-MANUAL-M7 | A | [F68] | sin método de lectura el manual es ilegible |
-| E14-DOC08 | INS-PROMPTS | HABILITA | PROC-PATRON-DIDACTICO | A | [F42·§34] | los prompts formalizan el método |
-| E14-DOC09 | INS-BIBLIOTECA-CHINO | HABILITA | PROC-TRADUCCION-LIBROS | A | [F42·§34] | los cuatro tomos son la materia prima |
-| E14-DOC10 | PROC-TRADUCCION-LIBROS | PRODUCE | DAT-IMAGENES-CARACTERIZADAS | B | [F42·§34] | figuras restauradas y caracterizadas |
-| E14-DOC11 | DAT-IMAGENES-CARACTERIZADAS | EVIDENCIA | PROC-PATRON-DIDACTICO | A | [F42·§34] | 908 imágenes listas por lámina |
-| E14-DOC12 | DAT-FOTOS-CURSO | EVIDENCIA | PRY-MANUAL-NEV | A | [F42·§34] | fotos de campo del manual |
-| E14-DOC13 | PRY-MANUAL-NEV | USA | PROC-TRADUCCION-LIBROS | A | [F42·§34] | el manual reutiliza el corpus traducido |
-| E14-DOC14 | PRY-MANUAL-NEV | PARTE_DE | PRY-DIDAKTIKOS | A | [F42·§34] | material de consulta de la plataforma |
-| E14-DOC15 | DAT-ESTILOS-GLOBALES | HABILITA | PRY-DIDAKTIKOS | A | [F42·§34] | un solo sistema visual para sitio y simulador |
-| E14-DOC16 | PREG-M7-DIGITALIZACION | ABORDA | INS-MANUAL-M7 | C | [F42·§34] | propuesta de indexar el manual en la BD |
+| E14-DC01 | INS-MANUAL-M7 | EVIDENCIA | DAT-M7-SECCIONES | A | [F68] | 278 PDF organizados en 5 secciones |
+| E14-DC02 | INS-MANUAL-M7 | ABORDA | CMP-CAJA-FUSIBLES | A | [F68] | 28 documentos de cajas y distribución |
+| E14-DC03 | INS-MANUAL-M7 | ABORDA | PROC-DESENERGIZACION | A | [F68] | el circuito de AT y sus fusibles ubican el corte |
+| E14-DC04 | DAT-M7-BUSES | EVIDENCIA | TEC-CAN | A | [F68] | seis buses reales en un vehículo de producción |
+| E14-DC05 | DAT-M7-CADENA-AT | EVIDENCIA | CON-ALTA-TENSION | A | [F68] | BMS, PDU, GCU, control 2-en-1 y HVIL |
+| E14-DC06 | CMP-CAJA-FUSIBLES | HABILITA | PROC-DESENERGIZACION | A | [F68] | sin ubicar el fusible no se corta con seguridad |
+| E14-DC07 | PROC-LECTURA-DIAGRAMAS | HABILITA | INS-MANUAL-M7 | A | [F68] | sin método de lectura el manual es ilegible |
+| E14-DC08 | INS-PROMPTS | HABILITA | PROC-PATRON-DIDACTICO | A | [F42·§34] | los prompts formalizan el método |
+| E14-DC09 | INS-BIBLIOTECA-CHINO | HABILITA | PROC-TRADUCCION-LIBROS | A | [F42·§34] | los cuatro tomos son la materia prima |
+| E14-DC10 | PROC-TRADUCCION-LIBROS | PRODUCE | DAT-IMAGENES-CARACTERIZADAS | B | [F42·§34] | figuras restauradas y caracterizadas |
+| E14-DC11 | DAT-IMAGENES-CARACTERIZADAS | EVIDENCIA | PROC-PATRON-DIDACTICO | A | [F42·§34] | 908 imágenes listas por lámina |
+| E14-DC12 | DAT-FOTOS-CURSO | EVIDENCIA | PRY-MANUAL-NEV | A | [F42·§34] | fotos de campo del manual |
+| E14-DC13 | PRY-MANUAL-NEV | USA | PROC-TRADUCCION-LIBROS | A | [F42·§34] | el manual reutiliza el corpus traducido |
+| E14-DC14 | PRY-MANUAL-NEV | PARTE_DE | PRY-DIDAKTIKOS | A | [F42·§34] | material de consulta de la plataforma |
+| E14-DC15 | DAT-ESTILOS-GLOBALES | HABILITA | PRY-DIDAKTIKOS | A | [F42·§34] | un solo sistema visual para sitio y simulador |
+| E14-DC16 | PREG-M7-DIGITALIZACION | ABORDA | INS-MANUAL-M7 | C | [F42·§34] | propuesta de indexar el manual en la BD |
 
 ### 2.20 Clúster N2 · Traducción editorial y figuras generadas (F69–F70)
 
@@ -1355,6 +1429,77 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-TR08 | INS-SKILLS-EM | HABILITA | PROC-TRADUCCION-LIBROS | A | [F70·§35.6] | orquesta las fases 0–6 del pipeline |
 | E14-TR09 | DAT-PROMPT-ANTIGRAVITY | HABILITA | PROC-TRADUCCION-LIBROS | A | [F70·§35.7] | permite ejecutar el pipeline fuera de este entorno |
 
+### 2.21 Clúster O · Gestión del vehículo y electrónica de potencia (F71–F79)
+
+| ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
+|---|---|---|---|---|---|---|
+| E14-R01 | CON-EMS | PARTE_DE | CON-CADENA-ENERGIA | A | [F73·s08] | el EMS gobierna el reparto en la cadena |
+| E14-R02 | CON-MODO-EV | PARTE_DE | CON-EMS | A | [F73·s13] | uno de los modos que decide el EMS |
+| E14-R03 | CON-EMS | REQUIERE | CMP-VCU | A | [F73·s09] | la VCU ejecuta la estrategia |
+| E14-R04 | CON-EMS | REQUIERE | CMP-BMS | A | [F73·s09] | el BMS informa SOC y límites |
+| E14-R05 | CMP-VCU | USA | DAT-VCU-50MS | A | [F72·s30] | ciclo de cálculo de 50 ms |
+| E14-R06 | CON-ARQUITECTURA-DOMINIO | REQUIERE | CMP-VCU | B | [F72·s26] | el dominio integra VCU, MCU y BMS |
+| E14-R07 | CON-CONTACTOR-AT | PARTE_DE | CMP-PDU | A | [F75·s13] | K1, K2 y K3 viven en la PDU |
+| E14-R08 | CON-FUSIBLE-AT | PARTE_DE | CMP-PDU | A | [F74·s19] | el fusible protege el circuito de la PDU |
+| E14-R09 | TEC-SECUENCIA-PRECARGA | PARTE_DE | CMP-PDU | A | [F74·s15] | secuencia ejecutada por el BMS sobre la PDU |
+| E14-R10 | TEC-DIAGNOSTICO-V1V3 | USA | CMP-PDU | B | [F74·s22] | las curvas se miden en el circuito de la PDU |
+| E14-R11 | CON-FUSIBLE-AT | USA | DAT-FUSIBLE-AT-20KA | A | [F75·s17] | ruptura superior a 20 kA |
+| E14-R12 | CMP-OBC | USA | DAT-OBC-94 | A | [F76·s12] | eficiencia de 94–96 % |
+| E14-R13 | CON-ESTACION-CARGA | REQUIERE | DAT-GBT-27930 | A | [F77·s18] | el diálogo se hace con GB/T 27930 |
+| E14-R14 | CON-ESTACION-CARGA | PRODUCE | DAT-CARGA-120KW | B | [F77·s05] | 30 min al 80 % con 120 kW |
+| E14-R15 | CON-CARGA-RAPIDA | DEPENDE_DE | CON-ESTACION-CARGA | A | [F77·s04] | sin estación no hay carga rápida |
+| E14-R16 | CON-RED-12V | REQUIERE | CON-CCDC | A | [F78·s16] | el CC/CC es la fuente principal en marcha |
+| E14-R17 | CON-CCDC | PARTE_DE | CON-ENERGIA | B | [F78·s05] | eslabón de conversión de la energía |
+| E14-R18 | PROC-DIAGNOSTICO-TRACCION | ABORDA | FAL-DEVANADO-MOTOR | A | [F71·s13] | devanado como primera sospecha |
+| E14-R19 | PROC-DIAGNOSTICO-TRACCION | ABORDA | FAL-IGBT-MCU | A | [F71·s23] | caso resuelto de IGBT |
+| E14-R20 | FAL-DEVANADO-MOTOR | LIMITA | CMP-MOTOR-TRACCION | A | [F71·s13] | pérdida de par y desequilibrio |
+| E14-R21 | FAL-IGBT-MCU | LIMITA | CMP-MCU | A | [F71·s14] | el vehículo no arranca |
+| E14-R22 | FAL-REDUCTOR | LIMITA | CMP-REDUCTOR | A | [F71·s15] | ruido periódico y pérdida de eficiencia |
+| E14-R23 | FAL-ENFRIAMIENTO | LIMITA | CMP-MCU | B | [F71·s16] | la temperatura obliga a derivar potencia |
+| E14-R24 | FAL-RODAMIENTO-MOTOR | LIMITA | CMP-MOTOR-TRACCION | A | [F71·s13] | ruido que crece con la velocidad |
+| E14-R25 | PRY-DECK-BLOQUE-NUEVO | ABORDA | CON-EMS | A | [F79·s01] | didáctica 13b |
+| E14-R26 | PRY-DECK-BLOQUE-NUEVO | ABORDA | CMP-PDU | A | [F79·s01] | didáctica 14b |
+| E14-R27 | PRY-DECK-BLOQUE-NUEVO | ABORDA | CON-ESTACION-CARGA | A | [F79·s01] | didáctica 17b |
+| E14-R28 | PRY-DECK-BLOQUE-NUEVO | ABORDA | PROC-DIAGNOSTICO-TRACCION | A | [F79·s01] | didáctica 27b |
+| E14-R29 | CON-SEGURIDAD | REQUIERE | CON-CONTACTOR-AT | B | [F75·s21] | sin contactores no hay corte seguro |
+
+### 2.22 Clúster N3 · Corpus visual de las diapositivas
+
+| ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
+|---|---|---|---|---|---|---|
+| E14-S01 | PROC-EXTRACCION-IMAGENES | PRODUCE | INS-CORPUS-IMAGENES | A | [F42·§34.5] | 892 archivos indexados desde los 32 decks |
+| E14-S02 | PROC-CARACTERIZACION-VISUAL | REQUIERE | INS-CORPUS-IMAGENES | A | [F42·§34.5] | las hojas de contacto se arman con el corpus |
+| E14-S03 | INS-CORPUS-IMAGENES | HABILITA | PRY-DECK-BLOQUE-NUEVO | A | [F42·§34.5] | las didácticas nuevas usan estas imágenes |
+| E14-S04 | INS-CORPUS-IMAGENES | HABILITA | PRY-DECKS-MOTOR-TALLER | A | [F42·§34.5] | los decks de motor y taller ya tienen figuras |
+| E14-S05 | DAT-CORPUS-IMAGENES | PARTE_DE | INS-CORPUS-IMAGENES | A | [F42·§34.5] | cifras de cobertura y caracterización |
+| E14-S06 | PRY-DECK-BLOQUE-NUEVO | USA | INS-CORPUS-IMAGENES | B | [F42·§34.5] | búsqueda por tema, concepto y candidatas |
+
+### 2.23 Clúster P · Evaluación y banco de preguntas
+
+| ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
+|---|---|---|---|---|---|---|
+| E14-EV01 | PRY-BANCO-PREGUNTAS | PARTE_DE | PRY-DIDAKTIKOS | A | [F42·§38] | material de evaluación de la plataforma |
+| E14-EV02 | PRY-BANCO-PREGUNTAS | GENERA | DAT-BANCO-COBERTURA | A | [F42·§38] | cobertura declarada por deck |
+| E14-EV03 | PRY-BANCO-PREGUNTAS | GENERA | DAT-BANCO-IMAGENES | A | [F42·§38] | 103 ítems con figura |
+| E14-EV04 | PRY-BANCO-PREGUNTAS | USA | INS-PLANTILLAS-DINAMICAS | A | [F42·§38] | 12 plantillas por semilla |
+| E14-EV05 | CON-POLARIDAD-REACTIVO | HABILITA | PRY-BANCO-PREGUNTAS | A | [F42·§38] | evita responder por reconocimiento |
+| E14-EV06 | DAT-BLUEPRINT-BANCO | EVIDENCIA | PRY-BANCO-PREGUNTAS | A | [F42·§38] | distribución cognitiva documentada |
+| E14-EV07 | PROC-VALIDACION-BANCO | EVIDENCIA | PRY-BANCO-PREGUNTAS | A | [F42·§38] | 0 errores comprobados |
+| E14-EV08 | INS-MEDIA-PREGUNTAS | PARTE_DE | PRY-BANCO-PREGUNTAS | A | [F42·§38] | figuras normalizadas y deduplicadas |
+| E14-EV09 | DAT-IMAGENES-CARACTERIZADAS | EVIDENCIA | DAT-BANCO-IMAGENES | A | [F42·§38] | el corpus visual alimenta el banco |
+| E14-EV10 | PREG-PILOTO-PSI | ABORDA | PRY-BANCO-PREGUNTAS | C | [F42·§38] | falta medición con estudiantes |
+| E14-EV11 | PRY-BANCO-PREGUNTAS | DEPENDE_DE | PROC-PATRON-DIDACTICO | B | [F42·§38] | comparte el criterio de densidad por lámina |
+
+### 2.24 Equipos e instrumentos de taller (F80)
+
+| ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
+|---|---|---|---|---|---|---|
+| E14-EQ01 | DAT-EQUIPOS-TALLER | EVIDENCIA | PRY-CURSO-AT | A | [F80] | cierra el inventario de taller del curso |
+| E14-EQ02 | CMP-MEDIDOR-AISLAMIENTO | HABILITA | PROC-MEDICION-AISLAMIENTO | A | [F80] | sin el equipo no se comprueba el aislamiento |
+| E14-EQ03 | CMP-ESCANER-BATERIA | HABILITA | PROC-MANT-3NIVELES | B | [F80] | lectura del BMS en taller |
+| E14-EQ04 | CMP-ECUALIZADOR-CELDAS | HABILITA | PROC-ECUALIZACION-ACTIVA | A | [F80] | iguala celdas con varios canales |
+| E14-EQ05 | PROC-SELECCION-EQUIPOS | REQUIERE | DAT-EQUIPOS-TALLER | A | [F80] | la decisión de compra parte del inventario |
+| E14-EQ06 | CMP-ESCANER-BATERIA | REQUIERE | TEC-CAN | A | [F80] | el escáner dialoga por el bus del vehículo |
 ## 3 · Vistas Mermaid
 
 ### 3.1 Mapa de clústeres
@@ -1711,6 +1856,30 @@ flowchart TD
 **Lectura.** Arriba, el eje integrado explica cómo se empaqueta la tracción; abajo, el manual del M7 y
 la biblioteca explican **con qué documentos** se verifica. Sin la segunda mitad, la primera sería
 literatura: el manual da conectores, fusibles y masas reales; la biblioteca da la materia prima traducida.
+### 3.11 Banco de preguntas y equipos de taller (Clúster P y F80)
+
+```mermaid
+flowchart TD
+  BAN[PRY-BANCO-PREGUNTAS] --> COB[DAT-BANCO-COBERTURA]
+  BAN --> IMG[DAT-BANCO-IMAGENES]
+  BAN --> DYN[INS-PLANTILLAS-DINAMICAS]
+  POL[CON-POLARIDAD-REACTIVO] --> BAN
+  BLU[DAT-BLUEPRINT-BANCO] -.evidencia.-> BAN
+  VAL[PROC-VALIDACION-BANCO] -.evidencia.-> BAN
+  MED[INS-MEDIA-PREGUNTAS] --> BAN
+  CORP[DAT-IMAGENES-CARACTERIZADAS] -.evidencia.-> IMG
+  BAN --> DID[PRY-DIDAKTIKOS]
+  PIL[PREG-PILOTO-PSI] -.aborda.-> BAN
+  EQP[DAT-EQUIPOS-TALLER] -.evidencia.-> CUR[PRY-CURSO-AT]
+  AIS[CMP-MEDIDOR-AISLAMIENTO] --> PMA[PROC-MEDICION-AISLAMIENTO]
+  ESC[CMP-ESCANER-BATERIA] --> CAN[TEC-CAN]
+  ECU[CMP-ECUALIZADOR-CELDAS] --> PEA[PROC-ECUALIZACION-ACTIVA]
+```
+
+**Lectura.** El banco no es un apéndice del curso: es su instrumento de verificación. Cada reactivo se
+apoya en una figura del corpus y en una cita, y el conjunto se valida por script. Los equipos de taller
+cierran el inventario material: sin medidor de aislamiento, escáner de batería y ecualizador, la mitad de
+los procedimientos del curso no se pueden ejecutar.
 ## 4 · Cadenas de inferencia
 
 Estas rutas no las muestra ningún nodo aislado; son el valor del grafo.
@@ -1813,6 +1982,8 @@ vacíos que el material chino no explicita.
 | Clúster L | G14 (nuevo) | **Tracción, térmica y desmontaje**: motor/MCU/FOC, refrigeración, mantenimiento y SOP |
 | Clúster M | G14 (nuevo) | **Bus CAN**: física del bus, trama, IDR, matriz VCU-MCU, experimento de banco y CANTest |
 | Clúster N | G14 (nuevo) | **Documentación técnica**: manual del M7, biblioteca china, prompts, imágenes y manual propio |
+| Clúster O | G14 (nuevo) | **Gestión del vehículo y electrónica de potencia**: VCU, energía, PDU, AT, OBC, carga rápida y CC/CC (F72–F78) |
+| Clúster P | G14 (nuevo) | **Evaluación**: banco de 145 reactivos, polaridad, imágenes, dinámicas y validación |
 
 **Nodos que G14 redefine con más detalle:** `CMP-BMS`, `CMP-PDU`, `CMP-OBC`, `CMP-DCDC`, `CMP-VCU`, `CON-SOC`, `CON-CRATE`, `MAT-LFP`, `MAT-NCM`, `TEC-BLADE`, `CON-FUGA-TERMICA`. En caso de conflicto, **prevalece la fuente citada más específica** (F30/F31 para el vehículo y la batería; F35/F36 para el BMS y su versión didáctica).
 
@@ -1845,6 +2016,7 @@ vacíos que el material chino no explicita.
 | DBC de la matriz VCU-MCU | `RIE-SIN-DBC-MATRIZ` | El corpus trae la matriz `.xls`; el `.dbc` que CANTest necesita no existe y hay que generarlo |
 
 | Manual del M7 sin indexar | `PREG-M7-DIGITALIZACION` | Cargar los 278 PDF a la BD y al hub |
+| Eficacia del banco | `PREG-PILOTO-PSI` | Aplicarlo a un grupo y medir dificultad y discriminación |
 ### 6.3 Contradicciones registradas
 
 | Par | Tipo | Tratamiento |
