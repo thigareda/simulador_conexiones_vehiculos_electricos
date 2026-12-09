@@ -28,13 +28,21 @@ ALTER TABLE eval_questions
     COMMENT 'Datos del tipo: columnas y mapa, zona caliente, decisiones y consecuencias' AFTER media_path;
 
 ALTER TABLE eval_questions
+  DROP INDEX IF EXISTS uq_eval_questions_code,
+  ADD UNIQUE KEY uq_eval_questions_code (question_code, bank_version);
+
+ALTER TABLE eval_questions
+  DROP CONSTRAINT IF EXISTS chk_eval_questions_payload,
+  DROP CONSTRAINT IF EXISTS chk_eval_questions_correct_count;
+
+ALTER TABLE eval_questions
   ADD CONSTRAINT chk_eval_questions_payload CHECK (payload_json IS NULL OR JSON_VALID(payload_json)),
   ADD CONSTRAINT chk_eval_questions_correct_count CHECK (correct_count BETWEEN 1 AND 5);
 
 -- 2 · Opciones --------------------------------------------------------------
 
 ALTER TABLE eval_question_options
-  DROP CHECK IF EXISTS chk_eval_options_order;
+  DROP CONSTRAINT IF EXISTS chk_eval_options_order;
 
 ALTER TABLE eval_question_options
   ADD CONSTRAINT chk_eval_options_order CHECK (option_order BETWEEN 1 AND 10);
@@ -55,6 +63,9 @@ ALTER TABLE eval_attempt_answers
     COMMENT 'Puntaje del reactivo 0.0000–1.0000 (crédito parcial)' AFTER is_correct,
   ADD COLUMN IF NOT EXISTS max_score DECIMAL(4,2) NOT NULL DEFAULT 1.00
     COMMENT 'Peso máximo del reactivo' AFTER score_partial;
+
+ALTER TABLE eval_attempt_answers
+  DROP CONSTRAINT IF EXISTS chk_attempt_answers_partial;
 
 ALTER TABLE eval_attempt_answers
   ADD CONSTRAINT chk_attempt_answers_partial CHECK (score_partial IS NULL OR score_partial BETWEEN 0 AND 1);

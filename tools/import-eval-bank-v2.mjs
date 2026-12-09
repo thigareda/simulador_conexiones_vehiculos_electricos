@@ -88,7 +88,7 @@ async function main() {
 
   const pool = new MariaPool(config);
   try {
-    const courses = await pool.query("SELECT id FROM courses WHERE is_active = 1 ORDER BY id ASC LIMIT 1");
+    const courses = await pool.query("SELECT id FROM courses WHERE deleted_at IS NULL ORDER BY id ASC LIMIT 1");
     const courseId = COURSE ? Number(COURSE) : courses[0]?.id;
     if (!courseId) throw new Error("No hay curso activo; pasa --course=<id>.");
     console.log(`curso: ${courseId}`);
