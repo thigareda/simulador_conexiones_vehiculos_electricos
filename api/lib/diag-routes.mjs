@@ -10,6 +10,20 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const MEDIA_FALLAS_DIR = path.resolve(here, "../../site/media/fallas");
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024; // 4 MB
+const createFaultHits = new Map();
+
+function checkCreateRateLimit(ip) {
+  const now = Date.now();
+  const windowMs = 3600_000;
+  let entry = createFaultHits.get(ip);
+  if (!entry || now > entry.resetAt) {
+    entry = { count: 1, resetAt: now + windowMs };
+    createFaultHits.set(ip, entry);
+    return true;
+  }
+  entry.count++;
+  return entry.count <= 20;
+}
 
 function computeAp(s, o, d) {
   const rpn = s * o * d;
@@ -118,7 +132,7 @@ function validateFaultPayload(body, isCreate = true) {
 export async function handleDiagRoutes({
   req, res, method, path: reqPath, reqUrl, db, COOKIE_NAME,
   sendJson, readJsonBody, authenticateRequest, writeAuditLog,
-  hasRole,
+  getClientIp, hasRole,
 }) {
   if (!reqPath.startsWith("/api/v1/diag/")) return false;
 
@@ -179,6 +193,58 @@ export async function handleDiagRoutes({
        ORDER BY sym.name ASC`
     );
     sendJson(res, 200, { ok: true, symptoms });
+    return true;
+  }
+
+  // GET /api/v1/diag/tree/:system
+  const treeMatch = reqPath.match(/^\/api\/v1\/diag\/tree\/([A-Za-z0-9\-_]+)$/);
+  if (method === "GET" && treeMatch) {
+    const sysCode = treeMatch[1].toUpperCase();
+    const tree = await db.queryOne(
+      `SELECT t.id, t.code, t.name, t.root_code, s.code AS system_code, s.name AS system_name
+       FROM diag_trees t
+       JOIN diag_systems s ON s.id = t.system_id
+       WHERE t.code = ? OR s.code = ?
+       LIMIT 1`,
+      [sysCode, sysCode]
+    );
+    if (!tree) {
+      sendJson(res, 404, { ok: false, error: "tree_not_found" });
+      return true;
+    }
+    const rawNodes = await db.query(
+      `SELECT n.code, n.kind, n.text_text, n.next_json, f.code AS fault_code
+       FROM diag_tree_nodes n
+       LEFT JOIN diag_faults f ON f.id = n.fault_id
+       WHERE n.tree_id = ?
+       ORDER BY n.id ASC`,
+      [tree.id]
+    );
+    const nodos = rawNodes.map((n) => {
+      let next = null;
+      if (n.next_json) {
+        try {
+          next = typeof n.next_json === "string" ? JSON.parse(n.next_json) : n.next_json;
+        } catch {}
+      }
+      return {
+        code: n.code,
+        kind: n.kind,
+        text: n.text_text,
+        next,
+        fault_code: n.fault_code || null,
+      };
+    });
+    sendJson(res, 200, {
+      ok: true,
+      tree: {
+        code: tree.code,
+        name: tree.name,
+        root_code: tree.root_code,
+        system_code: tree.system_code,
+      },
+      nodos,
+    });
     return true;
   }
 
@@ -278,6 +344,11 @@ export async function handleDiagRoutes({
       sendJson(res, 403, { ok: false, error: "forbidden_requires_profesor_or_admin" });
       return true;
     }
+    const ip = typeof getClientIp === "function" ? getClientIp(req) : "127.0.0.1";
+    if (!checkCreateRateLimit(ip)) {
+      sendJson(res, 429, { ok: false, error: "rate_limited" });
+      return true;
+    }
     const body = await readJsonBody(req);
     const errors = validateFaultPayload(body, true);
     if (errors.length > 0) {
@@ -301,11 +372,16 @@ export async function handleDiagRoutes({
     const createdCode = await db.withTransaction(async (tx) => {
       let code = body.code ? trunc(body.code, 16).toUpperCase() : null;
       if (!code) {
-        const last9xx = await tx.queryOne(
-          "SELECT code FROM diag_faults WHERE code REGEXP '^F-9[0-9]{2}$' ORDER BY code DESC LIMIT 1"
-        );
-        const nextNum = last9xx ? Number(last9xx.code.slice(2)) + 1 : 900;
-        code = `F-${nextNum}`;
+        const usedRows = await tx.query("SELECT code FROM diag_faults WHERE code REGEXP '^F-9[0-9]{2}$'");
+        const usedSet = new Set(usedRows.map((r) => r.code));
+        for (let n = 900; n <= 999; n++) {
+          const cand = `F-${n}`;
+          if (!usedSet.has(cand)) {
+            code = cand;
+            break;
+          }
+        }
+        if (!code) throw Object.assign(new Error("Sin códigos F-9xx disponibles"), { statusCode: 409 });
       } else {
         const dup = await tx.queryOne("SELECT id FROM diag_faults WHERE code = ?", [code]);
         if (dup) throw Object.assign(new Error(`El código ${code} ya existe`), { statusCode: 409 });
@@ -507,7 +583,7 @@ export async function handleDiagRoutes({
           await writeAuditLog(tx, {
             actorUserId: authUser.userId,
             actorRoleCode: authUser.primaryRole,
-            actionCode: "diag_fault_update",
+            actionCode: "diag_fault_restore",
             targetTable: "diag_faults",
             targetRecordId: existing.id,
             beforeState: { deleted_at: existing.deleted_at },

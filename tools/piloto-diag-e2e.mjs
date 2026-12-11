@@ -90,6 +90,9 @@ check("GET /diag/faults/F-003 -> 200", diagF003.status === 200 && diagF003.data?
 const diagAmef = await req("GET", "/api/v1/diag/amef", { cookie: alu.cookie });
 check("GET /diag/amef -> 200", diagAmef.status === 200 && diagAmef.data?.top10?.length === 10);
 
+const diagTree = await req("GET", "/api/v1/diag/tree/SIS-TRACCION", { cookie: alu.cookie });
+check("GET /diag/tree/SIS-TRACCION -> 200", diagTree.status === 200 && diagTree.data?.tree?.root_code && diagTree.data?.nodos?.length > 0, `nodos=${diagTree.data?.nodos?.length}`);
+
 const diagDeny = await req("POST", "/api/v1/diag/faults", {
   cookie: alu.cookie,
   body: { componente: "CMP-CELDA", modo_falla: "Denegado", fuente: "manual", amef: { S: 5, O: 3, D: 3 }, causas: [{ texto: "x", porque: "y" }], pruebas: [{ prueba: "p" }] },

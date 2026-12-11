@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="sky" data-mode="dark" data-site-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Árbol de Diagnóstico Guiado · Didaktikos</title>
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-tokens.css">
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-components.css">
+  <link rel="stylesheet" href="../site/css/site.css">
+  <link rel="stylesheet" href="diag.css">
+  <link rel="icon" type="image/svg+xml" href="../web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
+  <script src="../site/js/api.js"></script>
+  <script src="../site/js/session.js"></script>
+  <script src="../site/js/session-gate.js" data-login-path="../login.html"></script>
+</head>
+<body class="site" data-diag-page="tree">
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="site-brand" href="../index.html">
+        <img src="../web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-coral.svg" alt="Didaktikos">
+        <span class="site-brand-text">
+          <span class="site-brand-title">DIDAKTIKOS</span>
+          <span class="site-brand-sub">Árbol de Decisión</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="../hub.html">Hub</a>
+        <a href="index.html">Fallas AMEF</a>
+        <a href="arbol.html" class="is-active" aria-current="page">Árbol guiado</a>
+      </nav>
+      <div class="session-chip">
+        <span class="session-initials" data-session-initials aria-hidden="true"></span>
+        <span class="session-name" data-session-user></span>
+        <button type="button" class="session-logout" data-session-logout="../login.html">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="diag-main">
+    <div class="diag-head">
+      <div>
+        <span class="hero-badge">Diagnóstico paso a paso · 7 árboles</span>
+        <h1>Visitante Guiado del Árbol de Decisión</h1>
+      </div>
+      <div class="diag-actions-bar">
+        <select id="tree_sys_select" aria-label="Sistema a diagnosticar" style="padding:9px 12px;border-radius:8px;background:var(--ddk-bg-surface-soft);color:var(--ddk-text-primary);border:1px solid var(--ddk-border-subtle);"></select>
+        <button type="button" id="tree_reset_btn" class="site-btn site-btn--ghost">↺ Reiniciar</button>
+        <a class="site-btn site-btn--ghost" href="index.html">← Catálogo</a>
+      </div>
+    </div>
+
+    <div id="tree_breadcrumb" class="diag-meta-bar" style="flex-wrap:wrap;gap:6px;"></div>
+
+    <div id="tree_stage" class="diag-card">
+      Cargando árbol de diagnóstico...
+    </div>
+  </main>
+
+  <script src="diag.js"></script>
+</body>
+</html>

@@ -128,6 +128,30 @@ CREATE TABLE IF NOT EXISTS diag_rules (
   CONSTRAINT fk_diag_rule_fault FOREIGN KEY (fault_id) REFERENCES diag_faults (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS diag_trees (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  system_id SMALLINT UNSIGNED NOT NULL,
+  code VARCHAR(24) NOT NULL,
+  name VARCHAR(120) NOT NULL,
+  root_code VARCHAR(24) NOT NULL,
+  PRIMARY KEY (id), UNIQUE KEY uq_diag_tree (code), KEY idx_diag_tree_sys (system_id),
+  CONSTRAINT fk_diag_tree_sys FOREIGN KEY (system_id) REFERENCES diag_systems (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS diag_tree_nodes (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  tree_id INT UNSIGNED NOT NULL,
+  code VARCHAR(24) NOT NULL,
+  kind ENUM('pregunta','hallazgo') NOT NULL,
+  text_text VARCHAR(255) NOT NULL,
+  next_json JSON NULL,
+  fault_id INT UNSIGNED NULL,
+  PRIMARY KEY (id), UNIQUE KEY uq_diag_node (tree_id, code),
+  KEY idx_diag_node_fault (fault_id),
+  CONSTRAINT fk_diag_node_tree FOREIGN KEY (tree_id) REFERENCES diag_trees (id) ON DELETE CASCADE,
+  CONSTRAINT fk_diag_node_fault FOREIGN KEY (fault_id) REFERENCES diag_faults (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS diag_media (
   id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
   fault_id      INT UNSIGNED NOT NULL,

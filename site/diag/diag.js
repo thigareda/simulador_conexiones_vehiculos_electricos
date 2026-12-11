@@ -480,10 +480,132 @@
     }
   }
 
+  /* ------------------------------------------------------------- TREE */
+  function initTree() {
+    var sysSelect = document.getElementById("tree_sys_select");
+    var stage = document.getElementById("tree_stage");
+    var crumbEl = document.getElementById("tree_breadcrumb");
+    var resetBtn = document.getElementById("tree_reset_btn");
+    var requestedSys = (new URLSearchParams(window.location.search).get("system") || "").toUpperCase();
+
+    var currentTree = null;
+    var nodesByCode = {};
+    var trail = [];
+
+    function renderTrail() {
+      if (!crumbEl) return;
+      if (trail.length === 0) {
+        crumbEl.textContent = "Inicio del árbol";
+        return;
+      }
+      crumbEl.innerHTML = trail.map(function (step, idx) {
+        return "<span>" + (idx + 1) + ". <code>" + esc(step.nodeCode) + "</code> → <strong>" + esc(step.choice) + "</strong></span>";
+      }).join(" › ");
+    }
+
+    function renderLeafFault(faultCode) {
+      if (!stage) return;
+      stage.innerHTML = "<p>Cargando diagnóstico para <code>" + esc(faultCode) + "</code>...</p>";
+      window.DidakApi.get("diag/faults/" + encodeURIComponent(faultCode)).then(function (res) {
+        if (!res.ok || !res.data || !res.data.ok) {
+          stage.innerHTML =
+            "<h2>Hallazgo: <code>" + esc(faultCode) + "</code></h2>" +
+            '<p><a class="site-btn site-btn--play" href="falla.html?code=' + encodeURIComponent(faultCode) + '">Abrir ficha de falla</a></p>';
+          return;
+        }
+        var f = res.data.fault;
+        stage.innerHTML =
+          '<span class="hero-badge">Diagnóstico sugerido · ' + esc(f.code) + " " + apBadge(f.ap) + "</span>" +
+          "<h2 style=\"margin:10px 0 6px;\">" + esc(f.mode_text) + "</h2>" +
+          "<p><strong>Componente:</strong> " + esc(f.componente_nombre) + " · <strong>RPN:</strong> " + esc(f.rpn) + "</p>" +
+          '<div class="diag-behavior-box"><strong>Comportamiento:</strong> ' + esc(f.behavior_text || f.effect_text || "—") + "</div>" +
+          '<div class="diag-actions-bar">' +
+            '<a class="site-btn site-btn--play" href="falla.html?code=' + encodeURIComponent(f.code) + '">Ver ficha completa y acciones →</a>' +
+            '<button type="button" id="tree_leaf_restart" class="site-btn site-btn--ghost">↺ Diagnosticar otro síntoma</button>' +
+          "</div>";
+        var rBtn = document.getElementById("tree_leaf_restart");
+        if (rBtn && currentTree) rBtn.addEventListener("click", function () { trail = []; renderNode(currentTree.root_code); });
+      });
+    }
+
+    function renderNode(code) {
+      renderTrail();
+      if (!stage) return;
+      var node = nodesByCode[code];
+      if (!node) {
+        if (/^F-\d+$/i.test(code)) {
+          renderLeafFault(code.toUpperCase());
+        } else {
+          stage.innerHTML = "<p>Nodo no encontrado: <code>" + esc(code) + "</code></p>";
+        }
+        return;
+      }
+      if (node.kind === "hallazgo" && node.fault_code) {
+        renderLeafFault(node.fault_code);
+        return;
+      }
+      var nextObj = node.next || {};
+      var choices = Object.keys(nextObj);
+      stage.innerHTML =
+        '<span class="hero-badge">' + esc(currentTree.name) + " · " + esc(node.code) + "</span>" +
+        '<h2 style="margin:12px 0 16px;">' + esc(node.text) + "</h2>" +
+        '<div class="diag-actions-bar">' +
+          choices.map(function (label) {
+            return '<button type="button" class="site-btn site-btn--play" data-tree-choice="' + esc(label) + '" data-tree-next="' + esc(nextObj[label]) + '">' + esc(label) + "</button>";
+          }).join("") +
+        "</div>";
+
+      stage.querySelectorAll("[data-tree-choice]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var choice = btn.getAttribute("data-tree-choice");
+          var nextCode = btn.getAttribute("data-tree-next");
+          trail.push({ nodeCode: node.code, choice: choice });
+          renderNode(nextCode);
+        });
+      });
+    }
+
+    function loadTree(sysCode) {
+      if (!sysCode) return;
+      trail = [];
+      window.DidakApi.get("diag/tree/" + encodeURIComponent(sysCode)).then(function (res) {
+        if (!res.ok || !res.data || !res.data.ok) {
+          if (stage) stage.innerHTML = "<p>No hay árbol disponible para <code>" + esc(sysCode) + "</code>.</p>";
+          return;
+        }
+        currentTree = res.data.tree;
+        nodesByCode = {};
+        (res.data.nodos || []).forEach(function (n) { nodesByCode[n.code] = n; });
+        renderNode(currentTree.root_code);
+      });
+    }
+
+    window.DidakApi.get("diag/systems").then(function (res) {
+      if (!res.ok || !res.data || !res.data.systems || !sysSelect) return;
+      res.data.systems.forEach(function (s) {
+        var opt = document.createElement("option");
+        opt.value = s.code;
+        opt.textContent = s.name;
+        sysSelect.appendChild(opt);
+      });
+      var initial = requestedSys && res.data.systems.some(function (s) { return s.code === requestedSys; })
+        ? requestedSys
+        : (res.data.systems[0] && res.data.systems[0].code);
+      if (initial) {
+        sysSelect.value = initial;
+        loadTree(initial);
+      }
+    });
+
+    if (sysSelect) sysSelect.addEventListener("change", function () { loadTree(sysSelect.value); });
+    if (resetBtn) resetBtn.addEventListener("click", function () { if (currentTree) { trail = []; renderNode(currentTree.root_code); } });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     var page = document.body.getAttribute("data-diag-page");
     if (page === "index") initIndex();
     else if (page === "detail") initDetail();
     else if (page === "editor") initEditor();
+    else if (page === "tree") initTree();
   });
 })();

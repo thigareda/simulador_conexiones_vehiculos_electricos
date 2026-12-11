@@ -45,20 +45,25 @@ async function main() {
   const symptoms = data.sintomas || [];
   const faults = data.fallas || [];
   const rules = data.reglas || [];
+  const trees = data.arboles || [];
 
   let totalCauses = 0;
   let totalTests = 0;
   let totalActions = 0;
   let totalMedia = 0;
+  let totalTreeNodes = 0;
   for (const f of faults) {
     totalCauses += (f.causas || []).length;
     if (f.deteccion) totalTests += 1;
     totalActions += (f.accion?.pasos || []).length;
     if (f.imagen) totalMedia += 1;
   }
+  for (const t of trees) {
+    totalTreeNodes += (t.nodos || []).length;
+  }
 
   console.log(`Fuente: ${JSON_PATH}`);
-  console.log(`Conteos JSON: sistemas=${systems.length} componentes=${components.length} sintomas=${symptoms.length} fallas=${faults.length} causas=${totalCauses} pruebas=${totalTests} acciones=${totalActions} reglas=${rules.length} medios=${totalMedia}`);
+  console.log(`Conteos JSON: sistemas=${systems.length} componentes=${components.length} sintomas=${symptoms.length} fallas=${faults.length} causas=${totalCauses} pruebas=${totalTests} acciones=${totalActions} reglas=${rules.length} arboles=${trees.length} nodos=${totalTreeNodes} medios=${totalMedia}`);
 
   if (!APPLY) {
     console.log("SIMULACIÓN (dry-run): no se escribió nada en MariaDB ni en disco. Usa --apply para ejecutar.");
@@ -86,8 +91,10 @@ async function main() {
   try {
     const counts = await db.withTransaction(async (tx) => {
       if (REPLACE) {
+        await tx.query("DELETE FROM diag_tree_nodes");
+        await tx.query("DELETE FROM diag_trees");
         await tx.query("DELETE FROM diag_rules");
-        await tx.query("DELETE FROM diag_faults WHERE source <> 'manual'");
+        await tx.query("DELETE FROM diag_faults WHERE source <> 'manual' AND created_by IS NULL");
       }
 
       const sysMap = new Map();
@@ -308,6 +315,44 @@ async function main() {
         insertedRules++;
       }
 
+      let insertedTrees = 0;
+      let insertedTreeNodes = 0;
+      const sysNameByCode = new Map(systems.map((s) => [s.id, s.nombre]));
+      for (const t of trees) {
+        const sysId = sysMap.get(t.sistema);
+        if (!sysId) throw new Error(`Sistema desconocido ${t.sistema} en árbol`);
+        const treeCode = trunc(t.sistema, 24);
+        const treeName = trunc(sysNameByCode.get(t.sistema) || t.sistema, 120);
+        await tx.query(
+          `INSERT INTO diag_trees (system_id, code, name, root_code)
+           VALUES (?, ?, ?, ?)
+           ON DUPLICATE KEY UPDATE system_id = VALUES(system_id), name = VALUES(name), root_code = VALUES(root_code)`,
+          [sysId, treeCode, treeName, trunc(t.raiz, 24)]
+        );
+        const treeRow = await tx.queryOne("SELECT id FROM diag_trees WHERE code = ?", [treeCode]);
+        const treeId = treeRow.id;
+        insertedTrees++;
+
+        await tx.query("DELETE FROM diag_tree_nodes WHERE tree_id = ?", [treeId]);
+        for (const n of (t.nodos || [])) {
+          const kind = n.tipo === "hallazgo" ? "hallazgo" : "pregunta";
+          const faultId = n.falla ? (faultMap.get(n.falla) || null) : null;
+          await tx.query(
+            `INSERT INTO diag_tree_nodes (tree_id, code, kind, text_text, next_json, fault_id)
+             VALUES (?, ?, ?, ?, ?, ?)`,
+            [
+              treeId,
+              trunc(n.id, 24),
+              kind,
+              trunc(n.texto, 255),
+              n.siguiente ? JSON.stringify(n.siguiente) : null,
+              faultId,
+            ]
+          );
+          insertedTreeNodes++;
+        }
+      }
+
       return {
         sistemas: systems.length,
         componentes: components.length,
@@ -317,6 +362,8 @@ async function main() {
         pruebas: insertedTests,
         acciones: insertedActions,
         reglas: insertedRules,
+        arboles: insertedTrees,
+        nodos: insertedTreeNodes,
         medios: insertedMedia,
       };
     });
@@ -327,7 +374,10 @@ async function main() {
       counts.reglas !== 55 ||
       counts.componentes !== 59 ||
       counts.sintomas !== 48 ||
-      counts.sistemas !== 7
+      counts.sistemas !== 7 ||
+      counts.arboles !== 7 ||
+      counts.nodos !== 90 ||
+      counts.medios !== 36
     ) {
       throw new Error(`Conteo inesperado: ${JSON.stringify(counts)}`);
     }
