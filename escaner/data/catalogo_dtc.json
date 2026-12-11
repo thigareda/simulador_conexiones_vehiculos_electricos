@@ -1,0 +1,1130 @@
+{
+  "version": "1.0",
+  "fecha": "2026-12-11",
+  "modulo": "escaner_obd",
+  "fuente": "PROMPT_escaner_obd_servidor.md §2.3",
+  "nota": "procedencia: G = genérico SAE J2012/ISO 15031-5; E = ejemplo de fabricante; C = corpus del curso con cita",
+  "total": 38,
+  "codigos": [
+    {
+      "codigo": "P0300",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Motor e inyección",
+      "modulo": "ECM",
+      "descripcion": "Fallas de encendido aleatorias o en varios cilindros",
+      "gravedad": "alta",
+      "monitor": "continuo",
+      "freeze_frame": true,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020"
+      ],
+      "altera": {
+        "pids": [
+          "0C",
+          "14",
+          "07"
+        ],
+        "efecto": "RPM oscilante ±80 rpm, contador de fallos de encendido, O2 y LTFT inestables"
+      }
+    },
+    {
+      "codigo": "P0301",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Motor e inyección",
+      "modulo": "ECM",
+      "descripcion": "Falla de encendido en el cilindro 1",
+      "gravedad": "alta",
+      "monitor": "continuo",
+      "freeze_frame": true,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020"
+      ],
+      "altera": {
+        "pids": [
+          "0C",
+          "14"
+        ],
+        "efecto": "Falta de encendido en el cilindro 1; par reducido; picos en la señal de O2"
+      }
+    },
+    {
+      "codigo": "P0171",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Motor e inyección",
+      "modulo": "ECM",
+      "descripcion": "Mezcla demasiado pobre (banco 1)",
+      "gravedad": "media",
+      "monitor": "continuo",
+      "freeze_frame": true,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020"
+      ],
+      "altera": {
+        "pids": [
+          "07",
+          "06",
+          "10"
+        ],
+        "efecto": "LTFT +20…+30 %, STFT +5…+10 %, MAF por debajo de lo esperado"
+      }
+    },
+    {
+      "codigo": "P0172",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Motor e inyección",
+      "modulo": "ECM",
+      "descripcion": "Mezcla demasiado rica (banco 1)",
+      "gravedad": "media",
+      "monitor": "continuo",
+      "freeze_frame": true,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020"
+      ],
+      "altera": {
+        "pids": [
+          "07",
+          "06",
+          "14"
+        ],
+        "efecto": "LTFT −15…−25 %, O2 alto, olor a combustible"
+      }
+    },
+    {
+      "codigo": "P0101",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Motor e inyección",
+      "modulo": "ECM",
+      "descripcion": "Sensor MAF: rango o funcionamiento incorrecto",
+      "gravedad": "media",
+      "monitor": "continuo",
+      "freeze_frame": true,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020"
+      ],
+      "altera": {
+        "pids": [
+          "10",
+          "0C",
+          "11"
+        ],
+        "efecto": "MAF 0,55–0,70 × el esperado para RPM y TPS"
+      }
+    },
+    {
+      "codigo": "P0115",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Motor e inyección",
+      "modulo": "ECM",
+      "descripcion": "Circuito del sensor de temperatura del refrigerante",
+      "gravedad": "media",
+      "monitor": "continuo",
+      "freeze_frame": true,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020"
+      ],
+      "altera": {
+        "pids": [
+          "05",
+          "0C",
+          "04"
+        ],
+        "efecto": "ECT −40 °C (circuito abierto) o 135 °C (cortocircuito); ventilador y arranque alterados"
+      }
+    },
+    {
+      "codigo": "P0120",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Motor e inyección",
+      "modulo": "ECM",
+      "descripcion": "Circuito del sensor de posición del acelerador (TPS) A",
+      "gravedad": "media",
+      "monitor": "continuo",
+      "freeze_frame": true,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020"
+      ],
+      "altera": {
+        "pids": [
+          "11",
+          "0C"
+        ],
+        "efecto": "TPS fijo en 0 % o 100 %; estrategia de respaldo"
+      }
+    },
+    {
+      "codigo": "P0130",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Motor e inyección",
+      "modulo": "ECM",
+      "descripcion": "Circuito del sensor de oxígeno B1S1",
+      "gravedad": "media",
+      "monitor": "continuo",
+      "freeze_frame": true,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020"
+      ],
+      "altera": {
+        "pids": [
+          "14",
+          "06"
+        ],
+        "efecto": "O2 banco 1 sensor 1 fijo en 0,45 V"
+      }
+    },
+    {
+      "codigo": "P0201",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Motor e inyección",
+      "modulo": "ECM",
+      "descripcion": "Circuito del inyector del cilindro 1",
+      "gravedad": "alta",
+      "monitor": "continuo",
+      "freeze_frame": true,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020"
+      ],
+      "altera": {
+        "pids": [
+          "0C",
+          "14"
+        ],
+        "efecto": "Inyector 1 sin pulso; desbalance de par por cilindro"
+      }
+    },
+    {
+      "codigo": "P0335",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Motor e inyección",
+      "modulo": "ECM",
+      "descripcion": "Circuito del sensor de posición del cigüeñal (CKP) A",
+      "gravedad": "segura",
+      "monitor": "continuo",
+      "freeze_frame": true,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020"
+      ],
+      "altera": {
+        "pids": [
+          "0C",
+          "1F"
+        ],
+        "efecto": "RPM = 0; no arranca; sin inyección ni chispa"
+      }
+    },
+    {
+      "codigo": "P0505",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Motor e inyección",
+      "modulo": "ECM",
+      "descripcion": "Sistema de control de ralentí",
+      "gravedad": "leve",
+      "monitor": "continuo",
+      "freeze_frame": true,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020"
+      ],
+      "altera": {
+        "pids": [
+          "0C",
+          "11"
+        ],
+        "efecto": "Ralentí 1 200–1 500 rpm"
+      }
+    },
+    {
+      "codigo": "P0420",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Motor e inyección",
+      "modulo": "ECM",
+      "descripcion": "Eficiencia del catalizador por debajo del umbral (banco 1)",
+      "gravedad": "leve",
+      "monitor": "ciclo",
+      "freeze_frame": true,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020"
+      ],
+      "altera": {
+        "pids": [
+          "14",
+          "15"
+        ],
+        "efecto": "O2 posterior sigue a la anterior; eficiencia bajo umbral"
+      }
+    },
+    {
+      "codigo": "P0135",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Motor e inyección",
+      "modulo": "ECM",
+      "descripcion": "Circuito del calentador del sensor de oxígeno B1S1",
+      "gravedad": "leve",
+      "monitor": "ciclo",
+      "freeze_frame": true,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020"
+      ],
+      "altera": {
+        "pids": [
+          "14",
+          "06"
+        ],
+        "efecto": "Calentador de O2 B1S1: lazo abierto prolongado"
+      }
+    },
+    {
+      "codigo": "P0500",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Motor e inyección",
+      "modulo": "ECM",
+      "descripcion": "Sensor de velocidad del vehículo (VSS) A",
+      "gravedad": "media",
+      "monitor": "continuo",
+      "freeze_frame": true,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020"
+      ],
+      "altera": {
+        "pids": [
+          "0D",
+          "0C"
+        ],
+        "efecto": "VSS = 0 con el auto en movimiento; velocímetro y crucero caen"
+      }
+    },
+    {
+      "codigo": "P0700",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Transmisión automática",
+      "modulo": "TCM",
+      "descripcion": "Sistema de control de la transmisión (solicitud de MIL del TCM)",
+      "gravedad": "media",
+      "monitor": "continuo",
+      "freeze_frame": false,
+      "ciclos_para_confirmar": 1,
+      "permanente_al_borrar": false,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020",
+        "jetta-2017-tdi"
+      ],
+      "altera": {
+        "pids": [
+          "0D",
+          "0C"
+        ],
+        "efecto": "Solicitud de MIL desde el TCM; el motor no cambia"
+      }
+    },
+    {
+      "codigo": "P0715",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Transmisión automática",
+      "modulo": "TCM",
+      "descripcion": "Sensor de velocidad de entrada/turbina A",
+      "gravedad": "alta",
+      "monitor": "continuo",
+      "freeze_frame": false,
+      "ciclos_para_confirmar": 1,
+      "permanente_al_borrar": false,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020",
+        "jetta-2017-tdi"
+      ],
+      "altera": {
+        "pids": [
+          "0D",
+          "0C"
+        ],
+        "efecto": "Velocidad de turbina = 0; cambios bruscos"
+      }
+    },
+    {
+      "codigo": "P0720",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Transmisión automática",
+      "modulo": "TCM",
+      "descripcion": "Sensor de velocidad de salida",
+      "gravedad": "alta",
+      "monitor": "continuo",
+      "freeze_frame": false,
+      "ciclos_para_confirmar": 1,
+      "permanente_al_borrar": false,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020",
+        "jetta-2017-tdi"
+      ],
+      "altera": {
+        "pids": [
+          "0D",
+          "0C"
+        ],
+        "efecto": "Velocidad de salida = 0; velocímetro = 0"
+      }
+    },
+    {
+      "codigo": "P0730",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Transmisión automática",
+      "modulo": "TCM",
+      "descripcion": "Relación de transmisión incorrecta",
+      "gravedad": "alta",
+      "monitor": "continuo",
+      "freeze_frame": false,
+      "ciclos_para_confirmar": 1,
+      "permanente_al_borrar": false,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020",
+        "jetta-2017-tdi"
+      ],
+      "altera": {
+        "pids": [
+          "0C",
+          "0D"
+        ],
+        "efecto": "Relación incorrecta: RPM alta a 60 km/h"
+      }
+    },
+    {
+      "codigo": "P0740",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Transmisión automática",
+      "modulo": "TCM",
+      "descripcion": "Circuito del embrague del convertidor de par",
+      "gravedad": "media",
+      "monitor": "continuo",
+      "freeze_frame": false,
+      "ciclos_para_confirmar": 1,
+      "permanente_al_borrar": false,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020",
+        "jetta-2017-tdi"
+      ],
+      "altera": {
+        "pids": [
+          "0C",
+          "0D"
+        ],
+        "efecto": "Embrague del convertidor no cierra: +200 rpm a 80 km/h"
+      }
+    },
+    {
+      "codigo": "C0035",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Sistema ABS",
+      "modulo": "ABS",
+      "descripcion": "Circuito del sensor de velocidad de la rueda delantera izquierda",
+      "gravedad": "alta",
+      "monitor": "continuo",
+      "freeze_frame": false,
+      "ciclos_para_confirmar": 1,
+      "permanente_al_borrar": false,
+      "testigo": "ABS",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020",
+        "jetta-2017-tdi",
+        "byd-e5"
+      ],
+      "altera": {
+        "pids": [
+          "0D"
+        ],
+        "efecto": "Rueda delantera izquierda = 0 km/h; ABS fuera de servicio"
+      }
+    },
+    {
+      "codigo": "C0040",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Sistema ABS",
+      "modulo": "ABS",
+      "descripcion": "Circuito del sensor de velocidad de la rueda delantera derecha",
+      "gravedad": "alta",
+      "monitor": "continuo",
+      "freeze_frame": false,
+      "ciclos_para_confirmar": 1,
+      "permanente_al_borrar": false,
+      "testigo": "ABS",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020",
+        "jetta-2017-tdi",
+        "byd-e5"
+      ],
+      "altera": {
+        "pids": [
+          "0D"
+        ],
+        "efecto": "Rueda delantera derecha = 0 km/h"
+      }
+    },
+    {
+      "codigo": "C0045",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Sistema ABS",
+      "modulo": "ABS",
+      "descripcion": "Circuito del sensor de velocidad de la rueda trasera izquierda",
+      "gravedad": "alta",
+      "monitor": "continuo",
+      "freeze_frame": false,
+      "ciclos_para_confirmar": 1,
+      "permanente_al_borrar": false,
+      "testigo": "ABS",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020",
+        "jetta-2017-tdi",
+        "byd-e5"
+      ],
+      "altera": {
+        "pids": [
+          "0D"
+        ],
+        "efecto": "Rueda trasera izquierda = 0 km/h"
+      }
+    },
+    {
+      "codigo": "C0050",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Sistema ABS",
+      "modulo": "ABS",
+      "descripcion": "Circuito del sensor de velocidad de la rueda trasera derecha",
+      "gravedad": "alta",
+      "monitor": "continuo",
+      "freeze_frame": false,
+      "ciclos_para_confirmar": 1,
+      "permanente_al_borrar": false,
+      "testigo": "ABS",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020",
+        "jetta-2017-tdi",
+        "byd-e5"
+      ],
+      "altera": {
+        "pids": [
+          "0D"
+        ],
+        "efecto": "Rueda trasera derecha = 0 km/h"
+      }
+    },
+    {
+      "codigo": "C0110",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Sistema ABS",
+      "modulo": "ABS",
+      "descripcion": "Circuito del motor de la bomba ABS",
+      "gravedad": "alta",
+      "monitor": "continuo",
+      "freeze_frame": false,
+      "ciclos_para_confirmar": 1,
+      "permanente_al_borrar": false,
+      "testigo": "ABS",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020",
+        "jetta-2017-tdi",
+        "byd-e5"
+      ],
+      "altera": {
+        "pids": [
+          "0D",
+          "42"
+        ],
+        "efecto": "Autoprueba de bomba ABS falla; pedal duro"
+      }
+    },
+    {
+      "codigo": "B0001",
+      "procedencia": "E",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Airbags y SRS",
+      "modulo": "SRS",
+      "descripcion": "Circuito de despliegue del airbag frontal del conductor",
+      "gravedad": "segura",
+      "monitor": "continuo",
+      "freeze_frame": false,
+      "ciclos_para_confirmar": 1,
+      "permanente_al_borrar": false,
+      "testigo": "SRS",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020",
+        "jetta-2017-tdi",
+        "byd-e5"
+      ],
+      "altera": {
+        "pids": [
+          "42"
+        ],
+        "efecto": "Testigo de airbags; sin efecto en el motor"
+      }
+    },
+    {
+      "codigo": "B1000",
+      "procedencia": "E",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Carrocería y BCM",
+      "modulo": "BCM",
+      "descripcion": "Falla del módulo de control de carrocería (BCM)",
+      "gravedad": "leve",
+      "monitor": "continuo",
+      "freeze_frame": false,
+      "ciclos_para_confirmar": 1,
+      "permanente_al_borrar": false,
+      "testigo": "BCM",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020",
+        "jetta-2017-tdi",
+        "byd-e5"
+      ],
+      "altera": {
+        "pids": [
+          "42"
+        ],
+        "efecto": "Funciones de BCM (cierre, luces) sin respuesta"
+      }
+    },
+    {
+      "codigo": "P0562",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Sistema eléctrico",
+      "modulo": "ECM",
+      "descripcion": "Tensión del sistema baja",
+      "gravedad": "alta",
+      "monitor": "continuo",
+      "freeze_frame": false,
+      "ciclos_para_confirmar": 1,
+      "permanente_al_borrar": false,
+      "testigo": "MIL + batería",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020",
+        "jetta-2017-tdi",
+        "byd-e5"
+      ],
+      "altera": {
+        "pids": [
+          "42",
+          "0C"
+        ],
+        "efecto": "Batería 11,2–11,8 V; reinicio de módulos; ralentí inestable"
+      }
+    },
+    {
+      "codigo": "P0563",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Sistema eléctrico",
+      "modulo": "ECM",
+      "descripcion": "Tensión del sistema alta",
+      "gravedad": "alta",
+      "monitor": "continuo",
+      "freeze_frame": false,
+      "ciclos_para_confirmar": 1,
+      "permanente_al_borrar": false,
+      "testigo": "MIL + batería",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020",
+        "jetta-2017-tdi",
+        "byd-e5"
+      ],
+      "altera": {
+        "pids": [
+          "42"
+        ],
+        "efecto": "Batería 15,5–16,0 V; riesgo de lámparas"
+      }
+    },
+    {
+      "codigo": "P0442",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Sensores y emisiones",
+      "modulo": "ECM",
+      "descripcion": "Fuga pequeña en el sistema EVAP",
+      "gravedad": "leve",
+      "monitor": "ciclo",
+      "freeze_frame": true,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020"
+      ],
+      "altera": {
+        "pids": [
+          "06",
+          "07"
+        ],
+        "efecto": "Fuga pequeña de EVAP; sin efecto en la conducción"
+      }
+    },
+    {
+      "codigo": "P0455",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Sensores y emisiones",
+      "modulo": "ECM",
+      "descripcion": "Fuga grande en el sistema EVAP",
+      "gravedad": "media",
+      "monitor": "ciclo",
+      "freeze_frame": true,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020"
+      ],
+      "altera": {
+        "pids": [
+          "06",
+          "07"
+        ],
+        "efecto": "Fuga grande; olor a combustible"
+      }
+    },
+    {
+      "codigo": "P0443",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Sensores y emisiones",
+      "modulo": "ECM",
+      "descripcion": "Circuito de la válvula de purga del EVAP",
+      "gravedad": "leve",
+      "monitor": "ciclo",
+      "freeze_frame": true,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "testigo": "MIL",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020"
+      ],
+      "altera": {
+        "pids": [
+          "06",
+          "07"
+        ],
+        "efecto": "Purga EVAP sin respuesta a la prueba activa"
+      }
+    },
+    {
+      "codigo": "P2002",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Sensores y emisiones",
+      "modulo": "ECM",
+      "descripcion": "Eficiencia del filtro de partículas diésel (DPF) por debajo del umbral",
+      "gravedad": "media",
+      "monitor": "ciclo",
+      "freeze_frame": true,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "testigo": "MIL",
+      "vehiculos": [
+        "jetta-2017-tdi"
+      ],
+      "altera": {
+        "pids": [
+          "04",
+          "0B"
+        ],
+        "efecto": "Solo diésel: eficiencia del DPF bajo umbral"
+      }
+    },
+    {
+      "codigo": "P2452",
+      "procedencia": "G",
+      "cita": null,
+      "fault_ref": null,
+      "sistema": "Sensores y emisiones",
+      "modulo": "ECM",
+      "descripcion": "Sensor de presión del DPF A",
+      "gravedad": "media",
+      "monitor": "ciclo",
+      "freeze_frame": true,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "testigo": "MIL",
+      "vehiculos": [
+        "jetta-2017-tdi"
+      ],
+      "altera": {
+        "pids": [
+          "0B"
+        ],
+        "efecto": "Solo diésel: sensor de presión del DPF"
+      }
+    },
+    {
+      "codigo": "P0A3F",
+      "procedencia": "C",
+      "cita": "[F38·s16]",
+      "fault_ref": "F-114",
+      "sistema": "NEV · Tracción",
+      "modulo": "MCU",
+      "descripcion": "Circuito del módulo de potencia del inversor (IGBT)",
+      "gravedad": "segura",
+      "monitor": "continuo",
+      "freeze_frame": false,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "testigo": "Tracción",
+      "vehiculos": [
+        "byd-e5"
+      ],
+      "altera": {
+        "pids": [
+          "42"
+        ],
+        "efecto": "IGBT en cortocircuito; sin par; modo seguro"
+      }
+    },
+    {
+      "codigo": "P0A1C",
+      "procedencia": "C",
+      "cita": "[F38·s16]",
+      "fault_ref": "F-117",
+      "sistema": "NEV · Tracción",
+      "modulo": "MCU",
+      "descripcion": "Sensor de corriente de fase del motor eléctrico",
+      "gravedad": "alta",
+      "monitor": "continuo",
+      "freeze_frame": false,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "testigo": "Tracción",
+      "vehiculos": [
+        "byd-e5"
+      ],
+      "altera": {
+        "pids": [
+          "42"
+        ],
+        "efecto": "Sensor de corriente de fase con deriva; par limitado"
+      }
+    },
+    {
+      "codigo": "P0AA6",
+      "procedencia": "C",
+      "cita": "[F87·s10]",
+      "fault_ref": "F-209",
+      "sistema": "NEV · Distribución AT",
+      "modulo": "PDU",
+      "descripcion": "Falla de aislamiento del sistema de alta tensión",
+      "gravedad": "segura",
+      "monitor": "continuo",
+      "freeze_frame": false,
+      "ciclos_para_confirmar": 1,
+      "permanente_al_borrar": true,
+      "testigo": "Alta tensión",
+      "vehiculos": [
+        "byd-e5"
+      ],
+      "altera": {
+        "pids": [
+          "42"
+        ],
+        "efecto": "Aislamiento bajo; apertura de contactores por norma"
+      }
+    },
+    {
+      "codigo": "U0100",
+      "procedencia": "C",
+      "cita": "[F38·s18]",
+      "fault_ref": "F-118",
+      "sistema": "NEV · Comunicación",
+      "modulo": "VCU",
+      "descripcion": "Pérdida de comunicación con el módulo de control del motor/VCU",
+      "gravedad": "segura",
+      "monitor": "continuo",
+      "freeze_frame": false,
+      "ciclos_para_confirmar": 1,
+      "permanente_al_borrar": true,
+      "testigo": "Tracción",
+      "vehiculos": [
+        "byd-e5"
+      ],
+      "altera": {
+        "pids": [
+          "42"
+        ],
+        "efecto": "Pérdida VCU↔MCU; sin par; latido ausente"
+      }
+    },
+    {
+      "codigo": "P1C8E-04",
+      "procedencia": "C",
+      "cita": "[L4·p135]",
+      "fault_ref": "F-213",
+      "sistema": "NEV · Distribución AT",
+      "modulo": "PDU",
+      "descripcion": "Lazo de enclavamiento de alta tensión abierto",
+      "gravedad": "segura",
+      "monitor": "continuo",
+      "freeze_frame": false,
+      "ciclos_para_confirmar": 1,
+      "permanente_al_borrar": true,
+      "testigo": "Alta tensión",
+      "vehiculos": [
+        "byd-e5"
+      ],
+      "altera": {
+        "pids": [
+          "42"
+        ],
+        "efecto": "Lazo de enclavamiento abierto; los contactores no cierran"
+      }
+    }
+  ]
+}

@@ -248,6 +248,127 @@ export async function handleDiagRoutes({
     return true;
   }
 
+  // GET /api/v1/diag/sessions (solo profesor_evaluador / admin_global)
+  if (method === "GET" && reqPath === "/api/v1/diag/sessions") {
+    if (!isEditor) {
+      sendJson(res, 403, { ok: false, error: "forbidden_requires_profesor_or_admin" });
+      return true;
+    }
+    const sessions = await db.query(
+      `SELECT ds.session_uuid, ds.user_id, u.username, ds.vehicle_id, ds.mode, ds.seed,
+              ds.receipt_code, ds.started_at, ds.finished_at, ds.duration_ms, ds.score_pct, ds.status
+       FROM diag_sessions ds
+       LEFT JOIN users u ON u.id = ds.user_id
+       ORDER BY ds.started_at DESC
+       LIMIT 100`
+    );
+    sendJson(res, 200, { ok: true, sessions });
+    return true;
+  }
+
+  // POST /api/v1/diag/sessions
+  if (method === "POST" && reqPath === "/api/v1/diag/sessions") {
+    const body = await readJsonBody(req);
+    const vehicleId = trunc(body.vehicleId || body.vehicle_id || "aveo-2018", 40);
+    const veh = await db.queryOne("SELECT id FROM diag_vehicles WHERE id = ?", [vehicleId]);
+    if (!veh) {
+      sendJson(res, 400, { ok: false, error: "invalid_vehicle_id" });
+      return true;
+    }
+    const modeMap = {
+      practice: "aprendizaje",
+      aprendizaje: "aprendizaje",
+      exam_4: "examen_corto",
+      examen_corto: "examen_corto",
+      exam_10: "examen_completo",
+      examen_completo: "examen_completo",
+    };
+    const mode = modeMap[String(body.mode || "aprendizaje")] || "aprendizaje";
+    const seed = Number(body.seed >>> 0) || (crypto.randomBytes(4).readUInt32BE(0) >>> 0);
+    const sessionUuid = crypto.randomUUID();
+    const scenarioJson = JSON.stringify(body.scenario && typeof body.scenario === "object" ? body.scenario : {});
+
+    await db.withTransaction(async (tx) => {
+      await tx.query(
+        `INSERT INTO diag_sessions (session_uuid, user_id, vehicle_id, mode, seed, scenario_json, status)
+         VALUES (?, ?, ?, ?, ?, ?, 'abierta')`,
+        [sessionUuid, authUser.userId, vehicleId, mode, seed, scenarioJson]
+      );
+      await writeAuditLog(tx, {
+        actorUserId: authUser.userId,
+        actorRoleCode: authUser.primaryRole,
+        actionCode: "diag_session_start",
+        targetTable: "diag_sessions",
+        targetRecordId: sessionUuid,
+        beforeState: null,
+        afterState: { vehicleId, mode, seed },
+        req,
+      });
+    });
+    sendJson(res, 201, { ok: true, sessionUuid, vehicleId, mode, seed });
+    return true;
+  }
+
+  // POST /api/v1/diag/sessions/:uuid/submit
+  const sessSubmitMatch = reqPath.match(/^\/api\/v1\/diag\/sessions\/([a-f0-9-]{36})\/submit$/i);
+  if (method === "POST" && sessSubmitMatch) {
+    const uuid = sessSubmitMatch[1];
+    const existing = await db.queryOne("SELECT id, user_id, status FROM diag_sessions WHERE session_uuid = ?", [uuid]);
+    if (!existing || (existing.user_id !== authUser.userId && !isEditor)) {
+      sendJson(res, 404, { ok: false, error: "session_not_found" });
+      return true;
+    }
+    const body = await readJsonBody(req);
+    const scorePct = body.scorePct != null ? Math.max(0, Math.min(100, Number(body.scorePct))) : null;
+    const durationMs = Math.max(0, Math.round(Number(body.durationMs || 0)));
+    const receiptCode = body.receiptCode ? trunc(body.receiptCode, 40) : null;
+    const scoreJson = body.scoreJson && typeof body.scoreJson === "object" ? JSON.stringify(body.scoreJson) : null;
+
+    await db.withTransaction(async (tx) => {
+      await tx.query(
+        `UPDATE diag_sessions
+         SET status = 'enviada', finished_at = UTC_TIMESTAMP(3), duration_ms = ?,
+             score_pct = ?, score_json = ?, receipt_code = COALESCE(?, receipt_code)
+         WHERE id = ?`,
+        [durationMs, scorePct, scoreJson, receiptCode, existing.id]
+      );
+      await writeAuditLog(tx, {
+        actorUserId: authUser.userId,
+        actorRoleCode: authUser.primaryRole,
+        actionCode: "diag_session_submit",
+        targetTable: "diag_sessions",
+        targetRecordId: uuid,
+        beforeState: { status: existing.status },
+        afterState: { status: "enviada", scorePct, receiptCode },
+        req,
+      });
+    });
+    sendJson(res, 200, { ok: true, sessionUuid: uuid, scorePct, receiptCode });
+    return true;
+  }
+
+  // PATCH /api/v1/diag/sessions/:uuid
+  const sessPatchMatch = reqPath.match(/^\/api\/v1\/diag\/sessions\/([a-f0-9-]{36})$/i);
+  if (method === "PATCH" && sessPatchMatch) {
+    const uuid = sessPatchMatch[1];
+    const existing = await db.queryOne("SELECT id, user_id FROM diag_sessions WHERE session_uuid = ?", [uuid]);
+    if (!existing || (existing.user_id !== authUser.userId && !isEditor)) {
+      sendJson(res, 404, { ok: false, error: "session_not_found" });
+      return true;
+    }
+    const body = await readJsonBody(req);
+    const durationMs = body.durationMs != null ? Math.max(0, Math.round(Number(body.durationMs))) : null;
+    const scenarioJson = body.scenario && typeof body.scenario === "object" ? JSON.stringify(body.scenario) : null;
+    await db.query(
+      `UPDATE diag_sessions
+       SET duration_ms = COALESCE(?, duration_ms), scenario_json = COALESCE(?, scenario_json)
+       WHERE id = ?`,
+      [durationMs, scenarioJson, existing.id]
+    );
+    sendJson(res, 200, { ok: true, sessionUuid: uuid });
+    return true;
+  }
+
   // GET /api/v1/diag/amef
   if (method === "GET" && reqPath === "/api/v1/diag/amef") {
     const summary = await db.query(`SELECT * FROM vw_diag_amef`);

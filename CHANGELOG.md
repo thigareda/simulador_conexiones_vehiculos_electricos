@@ -1,5 +1,17 @@
 # CHANGELOG · Didaktikos Electromovilidad
 
+## v2.7.0 — 11 de diciembre de 2026 · Escáner de diagnóstico OBD-II / UDS (`escaner/`) y Sistema Experto AMEF
+
+### Base de datos y datos (`BDD Design/`, `escaner/data/`)
+- Aplicada `BDD Design/11_escaner_obd.sql` con `diag_dtc_catalog` (38 DTC), `diag_pid_catalog` (20 PIDs), `diag_vehicles` (8 vehículos ISO 3779), `diag_sessions`, `vw_diag_escaner_resumen` y alta de `escaner_obd` en `sim_catalog` + `feature_flags.escaner_obd`.
+- Importación transaccional verificada con `tools/import-escaner-datos.mjs --apply --verify` y puerta de datos `tools/validar_datos_escaner.mjs`.
+
+### Frontend, Backend y Nginx (`escaner/`, `api/lib/diag-routes.mjs`, `hub.html`)
+- Construido módulo `escaner/` en React 19 + TypeScript 5.8 + Vite 6 (bundle IIFE `escaner/dist/assets/escaner.bundle.js`, 83.54 kB gzip) con soporte `file://` y `https://`, 5 paletas `--ddk-*`, claro/oscuro, i18n `es`/`en`/`zh`, modo práctica y modo examen opaco (4 y 10 min) con rúbrica de 100 pts (68/68 pruebas Vitest).
+- Integrado en `hub.html` (`group_diag`), `site/js/site-i18n.js`, `tools/verify-site.mjs` (9 páginas), `api/lib/diag-routes.mjs` (`/api/v1/diag/sessions*`) y Nginx (`/escaner/dist/` con bloqueo 403 de `src/` y `data/`).
+
+---
+
 ## v2.6.0 — 9 de diciembre de 2026 · Banco de evaluación v2 ("Efecto Antigravity") y Sección Profesor multi-universidad
 
 ### Base de datos y medios (`BDD Design/`, `site/media/eval/`)

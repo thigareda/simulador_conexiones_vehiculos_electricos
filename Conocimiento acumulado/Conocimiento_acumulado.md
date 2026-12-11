@@ -3571,3 +3571,16 @@ La carpeta `Diapositivas chinas/` quedó con **40 originales** (00–39) y dos c
 
 **Histórico.** Los 7 decks `7电动汽车…`–`13电动汽车…` eran copias idénticas de los decks `7.`–`13.` (mismo
 texto, mismas notas, mismas imágenes) y se movieron a `_work/_papelera_20261207/`.
+
+---
+
+## 42 · Escáner de diagnóstico OBD-II / UDS (`escaner_obd`) [F89] [F90]
+
+- **Fuentes:** **F89** (Especificación funcional del escáner virtual OBD-II / CAN / UDS y norma SAE J2012 / ISO 15031-5 / ISO 15765-4 / ISO 3779) y **F90** (Catálogo validado de 38 DTC, 20 PIDs OBD-II, 8 vehículos de práctica con VIN ISO 3779 y acoplamiento determinista falla→PIDs).
+- **Invariantes del protocolo simulado:**
+  1. Cada falla activa modifica de forma determinista al menos 2 PIDs coherentes en Modo 01 (`Live Data`) y genera su DTC legible en Modos 03/07/0A.
+  2. Reparar físicamente la falla no borra el DTC almacenado hasta ejecutar Modo 04 (`Clear DTC`) o completar ciclos limpios.
+  3. Ejecutar Modo 04 sin reparar la falla mueve el código a estado **permanente (Modo 0A)** y penaliza en Modo Examen.
+  4. Los 8 vehículos de práctica cumplen el dígito verificador ISO 3779 y la coherencia vehículo↔código (`P2002`/`P2452` exclusivos de diésel TDI, `P0A3F`/`P0A1C`/`P0AA6`/`P1C8E-04` exclusivos de BEV).
+  5. Persistencia en MariaDB mediante `11_escaner_obd.sql` (`diag_dtc_catalog`, `diag_pid_catalog`, `diag_vehicles`, `diag_sessions`) y `/api/v1/diag/sessions*`.
+

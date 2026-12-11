@@ -364,7 +364,12 @@
       signup_confirm: "Confirmar contraseña",
       signup_submit: "Registrarme y entrar",
       hub_live_title: "Ecosistema Dinámico Conectado a MariaDB",
-      hub_live_desc: "Datos en vivo de gamificación, boletas, rúbricas, CMS editorial y telemetría."
+      hub_live_desc: "Datos en vivo de gamificación, boletas, rúbricas, CMS editorial y telemetría.",
+      hub_group_diag: "Diagnóstico OBD-II / UDS",
+      hub_group_diag_desc: "Escáner virtual, lectura y borrado de DTC, datos en vivo y modo examen.",
+      tag_diag: "Diagnóstico & UDS",
+      demo_escaner: "Escáner de diagnóstico OBD-II",
+      demo_escaner_desc: "38 códigos DTC (genéricos, ejemplo y corpus NEV), 20 PIDs en vivo, cuadro congelado, pruebas activas y evaluación por semilla."
     },
 
     en: {
@@ -713,7 +718,12 @@
       signup_confirm: "Confirm password",
       signup_submit: "Register and enter",
       hub_live_title: "Dynamic Ecosystem Connected to MariaDB",
-      hub_live_desc: "Live gamification HUD, report cards, rubrics, editorial CMS, and telemetry."
+      hub_live_desc: "Live gamification HUD, report cards, rubrics, editorial CMS, and telemetry.",
+      hub_group_diag: "OBD-II / UDS Diagnostics",
+      hub_group_diag_desc: "Virtual scanner, DTC read/clear, live PID data, and exam mode.",
+      tag_diag: "Diagnostics & UDS",
+      demo_escaner: "OBD-II Diagnostic Scanner",
+      demo_escaner_desc: "38 DTCs (generic, example, and NEV corpus), 20 live PIDs, freeze frame, active tests, and seeded exam."
     },
 
     zh: {
@@ -1035,7 +1045,12 @@
       signup_confirm: "确认密码",
       signup_submit: "注册并进入",
       hub_live_title: "连接 MariaDB 的动态教学中心",
-      hub_live_desc: "实时同步游戏化等级、成绩单、量规评分、版本化百科与仿真遥测。"
+      hub_live_desc: "实时同步游戏化等级、成绩单、量规评分、版本化百科与仿真遥测。",
+      hub_group_diag: "OBD-II / UDS 故障诊断",
+      hub_group_diag_desc: "虚拟诊断仪、故障码读写与清除、实时数据流与考核模式。",
+      tag_diag: "诊断与 UDS",
+      demo_escaner: "OBD-II 诊断扫描仪",
+      demo_escaner_desc: "38 个故障码（通用、示例与新能源课程库）、20 个实时 PID、冻结帧、动作测试与随机种子考核。"
     }
   });
 })();

@@ -1,0 +1,43 @@
+# Fragmento Nginx para el módulo «Escáner OBD-II» (didaktikos.com.mx)
+# Añadir dentro del bloque `server {}` del sitio y recargar Nginx.
+#
+# Objetivo:
+#   · servir el build estático `escaner/dist/` con caché larga para los assets con hash;
+#   · impedir que se descargue el código fuente del módulo (`escaner/src/`);
+#   · conservar la CSP estricta y no introducir scripts inline.
+#
+# ⚠️ TRAMPA DE NGINX: `add_header` NO se hereda si el bloque `location` declara algún
+#    `add_header` propio. Si el `server {}` define la CSP a nivel de servidor, al añadir
+#    Cache-Control aquí la CSP se pierde en estas rutas. Dos salidas:
+#      a) repetir en cada location los mismos add_header de seguridad, o
+#      b) extraerlos a un snippet e incluirlo:  include /etc/nginx/snippets/didaktikos-seguridad.conf;
+#    Usa la opción que ya tenga el servidor; la (b) evita divergencias.
+
+# 1 · Build del módulo (assets con hash: caché agresiva)
+location ^~ /escaner/dist/assets/ {
+  alias /var/www/didaktikos/escaner/dist/assets/;
+  access_log off;
+  expires 1y;
+  add_header Cache-Control "public, max-age=31536000, immutable";
+  add_header X-Content-Type-Options "nosniff" always;
+  # add_header Content-Security-Policy "..." always;   # ← repetir o incluir snippet
+  try_files $uri =404;
+}
+
+# 2 · Entrada del módulo (sin caché: lleva la puerta de sesión)
+location = /escaner/dist/index.html {
+  alias /var/www/didaktikos/escaner/dist/index.html;
+  add_header Cache-Control "no-store" always;
+  add_header X-Robots-Tag "noindex, nofollow" always;
+  add_header X-Content-Type-Options "nosniff" always;
+  # add_header Content-Security-Policy "..." always;   # ← repetir o incluir snippet
+  try_files $uri =404;
+}
+
+# 3 · Bloquear el fuente y los datos crudos del módulo
+location ^~ /escaner/src/ {
+  return 403;
+}
+
+# 4 · El módulo no estrena API: usa /api/v1/diag/* y /api/v1/simulations/runs,
+#     así que no hace falta relajar `connect-src` en la CSP.

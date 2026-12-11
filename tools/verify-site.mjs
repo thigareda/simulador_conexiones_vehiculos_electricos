@@ -100,7 +100,8 @@ const HTML_PAGES = [
   "eval/index.html",
   "web/index.html",
   "web/eprix/eprix.html",
-  "SimuCANBus/dist/index.html"
+  "SimuCANBus/dist/index.html",
+  "escaner/dist/index.html"
 ];
 
 const usedKeys = new Map();
