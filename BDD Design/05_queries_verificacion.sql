@@ -228,3 +228,29 @@ LEFT JOIN institutions i ON i.id = po.institution_id
 JOIN payments p ON p.order_id = po.id
 LEFT JOIN invoices inv ON inv.payment_id = p.id
 ORDER BY po.id;
+
+-- =============================================================================
+-- CONSULTA 11: Verificación Banco v2 (217 reactivos) + Piloto Psicométrico
+-- =============================================================================
+SELECT * FROM vw_eval_bank_v2_status;
+
+SELECT forma, n_items, aplicaciones, cerradas, nota_media
+FROM vw_piloto_avance
+ORDER BY forma;
+
+SELECT COUNT(DISTINCT item_id) AS reactivos_distintos_piloto
+FROM piloto_forma_items;
+
+-- =============================================================================
+-- CONSULTA 12: Verificación Sistema Experto de Fallas AMEF (diag_*)
+-- =============================================================================
+SELECT
+  (SELECT COUNT(*) FROM diag_systems) AS sistemas,
+  (SELECT COUNT(*) FROM diag_components) AS componentes,
+  (SELECT COUNT(*) FROM diag_symptoms) AS sintomas,
+  (SELECT COUNT(*) FROM diag_faults WHERE deleted_at IS NULL) AS fallas_activas,
+  (SELECT COUNT(*) FROM diag_rules) AS reglas,
+  (SELECT COUNT(*) FROM diag_media) AS medios;
+
+SELECT * FROM vw_diag_amef;
+

@@ -20,7 +20,10 @@ import { loadBankV2, composeFixedFormV2, gradeAttemptV2 } from "../api/lib/eval-
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const BANK = path.resolve(here, "../Conocimiento acumulado/banco_preguntas.json");
-const FORMAS = path.resolve(here, "../../_work/piloto/formas.json");
+const FORMAS_CONOCIMIENTO = path.resolve(here, "../Conocimiento acumulado/piloto/formas.json");
+const FORMAS = fs.existsSync(FORMAS_CONOCIMIENTO)
+  ? FORMAS_CONOCIMIENTO
+  : path.resolve(here, "../../_work/piloto/formas.json");
 
 const bank = loadBankV2(BANK);
 const formas = JSON.parse(fs.readFileSync(FORMAS, "utf8"));

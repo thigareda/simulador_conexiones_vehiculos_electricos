@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="sky" data-mode="dark" data-site-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Sistema Experto de Fallas AMEF · Didaktikos</title>
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-tokens.css">
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-components.css">
+  <link rel="stylesheet" href="../site/css/site.css">
+  <link rel="stylesheet" href="diag.css">
+  <link rel="icon" type="image/svg+xml" href="../web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
+  <script src="../site/js/api.js"></script>
+  <script src="../site/js/session.js"></script>
+  <script src="../site/js/session-gate.js" data-login-path="../login.html"></script>
+</head>
+<body class="site" data-diag-page="index">
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="site-brand" href="../index.html">
+        <img src="../web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-coral.svg" alt="Didaktikos">
+        <span class="site-brand-text">
+          <span class="site-brand-title">DIDAKTIKOS</span>
+          <span class="site-brand-sub">Diagnóstico AMEF</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="../hub.html">Hub</a>
+        <a href="../eval/piloto.html">Piloto</a>
+        <a href="index.html" class="is-active" aria-current="page">Fallas AMEF</a>
+      </nav>
+      <div class="session-chip">
+        <span class="session-initials" data-session-initials aria-hidden="true"></span>
+        <span class="session-name" data-session-user></span>
+        <button type="button" class="session-logout" data-session-logout="../login.html">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="diag-main">
+    <div class="diag-head">
+      <div>
+        <span class="hero-badge">Sistema experto · 7 sistemas · AMEF</span>
+        <h1>Catálogo de Fallas y Soluciones NEV</h1>
+      </div>
+      <div class="diag-actions-bar">
+        <a id="diag_new_btn" class="site-btn site-btn--play" href="editor.html" hidden>+ Nueva falla</a>
+      </div>
+    </div>
+
+    <form id="diag_filter_form" class="diag-filters">
+      <input id="f_q" type="search" placeholder="Buscar por código (F-003), modo, efecto, síntoma o DTC...">
+      <select id="f_system"><option value="">Todos los sistemas</option></select>
+      <select id="f_component"><option value="">Todos los componentes</option></select>
+      <select id="f_ap">
+        <option value="">Prioridad AP (todas)</option>
+        <option value="H">H · Alta</option>
+        <option value="M">M · Media</option>
+        <option value="L">L · Baja</option>
+      </select>
+      <select id="f_severity">
+        <option value="">Severidad (todas)</option>
+        <option value="inmoviliza">Inmoviliza</option>
+        <option value="degrada">Degrada</option>
+        <option value="solo-aviso">Solo aviso</option>
+      </select>
+      <button type="submit" class="site-btn site-btn--ghost">Filtrar</button>
+    </form>
+
+    <div class="diag-meta-bar">
+      <span id="diag_total_label">Cargando catálogo...</span>
+      <span id="diag_page_label"></span>
+    </div>
+
+    <div class="diag-table-wrap">
+      <table class="diag-table">
+        <thead>
+          <tr>
+            <th>Img</th>
+            <th>Código</th>
+            <th>Componente</th>
+            <th>Modo de falla</th>
+            <th>S / O / D</th>
+            <th>RPN / AP</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody id="diag_tbody">
+          <tr><td colspan="7">Cargando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="diag-pager">
+      <button type="button" id="diag_prev" class="site-btn site-btn--ghost">← Anterior</button>
+      <button type="button" id="diag_next" class="site-btn site-btn--ghost">Siguiente →</button>
+    </div>
+  </main>
+
+  <script src="diag.js"></script>
+</body>
+</html>

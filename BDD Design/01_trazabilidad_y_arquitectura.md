@@ -619,3 +619,18 @@ erDiagram
         json rollout_rules_json
     }
 ```
+
+---
+
+## 7. Extensiones Incrementales en Producción (Migraciones `07` a `10`)
+
+Estado actual verificado en MariaDB `12.3.4` (`simulador`): **104 tablas base** y **12 vistas**.
+
+| Migración | Propósito | Tablas / Vistas / Cambios clave |
+|---|---|---|
+| `07_migracion_signup_y_progreso.sql` | Sign Up, métricas de simuladores y desglose por tema | `simulation_runs.metrics_json`, `eval_attempt_answers.module_number`, `question_code` |
+| `08_migracion_banco_v2.sql` | Banco de evaluación v2 (217 reactivos, 10 opciones / 3 correctas, 5 tipos) | `eval_questions` (`bank_version`, `question_type`, `payload_json`, `uq_eval_questions_code (question_code, bank_version)`), `eval_attempt_answers` (`score_partial`), `vw_eval_bank_v2_status`, flag `eval_banco_v2` |
+| `09_migracion_modulo_profesor.sql` | Sección Profesor multi-universidad e invitaciones QR | `teacher_profiles`, `teacher_institutions`, `student_invitations`, `vw_teacher_groups_summary` |
+| `09_piloto_psicometrico.sql` | Piloto psicométrico (formas A–E, 297 posiciones, 20 anclas) | `piloto_formas`, `piloto_forma_items`, `piloto_aplicaciones`, `piloto_respuestas`, `vw_piloto_respuestas`, `vw_piloto_avance` |
+| `10_diagnostico.sql` | Sistema experto de fallas AMEF (114 fallas, 55 reglas, 36 imágenes) | `diag_systems` (7), `diag_components` (59), `diag_symptoms` (48), `diag_faults` (114), `diag_fault_symptoms`, `diag_causes` (342), `diag_tests` (114), `diag_actions` (479), `diag_rules` (55), `diag_media` (36), `vw_diag_faults`, `vw_diag_amef` |
+
