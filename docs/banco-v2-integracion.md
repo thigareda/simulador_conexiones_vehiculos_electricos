@@ -182,3 +182,55 @@ el `payload_json` quedó congelado.
 3. **Ruta pública de medios** (`/media/eval/` frente a otra).
 4. **Crédito parcial:** si se queda en 0.5 por acierto y −0.25 por error (más indulgente) o se mantiene
    +1 / −0.5.
+
+
+---
+
+## 10 · Formas fijas del piloto psicométrico
+
+El piloto no usa composición aleatoria: sirve **cinco formas fijas** (A–E) definidas en
+`_work/piloto/formas.json`, con 59–60 reactivos cada una y 20 anclas comunes.
+
+### Motor
+
+```js
+import { loadBankV2, composeFixedFormV2, gradeAttemptV2 } from "../api/lib/eval-bank-v2.mjs";
+
+const bank = loadBankV2("Conocimiento acumulado/banco_preguntas.json");
+const items = formaA.map((a) => a.item);              // orden exacto de la forma
+const preguntas = composeFixedFormV2(bank, { items, seed: intentoId });
+
+// … el alumno contesta …
+const nota = gradeAttemptV2(preguntas, respuestas);   // { pct, total, detalle }
+```
+
+`composeFixedFormV2` valida que los reactivos existan y no se repitan, respeta el orden de la forma y
+baraja opciones con la semilla del intento (la clave se remapea sola). Las anclas no reciben trato
+especial: ya vienen en la forma.
+
+### Base de datos
+
+`BDD Design/09_piloto_psicometrico.sql` crea:
+
+| Tabla | Para qué |
+|---|---|
+| `piloto_formas` | las cinco formas |
+| `piloto_forma_items` | reactivo, posición y marca de ancla |
+| `piloto_aplicaciones` | folio, forma, tiempos, nota y demografía agregada |
+| `piloto_respuestas` | respuesta, puntaje y tiempo por reactivo |
+| `vw_piloto_respuestas` | vista plana para el CSV |
+| `vw_piloto_avance` | aplicaciones y nota media por forma |
+
+### Herramientas
+
+```bash
+node tools/import-piloto-formas.mjs             # simulación
+node tools/import-piloto-formas.mjs --apply     # carga las formas
+node tools/export-piloto.mjs --out=respuestas.csv
+python _work/piloto/analizar_piloto.py respuestas.csv
+```
+
+### Pruebas
+
+`tools/piloto-formas-test.mjs` (12 pruebas) comprueba cobertura de los 217 reactivos, anclas, reparto por
+tipo, orden, barajado y calificación de un intento perfecto. Se ejecuta sin base de datos.

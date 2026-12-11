@@ -177,6 +177,32 @@ export function composeExamV2(bank, { seed = Date.now(), composition = PESO_DEFE
 }
 
 /**
+ * Compone una **forma fija** del piloto psicométrico: respeta el orden y los reactivos
+ * definidos en `_work/piloto/formas.json`, baraja opciones con la semilla y remapea la clave.
+ *
+ *   composeFixedFormV2(bank, { items: ["q00-1", "q00-2", ...], seed: 42 })
+ *
+ * A diferencia de `composeExamV2`, no elige por tipo: la forma ya está decidida y aquí
+ * solo se prepara. Lanza error si un reactivo no existe o si se repite.
+ */
+export function composeFixedFormV2(bank, { items, seed = Date.now() } = {}) {
+  if (!Array.isArray(items) || items.length === 0) {
+    throw new Error("composeFixedFormV2: la forma necesita al menos un reactivo");
+  }
+  const porId = new Map(bank.preguntas.map((q) => [q.id, q]));
+  const vistos = new Set();
+  const faltan = [];
+  for (const id of items) {
+    if (vistos.has(id)) throw new Error(`composeFixedFormV2: reactivo repetido en la forma: ${id}`);
+    vistos.add(id);
+    if (!porId.has(id)) faltan.push(id);
+  }
+  if (faltan.length) throw new Error(`composeFixedFormV2: reactivos inexistentes: ${faltan.join(", ")}`);
+  const rng = mulberry32(seed >>> 0);
+  return items.map((id, order) => preparar(porId.get(id), order, rng));
+}
+
+/**
  * Prepara un reactivo para un intento: baraja columnas y opciones, remapea la clave
  * y deja la pregunta lista para congelar en la base.
  */

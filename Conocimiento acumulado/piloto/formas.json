@@ -1,0 +1,1851 @@
+{
+ "meta": {
+  "banco": "v2.0",
+  "total_reactivos": 217,
+  "forms": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "anclas": [
+   "q00-1",
+   "q01-1",
+   "q02-1",
+   "q05-1",
+   "q09-1",
+   "q10-1",
+   "q11-1",
+   "q13-1",
+   "q15-1",
+   "q17-1",
+   "q19-1",
+   "q20-1",
+   "q21-1",
+   "q24-1",
+   "q27-1",
+   "q29-1",
+   "q31-1",
+   "q33-1",
+   "q36-1",
+   "q39-1"
+  ],
+  "por_forma": {
+   "A": 60,
+   "B": 60,
+   "C": 59,
+   "D": 59,
+   "E": 59
+  },
+  "cubiertos": 217,
+  "fecha": "2026-12-11",
+  "nota": "cada reactivo se aplica una vez salvo las 20 anclas"
+ },
+ "asignacion": [
+  {
+   "forma": "A",
+   "posicion": 1,
+   "item": "q26-4",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 2,
+   "item": "q15-1",
+   "ancla": true
+  },
+  {
+   "forma": "A",
+   "posicion": 3,
+   "item": "q38-5",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 4,
+   "item": "q52-12",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 5,
+   "item": "q02-1",
+   "ancla": true
+  },
+  {
+   "forma": "A",
+   "posicion": 6,
+   "item": "q04-2",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 7,
+   "item": "q11-1",
+   "ancla": true
+  },
+  {
+   "forma": "A",
+   "posicion": 8,
+   "item": "q16-3",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 9,
+   "item": "q19-1",
+   "ancla": true
+  },
+  {
+   "forma": "A",
+   "posicion": 10,
+   "item": "q34-2",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 11,
+   "item": "q23-1",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 12,
+   "item": "q24-1",
+   "ancla": true
+  },
+  {
+   "forma": "A",
+   "posicion": 13,
+   "item": "q17-1",
+   "ancla": true
+  },
+  {
+   "forma": "A",
+   "posicion": 14,
+   "item": "q51-3",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 15,
+   "item": "qTR-3",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 16,
+   "item": "q21-2",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 17,
+   "item": "q19-4",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 18,
+   "item": "q09-1",
+   "ancla": true
+  },
+  {
+   "forma": "A",
+   "posicion": 19,
+   "item": "q21-4",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 20,
+   "item": "q36-1",
+   "ancla": true
+  },
+  {
+   "forma": "A",
+   "posicion": 21,
+   "item": "q07-4",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 22,
+   "item": "q33-1",
+   "ancla": true
+  },
+  {
+   "forma": "A",
+   "posicion": 23,
+   "item": "q29-1",
+   "ancla": true
+  },
+  {
+   "forma": "A",
+   "posicion": 24,
+   "item": "q20-1",
+   "ancla": true
+  },
+  {
+   "forma": "A",
+   "posicion": 25,
+   "item": "q21-1",
+   "ancla": true
+  },
+  {
+   "forma": "A",
+   "posicion": 26,
+   "item": "q27-1",
+   "ancla": true
+  },
+  {
+   "forma": "A",
+   "posicion": 27,
+   "item": "q34-1",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 28,
+   "item": "q36-4",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 29,
+   "item": "q20-2",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 30,
+   "item": "q33-3",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 31,
+   "item": "q30-4",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 32,
+   "item": "q20-4",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 33,
+   "item": "q15-4",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 34,
+   "item": "q39-1",
+   "ancla": true
+  },
+  {
+   "forma": "A",
+   "posicion": 35,
+   "item": "q00-2",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 36,
+   "item": "q39-5",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 37,
+   "item": "q28-3",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 38,
+   "item": "q05-1",
+   "ancla": true
+  },
+  {
+   "forma": "A",
+   "posicion": 39,
+   "item": "q29-4",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 40,
+   "item": "q01-3",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 41,
+   "item": "q51-10",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 42,
+   "item": "q00-4",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 43,
+   "item": "q12-1",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 44,
+   "item": "q08-1",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 45,
+   "item": "q10-1",
+   "ancla": true
+  },
+  {
+   "forma": "A",
+   "posicion": 46,
+   "item": "qTR-4b",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 47,
+   "item": "q24-3",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 48,
+   "item": "q31-1",
+   "ancla": true
+  },
+  {
+   "forma": "A",
+   "posicion": 49,
+   "item": "q04-1",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 50,
+   "item": "q06-3",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 51,
+   "item": "q50-9",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 52,
+   "item": "q80-4",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 53,
+   "item": "q52-6",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 54,
+   "item": "q50-10",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 55,
+   "item": "q01-1",
+   "ancla": true
+  },
+  {
+   "forma": "A",
+   "posicion": 56,
+   "item": "q13-4",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 57,
+   "item": "q00-1",
+   "ancla": true
+  },
+  {
+   "forma": "A",
+   "posicion": 58,
+   "item": "q25-4",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 59,
+   "item": "q07-1",
+   "ancla": false
+  },
+  {
+   "forma": "A",
+   "posicion": 60,
+   "item": "q13-1",
+   "ancla": true
+  },
+  {
+   "forma": "B",
+   "posicion": 1,
+   "item": "q52-4",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 2,
+   "item": "q24-1",
+   "ancla": true
+  },
+  {
+   "forma": "B",
+   "posicion": 3,
+   "item": "q13-1",
+   "ancla": true
+  },
+  {
+   "forma": "B",
+   "posicion": 4,
+   "item": "q38-3",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 5,
+   "item": "q20-1",
+   "ancla": true
+  },
+  {
+   "forma": "B",
+   "posicion": 6,
+   "item": "qTR-6",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 7,
+   "item": "qTR-5",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 8,
+   "item": "q14-2",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 9,
+   "item": "q11-2",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 10,
+   "item": "q19-1",
+   "ancla": true
+  },
+  {
+   "forma": "B",
+   "posicion": 11,
+   "item": "q11-1",
+   "ancla": true
+  },
+  {
+   "forma": "B",
+   "posicion": 12,
+   "item": "q26-2",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 13,
+   "item": "q17-4",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 14,
+   "item": "q23-4",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 15,
+   "item": "qTR-12",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 16,
+   "item": "q24-4",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 17,
+   "item": "q33-1",
+   "ancla": true
+  },
+  {
+   "forma": "B",
+   "posicion": 18,
+   "item": "q35-5",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 19,
+   "item": "q52-9",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 20,
+   "item": "q39-1",
+   "ancla": true
+  },
+  {
+   "forma": "B",
+   "posicion": 21,
+   "item": "q17-1",
+   "ancla": true
+  },
+  {
+   "forma": "B",
+   "posicion": 22,
+   "item": "q10-3",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 23,
+   "item": "q29-1",
+   "ancla": true
+  },
+  {
+   "forma": "B",
+   "posicion": 24,
+   "item": "q05-1",
+   "ancla": true
+  },
+  {
+   "forma": "B",
+   "posicion": 25,
+   "item": "q51-4",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 26,
+   "item": "q02-1",
+   "ancla": true
+  },
+  {
+   "forma": "B",
+   "posicion": 27,
+   "item": "q38-2",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 28,
+   "item": "q21-1",
+   "ancla": true
+  },
+  {
+   "forma": "B",
+   "posicion": 29,
+   "item": "q25-3",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 30,
+   "item": "q52-1",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 31,
+   "item": "q03-1",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 32,
+   "item": "q31-1",
+   "ancla": true
+  },
+  {
+   "forma": "B",
+   "posicion": 33,
+   "item": "q00-1",
+   "ancla": true
+  },
+  {
+   "forma": "B",
+   "posicion": 34,
+   "item": "q19-2",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 35,
+   "item": "q08-2",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 36,
+   "item": "q09-1",
+   "ancla": true
+  },
+  {
+   "forma": "B",
+   "posicion": 37,
+   "item": "qTR-8",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 38,
+   "item": "q09-4",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 39,
+   "item": "q35-1",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 40,
+   "item": "q35-2",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 41,
+   "item": "q10-1",
+   "ancla": true
+  },
+  {
+   "forma": "B",
+   "posicion": 42,
+   "item": "q03-4",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 43,
+   "item": "q06-4",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 44,
+   "item": "q38-4",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 45,
+   "item": "q34-3",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 46,
+   "item": "q37-3",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 47,
+   "item": "qTR-11",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 48,
+   "item": "q50-6",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 49,
+   "item": "q01-1",
+   "ancla": true
+  },
+  {
+   "forma": "B",
+   "posicion": 50,
+   "item": "q30-3",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 51,
+   "item": "q23-3",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 52,
+   "item": "q36-1",
+   "ancla": true
+  },
+  {
+   "forma": "B",
+   "posicion": 53,
+   "item": "q51-5",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 54,
+   "item": "q15-1",
+   "ancla": true
+  },
+  {
+   "forma": "B",
+   "posicion": 55,
+   "item": "q27-1",
+   "ancla": true
+  },
+  {
+   "forma": "B",
+   "posicion": 56,
+   "item": "q09-3",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 57,
+   "item": "q22-2",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 58,
+   "item": "q31-2",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 59,
+   "item": "q33-4",
+   "ancla": false
+  },
+  {
+   "forma": "B",
+   "posicion": 60,
+   "item": "q50-1",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 1,
+   "item": "q02-1",
+   "ancla": true
+  },
+  {
+   "forma": "C",
+   "posicion": 2,
+   "item": "q51-7",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 3,
+   "item": "q37-1",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 4,
+   "item": "q08-4",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 5,
+   "item": "q50-8",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 6,
+   "item": "q13-3",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 7,
+   "item": "q21-1",
+   "ancla": true
+  },
+  {
+   "forma": "C",
+   "posicion": 8,
+   "item": "q80-1",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 9,
+   "item": "q39-1",
+   "ancla": true
+  },
+  {
+   "forma": "C",
+   "posicion": 10,
+   "item": "q19-1",
+   "ancla": true
+  },
+  {
+   "forma": "C",
+   "posicion": 11,
+   "item": "qTR-2",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 12,
+   "item": "q31-1",
+   "ancla": true
+  },
+  {
+   "forma": "C",
+   "posicion": 13,
+   "item": "q37-5",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 14,
+   "item": "q24-1",
+   "ancla": true
+  },
+  {
+   "forma": "C",
+   "posicion": 15,
+   "item": "q35-4",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 16,
+   "item": "qTR-7",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 17,
+   "item": "q01-1",
+   "ancla": true
+  },
+  {
+   "forma": "C",
+   "posicion": 18,
+   "item": "q28-4",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 19,
+   "item": "q32-2",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 20,
+   "item": "q15-1",
+   "ancla": true
+  },
+  {
+   "forma": "C",
+   "posicion": 21,
+   "item": "q09-1",
+   "ancla": true
+  },
+  {
+   "forma": "C",
+   "posicion": 22,
+   "item": "q33-1",
+   "ancla": true
+  },
+  {
+   "forma": "C",
+   "posicion": 23,
+   "item": "q05-1",
+   "ancla": true
+  },
+  {
+   "forma": "C",
+   "posicion": 24,
+   "item": "q09-2",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 25,
+   "item": "q17-1",
+   "ancla": true
+  },
+  {
+   "forma": "C",
+   "posicion": 26,
+   "item": "q39-2",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 27,
+   "item": "q50-5",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 28,
+   "item": "q51-9",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 29,
+   "item": "qTR-4",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 30,
+   "item": "q38-1",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 31,
+   "item": "q52-11",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 32,
+   "item": "q32-1",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 33,
+   "item": "qTR-10",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 34,
+   "item": "q02-4",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 35,
+   "item": "q36-3",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 36,
+   "item": "q18-3",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 37,
+   "item": "q00-1",
+   "ancla": true
+  },
+  {
+   "forma": "C",
+   "posicion": 38,
+   "item": "q30-1",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 39,
+   "item": "q07-2",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 40,
+   "item": "q33-5",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 41,
+   "item": "q27-1",
+   "ancla": true
+  },
+  {
+   "forma": "C",
+   "posicion": 42,
+   "item": "q22-4",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 43,
+   "item": "q36-5",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 44,
+   "item": "q12-3",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 45,
+   "item": "q03-3",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 46,
+   "item": "q36-1",
+   "ancla": true
+  },
+  {
+   "forma": "C",
+   "posicion": 47,
+   "item": "q10-1",
+   "ancla": true
+  },
+  {
+   "forma": "C",
+   "posicion": 48,
+   "item": "q18-1",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 49,
+   "item": "q20-1",
+   "ancla": true
+  },
+  {
+   "forma": "C",
+   "posicion": 50,
+   "item": "q29-1",
+   "ancla": true
+  },
+  {
+   "forma": "C",
+   "posicion": 51,
+   "item": "q11-1",
+   "ancla": true
+  },
+  {
+   "forma": "C",
+   "posicion": 52,
+   "item": "q15-2",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 53,
+   "item": "q13-1",
+   "ancla": true
+  },
+  {
+   "forma": "C",
+   "posicion": 54,
+   "item": "q05-3",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 55,
+   "item": "q21-3",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 56,
+   "item": "q39-4",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 57,
+   "item": "q31-4",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 58,
+   "item": "q12-2",
+   "ancla": false
+  },
+  {
+   "forma": "C",
+   "posicion": 59,
+   "item": "q80-2",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 1,
+   "item": "q01-2",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 2,
+   "item": "q52-5",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 3,
+   "item": "q19-3",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 4,
+   "item": "q24-1",
+   "ancla": true
+  },
+  {
+   "forma": "D",
+   "posicion": 5,
+   "item": "q06-2",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 6,
+   "item": "q12-4",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 7,
+   "item": "q36-1",
+   "ancla": true
+  },
+  {
+   "forma": "D",
+   "posicion": 8,
+   "item": "q50-4",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 9,
+   "item": "q22-1",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 10,
+   "item": "q16-2",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 11,
+   "item": "q10-1",
+   "ancla": true
+  },
+  {
+   "forma": "D",
+   "posicion": 12,
+   "item": "q52-10",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 13,
+   "item": "q02-2",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 14,
+   "item": "q27-1",
+   "ancla": true
+  },
+  {
+   "forma": "D",
+   "posicion": 15,
+   "item": "q33-2",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 16,
+   "item": "q17-3",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 17,
+   "item": "q21-1",
+   "ancla": true
+  },
+  {
+   "forma": "D",
+   "posicion": 18,
+   "item": "q27-3",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 19,
+   "item": "q05-1",
+   "ancla": true
+  },
+  {
+   "forma": "D",
+   "posicion": 20,
+   "item": "q52-3",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 21,
+   "item": "q05-4",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 22,
+   "item": "q26-1",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 23,
+   "item": "q00-1",
+   "ancla": true
+  },
+  {
+   "forma": "D",
+   "posicion": 24,
+   "item": "q11-1",
+   "ancla": true
+  },
+  {
+   "forma": "D",
+   "posicion": 25,
+   "item": "q33-1",
+   "ancla": true
+  },
+  {
+   "forma": "D",
+   "posicion": 26,
+   "item": "q01-1",
+   "ancla": true
+  },
+  {
+   "forma": "D",
+   "posicion": 27,
+   "item": "q17-1",
+   "ancla": true
+  },
+  {
+   "forma": "D",
+   "posicion": 28,
+   "item": "q03-2",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 29,
+   "item": "q31-1",
+   "ancla": true
+  },
+  {
+   "forma": "D",
+   "posicion": 30,
+   "item": "q50-7",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 31,
+   "item": "q32-3",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 32,
+   "item": "q39-1",
+   "ancla": true
+  },
+  {
+   "forma": "D",
+   "posicion": 33,
+   "item": "q10-2",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 34,
+   "item": "q51-6",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 35,
+   "item": "q29-1",
+   "ancla": true
+  },
+  {
+   "forma": "D",
+   "posicion": 36,
+   "item": "q18-4",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 37,
+   "item": "q25-1",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 38,
+   "item": "q22-3",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 39,
+   "item": "q20-1",
+   "ancla": true
+  },
+  {
+   "forma": "D",
+   "posicion": 40,
+   "item": "q15-1",
+   "ancla": true
+  },
+  {
+   "forma": "D",
+   "posicion": 41,
+   "item": "qTR-1",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 42,
+   "item": "q13-1",
+   "ancla": true
+  },
+  {
+   "forma": "D",
+   "posicion": 43,
+   "item": "q19-1",
+   "ancla": true
+  },
+  {
+   "forma": "D",
+   "posicion": 44,
+   "item": "q52-8",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 45,
+   "item": "q29-2",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 46,
+   "item": "q39-3",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 47,
+   "item": "q80-3",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 48,
+   "item": "qTR-9",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 49,
+   "item": "q04-4",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 50,
+   "item": "q14-1",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 51,
+   "item": "q09-1",
+   "ancla": true
+  },
+  {
+   "forma": "D",
+   "posicion": 52,
+   "item": "q34-4",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 53,
+   "item": "q36-2",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 54,
+   "item": "q16-1",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 55,
+   "item": "q01-4",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 56,
+   "item": "q14-3",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 57,
+   "item": "q13-2",
+   "ancla": false
+  },
+  {
+   "forma": "D",
+   "posicion": 58,
+   "item": "q02-1",
+   "ancla": true
+  },
+  {
+   "forma": "D",
+   "posicion": 59,
+   "item": "q51-2",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 1,
+   "item": "q09-1",
+   "ancla": true
+  },
+  {
+   "forma": "E",
+   "posicion": 2,
+   "item": "q26-3",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 3,
+   "item": "q51-1",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 4,
+   "item": "q11-1",
+   "ancla": true
+  },
+  {
+   "forma": "E",
+   "posicion": 5,
+   "item": "q21-1",
+   "ancla": true
+  },
+  {
+   "forma": "E",
+   "posicion": 6,
+   "item": "q34-5",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 7,
+   "item": "q17-2",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 8,
+   "item": "q23-2",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 9,
+   "item": "q37-2",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 10,
+   "item": "q00-3",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 11,
+   "item": "q32-5",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 12,
+   "item": "q27-1",
+   "ancla": true
+  },
+  {
+   "forma": "E",
+   "posicion": 13,
+   "item": "q24-1",
+   "ancla": true
+  },
+  {
+   "forma": "E",
+   "posicion": 14,
+   "item": "q08-3",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 15,
+   "item": "q27-4",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 16,
+   "item": "q15-1",
+   "ancla": true
+  },
+  {
+   "forma": "E",
+   "posicion": 17,
+   "item": "q27-2",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 18,
+   "item": "q20-3",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 19,
+   "item": "q28-1",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 20,
+   "item": "q16-4",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 21,
+   "item": "q02-3",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 22,
+   "item": "q04-3",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 23,
+   "item": "q51-8",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 24,
+   "item": "q50-3",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 25,
+   "item": "q01-1",
+   "ancla": true
+  },
+  {
+   "forma": "E",
+   "posicion": 26,
+   "item": "q10-1",
+   "ancla": true
+  },
+  {
+   "forma": "E",
+   "posicion": 27,
+   "item": "q00-1",
+   "ancla": true
+  },
+  {
+   "forma": "E",
+   "posicion": 28,
+   "item": "q11-3",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 29,
+   "item": "q37-4",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 30,
+   "item": "q29-1",
+   "ancla": true
+  },
+  {
+   "forma": "E",
+   "posicion": 31,
+   "item": "q33-1",
+   "ancla": true
+  },
+  {
+   "forma": "E",
+   "posicion": 32,
+   "item": "q15-3",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 33,
+   "item": "q14-4",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 34,
+   "item": "q17-1",
+   "ancla": true
+  },
+  {
+   "forma": "E",
+   "posicion": 35,
+   "item": "q11-4",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 36,
+   "item": "q07-3",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 37,
+   "item": "q19-1",
+   "ancla": true
+  },
+  {
+   "forma": "E",
+   "posicion": 38,
+   "item": "q13-1",
+   "ancla": true
+  },
+  {
+   "forma": "E",
+   "posicion": 39,
+   "item": "q05-2",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 40,
+   "item": "q29-3",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 41,
+   "item": "q10-4",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 42,
+   "item": "q02-1",
+   "ancla": true
+  },
+  {
+   "forma": "E",
+   "posicion": 43,
+   "item": "q50-2",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 44,
+   "item": "q39-1",
+   "ancla": true
+  },
+  {
+   "forma": "E",
+   "posicion": 45,
+   "item": "q52-2",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 46,
+   "item": "q31-3",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 47,
+   "item": "q32-4",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 48,
+   "item": "q35-3",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 49,
+   "item": "q18-2",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 50,
+   "item": "q30-2",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 51,
+   "item": "q20-1",
+   "ancla": true
+  },
+  {
+   "forma": "E",
+   "posicion": 52,
+   "item": "q31-1",
+   "ancla": true
+  },
+  {
+   "forma": "E",
+   "posicion": 53,
+   "item": "q36-1",
+   "ancla": true
+  },
+  {
+   "forma": "E",
+   "posicion": 54,
+   "item": "q52-7",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 55,
+   "item": "q24-2",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 56,
+   "item": "q25-2",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 57,
+   "item": "q06-1",
+   "ancla": false
+  },
+  {
+   "forma": "E",
+   "posicion": 58,
+   "item": "q05-1",
+   "ancla": true
+  },
+  {
+   "forma": "E",
+   "posicion": 59,
+   "item": "q28-2",
+   "ancla": false
+  }
+ ],
+ "anclas": [
+  "q00-1",
+  "q01-1",
+  "q02-1",
+  "q05-1",
+  "q09-1",
+  "q10-1",
+  "q11-1",
+  "q13-1",
+  "q15-1",
+  "q17-1",
+  "q19-1",
+  "q20-1",
+  "q21-1",
+  "q24-1",
+  "q27-1",
+  "q29-1",
+  "q31-1",
+  "q33-1",
+  "q36-1",
+  "q39-1"
+ ]
+}

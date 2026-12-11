@@ -1,0 +1,93 @@
+/* Piloto psicométrico · estilos propios (complementa eval.css) */
+.piloto-main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 18px 64px;
+}
+.piloto-card {
+  background: var(--dk-surface, #14213b);
+  border: 1px solid var(--dk-line, #2a3a5c);
+  border-radius: 18px;
+  padding: 26px 26px 30px;
+  box-shadow: 0 18px 40px rgba(4, 10, 24, 0.35);
+}
+.piloto-kicker {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dk-accent, #7fb0ff);
+}
+.piloto-card h1, .piloto-card h2 { margin: 0 0 10px; }
+.piloto-lead { color: #c8d6ee; line-height: 1.55; max-width: 70ch; }
+.piloto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin: 18px 0;
+}
+@media (max-width: 720px) { .piloto-grid { grid-template-columns: 1fr; } }
+.piloto-label { display: block; font-size: 13px; margin: 8px 0 4px; color: #a9bbd6; }
+.piloto-select, .piloto-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #33507d;
+  background: #0e1e38;
+  color: #eaf1ff;
+  font: inherit;
+}
+.piloto-hint { font-size: 12.5px; color: #8fa6c8; margin: 6px 0 0; }
+.piloto-check { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; font-size: 14px; }
+.piloto-error { color: #ffb4a8; background: #3a1a1a; border: 1px solid #7d2b2b; padding: 10px 12px; border-radius: 10px; }
+.piloto-btn {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 0;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+.piloto-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.piloto-btn-ghost { background: transparent; border: 1px solid #33507d; color: #c8d6ee; }
+.piloto-quiz-head { display: flex; justify-content: space-between; gap: 18px; align-items: center; }
+.piloto-progress { flex: 0 0 260px; height: 8px; background: #0e1e38; border-radius: 999px; overflow: hidden; }
+.piloto-progress span { display: block; height: 100%; width: 0; background: #0e9f6e; transition: width 0.25s; }
+.piloto-question { margin: 18px 0 8px; }
+.piloto-question h3 { margin: 0 0 12px; font-size: 19px; line-height: 1.35; }
+.piloto-options { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.piloto-option {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 11px 13px;
+  border: 1px solid #2b3f63;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #101c33;
+}
+.piloto-option:hover { border-color: #4b6fa8; }
+.piloto-option input { margin-top: 3px; }
+.piloto-option.is-selected { border-color: #0e9f6e; background: #0f2a24; }
+.piloto-quiz-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 18px; }
+.piloto-timer { font-variant-numeric: tabular-nums; color: #9db8dc; }
+.piloto-hotspot { position: relative; display: inline-block; max-width: 100%; }
+.piloto-hotspot img { max-width: 100%; border-radius: 12px; display: block; }
+.piloto-hotspot .marca {
+  position: absolute;
+  width: 18px; height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  border: 3px solid #ffd166;
+  background: rgba(255, 209, 102, 0.25);
+  pointer-events: none;
+}
+.piloto-pares { display: grid; gap: 10px; }
+.piloto-par { display: grid; grid-template-columns: 1fr 220px; gap: 10px; align-items: center; }
+@media (max-width: 720px) { .piloto-par { grid-template-columns: 1fr; } }
+.piloto-decisiones { display: grid; gap: 8px; }
+.piloto-meta { font-size: 12.5px; color: #8fa6c8; margin-top: 10px; }

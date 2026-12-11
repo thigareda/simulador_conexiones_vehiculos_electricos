@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="sky" data-mode="dark" data-doc-title="piloto_doc_title" data-site-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Piloto psicométrico · Didaktikos Electromovilidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-tokens.css">
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-components.css">
+  <link rel="stylesheet" href="../site/css/site.css">
+  <link rel="stylesheet" href="eval.css">
+  <link rel="stylesheet" href="piloto.css">
+  <link rel="icon" type="image/svg+xml" href="../web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
+  <script src="../site/js/session-gate.js" data-login-path="../login.html"></script>
+</head>
+<body class="site eval-page piloto-page">
+  <a class="skip-link" href="#piloto_app">Saltar al piloto</a>
+
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="site-brand" href="../index.html">
+        <img src="../web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-coral.svg" alt="Didaktikos Super Creativos">
+        <span class="site-brand-text">
+          <span class="site-brand-title">DIDAKTIKOS</span>
+          <span class="site-brand-sub">Electromovilidad</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación del piloto">
+        <a href="../index.html">Inicio</a>
+        <a href="index.html">Evaluación</a>
+        <a href="piloto.html" aria-current="page">Piloto</a>
+        <a href="../diag/index.html">Diagnóstico</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="piloto_app" class="piloto-main">
+    <section id="piloto_intro" class="piloto-card" hidden>
+      <p class="piloto-kicker">Seminario de Electromovilidad · ITZacatepec</p>
+      <h1>Piloto psicométrico del banco</h1>
+      <p class="piloto-lead">
+        Esta sesión mide cómo se comportan los reactivos: dificultad, discriminación y tiempos.
+        No cuenta para calificación y tus datos se guardan con un folio, sin tu nombre.
+      </p>
+
+      <div class="piloto-grid">
+        <div>
+          <label class="piloto-label" for="piloto_forma">Forma</label>
+          <select id="piloto_forma" class="piloto-select"></select>
+          <p id="piloto_forma_info" class="piloto-hint"></p>
+        </div>
+        <div>
+          <label class="piloto-label" for="piloto_carrera">Carrera (opcional)</label>
+          <input id="piloto_carrera" class="piloto-input" type="text" maxlength="60" placeholder="Mecánica, Electrónica…">
+          <label class="piloto-label" for="piloto_semestre">Semestre (opcional)</label>
+          <input id="piloto_semestre" class="piloto-input" type="number" min="1" max="12" placeholder="9">
+        </div>
+      </div>
+
+      <label class="piloto-check">
+        <input id="piloto_consent" type="checkbox">
+        <span>Acepto participar de forma anónima y que mis respuestas se usen para mejorar el banco.</span>
+      </label>
+
+      <p id="piloto_error" class="piloto-error" role="alert" hidden></p>
+
+      <button id="piloto_start" class="piloto-btn" type="button" disabled>Comenzar</button>
+      <p id="piloto_resume" class="piloto-hint" hidden></p>
+    </section>
+
+    <section id="piloto_quiz" class="piloto-card" hidden>
+      <header class="piloto-quiz-head">
+        <div>
+          <p class="piloto-kicker" id="piloto_folio"></p>
+          <h2 id="piloto_progress_label">Reactivo 1</h2>
+        </div>
+        <div class="piloto-progress"><span id="piloto_progress_bar"></span></div>
+      </header>
+
+      <article id="piloto_question" class="piloto-question"></article>
+
+      <footer class="piloto-quiz-foot">
+        <button id="piloto_prev" class="piloto-btn piloto-btn-ghost" type="button">Anterior</button>
+        <span id="piloto_timer" class="piloto-timer">00:00</span>
+        <button id="piloto_next" class="piloto-btn" type="button">Siguiente</button>
+      </footer>
+    </section>
+
+    <section id="piloto_result" class="piloto-card" hidden>
+      <p class="piloto-kicker">Piloto terminado</p>
+      <h2 id="piloto_result_title">Gracias por participar</h2>
+      <p id="piloto_result_body" class="piloto-lead"></p>
+      <a class="piloto-btn" href="../index.html">Volver al inicio</a>
+    </section>
+  </main>
+
+  <script src="piloto.js"></script>
+</body>
+</html>

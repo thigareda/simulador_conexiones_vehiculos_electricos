@@ -1,12 +1,12 @@
 ---
 id: G14
 titulo: "Grafo de conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.16"
+version: "2.18"
 tipo: grafo
 cluster: integrador
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89]
-n_nodos: 491
-n_aristas: 697
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90]
+n_nodos: 496
+n_aristas: 704
 actualizado: 2026-12-10
 documento_hermano: "Conocimiento_acumulado.md"
 ---
@@ -116,6 +116,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | **N · Documentación técnica y biblioteca** | Manual de diagramas del AITO M7, biblioteca china, prompts, imágenes caracterizadas y manuales propios | ¿Con qué documentos reales se verifica y se produce todo lo anterior? |
 | **N2 · Traducción editorial** | Escaneos bitonales, OCR, figuras generadas, gate de calidad y skills | ¿Cómo se convierte un libro chino en material en español? |
 | **O · Gestión del vehículo y electrónica de potencia** | VCU, EMS, PDU, seguridad de AT, OBC, carga rápida y CC/CC, más el mapa de fallas del sistema de tracción | ¿Quién decide, quién reparte, quién protege y quién carga? |
+| **Q · Diagnóstico y fallas** | 114 fallas con AMEF, síntomas, pruebas y acciones; árboles y reglas | ¿Cómo se pasa del síntoma a la causa y a la reparación? |
 | **P · Evaluación y banco de preguntas** | Reactivos, cobertura, polaridad, imágenes asociadas, plantillas dinámicas y validación | ¿Cómo se comprueba que el conocimiento se adquirió y no se memorizó? |
 
 ---
@@ -710,6 +711,15 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | FAL-CONTACTOR-PEGADO | Contactor de alta tensión pegado | Falla | queda tensión después de apagar | [F87·s11] |
 | FAL-CARGA-LENTA | Carga lenta o interrumpida | Falla | potencia limitada por temperatura o por protocolo | [F87·s17] |
 
+### 1.16 Clúster Q · Diagnóstico y fallas
+
+| ID | Etiqueta | Tipo | Atributos clave | Fuente |
+|---|---|---|---|---|
+| PRY-BASE-FALLAS | Base de fallas y soluciones | Proyecto | 114 fallas, 59 componentes, 48 síntomas y 55 reglas para un sistema experto | [F90] |
+| DAT-FALLAS-114 | Catálogo de fallas | Dato | 7 sistemas: almacenamiento 17, tracción 25, distribución 16, carga 18, térmico 14, comunicación 13, carrocería 11 | [F90] |
+| DAT-AMEF-ESCALA | Escalas AMEF y umbral de acción | Dato | S/O/D 1–10; RPN = S×O×D; AP H/M/L; acción si S ≥ 9, RPN > 100 o S ≥ 7 y O ≥ 6 | [F90] |
+| INS-ARBOL-DIAGNOSTICO | Árboles de diagnóstico por sistema | Insight | 7 árboles acíclicos que convierten el síntoma en una prueba discriminante | [F90] |
+| DAT-FALLAS-VACIOS | Vacíos de la base de fallas | Dato | sin tabla de DTC, 68 ocurrencias estimadas, 8 fallas con confianza C | [F90] |
 ## 2 · Catálogo de aristas
 
 **Convención:** `Conf.` = A/B/C; `Evidencia` = cita. Las aristas con confianza C son propuestas o interpretaciones y no deben citarse como hechos.
@@ -1537,6 +1547,17 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-T13 | INS-EQUIPO-TALLER | PARTE_DE | INS-CORPUS-IMAGENES | B | [F80·s10] | las figuras de equipos salen del corpus |
 | E14-T14 | PRY-BANCO-PREGUNTAS | PARTE_DE | PRY-DIDAKTIKOS | B | [F42·§38] | banco servido por el simulador |
 
+### 2.25 Clúster Q · Diagnóstico y fallas (F90)
+
+| ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
+|---|---|---|---|---|---|---|
+| E14-DG01 | PRY-BASE-FALLAS | PARTE_DE | PRY-DIDAKTIKOS | A | [F90] | módulo de diagnóstico del simulador |
+| E14-DG02 | PRY-BASE-FALLAS | GENERA | DAT-FALLAS-114 | A | [F90] | catálogo por sistema |
+| E14-DG03 | DAT-AMEF-ESCALA | HABILITA | PRY-BASE-FALLAS | A | [F90] | prioriza por S, O, D y AP |
+| E14-DG04 | PRY-BASE-FALLAS | GENERA | INS-ARBOL-DIAGNOSTICO | A | [F90] | 7 árboles de decisión |
+| E14-DG05 | INS-ARBOL-DIAGNOSTICO | HABILITA | PRY-DIDAKTIKOS | A | [F90] | flujo de preguntas del sistema experto |
+| E14-DG06 | DAT-FALLAS-VACIOS | ABORDA | PRY-BASE-FALLAS | C | [F90] | deuda declarada: DTC y frecuencias |
+| E14-DG07 | DAT-FALLAS-114 | EVIDENCIA | PROC-DESENERGIZACION | A | [F90] | las fallas de AT exigen corte y verificación |
 ## 3 · Vistas Mermaid
 
 ### 3.1 Mapa de clústeres
@@ -2020,6 +2041,8 @@ vacíos que el material chino no explicita.
 | Clúster M | G14 (nuevo) | **Bus CAN**: física del bus, trama, IDR, matriz VCU-MCU, experimento de banco y CANTest |
 | Clúster N | G14 (nuevo) | **Documentación técnica**: manual del M7, biblioteca china, prompts, imágenes y manual propio |
 | Clúster O | G14 (nuevo) | **Gestión del vehículo y electrónica de potencia**: VCU, energía, PDU, AT, OBC, carga rápida y CC/CC (F72–F78) |
+| Clúster P | G14 (nuevo) | **Evaluación**: banco de reactivos, polaridad, imágenes y validación |
+| Clúster Q | G14 (nuevo) | **Diagnóstico**: base de fallas, AMEF, árboles y reglas del sistema experto |
 | Clúster P | G14 (nuevo) | **Evaluación**: banco de 145 reactivos, polaridad, imágenes, dinámicas y validación |
 
 **Nodos que G14 redefine con más detalle:** `CMP-BMS`, `CMP-PDU`, `CMP-OBC`, `CMP-DCDC`, `CMP-VCU`, `CON-SOC`, `CON-CRATE`, `MAT-LFP`, `MAT-NCM`, `TEC-BLADE`, `CON-FUGA-TERMICA`. En caso de conflicto, **prevalece la fuente citada más específica** (F30/F31 para el vehículo y la batería; F35/F36 para el BMS y su versión didáctica).

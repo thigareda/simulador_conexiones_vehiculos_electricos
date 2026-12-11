@@ -1,10 +1,10 @@
 ---
 titulo: "Conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.16"
+version: "2.18"
 fecha: "2026-12-10"
 sede: "Instituto Tecnológico de Zacatepec (ITZ) · Seminario en Instituto Tecnológico de Puebla (ITP)"
 alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN, ingeniería inversa de CANTest, simulador web SimuCANBus, proyecto de software, arquitectura MariaDB, despliegue productivo endurecido (SO, Nginx, API, evaluación 100 % servidor), eje de tracción integrado, gestión del vehículo y electrónica de potencia (VCU, energía, PDU, alta tensión, carga y CC/CC), manual de diagramas del AITO M7, traducción editorial de los cuatro libros chinos con figuras generadas, biblioteca de skills, biblioteca documental, sistema de grafos, corpus visual de las diapositivas (1 042 imágenes) y bloque de diagnóstico y fallas (F80–F88) y banco de preguntas con imágenes asociadas"
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89]
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90]
 estado: "Síntesis de estudio e investigación; cifras fieles al corpus, no verificadas con fuente primaria"
 documento_hermano: "Conocimiento_acumulado_grafos.md"
 documento_simulador: "../canbus-sim.md"
@@ -141,6 +141,22 @@ sistema.
 03, 04 y 07**— generadas con el motor `_work_didacticas` (16–21 láminas, notas en todas, figuras del
 corpus y PDF pareja). Con ellas la cartera didáctica queda **completa: 40 de 40**. Se registran como **F89**.
 
+**Material incorporado en v2.18** (11-12-2026): el **paquete del piloto psicométrico**. Quedan en
+`Conocimiento acumulado/` los tres artefactos que consume el sitio y que se copian idénticos a
+`Simulador/Conocimiento acumulado/`:
+
+| Archivo | Contenido |
+|---|---|
+| `banco_preguntas.json` | banco v2 con 217 reactivos, 10 opciones y 3 correctas |
+| `fallas_y_soluciones.json` | 114 fallas con AMEF, causas, pruebas, acciones y 36 imágenes |
+| `Piloto_psicometrico.md` | diseño del piloto, criterios y calendario |
+| `AMEF_guia.md` | método AMEF, escalas y errores frecuentes |
+| `tipos_pregunta.xml` | contrato de los cinco tipos de reactivo |
+
+Las **cinco formas** del piloto (A–E, 20 anclas, 217 reactivos cubiertos) viven en
+`_work/piloto/formas.json`; el analizador, en `_work/piloto/analizar_piloto.py`. El servidor publica el
+piloto con `Simulador/api/lib/piloto-routes.mjs` y la página `Simulador/eval/piloto.html`.
+
 ### 1.2 Cómo está organizado el conocimiento
 
 ```
@@ -236,6 +252,7 @@ La carpeta tiene **tres capas de conocimiento** y conviene no confundirlas:
 | **F87** | **39 Fallas del sistema de distribución y carga de alta tensión** | **27 diapositivas + 27 notas** | **Nuevo (v2.14): HVIL, aislamiento y contactor; fallas de carga (no carga, carga lenta, corte) y herramientas (§40.4)** |
 | **F88** | **32b–39b — didácticas del bloque de diagnóstico y fallas** | **8 decks `.pptx` + 8 `.pdf`** | **Nuevo (v2.14): didácticas de 13–15 láminas con 3–4 láminas de imagen real cada una (§40.5)** |
 | **F89** | **00b–04b y 07b — didácticas de perfil, fundamentos, modelos, LSV y balanceo** | **6 decks `.pptx` + 6 `.pdf`** | **Nuevo (v2.16): versiones didácticas compactas de F04, F01, F02, F03, F39 y F40; 16–21 láminas cada una, notas en el 100 % y figuras del corpus** |
+| **F90** | **Base de fallas y soluciones (`fallas_y_soluciones.json`)** | **114 fallas · 7 sistemas · 59 componentes · 55 reglas** | **Nuevo (v2.17): destilado de F27, F36–F39, F71, F74–F75, F81–F87, L1–L4; AMEF con S/O/D/RPN/AP y árboles de diagnóstico** |
 > **Nota de nomenclatura.** Los materiales originales no traían los IDs F30–F40; se asignaron en este documento para conservar la trazabilidad. Quedan integrados al sistema sin renumerar los F1–F29.
 
 ---
@@ -277,7 +294,7 @@ La carpeta fecha sus materiales principales el 19 de noviembre de 2026 (primer d
 - Vocabulario cerrado de 20 relaciones: `ES_UN`, `PARTE_DE`, `USA`, `REQUIERE`, `HABILITA`, `LIMITA`, `COMPITE_CON`, `PRODUCE`, `REGULA`, `DEPENDE_DE`, `ANTECEDE_A`, `EVIDENCIA`, `CONTRADICE`, `BENEFICIA_A`, `ENCARECE_A`, `UBICA_EN`, `FORMACION_PARA`, `COLABORA_CON`, `ABORDA`, `GENERA`.
 - **Regla de oro:** lo que no está en el catálogo de aristas, con cita, no forma parte del grafo.
 
-El grafo consolidado de esta carpeta es [Conocimiento_acumulado_grafos.md](Conocimiento_acumulado_grafos.md) (G14 v2.15): **491 nodos y 697 aristas**, validado con 0 errores.
+El grafo consolidado de esta carpeta es [Conocimiento_acumulado_grafos.md](Conocimiento_acumulado_grafos.md) (G14 v2.17): **496 nodos y 704 aristas**, validado con 0 errores.
 
 ### 3.3 Validación
 
@@ -1150,7 +1167,7 @@ Estos aprendizajes no están en las diapositivas: son el resultado de extraer, g
 | **Planos 3D** | 42 piezas SolidWorks + ensamblajes | Fabricación y réplica del banco ([F34]) |
 | **Versiones didácticas 4b, 9b y 12-14b** | 50, 69 y 59 diapositivas con guion | Docencia inmediata ([F30] [F31] [F36]) |
 | **Patrón didáctico** | 7 fases, 18 tipos de lámina, checklist y plantilla de notas | Producir nuevas versiones sin empezar de cero |
-| **Sistema de grafos** | 392 nodos y 534 aristas en G00–G13; 491 y 697 en G14 | Investigación y actualización ([G00]–[G14]) |
+| **Sistema de grafos** | 392 nodos y 534 aristas en G00–G13; 496 y 704 en G14 | Investigación y actualización ([G00]–[G14]) |
 | **DOCX de integración** | 28 páginas, formato institucional | Trámite de la especialidad ([09_integracion]) |
 
 ### 14.2 Oportunidades para el ITZ
@@ -3023,6 +3040,76 @@ visual (§34.5) y su crédito en el pie, notas en el 100 % de las láminas y PDF
 
 ---
 
+## 41 · Base de fallas, AMEF y árbol de diagnóstico (v2.17)
+
+### 41.1 Qué es
+
+`fallas_y_soluciones.json` es la **base de conocimiento de diagnóstico** del proyecto: **114 fallas** en
+**7 sistemas** y **59 componentes**, cada una con causas justificadas, método de detección con umbral,
+reparación paso a paso, valoración **AMEF** y fuente. Se complementa con **7 árboles de decisión**
+(uno por sistema) y **55 reglas** de inferencia para un sistema experto.
+
+El método y el formato del AMEF están en [`AMEF_guia.md`](AMEF_guia.md): definición, variantes DFMEA y
+PFMEA, columnas, escalas con anclas, RPN, AP de AIAG-VDA y errores frecuentes.
+
+### 41.2 Cobertura
+
+| Sistema | Fallas |
+|---|---:|
+| `SIS-ALMACENAMIENTO` | 17 |
+| `SIS-CARGA` | 18 |
+| `SIS-CARROCERIA-ADAS` | 11 |
+| `SIS-COMUNICACION` | 13 |
+| `SIS-DISTRIBUCION-AT` | 16 |
+| `SIS-TERMICO` | 14 |
+| `SIS-TRACCION` | 25 |
+| **Total** | **114** |
+
+**Componentes con fallas:** 59 · **síntomas** catalogados: 48 ·
+**confianza:** A 62, B 44,
+C 8 · **con código DTC:** 11.
+
+### 41.3 Las diez de mayor riesgo
+
+| ID | Modo de falla | Componente | S | O | D | RPN | AP | Fuente |
+|---|---|---|---:|---:|---:|---:|---|---|
+| F-003 | Fuga térmica por sobrecarga o sobretemperatura | `CMP-CELDA` | 10 | 3 | 6 | **180** | H | [L1·p119] |
+| F-209 | Aislamiento del mazo de AT dañado por roce o fricción | `CMP-MAZO-AT` | 9 | 4 | 5 | **180** | H | [F87·s10] |
+| F-608 | Calibración del ADAS no ejecutada o incorrecta tras una colisión | `CMP-ADAS` | 8 | 4 | 5 | **160** | M | [F82·s08] |
+| F-009 | Contactor principal pegado | `CMP-CONTACTOR` | 10 | 3 | 5 | **150** | H | [F87·s11] |
+| F-007 | Aislamiento bajo del sistema de alta tensión | `CMP-MAZO-AT` | 9 | 4 | 4 | **144** | H | [L1·p105] |
+| F-002 | Pérdida de capacidad (SOH bajo) | `CMP-CELDA` | 5 | 7 | 4 | **140** | M | [F85·s16] |
+| F-101 | Cortocircuito entre espiras del devanado del estator | `CMP-MOTOR` | 7 | 4 | 5 | **140** | M | [F38·s13] |
+| F-510 | Interferencia electromagnética del arnés de alta tensión acoplada al bus por apantallamiento deficiente | `CMP-CAN` | 7 | 5 | 4 | **140** | M | [F37·s08] |
+| F-611 | Consumo parásito en reposo por módulo que no entra en sueño | `CMP-BCU` | 7 | 4 | 5 | **140** | M | [F83·s19] |
+| F-004 | Sobrecalentamiento en carga y derating | `CMP-PACK` | 7 | 6 | 3 | **126** | H | [F84·s18] |
+
+**Lectura:** el riesgo alto se concentra en la **energía almacenada** (fuga térmica, contactor pegado,
+aislamiento) y no en la mecánica. Es exactamente lo que el material chino repite: la seguridad se juega
+en la alta tensión.
+
+### 41.4 Reglas y árboles
+
+- **7 árboles**, uno por sistema, con 8–15 nodos cada uno; el de batería empieza por «¿el tablero
+  enciende?» y termina en la falla concreta.
+- **55 reglas** `SI … ENTONCES …` con `pruebas_descartes`; las probabilidades son cualitativas
+  (`alta`/`media`/`baja`) porque el corpus no da frecuencias.
+- **68 de 114** fallas llevan `ocurrencia_supuesta: true`: la O es juicio experto, no dato.
+
+### 41.5 Límites
+
+1. **No hay tabla de DTC** en el corpus: solo 11 fallas tienen código, y varios son de la serie U0xxx.
+2. **Sin frecuencias**: el AMEF es correcto en método, pero la ocurrencia no está medida en campo.
+3. **8 fallas con confianza C** (cámara, radar, ADAS, LIN, gateway): el material describe el sistema,
+   no el modo de falla.
+4. **Los árboles no cubren todas las fallas**: priorizan los flujos de no-arranque, ruido, temperatura y
+   aislamiento; las fallas de carrocería y algunas mecánicas quedan fuera del árbol y solo viven en el
+   catálogo.
+
+---
+
+**Plan del piloto psicométrico:** [Piloto_psicometrico.md](Piloto_psicometrico.md) (diseño, muestra, criterios y calendario).
+
 ## Anexo A · Cifras clave para consulta rápida
 
 | Tema | Cifra | Fuente |
@@ -3140,6 +3227,7 @@ visual (§34.5) y su crédito en el pie, notas en el 100 % de las láminas y PDF
 | Opciones por reactivo | 10 opciones · 3 correctas · azar 1/120 | §38.3 |
 | Tipos de reactivo | 5: múltiple, negativa, relacionar, hotspot y ramificación | §38.5 |
 | Cartera didáctica | 40 de 40 decks con `.pptx` + `.pdf` (F89) | Anexo E |
+| Piloto psicométrico | 5 formas (A–E) · 20 anclas · 217 reactivos cubiertos | Piloto_psicometrico.md |
 | Imágenes del banco | 95 archivos · 12,2 MB · deduplicadas por sha1 | §38.4 |
 | Pares gemelos | 31 (misma situación, respuesta invertida) | §38.3 |
 | Equipos de taller | 4 categorías: comunes, combustión, electrificados y resumen (F80) | [F80] |
@@ -3243,6 +3331,7 @@ visual (§34.5) y su crédito en el pie, notas en el 100 % de las láminas y PDF
 | §39 | G14 (Q) | Equipamiento de taller, método de diagnóstico y lectura de diagramas (F80, F82, F83) |
 | §40 | G14 (Q) | Fallas por sistema: batería, BMS, motor/controlador y distribución y carga (F81, F84–F88) |
 | §38 | G14 (O) | Banco de preguntas: cobertura, polaridad, imágenes, dinámicas y validación |
+| §41 | G14 (Q) | Base de fallas, AMEF y árboles de diagnóstico (F90) |
 | §8 | G05, G06 | Mercado y producto |
 | §9 | G07, G12 | Política y normatividad |
 | §10 | G11, G13 | Formación y propuesta ISIC |
@@ -3250,7 +3339,7 @@ visual (§34.5) y su crédito en el pie, notas en el 100 % de las láminas y PDF
 | §14 | G08, G09 | México, capacidades y activos |
 | Anexo D | G14 (C, K) | Motor de simulación, parámetros y casos de validación |
 
-**Estado del grafo hermano:** G14 v2.15, **491 nodos y 697 aristas**, 17 clústeres (A–Q) y 11 vistas
+**Estado del grafo hermano:** G14 v2.17, **496 nodos y 704 aristas**, 17 clústeres (A–Q) y 11 vistas
 Mermaid. Cualquier cambio en las tablas de este documento debe reflejarse allí y viceversa; los conteos
 se recalculan, no se copian.
 
