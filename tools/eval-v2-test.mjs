@@ -35,7 +35,7 @@ function ok(name, cond, extra = "") {
 
 console.log("\n1 · Carga y validación");
 const bank = loadBankV2(BANK);
-ok("177 reactivos", bank.total_reactivos === 177, `→ ${bank.total_reactivos}`);
+ok("total coherente", bank.total_reactivos === bank.preguntas.length && bank.total_reactivos >= 200, `→ ${bank.total_reactivos}`);
 ok("5 tipos presentes", new Set(bank.preguntas.map((q) => q.tipo)).size === 5);
 ok("sin issues de validación", validateBankV2(bank).length === 0);
 

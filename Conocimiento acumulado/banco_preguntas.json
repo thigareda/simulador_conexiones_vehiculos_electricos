@@ -1,31 +1,31 @@
 {
  "modulo": "conocimiento_acumulado",
  "version": "2.0",
- "fecha": "2026-12-08",
- "conocimiento": "Conocimiento_acumulado.md v2.13",
- "total_reactivos": 177,
+ "fecha": "2026-12-10",
+ "conocimiento": "Conocimiento_acumulado.md v2.15",
+ "total_reactivos": 217,
  "meta": {
   "opciones_por_reactivo": 10,
   "correctas_por_reactivo": 3,
   "por_tipo": {
-   "multiple_choice": 108,
-   "negative_choice": 37,
-   "image_hotspot": 12,
+   "multiple_choice": 132,
+   "negative_choice": 45,
+   "image_hotspot": 20,
    "matching_columns": 10,
    "scenario_branching": 10
   },
   "por_dificultad": {
-   "intermedia": 110,
-   "basica": 42,
-   "avanzada": 25
+   "intermedia": 130,
+   "basica": 59,
+   "avanzada": 28
   },
   "por_nivel": {
-   "comprender": 50,
-   "analizar": 66,
-   "aplicar": 61
+   "comprender": 66,
+   "analizar": 78,
+   "aplicar": 73
   },
-  "con_imagen": 115,
-  "conceptos": 34,
+  "con_imagen": 123,
+  "conceptos": 42,
   "azar_acierto_pleno": 0.00833,
   "puntuacion": {
    "acierto": 1,
@@ -237,6 +237,54 @@
    "titulo": "Casos transversales de taller",
    "fuente": "F51",
    "reactivos": 34
+  },
+  {
+   "codigo": "32",
+   "titulo": "Aire acondicionado con bomba de calor y PTC",
+   "fuente": "F81",
+   "reactivos": 5
+  },
+  {
+   "codigo": "33",
+   "titulo": "Equipos e instrumentos para talleres",
+   "fuente": "F80",
+   "reactivos": 5
+  },
+  {
+   "codigo": "34",
+   "titulo": "Enfoque de diagnóstico y equipos de diagnóstico",
+   "fuente": "F82",
+   "reactivos": 5
+  },
+  {
+   "codigo": "35",
+   "titulo": "Lectura de diagramas eléctricos y circuitos",
+   "fuente": "F83",
+   "reactivos": 5
+  },
+  {
+   "codigo": "36",
+   "titulo": "Fallas típicas del sistema de baterías",
+   "fuente": "F84",
+   "reactivos": 5
+  },
+  {
+   "codigo": "37",
+   "titulo": "Fallas de comunicación del BMS y fallas de batería",
+   "fuente": "F85",
+   "reactivos": 5
+  },
+  {
+   "codigo": "38",
+   "titulo": "Fallas del motor de tracción y su controlador",
+   "fuente": "F86",
+   "reactivos": 5
+  },
+  {
+   "codigo": "39",
+   "titulo": "Fallas del sistema de distribución y carga de alta tensión",
+   "fuente": "F87",
+   "reactivos": 5
   }
  ],
  "conceptos": [
@@ -511,6 +559,70 @@
    "term": "Casos transversales de taller",
    "definition": "Con la misma potencia, duplicar la tensión reduce la corriente a la mitad.",
    "source": "[F67·s25]"
+  },
+  {
+   "id": "c32-1",
+   "deck": "32",
+   "F": "F81",
+   "term": "Bomba de calor con PTC auxiliar",
+   "definition": "La bomba de calor transporta calor del ambiente con un COP de 2,0 a 4,0, mientras que el calentador PTC lo genera directamente con un COP menor que 1; el sistema combina ambos según la temperatura exterior y la demanda de calefacción.",
+   "source": "[F81·s19]"
+  },
+  {
+   "id": "c33-1",
+   "deck": "33",
+   "F": "F80",
+   "term": "Equipos e instrumentos para talleres",
+   "definition": "El taller de vehículos electrificados clasifica sus equipos en comunes, de combustión, para electrificados y de seguridad; los específicos de electrificados son el medidor de resistencia de aislamiento, el escáner de batería de tracción y el cargador-descargador ecualizador.",
+   "source": "[F80·s02]"
+  },
+  {
+   "id": "c34-1",
+   "deck": "34",
+   "F": "F82",
+   "term": "Enfoque de diagnóstico de seis pasos",
+   "definition": "El diagnóstico se apoya en cuatro principios, seguridad, diagnosticar antes de reparar, simplicidad antes que complejidad y piezas específicas del modelo, y se ordena en seis pasos que van de la entrevista al usuario hasta la verificación posterior a la reparación.",
+   "source": "[F82·s06]"
+  },
+  {
+   "id": "c35-1",
+   "deck": "35",
+   "F": "F83",
+   "term": "Lectura de diagramas eléctricos",
+   "definition": "Leer un diagrama exige dominar cuatro elementos: símbolos eléctricos, símbolos de texto y anotaciones, conductores y arneses, y el tipo de diagrama; el arnés de alta tensión se identifica con naranja o rojo y el de baja tensión usa colores variados y secciones en mm².",
+   "source": "[F83·s08]"
+  },
+  {
+   "id": "c36-1",
+   "deck": "36",
+   "F": "F84",
+   "term": "Fallas del sistema de baterías de tracción",
+   "definition": "Las fallas del sistema de baterías se clasifican en cuatro grupos, celdas o módulos, BMS, gestión térmica y sistema eléctrico de alta tensión; cada grupo tiene manifestaciones propias que orientan el diagnóstico y la reparación.",
+   "source": "[F84·s12]"
+  },
+  {
+   "id": "c37-1",
+   "deck": "37",
+   "F": "F85",
+   "term": "Comunicación CAN del BMS",
+   "definition": "El bus CAN es la autopista de información del vehículo: CAN_H y CAN_L transmiten de forma diferencial, con una resistencia de terminación de 120 Ω en cada extremo y una resistencia total del bus de aproximadamente 60 Ω.",
+   "source": "[F85·s06]"
+  },
+  {
+   "id": "c38-1",
+   "deck": "38",
+   "F": "F86",
+   "term": "Fallas del motor de tracción y su controlador",
+   "definition": "El motor de tracción convierte energía eléctrica en mecánica y el MCU lo controla; sus fallas típicas se reparten entre mecánicas, como el rodamiento y la desmagnetización, eléctricas, como el devanado y el aislamiento, y del controlador, como el IGBT, la tarjeta de control y el resolver.",
+   "source": "[F86·s10]"
+  },
+  {
+   "id": "c39-1",
+   "deck": "39",
+   "F": "F87",
+   "term": "Distribución y carga de alta tensión",
+   "definition": "La PDU distribuye la energía del paquete mediante contactores principales, contactor y resistencia de precarga, fusibles y sensor de corriente; el sistema de carga añade el puerto, el cargador a bordo, el convertidor CC/CC y el control del BMS.",
+   "source": "[F87·s07]"
   }
  ],
  "preguntas": [
@@ -12709,6 +12821,2821 @@
    ]
   },
   {
+   "id": "q32-1",
+   "modulo": "32",
+   "tipo": "multiple_choice",
+   "enunciado": "Según la comparación entre la bomba de calor y la calefacción PTC, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es conceptual y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F81·s19]",
+   "concepto": "c32-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "opciones": [
+    {
+     "texto": "Depende del calor residual del motor de combustión para calentar el habitáculo.",
+     "correcta": false,
+     "why": "El vehículo eléctrico no tiene ese calor residual: usa compresor eléctrico y PTC."
+    },
+    {
+     "texto": "Puede funcionar con el compresor apagado porque el condensador calienta el aire por sí solo.",
+     "correcta": false,
+     "why": "Sin compresor no hay circulación de refrigerante ni transporte de calor; el condensador solo intercambia."
+    },
+    {
+     "texto": "Su COP es menor que 1,0 porque el compresor disipa parte de la energía eléctrica.",
+     "correcta": false,
+     "why": "El COP menor que 1,0 corresponde al PTC; la bomba de calor alcanza de 2,0 a 4,0."
+    },
+    {
+     "texto": "Reduce el consumo eléctrico de la calefacción invernal y mejora la autonomía frente al PTC.",
+     "correcta": true,
+     "why": "Al transportar calor ambiental gasta menos energía de la batería que un calentador eléctrico."
+    },
+    {
+     "texto": "No puede enfriar el habitáculo porque solo está diseñada para calefacción.",
+     "correcta": false,
+     "why": "Con la válvula de inversión de cuatro vías el mismo circuito refrigera y calienta."
+    },
+    {
+     "texto": "Su estructura es más sencilla y su costo de fabricación es menor que el del calentador PTC.",
+     "correcta": false,
+     "why": "Ocurre lo contrario: la bomba de calor tiene estructura compleja y costos de fabricación altos."
+    },
+    {
+     "texto": "Transporta calor del ambiente con un COP de 2,0 a 4,0 en lugar de generarlo por efecto Joule.",
+     "correcta": true,
+     "why": "La bomba de calor mueve energía térmica y por eso su COP supera ampliamente al de la calefacción directa."
+    },
+    {
+     "texto": "Mantiene la misma capacidad de calefacción incluso por debajo de −20 °C.",
+     "correcta": false,
+     "why": "El deck advierte que a baja temperatura su capacidad de calefacción se atenúa."
+    },
+    {
+     "texto": "Convierte la electricidad en calor directamente al pasar corriente por una cerámica semiconductora.",
+     "correcta": false,
+     "why": "Ese es el principio del PTC; la bomba de calor transporta energía térmica."
+    },
+    {
+     "texto": "Aprovecha el ciclo inverso de Carnot con cambios de fase del refrigerante.",
+     "correcta": true,
+     "why": "Evaporación, compresión, condensación y estrangulamiento permiten transportar el calor."
+    }
+   ],
+   "respuesta_correcta": [
+    3,
+    6,
+    9
+   ],
+   "feedback": "La bomba de calor es eficiente porque transporta calor ambiental con un COP de 2,0 a 4,0, mientras que el PTC lo genera directamente con un COP menor que 1. Comparar ambas tecnologías obliga a distinguir transporte de calor, cambios de fase y efecto Joule, que es el error más frecuente al elegir el modo de calefacción.",
+   "explicacion": "La bomba de calor aprovecha el ciclo inverso de Carnot: el refrigerante cambia de fase y transporta energía térmica del exterior al habitáculo. Su COP de 2,0 a 4,0 explica el ahorro frente al PTC, cuyo efecto Joule convierte electricidad en calor con COP menor que 1.",
+   "malentendido": "Creer que la bomba de calor genera calor por efecto Joule y que el PTC es más eficiente.",
+   "tags": [
+    "hvac",
+    "bomba-de-calor",
+    "ptc"
+   ],
+   "alt": null,
+   "num": 140
+  },
+  {
+   "id": "q32-2",
+   "modulo": "32",
+   "tipo": "multiple_choice",
+   "enunciado": "Sobre las ventajas y desventajas del calentador PTC, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es conceptual y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F81·s16]",
+   "concepto": "c32-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "opciones": [
+    {
+     "texto": "No puede trabajar por debajo de 0 °C porque la cerámica pierde conductividad.",
+     "correcta": false,
+     "why": "El deck señala funcionamiento estable hasta −30 °C."
+    },
+    {
+     "texto": "Su coeficiente de desempeño es superior a 2,0 cuando trabaja a plena potencia.",
+     "correcta": false,
+     "why": "El COP del PTC es menor que 1,0; solo la bomba de calor llega al intervalo de 2,0 a 4,0."
+    },
+    {
+     "texto": "Su gran consumo de energía reduce la autonomía real del vehículo eléctrico.",
+     "correcta": true,
+     "why": "Con 3 a 8 kW encendidos de forma continua, la batería de tracción se agota antes."
+    },
+    {
+     "texto": "Tiene estructura simple, bajo costo y una tasa de fallas muy baja en climas complejos.",
+     "correcta": true,
+     "why": "Su madurez técnica y la ausencia de mecanismos complejos explican esa confiabilidad."
+    },
+    {
+     "texto": "Se usa como fuente principal de calefacción y la bomba de calor queda como respaldo en climas cálidos.",
+     "correcta": false,
+     "why": "El PTC es auxiliar; la bomba de calor es la fuente principal cuando la temperatura lo permite."
+    },
+    {
+     "texto": "Calienta de inmediato al energizarse y su capacidad no depende de la temperatura ambiente.",
+     "correcta": true,
+     "why": "El PTC genera calor por efecto Joule y funciona de forma estable incluso a −30 °C."
+    },
+    {
+     "texto": "Requiere una estructura de transmisión mecánica compleja y mantenimiento frecuente.",
+     "correcta": false,
+     "why": "Su estructura es simple, el proceso de producción es maduro y el mantenimiento bajo."
+    },
+    {
+     "texto": "Su potencia nominal típica es de 30 a 80 kW, por eso reduce tanto la autonomía.",
+     "correcta": false,
+     "why": "El deck indica una potencia nominal del orden de 3 a 8 kW."
+    },
+    {
+     "texto": "Su eficiencia aumenta cuanto más fría está la batería de tracción.",
+     "correcta": false,
+     "why": "La eficiencia del PTC no mejora con el frío: solo su capacidad se mantiene estable."
+    },
+    {
+     "texto": "Entrega un COP de 2,0 a 4,0 porque aprovecha el calor del ambiente.",
+     "correcta": false,
+     "why": "Ese intervalo es de la bomba de calor; el PTC convierte electricidad en calor directamente."
+    }
+   ],
+   "respuesta_correcta": [
+    2,
+    3,
+    5
+   ],
+   "feedback": "El PTC es simple, barato, calienta rápido y es estable a baja temperatura, pero su COP menor que 1 y su potencia de 3 a 8 kW lo vuelven un consumidor importante. Reconocer esas ventajas y límites permite decidir cuándo usarlo como apoyo de la bomba de calor y cuándo conviene evitarlo.",
+   "explicacion": "El calentador PTC convierte electricidad en calor por efecto Joule con COP menor que 1; por eso se usa como apoyo. Sus virtudes son la simplicidad, el bajo costo y la estabilidad a baja temperatura, no la eficiencia energética.",
+   "malentendido": "Suponer que el PTC es eficiente porque calienta rápido y de forma estable.",
+   "tags": [
+    "ptc",
+    "calefaccion",
+    "eficiencia"
+   ],
+   "alt": null,
+   "num": 141
+  },
+  {
+   "id": "q32-3",
+   "modulo": "32",
+   "tipo": "multiple_choice",
+   "enunciado": "¿Cómo se explica que el COP de una bomba de calor sea mayor que 1 sin violar la conservación de la energía?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es de razonamiento termodinámico y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F81·s20]",
+   "concepto": "c32-1",
+   "dificultad": "intermedia",
+   "nivel": "analizar",
+   "opciones": [
+    {
+     "texto": "El COP mayor que 1 solo es posible en refrigeración y nunca en calefacción.",
+     "correcta": false,
+     "why": "En calefacción el COP también supera la unidad y suele ser mayor que en refrigeración."
+    },
+    {
+     "texto": "La bomba de calor crea energía térmica adicional gracias al cambio de fase del refrigerante.",
+     "correcta": false,
+     "why": "No crea energía: transporta la que toma del ambiente y le suma su propio consumo."
+    },
+    {
+     "texto": "La bomba de calor viola la conservación porque su COP implica energía gratuita.",
+     "correcta": false,
+     "why": "No hay energía gratuita: el ambiente aporta calor de bajo grado y el compresor paga el transporte."
+    },
+    {
+     "texto": "El calor entregado es la suma del calor transportado del ambiente y la energía eléctrica consumida.",
+     "correcta": true,
+     "why": "Esa suma explica que el calor útil pueda superar el trabajo eléctrico gastado."
+    },
+    {
+     "texto": "El COP se calcula solo con la energía eléctrica del compresor y no incluye el calor entregado.",
+     "correcta": false,
+     "why": "El COP compara el calor útil entregado con el trabajo eléctrico consumido."
+    },
+    {
+     "texto": "El COP solo puede superar 1 cuando la temperatura exterior es mayor que la del habitáculo.",
+     "correcta": false,
+     "why": "Puede superar 1 también en calefacción, porque transporta calor del exterior frío."
+    },
+    {
+     "texto": "El COP mayor que 1 se mide en el evaporador y no en el habitáculo.",
+     "correcta": false,
+     "why": "El COP relaciona el calor útil entregado al habitáculo con el trabajo del compresor."
+    },
+    {
+     "texto": "La electricidad no genera el calor, sino que lo transporta desde un entorno de baja temperatura.",
+     "correcta": true,
+     "why": "El compresor actúa como costo de transporte; el calor proviene del ambiente."
+    },
+    {
+     "texto": "El COP compara el calor útil entregado con el trabajo eléctrico consumido, y esa relación puede superar 1.",
+     "correcta": true,
+     "why": "Al comparar dos magnitudes distintas, la relación puede ser mayor que la unidad sin violar la física."
+    },
+    {
+     "texto": "La energía sobrante sale del condensador, que actúa como generador de calor.",
+     "correcta": false,
+     "why": "El condensador libera el calor transportado; no genera energía."
+    }
+   ],
+   "respuesta_correcta": [
+    3,
+    7,
+    8
+   ],
+   "feedback": "La aparente paradoja se resuelve al recordar que la bomba de calor no fabrica calor: lo transporta desde el ambiente y le suma la energía del compresor. El COP compara dos magnitudes distintas, calor útil entregado y trabajo consumido, por eso puede superar la unidad sin violar la conservación de la energía.",
+   "explicacion": "El COP es la relación entre el calor útil entregado y el trabajo eléctrico consumido; como el calor transportado del ambiente se suma al trabajo, el resultado puede ser mayor que 1. No se crea energía: solo se mueve.",
+   "malentendido": "Pensar que un COP mayor que 1 implica energía gratuita o violación de la termodinámica.",
+   "tags": [
+    "hvac",
+    "cop",
+    "termodinamica"
+   ],
+   "alt": null,
+   "num": 142
+  },
+  {
+   "id": "q32-4",
+   "modulo": "32",
+   "tipo": "negative_choice",
+   "enunciado": "Antes de intervenir el circuito de alta tensión del aire acondicionado, ¿cuáles tres acciones NO son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es de seguridad y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F81·s28]",
+   "concepto": "c32-1",
+   "dificultad": "intermedia",
+   "nivel": "analizar",
+   "opciones": [
+    {
+     "texto": "Confirmar con el multímetro que el voltaje sea inferior a 36 V antes de continuar.",
+     "correcta": false,
+     "why": "Sí es correcta: es la verificación de ausencia de voltaje que exige el deck."
+    },
+    {
+     "texto": "Conectar el equipo de recuperación de refrigerante con el sistema aún energizado para ahorrar tiempo.",
+     "correcta": true,
+     "why": "No es correcta: el sistema debe estar desenergizado y despresurizado según el procedimiento."
+    },
+    {
+     "texto": "Desconectar el interruptor manual de mantenimiento de alta tensión.",
+     "correcta": false,
+     "why": "Sí es correcta: el MSD corta físicamente el circuito de alta tensión."
+    },
+    {
+     "texto": "Emplear herramientas con aislamiento especial para evitar cortocircuitos.",
+     "correcta": false,
+     "why": "Sí es correcta: el deck exige herramientas aislantes durante la operación."
+    },
+    {
+     "texto": "No tocar los componentes de alta tensión con las manos desnudas.",
+     "correcta": false,
+     "why": "Sí es correcta: el contacto directo con alta tensión es un riesgo mortal."
+    },
+    {
+     "texto": "Esperar al menos 5 minutos para que se descargue el capacitor de alta tensión.",
+     "correcta": false,
+     "why": "Sí es correcta: la espera evita trabajar con energía residual."
+    },
+    {
+     "texto": "Apagar la ignición y colocar la palanca en P antes de iniciar el procedimiento.",
+     "correcta": false,
+     "why": "Sí es correcta: el deck exige detener el vehículo antes de desenergizar."
+    },
+    {
+     "texto": "Omitir la espera de descarga si el vehículo acaba de apagarse y el capacitor parece frío.",
+     "correcta": true,
+     "why": "No es correcta: el capacitor conserva energía aunque el vehículo esté apagado."
+    },
+    {
+     "texto": "Usar guantes aislantes aprobados y herramientas aislantes durante la operación.",
+     "correcta": false,
+     "why": "Sí es correcta: es el equipo de protección exigido en todo el procedimiento."
+    },
+    {
+     "texto": "Verificar con el multímetro solo después de tocar los bornes para comprobar si hay tensión.",
+     "correcta": true,
+     "why": "No es correcta: primero se mide y solo con lectura inferior a 36 V se toca el componente."
+    }
+   ],
+   "respuesta_correcta": [
+    1,
+    7,
+    9
+   ],
+   "feedback": "El procedimiento del deck encadena apagado y posición P, corte del MSD, espera mínima de 5 minutos y verificación de menos de 36 V con multímetro, siempre con guantes y herramientas aislantes. Tocar antes de medir, trabajar con el sistema energizado u omitir la descarga son las tres acciones que rompen la seguridad y deben descartarse.",
+   "explicacion": "La secuencia de desenergización es apagar, cortar el MSD, esperar la descarga y verificar ausencia de voltaje. Cualquier atajo que implique tocar bornes, energizar el equipo de recuperación u omitir la descarga anula la protección.",
+   "malentendido": "Creer que el capacitor de alta tensión queda descargado en cuanto se apaga el vehículo.",
+   "tags": [
+    "hvac",
+    "seguridad",
+    "alta-tension"
+   ],
+   "alt": null,
+   "num": 143
+  },
+  {
+   "id": "q32-5",
+   "modulo": "32",
+   "tipo": "image_hotspot",
+   "enunciado": "Señala en la figura el elemento calefactor PTC de aletas del sistema de calefacción.",
+   "imagen": "media/preguntas/q32_5_senala_en_la_figura_el_elemento_calefact.jpg",
+   "imagen_ancho": 1200,
+   "imagen_alto": 1200,
+   "zona_correcta": {
+    "tipo": "rect",
+    "x": 0.3,
+    "y": 0.25,
+    "w": 0.46,
+    "h": 0.32
+   },
+   "tolerancia": 0.02,
+   "fuente": "[F81·s15]",
+   "concepto": "c32-1",
+   "dificultad": "intermedia",
+   "nivel": "aplicar",
+   "feedback": "El núcleo de aletas es el elemento que disipa el calor hacia el aire o el refrigerante; el resto de la pieza es carcasa y conexiones.",
+   "puntuacion": {
+    "acierto": 1,
+    "error": -0.5,
+    "minimo": 0
+   },
+   "tags": [
+    "diagnostico",
+    "imagen"
+   ],
+   "num": 144
+  },
+  {
+   "id": "q33-1",
+   "modulo": "33",
+   "tipo": "multiple_choice",
+   "enunciado": "¿Cuáles tres equipos son específicos para el mantenimiento de vehículos electrificados, según la clasificación del deck?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es de clasificación de equipos y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F80·s02]",
+   "concepto": "c33-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "opciones": [
+    {
+     "texto": "Elevador de dos columnas.",
+     "correcta": false,
+     "why": "Es un equipo común de elevación para chasis, suspensión y frenos."
+    },
+    {
+     "texto": "Medidor de resistencia de aislamiento.",
+     "correcta": true,
+     "why": "Mide el aislamiento entre el circuito de alta tensión y el chasis, propio de los electrificados."
+    },
+    {
+     "texto": "Escáner de diagnóstico común con conexión OBD para todas las marcas.",
+     "correcta": false,
+     "why": "El deck lo clasifica como equipo común; el de batería de tracción es el específico de electrificados."
+    },
+    {
+     "texto": "Desmontadora y balanceadora de llantas.",
+     "correcta": false,
+     "why": "Forma parte de los equipos comunes de ruedas y alineación."
+    },
+    {
+     "texto": "Cargador-descargador ecualizador de batería.",
+     "correcta": true,
+     "why": "Iguala voltajes y evalúa la capacidad real de módulos de tracción."
+    },
+    {
+     "texto": "Analizador de gases de escape.",
+     "correcta": false,
+     "why": "Pertenece a los equipos de combustión: mide CO, HC, CO2, O2 y NOx."
+    },
+    {
+     "texto": "Alineador 3D de ruedas.",
+     "correcta": false,
+     "why": "Es un equipo común, aplicable a ambos tipos de vehículo."
+    },
+    {
+     "texto": "Manómetro de compresión de cilindros.",
+     "correcta": false,
+     "why": "Es un equipo de combustión para evaluar anillos, válvulas y empaque de culata."
+    },
+    {
+     "texto": "Recuperadora-recargadora de refrigerante.",
+     "correcta": false,
+     "why": "Es un equipo común de aire acondicionado y fluidos del taller."
+    },
+    {
+     "texto": "Escáner de diagnóstico de batería de tracción.",
+     "correcta": true,
+     "why": "Lee el BMS, el voltaje y la temperatura de cada celda, y detecta desequilibrios."
+    }
+   ],
+   "respuesta_correcta": [
+    1,
+    4,
+    9
+   ],
+   "feedback": "La clasificación del deck separa lo común de lo específico: para electrificados quedan el medidor de resistencia de aislamiento, el escáner de batería de tracción y el cargador-descargador ecualizador. Los analizadores de gases, manómetros y equipos de ruedas atienden combustión o mantenimiento general y no bastan para diagnosticar alta tensión.",
+   "explicacion": "Los equipos propios de electrificados cubren las tres necesidades del sistema: comprobar la seguridad del aislamiento, leer el estado de las celdas por el BMS y corregir el desequilibrio de los módulos.",
+   "malentendido": "Pensar que cualquier equipo de diagnóstico electrónico sirve para la batería de tracción.",
+   "tags": [
+    "equipos",
+    "taller",
+    "electrificados"
+   ],
+   "alt": null,
+   "num": 145
+  },
+  {
+   "id": "q33-2",
+   "modulo": "33",
+   "tipo": "multiple_choice",
+   "enunciado": "Según el cuadro resumen del deck, ¿cuáles tres parejas equipo-función son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es de clasificación de equipos y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F80·s12]",
+   "concepto": "c33-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "opciones": [
+    {
+     "texto": "Medidor de aislamiento: mide el aislamiento de alta tensión.",
+     "correcta": true,
+     "why": "Es la función que el cuadro resumen asigna al medidor de aislamiento."
+    },
+    {
+     "texto": "Escáner de diagnóstico: lectura y borrado de códigos de falla por OBD.",
+     "correcta": true,
+     "why": "Es la función que el cuadro resumen asigna al escáner común."
+    },
+    {
+     "texto": "Analizador de gases: eleva el vehículo para revisar el chasis.",
+     "correcta": false,
+     "why": "Esa función corresponde al elevador de dos columnas."
+    },
+    {
+     "texto": "Kit de protección aislante: programa la ECU del vehículo.",
+     "correcta": false,
+     "why": "El kit protege al personal; la programación la realiza el equipo de diagnóstico."
+    },
+    {
+     "texto": "Elevador de dos columnas: lee los códigos de falla de todas las marcas.",
+     "correcta": false,
+     "why": "El elevador eleva el vehículo; la lectura de códigos corresponde al escáner de diagnóstico."
+    },
+    {
+     "texto": "Medidor de aislamiento: recupera y carga el refrigerante del aire acondicionado.",
+     "correcta": false,
+     "why": "El medidor de aislamiento mide aislamiento; la recuperadora de refrigerante es otro equipo."
+    },
+    {
+     "texto": "Cargador ecualizador: ecualización y evaluación de la capacidad de los módulos.",
+     "correcta": true,
+     "why": "Carga y descarga por varios canales para uniformar y medir capacidad."
+    },
+    {
+     "texto": "Analizador de gases: mide la resistencia de aislamiento de alta tensión.",
+     "correcta": false,
+     "why": "El analizador mide emisiones; el aislamiento se mide con el megóhmetro."
+    },
+    {
+     "texto": "Alineador 3D: mide la compresión de los cilindros del motor.",
+     "correcta": false,
+     "why": "El alineador mide convergencia, camber y avance; la compresión se mide con manómetro."
+    },
+    {
+     "texto": "Escáner de batería: desmonta los talones de la llanta y equilibra la rueda.",
+     "correcta": false,
+     "why": "Esa es la función de la desmontadora y la balanceadora, no del escáner de batería."
+    }
+   ],
+   "respuesta_correcta": [
+    0,
+    1,
+    6
+   ],
+   "feedback": "El cuadro resumen asocia cada equipo con una función concreta: el escáner lee y borra códigos, el cargador ecualizador uniforma y evalúa capacidad, y el medidor de aislamiento comprueba la alta tensión. Confundir esas funciones lleva a comprar el equipo equivocado o a usarlo fuera de su alcance profesional.",
+   "explicacion": "Cada equipo del cuadro tiene una función delimitada y una categoría; la lectura del cuadro permite elegir el instrumento correcto sin atribuirle tareas de otro sistema.",
+   "malentendido": "Creer que un mismo equipo puede leer códigos, equilibrar celdas y medir aislamiento.",
+   "tags": [
+    "equipos",
+    "funciones",
+    "taller"
+   ],
+   "alt": null,
+   "num": 146
+  },
+  {
+   "id": "q33-3",
+   "modulo": "33",
+   "tipo": "multiple_choice",
+   "enunciado": "Al elegir y usar el escáner de diagnóstico de batería de tracción, ¿cuáles tres criterios son correctos?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es de selección de equipos y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F80·s10]",
+   "concepto": "c33-1",
+   "dificultad": "intermedia",
+   "nivel": "aplicar",
+   "opciones": [
+    {
+     "texto": "Reemplaza al equipo de diagnóstico general y evita leer códigos DTC.",
+     "correcta": false,
+     "why": "El escáner de batería lee el BMS; no sustituye al diagnóstico general del vehículo."
+    },
+    {
+     "texto": "Lee el BMS: voltaje, temperatura y diferencia de voltaje de cada celda.",
+     "correcta": true,
+     "why": "Es la función que el deck asigna al escáner de batería de tracción."
+    },
+    {
+     "texto": "Su función principal es equilibrar las celdas cargando y descargando cada módulo.",
+     "correcta": false,
+     "why": "Equilibrar es tarea del cargador ecualizador; el escáner lee datos y alertas."
+    },
+    {
+     "texto": "Su lectura de datos no requiere conexión al puerto de diagnóstico del vehículo.",
+     "correcta": false,
+     "why": "El escáner se conecta al vehículo para acceder al BMS y a sus datos."
+    },
+    {
+     "texto": "Detecta desequilibrios, anomalías de aislamiento y alertas del paquete.",
+     "correcta": true,
+     "why": "El deck le atribuye esas detecciones para orientar la reparación del paquete."
+    },
+    {
+     "texto": "Verificar las marcas de batería y los protocolos que cubre el equipo antes de comprarlo.",
+     "correcta": true,
+     "why": "El deck recomienda comprobar la cobertura de marcas y protocolos del escáner."
+    },
+    {
+     "texto": "Solo debe cubrir marcas de combustión, porque los electrificados no tienen BMS.",
+     "correcta": false,
+     "why": "El escáner de batería lee precisamente el BMS de los vehículos electrificados."
+    },
+    {
+     "texto": "Sustituye al cargador-descargador ecualizador cuando hay celdas desequilibradas.",
+     "correcta": false,
+     "why": "El desequilibrio se corrige con el ecualizador; el escáner solo lo detecta."
+    },
+    {
+     "texto": "Sirve para analizar los gases de escape del vehículo electrificado.",
+     "correcta": false,
+     "why": "El vehículo electrificado no tiene gases de escape que analizar."
+    },
+    {
+     "texto": "Debe medir la resistencia de aislamiento entre el paquete y el chasis.",
+     "correcta": false,
+     "why": "Esa medición corresponde al medidor de resistencia de aislamiento."
+    }
+   ],
+   "respuesta_correcta": [
+    1,
+    4,
+    5
+   ],
+   "feedback": "El escáner de batería no repara: lee el BMS, muestra voltaje y temperatura de cada celda y detecta desequilibrios y anomalías de aislamiento. Antes de comprarlo hay que confirmar las marcas y los protocolos que cubre, porque de ello depende que pueda dialogar con el paquete del vehículo que se va a diagnosticar.",
+   "explicacion": "La función del escáner de batería es de adquisición y análisis de datos del BMS; la corrección del desequilibrio, la programación y la medición de aislamiento corresponden a otros equipos.",
+   "malentendido": "Atribuir al escáner de batería la capacidad de equilibrar celdas o de programar la ECU.",
+   "tags": [
+    "escaner",
+    "bms",
+    "taller"
+   ],
+   "alt": null,
+   "num": 147
+  },
+  {
+   "id": "q33-4",
+   "modulo": "33",
+   "tipo": "negative_choice",
+   "enunciado": "Sobre el escáner de diagnóstico automotriz común, ¿cuáles tres afirmaciones NO corresponden a sus funciones según el deck?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es conceptual y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F80·s04]",
+   "concepto": "c33-1",
+   "dificultad": "intermedia",
+   "nivel": "analizar",
+   "opciones": [
+    {
+     "texto": "Borra los códigos después de confirmar que la falla se corrigió.",
+     "correcta": false,
+     "why": "Sí corresponde: el borrado se hace tras reparar y verificar."
+    },
+    {
+     "texto": "Diagnostica motor, transmisión, frenos y carrocería.",
+     "correcta": false,
+     "why": "Sí corresponde: el deck indica que diagnostica esos cuatro sistemas del vehículo."
+    },
+    {
+     "texto": "Lee códigos de falla de los sistemas mediante el conector OBD.",
+     "correcta": false,
+     "why": "Sí corresponde: es la vía de acceso que describe el deck."
+    },
+    {
+     "texto": "Permite pruebas de actuación, codificación y diagnóstico remoto.",
+     "correcta": false,
+     "why": "Sí corresponde: el escáner permite pruebas de actuación, codificación y diagnóstico remoto."
+    },
+    {
+     "texto": "Se conecta por OBD y cubre todas las marcas.",
+     "correcta": false,
+     "why": "Sí corresponde: el deck describe conexión OBD para todas las marcas."
+    },
+    {
+     "texto": "Sustituye al medidor de aislamiento en las pruebas de alta tensión.",
+     "correcta": true,
+     "why": "No corresponde: el escáner no mide resistencia de aislamiento."
+    },
+    {
+     "texto": "Realiza codificación y programación de componentes electrónicos.",
+     "correcta": false,
+     "why": "Sí corresponde: el deck incluye pruebas de actuación y codificación."
+    },
+    {
+     "texto": "Lee y borra códigos de falla electrónicos por la conexión OBD.",
+     "correcta": false,
+     "why": "Sí corresponde: es su función básica según el deck."
+    },
+    {
+     "texto": "Solo es compatible con vehículos de combustión y no con híbridos.",
+     "correcta": true,
+     "why": "No corresponde: el deck indica que es compatible con vehículos híbridos."
+    },
+    {
+     "texto": "Es el equipo indicado para equilibrar las celdas de la batería de tracción.",
+     "correcta": true,
+     "why": "No corresponde: equilibrar es función del cargador ecualizador."
+    }
+   ],
+   "respuesta_correcta": [
+    5,
+    8,
+    9
+   ],
+   "feedback": "El escáner común lee y borra DTC por OBD, cubre todas las marcas y permite pruebas de actuación y codificación, incluso en híbridos. No mide aislamiento ni equilibra celdas, porque esas tareas exigen el megóhmetro y el cargador ecualizador; atribuirlas al escáner es el error que el deck busca corregir.",
+   "explicacion": "El escáner es un equipo de comunicación y diagnóstico electrónico; sus límites son la medición física de aislamiento y la corrección del desequilibrio de celdas.",
+   "malentendido": "Suponer que el escáner común resuelve cualquier prueba del sistema de alta tensión.",
+   "tags": [
+    "escaner",
+    "obd",
+    "funciones"
+   ],
+   "alt": null,
+   "num": 148
+  },
+  {
+   "id": "q33-5",
+   "modulo": "33",
+   "tipo": "image_hotspot",
+   "enunciado": "Señala en la figura el botón TEST del medidor de resistencia de aislamiento.",
+   "imagen": "media/preguntas/q33_5_senala_en_la_figura_el_boton_test_del_me.jpg",
+   "imagen_ancho": 800,
+   "imagen_alto": 800,
+   "zona_correcta": {
+    "tipo": "rect",
+    "x": 0.435,
+    "y": 0.745,
+    "w": 0.145,
+    "h": 0.1
+   },
+   "tolerancia": 0.02,
+   "fuente": "[F80·s09]",
+   "concepto": "c33-1",
+   "dificultad": "basica",
+   "nivel": "aplicar",
+   "feedback": "El botón TEST aplica la tensión de prueba y mide la resistencia entre el circuito y la masa; sin pulsarlo solo se ve el estado previo.",
+   "puntuacion": {
+    "acierto": 1,
+    "error": -0.5,
+    "minimo": 0
+   },
+   "tags": [
+    "diagnostico",
+    "imagen"
+   ],
+   "num": 149
+  },
+  {
+   "id": "q34-1",
+   "modulo": "34",
+   "tipo": "multiple_choice",
+   "enunciado": "¿Cuáles tres de los principios esenciales del diagnóstico describe el deck?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es conceptual y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F82·s06]",
+   "concepto": "c34-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "opciones": [
+    {
+     "texto": "Dejar la verificación final para el cliente, una vez entregado el vehículo.",
+     "correcta": false,
+     "why": "El sexto paso verifica la reparación antes de entregar y borra el historial de códigos."
+    },
+    {
+     "texto": "Desmontar primero el componente sospechoso y después leer los códigos de falla.",
+     "correcta": false,
+     "why": "El principio es diagnosticar antes de reparar: no se desmonta a ciegas."
+    },
+    {
+     "texto": "Investigar de lo simple a lo complejo, empezando por la batería de 12 V y el arnés.",
+     "correcta": true,
+     "why": "Ese orden prioriza lo fácil de operar antes de profundizar en el sistema."
+    },
+    {
+     "texto": "Ignorar la entrevista al usuario y basarse solo en la lectura de códigos.",
+     "correcta": false,
+     "why": "La entrevista y la inspección inicial forman parte del primer paso del método."
+    },
+    {
+     "texto": "La seguridad ante todo, confirmando la desenergización y las medidas de protección.",
+     "correcta": true,
+     "why": "El alto voltaje es un riesgo mortal y exige desenergizar y protegerse antes de operar."
+    },
+    {
+     "texto": "Comenzar por lo más complejo para descartar las fallas graves desde el inicio.",
+     "correcta": false,
+     "why": "El orden correcto es de simple a complejo y de la superficie al interior."
+    },
+    {
+     "texto": "Sustituir el módulo de control como primera acción ante cualquier síntoma.",
+     "correcta": false,
+     "why": "El diagnóstico debe preceder a la sustitución de piezas."
+    },
+    {
+     "texto": "Reparar con cualquier pieza disponible, aunque no esté certificada para el modelo.",
+     "correcta": false,
+     "why": "El principio exige piezas originales o compatibles certificadas de cada modelo."
+    },
+    {
+     "texto": "Usar piezas de cualquier modelo porque todas son intercambiables.",
+     "correcta": false,
+     "why": "El deck exige piezas específicas para preservar el desempeño y la seguridad."
+    },
+    {
+     "texto": "Diagnosticar antes de reparar, leyendo códigos y analizando datos en tiempo real.",
+     "correcta": true,
+     "why": "Ese análisis delimita la falla antes de elaborar el plan de reparación."
+    }
+   ],
+   "respuesta_correcta": [
+    2,
+    4,
+    9
+   ],
+   "feedback": "El deck ordena el trabajo con cuatro principios: seguridad ante todo, diagnosticar antes de reparar, simplicidad antes que complejidad y piezas específicas del modelo. Saltarse cualquiera de ellos lleva a desmontar sin evidencia, a comprar piezas equivocadas o a exponerse al riesgo de alta tensión.",
+   "explicacion": "Los principios son reglas de decisión, no pasos aislados: la seguridad condiciona el acceso al vehículo, el diagnóstico precede a la reparación, el orden va de lo simple a lo complejo y las piezas deben ser las del modelo.",
+   "malentendido": "Creer que la experiencia permite sustituir piezas antes de diagnosticar.",
+   "tags": [
+    "diagnostico",
+    "principios"
+   ],
+   "alt": null,
+   "num": 150
+  },
+  {
+   "id": "q34-2",
+   "modulo": "34",
+   "tipo": "multiple_choice",
+   "enunciado": "Sobre el procedimiento estándar de desenergización del sistema de alta tensión, ¿cuáles tres pasos son correctos?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es de seguridad y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F82·s11]",
+   "concepto": "c34-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "opciones": [
+    {
+     "texto": "Desconectar el terminal negativo de la batería de bajo voltaje de 12 V.",
+     "correcta": true,
+     "why": "Ese corte evita que la ECU energice por error el sistema de alta tensión."
+    },
+    {
+     "texto": "Medir el voltaje con el MSD conectado para comprobar que el bus está vivo.",
+     "correcta": false,
+     "why": "La verificación se hace con el MSD retirado y el sistema desenergizado."
+    },
+    {
+     "texto": "Colocar el interruptor de encendido en la posición de apagado.",
+     "correcta": true,
+     "why": "El primer paso es asegurar el estado OFF y cortar la señal de control."
+    },
+    {
+     "texto": "Reconectar el negativo de 12 V antes de verificar la ausencia de voltaje.",
+     "correcta": false,
+     "why": "Reconectar la alimentación de control anularía la desenergización."
+    },
+    {
+     "texto": "Tocar los bornes para comprobar que no hay tensión antes de medir con el multímetro.",
+     "correcta": false,
+     "why": "Nunca se toca un borne de alta tensión: primero se mide y se confirma el valor seguro."
+    },
+    {
+     "texto": "Retirar el MSD antes de apagar la ignición para ganar tiempo.",
+     "correcta": false,
+     "why": "El MSD se retira después de apagar y de desconectar el negativo de 12 V."
+    },
+    {
+     "texto": "Conectar el terminal negativo de la batería de 12 V para mantener la ECU despierta.",
+     "correcta": false,
+     "why": "El paso correcto es desconectar el negativo para evitar que la ECU energice el sistema."
+    },
+    {
+     "texto": "Esperar de 5 a 15 minutos la descarga de los capacitores de alta tensión.",
+     "correcta": true,
+     "why": "Ese tiempo garantiza que la energía residual se libere antes de trabajar."
+    },
+    {
+     "texto": "Esperar 30 segundos, que es suficiente para descargar los capacitores de alta tensión.",
+     "correcta": false,
+     "why": "El deck indica esperar de 5 a 15 minutos para la descarga completa."
+    },
+    {
+     "texto": "Verificar la ausencia de voltaje antes de esperar la descarga de los capacitores.",
+     "correcta": false,
+     "why": "Primero se espera la descarga y después se verifica; el orden no se invierte."
+    }
+   ],
+   "respuesta_correcta": [
+    0,
+    2,
+    7
+   ],
+   "feedback": "La desenergización del deck sigue un orden estricto: apagar la ignición, desconectar el negativo de 12 V, retirar el MSD, esperar de 5 a 15 minutos y verificar menos de 60 V de corriente continua. Invertir pasos u omitir la espera deja energía residual en los capacitores y anula toda la protección.",
+   "explicacion": "Cada paso cumple una función: apagar corta la señal de control, desconectar el negativo impide una energización por error, retirar el MSD corta el circuito de potencia y la espera con verificación confirma que no queda energía peligrosa.",
+   "malentendido": "Creer que con retirar el MSD ya no hay energía en los capacitores.",
+   "tags": [
+    "seguridad",
+    "alta-tension",
+    "desenergizacion"
+   ],
+   "alt": null,
+   "num": 151
+  },
+  {
+   "id": "q34-3",
+   "modulo": "34",
+   "tipo": "multiple_choice",
+   "enunciado": "Caso BYD Tang DM: el MCU reporta P1A8B por desequilibrio de corriente trifásica y la fase U supera a las fases V y W. ¿Cuáles tres conclusiones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es un caso de diagnóstico y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F82·s26]",
+   "concepto": "c34-1",
+   "dificultad": "avanzada",
+   "nivel": "analizar",
+   "opciones": [
+    {
+     "texto": "La fase U elevada indica que el pedal del acelerador está mal calibrado.",
+     "correcta": false,
+     "why": "La corriente de fase elevada apunta al devanado o al módulo de potencia."
+    },
+    {
+     "texto": "El daño del rodamiento puede provocar roce entre rotor y estátor y cortocircuito entre espiras.",
+     "correcta": true,
+     "why": "El desmontaje del caso confirmó esa cadena de daño mecánico y eléctrico."
+    },
+    {
+     "texto": "El caso concluyó que el fallo estaba en el sistema de frenos antibloqueo.",
+     "correcta": false,
+     "why": "El fallo estaba en el motor de tracción, no en los frenos."
+    },
+    {
+     "texto": "Un desequilibrio trifásico siempre es normal a alta velocidad de giro.",
+     "correcta": false,
+     "why": "El propio MCU lo reporta como falla; no es un comportamiento normal."
+    },
+    {
+     "texto": "El desequilibrio se corrige regulando la presión de las llantas.",
+     "correcta": false,
+     "why": "El desequilibrio es eléctrico, entre las tres fases del motor."
+    },
+    {
+     "texto": "El análisis de datos en tiempo real mostró la corriente de la fase U significativamente mayor.",
+     "correcta": true,
+     "why": "Ese dato guio el desmontaje y la inspección física del motor."
+    },
+    {
+     "texto": "Ante un desequilibrio trifásico conviene revisar el devanado y el módulo IGBT.",
+     "correcta": true,
+     "why": "El desequilibrio es signo de falla en el devanado o en el módulo de potencia."
+    },
+    {
+     "texto": "El código P1A8B indica que la batería de 12 V está descargada.",
+     "correcta": false,
+     "why": "El código apunta a un desequilibrio trifásico del motor y su controlador, no a la batería de 12 V."
+    },
+    {
+     "texto": "La solución del caso fue solo borrar el código y seguir circulando.",
+     "correcta": false,
+     "why": "El caso exigió sustituir el conjunto del motor y reprogramar el software."
+    },
+    {
+     "texto": "El código P1A8B se borra solo y no requiere prueba de manejo.",
+     "correcta": false,
+     "why": "Tras la reparación se reprograma y se hace prueba de manejo para confirmar."
+    }
+   ],
+   "respuesta_correcta": [
+    1,
+    5,
+    6
+   ],
+   "feedback": "El caso enseña a leer el síntoma con datos: P1A8B más una fase U elevada orientan al devanado y al módulo de potencia, y el desmontaje revela el origen mecánico. Un desequilibrio trifásico no se resuelve borrando el código: exige medir, inspeccionar y verificar la reparación con prueba de manejo.",
+   "explicacion": "El desequilibrio de corriente trifásica delata una asimetría en el motor o en el inversor; en el caso, el rodamiento dañado provocó roce y cortocircuito entre espiras, y la reparación fue sustituir el conjunto y reprogramar.",
+   "malentendido": "Tratar el desequilibrio trifásico como un código que se borra sin reparar la causa.",
+   "tags": [
+    "diagnostico",
+    "motor",
+    "caso"
+   ],
+   "alt": null,
+   "num": 152
+  },
+  {
+   "id": "q34-4",
+   "modulo": "34",
+   "tipo": "negative_choice",
+   "enunciado": "Sobre el método de seis pasos del diagnóstico, ¿cuáles tres acciones NO corresponden al orden descrito en el deck?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es de método y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F82·s08]",
+   "concepto": "c34-1",
+   "dificultad": "intermedia",
+   "nivel": "analizar",
+   "opciones": [
+    {
+     "texto": "Borrar los códigos de falla antes de leerlos para partir de una base limpia.",
+     "correcta": true,
+     "why": "No corresponde: primero se leen y se interpretan; el borrado va al final."
+    },
+    {
+     "texto": "Sustituir piezas por prueba y error antes de analizar los datos en tiempo real.",
+     "correcta": true,
+     "why": "No corresponde: el método prohíbe desmontar a ciegas y exige diagnosticar antes de reparar."
+    },
+    {
+     "texto": "Entrevistar al usuario para conocer cuándo y en qué condiciones aparece la falla.",
+     "correcta": false,
+     "why": "Sí corresponde: es el primer paso, recopilación y validación de información."
+    },
+    {
+     "texto": "Revisar los datos de cuadro congelado para reconstruir las condiciones de la falla.",
+     "correcta": false,
+     "why": "Sí corresponde: el deck destaca esos datos en el tercer paso."
+    },
+    {
+     "texto": "Analizar los datos en tiempo real del sistema señalado por el código.",
+     "correcta": false,
+     "why": "Sí corresponde: analizar los datos en vivo es el cuarto paso del método de diagnóstico."
+    },
+    {
+     "texto": "Verificar con prueba de manejo que la falla se eliminó después de reparar.",
+     "correcta": false,
+     "why": "Sí corresponde: la prueba de manejo que confirma la reparación cierra el sexto paso."
+    },
+    {
+     "texto": "Omitir la verificación posterior porque el código ya no aparece en el tablero.",
+     "correcta": true,
+     "why": "No corresponde: el sexto paso exige verificar el sistema antes de entregar."
+    },
+    {
+     "texto": "Comprobar los sensores o actuadores sospechosos con multímetro u osciloscopio.",
+     "correcta": false,
+     "why": "Sí corresponde: es el quinto paso, inspección de componentes."
+    },
+    {
+     "texto": "Reproducir la falla operando el vehículo durante la inspección inicial.",
+     "correcta": false,
+     "why": "Sí corresponde: reproducir la falla con el vehículo en marcha pertenece al primer paso."
+    },
+    {
+     "texto": "Leer todos los códigos DTC y distinguir fallas actuales de históricas.",
+     "correcta": false,
+     "why": "Sí corresponde: es el tercer paso del método."
+    }
+   ],
+   "respuesta_correcta": [
+    0,
+    1,
+    6
+   ],
+   "feedback": "El método avanza de la información al análisis, de la lectura de DTC a la comprobación física y termina con la verificación. Borrar antes de leer, sustituir por prueba y error u omitir la verificación rompen el ciclo y convierten el diagnóstico en una apuesta, que es justo lo que el deck busca evitar.",
+   "explicacion": "Los seis pasos forman un ciclo cerrado: recopilar y validar, analizar síntomas, leer códigos, analizar datos en tiempo real, inspeccionar componentes y reparar verificando.",
+   "malentendido": "Pensar que borrar códigos o cambiar piezas acelera el diagnóstico.",
+   "tags": [
+    "diagnostico",
+    "metodo",
+    "seis-pasos"
+   ],
+   "alt": null,
+   "num": 153
+  },
+  {
+   "id": "q34-5",
+   "modulo": "34",
+   "tipo": "image_hotspot",
+   "enunciado": "Señala el módulo de interfaz (VCI) que el escáner conecta al puerto OBD del vehículo.",
+   "imagen": "media/preguntas/q34_5_senala_el_modulo_de_interfaz__vci__que_e.jpg",
+   "imagen_ancho": 950,
+   "imagen_alto": 757,
+   "zona_correcta": {
+    "tipo": "rect",
+    "x": 0.12,
+    "y": 0.24,
+    "w": 0.28,
+    "h": 0.3
+   },
+   "tolerancia": 0.02,
+   "fuente": "[F82·s19]",
+   "concepto": "c34-1",
+   "dificultad": "intermedia",
+   "nivel": "aplicar",
+   "feedback": "El VCI traduce el protocolo del puerto OBD al que habla el escáner; sin ese módulo no hay comunicación con el vehículo. Si el cable o el conector están dañados, el escáner no ve ningún módulo y el diagnóstico se detiene.",
+   "puntuacion": {
+    "acierto": 1,
+    "error": -0.5,
+    "minimo": 0
+   },
+   "tags": [
+    "diagnostico",
+    "imagen"
+   ],
+   "num": 154
+  },
+  {
+   "id": "q35-1",
+   "modulo": "35",
+   "tipo": "multiple_choice",
+   "enunciado": "¿Cuáles tres afirmaciones describen correctamente el sistema de alta tensión del vehículo eléctrico?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es de lectura de diagramas y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F83·s04]",
+   "concepto": "c35-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "opciones": [
+    {
+     "texto": "Los vehículos convencionales usan 12 V y los comerciales 24 V en este sistema.",
+     "correcta": false,
+     "why": "Esos niveles de 12 V y 24 V corresponden al sistema de bajo voltaje."
+    },
+    {
+     "texto": "Convierte la corriente alterna trifásica del motor en corriente continua de 12 V.",
+     "correcta": false,
+     "why": "Esa conversión no describe el sistema de alta tensión ni el nivel de 12 V."
+    },
+    {
+     "texto": "Se identifica por arneses delgados de colores negro, blanco, azul y amarillo.",
+     "correcta": false,
+     "why": "Esos arneses delgados y multicolores son del sistema de baja tensión."
+    },
+    {
+     "texto": "Almacena y transmite la energía de tracción y alimenta directamente al motor.",
+     "correcta": true,
+     "why": "Es la función esencial del sistema de alta tensión descrita en el deck."
+    },
+    {
+     "texto": "Almacena la energía en la batería de plomo-ácido de 12 V.",
+     "correcta": false,
+     "why": "La energía de tracción se almacena en el paquete de baterías de alta tensión."
+    },
+    {
+     "texto": "Su función principal es la adquisición de señales de control del vehículo completo.",
+     "correcta": false,
+     "why": "La adquisición de señales corresponde al sistema de bajo voltaje."
+    },
+    {
+     "texto": "Trabaja con niveles de 300 V a 800 V o más para mover el vehículo.",
+     "correcta": true,
+     "why": "El deck fija ese rango como nivel de tensión del sistema de alta tensión."
+    },
+    {
+     "texto": "Su nivel de tensión es seguro para el cuerpo humano porque no supera los 36 V.",
+     "correcta": false,
+     "why": "Los 300 V a 800 V superan ampliamente el valor seguro de 36 V."
+    },
+    {
+     "texto": "Su arnés es robusto y se identifica con naranja o rojo llamativo.",
+     "correcta": true,
+     "why": "El color naranja o rojo es la señal visual de peligro de alta tensión."
+    },
+    {
+     "texto": "Incluye la VCU, el BMS y los sensores como componentes clave.",
+     "correcta": false,
+     "why": "Esos son componentes clave del sistema de bajo voltaje, no del bus de alta tensión."
+    }
+   ],
+   "respuesta_correcta": [
+    3,
+    6,
+    8
+   ],
+   "feedback": "El deck distingue dos campos: la alta tensión, de 300 V a 800 V, con arneses robustos naranjas o rojos que almacenan, transmiten y accionan; y la baja tensión, de 12 V o 24 V, con arneses delgados y multicolores que adquieren señales y controlan. Confundir ambos lleva a diagnosticar el circuito equivocado.",
+   "explicacion": "La separación entre alta y baja tensión es el primer criterio de lectura: define el nivel de tensión, el color y grosor del arnés y los componentes que pertenecen a cada red.",
+   "malentendido": "Creer que el arnés delgado y multicolor puede pertenecer al circuito de alta tensión.",
+   "tags": [
+    "diagramas",
+    "alta-tension",
+    "baja-tension"
+   ],
+   "alt": null,
+   "num": 155
+  },
+  {
+   "id": "q35-2",
+   "modulo": "35",
+   "tipo": "multiple_choice",
+   "enunciado": "Sobre las reglas de color y codificación de conductores, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es de lectura de diagramas y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F83·s10]",
+   "concepto": "c35-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "opciones": [
+    {
+     "texto": "La sección del conductor se expresa en mm², por ejemplo 0,5, 1,5 o 4,0.",
+     "correcta": true,
+     "why": "El deck usa esos valores para indicar la sección transversal del conductor."
+    },
+    {
+     "texto": "El color naranja identifica el circuito de baja tensión de 12 V.",
+     "correcta": false,
+     "why": "El naranja identifica alta tensión; el circuito de 12 V usa otros colores."
+    },
+    {
+     "texto": "El código del conector y el pin se escriben como pin-conector, por ejemplo 12-C203.",
+     "correcta": false,
+     "why": "El formato es código del conector-número de pin, por ejemplo C203-12."
+    },
+    {
+     "texto": "El arnés de alta tensión se identifica de forma uniforme con naranja o rojo llamativo.",
+     "correcta": true,
+     "why": "Es la convención visual que advierte del peligro de alta tensión."
+    },
+    {
+     "texto": "La codificación C203-12 indica el modelo de vehículo y el año.",
+     "correcta": false,
+     "why": "Indica el código del conector y el número de pin, no el modelo ni el año."
+    },
+    {
+     "texto": "Un cable de un solo color no puede identificarse por su letra, como R o B.",
+     "correcta": false,
+     "why": "El deck asigna letras a los colores: R rojo, B negro, O naranja, entre otros."
+    },
+    {
+     "texto": "Cuanto menor es el valor en mm², mayor es la capacidad de corriente del cable.",
+     "correcta": false,
+     "why": "Ocurre al revés: mayor valor indica mayor sección y mayor capacidad."
+    },
+    {
+     "texto": "En un cable bicolor se indica primero el color de la franja y después el principal.",
+     "correcta": false,
+     "why": "Se indica primero el color principal y después el secundario, por ejemplo R/Y."
+    },
+    {
+     "texto": "La sección del conductor no influye en la corriente que puede transportar.",
+     "correcta": false,
+     "why": "A mayor sección en mm², mayor capacidad de conducción de corriente."
+    },
+    {
+     "texto": "La codificación conector-pin, como C203-12, permite ubicar un pin concreto.",
+     "correcta": true,
+     "why": "Ese formato identifica con precisión la posición física del pin en el conector."
+    }
+   ],
+   "respuesta_correcta": [
+    0,
+    3,
+    9
+   ],
+   "feedback": "El color y la codificación son claves de lectura: naranja o rojo identifican alta tensión, el bicolor nombra primero el color principal y el formato conector-pin ubica un contacto concreto. La sección en mm² crece con la capacidad de corriente, así que subestimarla lleva a elegir un conductor inadecuado.",
+   "explicacion": "Las reglas de color, sección y codificación permiten seguir un conductor en el diagrama y en el vehículo real sin confundir circuitos ni pines.",
+   "malentendido": "Interpretar el bicolor al revés o suponer que la sección no limita la corriente.",
+   "tags": [
+    "diagramas",
+    "colores",
+    "codificacion"
+   ],
+   "alt": null,
+   "num": 156
+  },
+  {
+   "id": "q35-3",
+   "modulo": "35",
+   "tipo": "multiple_choice",
+   "enunciado": "Al leer el circuito de energización del BMS, ¿cuáles tres pasos describen correctamente la secuencia de precarga?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es de lectura de diagramas y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F83·s13]",
+   "concepto": "c35-1",
+   "dificultad": "intermedia",
+   "nivel": "aplicar",
+   "opciones": [
+    {
+     "texto": "Cerrar los relevadores principales cuando el bus alcanza el 10 % del voltaje.",
+     "correcta": false,
+     "why": "El umbral es de aproximadamente el 90 % del voltaje del bus."
+    },
+    {
+     "texto": "Cerrar los relevadores principales cuando el voltaje del bus alcanza cerca del 90 %.",
+     "correcta": true,
+     "why": "Ese umbral protege a los componentes de la corriente de irrupción."
+    },
+    {
+     "texto": "Cerrar primero los relevadores principales positivo y negativo.",
+     "correcta": false,
+     "why": "Primero se cierra el relevador de precarga; los principales van después."
+    },
+    {
+     "texto": "Verificar el voltaje del bus después de cerrar los relevadores principales, no antes.",
+     "correcta": false,
+     "why": "El voltaje se monitorea durante la precarga para decidir el cierre de los principales."
+    },
+    {
+     "texto": "Cerrar primero el relevador de precarga al recibir la orden de energización.",
+     "correcta": true,
+     "why": "Ese cierre inicia la carga del capacitor del bus a través de la resistencia."
+    },
+    {
+     "texto": "Abrir el relevador de precarga cuando el circuito principal ya es estable.",
+     "correcta": true,
+     "why": "Con el bus cargado, la precarga deja de ser necesaria."
+    },
+    {
+     "texto": "La precarga se realiza con una resistencia en paralelo a los capacitores del MCU.",
+     "correcta": false,
+     "why": "La resistencia de precarga va en serie con el relevador de precarga para limitar la corriente."
+    },
+    {
+     "texto": "Precargar el bus con el MSD desconectado para mayor seguridad.",
+     "correcta": false,
+     "why": "El MSD debe estar conectado para que el circuito principal pueda energizarse."
+    },
+    {
+     "texto": "Mantener cerrado el relevador de precarga durante toda la conducción.",
+     "correcta": false,
+     "why": "Se abre al finalizar la precarga, cuando el circuito principal queda estable."
+    },
+    {
+     "texto": "Abrir el relevador de precarga antes de cerrar los relevadores principales.",
+     "correcta": false,
+     "why": "El relevador de precarga se abre cuando el circuito principal ya es estable."
+    }
+   ],
+   "respuesta_correcta": [
+    1,
+    4,
+    5
+   ],
+   "feedback": "La precarga existe para cargar los capacitores sin una corriente de irrupción: primero cierra el relevador de precarga con su resistencia en serie, el BMS monitorea el bus y, al llegar cerca del 90 %, cierra los contactores principales y abre la precarga. Leer ese orden permite interpretar el diagrama y diagnosticar fallas de energización.",
+   "explicacion": "La secuencia es precarga, monitoreo del voltaje del bus, cierre de los contactores principales y apertura de la precarga; así se protegen el MCU y los demás capacitores.",
+   "malentendido": "Creer que los contactores principales se cierran primero y que la precarga queda activa en marcha.",
+   "tags": [
+    "diagramas",
+    "precarga",
+    "bms"
+   ],
+   "alt": null,
+   "num": 157
+  },
+  {
+   "id": "q35-4",
+   "modulo": "35",
+   "tipo": "negative_choice",
+   "enunciado": "Sobre la carga rápida de corriente continua, ¿cuáles tres afirmaciones NO son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es de lectura de diagramas y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F83·s16]",
+   "concepto": "c35-1",
+   "dificultad": "avanzada",
+   "nivel": "analizar",
+   "opciones": [
+    {
+     "texto": "La carga rápida elimina las pérdidas de conversión del OBC y repone energía con alta potencia.",
+     "correcta": false,
+     "why": "Sí es correcta: es la ventaja que describe el deck."
+    },
+    {
+     "texto": "Al iniciar la carga se despiertan la VCU, el BMS y el convertidor CC/CC.",
+     "correcta": false,
+     "why": "Sí es correcta: el sistema construye la red de trabajo de alta tensión."
+    },
+    {
+     "texto": "El cargador a bordo OBC convierte la corriente alterna en continua durante la carga rápida.",
+     "correcta": true,
+     "why": "No es correcta: en carga rápida el OBC no interviene."
+    },
+    {
+     "texto": "La corriente continua entra directamente al paquete de baterías a través del contactor de carga rápida de la PDU.",
+     "correcta": false,
+     "why": "Sí es correcta: describe la ruta directa de la carga rápida."
+    },
+    {
+     "texto": "La carga rápida usa el puerto de carga de corriente continua del vehículo.",
+     "correcta": false,
+     "why": "Sí es correcta: se conecta al puerto de carga rápida de CC."
+    },
+    {
+     "texto": "El BMS solo supervisa y no participa en la negociación con la estación de carga.",
+     "correcta": true,
+     "why": "No es correcta: el BMS negocia y ajusta la carga en tiempo real."
+    },
+    {
+     "texto": "La estación de carga y el BMS negocian el voltaje y la corriente en tiempo real.",
+     "correcta": false,
+     "why": "Sí es correcta: el control colaborativo es parte del proceso."
+    },
+    {
+     "texto": "La carga rápida utiliza el puerto de carga lenta de corriente alterna.",
+     "correcta": true,
+     "why": "No es correcta: usa el puerto de carga rápida de CC."
+    },
+    {
+     "texto": "La carga rápida evita la conversión CA-CC del cargador a bordo.",
+     "correcta": false,
+     "why": "Sí es correcta: por eso reduce pérdidas y permite alta potencia."
+    },
+    {
+     "texto": "La estación ajusta su potencia de salida según las instrucciones del BMS.",
+     "correcta": false,
+     "why": "Sí es correcta: el BMS retroalimenta temperatura y tensión."
+    }
+   ],
+   "respuesta_correcta": [
+    2,
+    5,
+    7
+   ],
+   "feedback": "En la carga rápida la corriente continua va del cargador externo al paquete por el contactor de la PDU, sin pasar por el OBC, y el BMS negocia con la estación el voltaje y la corriente. Decir que el OBC interviene, que se usa el puerto de CA o que el BMS solo supervisa son los tres errores que el deck busca corregir.",
+   "explicacion": "La lectura del diagrama de carga rápida sigue la ruta estación-puerto de CC-PDU-paquete, con el BMS como controlador de la negociación y sin conversión del OBC.",
+   "malentendido": "Suponer que la carga rápida usa el mismo camino del OBC que la carga lenta.",
+   "tags": [
+    "diagramas",
+    "carga-rapida",
+    "alta-tension"
+   ],
+   "alt": null,
+   "num": 158
+  },
+  {
+   "id": "q35-5",
+   "modulo": "35",
+   "tipo": "image_hotspot",
+   "enunciado": "En el diagrama de conversión de energía, señala el puente de transistores del convertidor.",
+   "imagen": "media/preguntas/q35_5_en_el_diagrama_de_conversion_de_energia.jpg",
+   "imagen_ancho": 1189,
+   "imagen_alto": 578,
+   "zona_correcta": {
+    "tipo": "rect",
+    "x": 0.35,
+    "y": 0.22,
+    "w": 0.18,
+    "h": 0.5
+   },
+   "tolerancia": 0.02,
+   "fuente": "[F83·s24]",
+   "concepto": "c35-1",
+   "dificultad": "avanzada",
+   "nivel": "analizar",
+   "feedback": "El puente de cuatro transistores conmuta la corriente para elevar o reducir la tensión; está dentro del recuadro discontinuo del diagrama. Si un transistor falla, el convertidor entrega una tensión incorrecta o deja de conmutar.",
+   "puntuacion": {
+    "acierto": 1,
+    "error": -0.5,
+    "minimo": 0
+   },
+   "tags": [
+    "diagnostico",
+    "imagen"
+   ],
+   "num": 159
+  },
+  {
+   "id": "q36-1",
+   "modulo": "36",
+   "tipo": "multiple_choice",
+   "enunciado": "¿Cuáles tres manifestaciones corresponden a una falla de celda o módulo de la batería?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es de clasificación de fallas y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F84·s12]",
+   "concepto": "c36-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "opciones": [
+    {
+     "texto": "Contactor pegado o incapaz de engancharse.",
+     "correcta": false,
+     "why": "Es una falla del sistema eléctrico de alta tensión."
+    },
+    {
+     "texto": "Circuito de enclavamiento de alta tensión desconectado.",
+     "correcta": false,
+     "why": "Pertenece a las fallas del sistema eléctrico de alta tensión."
+    },
+    {
+     "texto": "Aumento anormal de la resistencia interna de las celdas.",
+     "correcta": true,
+     "why": "El incremento anómalo de resistencia interna indica degradación de la celda."
+    },
+    {
+     "texto": "Falla del elemento calefactor PTC del sistema de gestión térmica.",
+     "correcta": false,
+     "why": "Es una falla del sistema de gestión térmica, no de la celda."
+    },
+    {
+     "texto": "Diferencia de voltaje excesiva entre celdas, es decir, falta de uniformidad.",
+     "correcta": true,
+     "why": "La falta de uniformidad es una manifestación típica de falla de celda."
+    },
+    {
+     "texto": "Falsa alarma o alteración del control lógico del BMS.",
+     "correcta": false,
+     "why": "Corresponde a la falla del sistema de gestión de la batería."
+    },
+    {
+     "texto": "Fuga o circulación deficiente en el circuito de enfriamiento.",
+     "correcta": false,
+     "why": "Es una falla del sistema de gestión térmica."
+    },
+    {
+     "texto": "Degradación rápida de la capacidad del paquete.",
+     "correcta": true,
+     "why": "El deck la incluye entre las manifestaciones de falla de celda o módulo."
+    },
+    {
+     "texto": "Adquisición inexacta de voltaje o temperatura por parte del BMS.",
+     "correcta": false,
+     "why": "Es una manifestación de falla del sistema de gestión de la batería."
+    },
+    {
+     "texto": "Arnés de alta tensión envejecido o roto.",
+     "correcta": false,
+     "why": "Pertenece a las fallas del sistema eléctrico de alta tensión."
+    }
+   ],
+   "respuesta_correcta": [
+    2,
+    4,
+    7
+   ],
+   "feedback": "El deck agrupa las fallas en celdas o módulos, BMS, gestión térmica y sistema eléctrico de alta tensión. En la celda se ven degradación de capacidad, diferencia de voltaje entre celdas y aumento de resistencia interna; atribuir a la celda una fuga de refrigerante o un HVIL abierto desvía el diagnóstico.",
+   "explicacion": "Cada grupo de fallas tiene manifestaciones propias: la celda pierde capacidad y uniformidad, el BMS falla en la adquisición o comunicación, la gestión térmica pierde refrigeración y la alta tensión pierde aislamiento o continuidad.",
+   "malentendido": "Confundir una falla del sistema de alta tensión con una falla de las celdas.",
+   "tags": [
+    "bateria",
+    "fallas",
+    "clasificacion"
+   ],
+   "alt": null,
+   "num": 160
+  },
+  {
+   "id": "q36-2",
+   "modulo": "36",
+   "tipo": "multiple_choice",
+   "enunciado": "Sobre la gestión térmica y los componentes de alta tensión de la batería, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es conceptual y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F84·s09]",
+   "concepto": "c36-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "opciones": [
+    {
+     "texto": "El calentador PTC enfría el paquete cuando la temperatura sube demasiado.",
+     "correcta": false,
+     "why": "El PTC calienta activamente en ambiente de baja temperatura; no enfría."
+    },
+    {
+     "texto": "El contactor se encarga de medir la temperatura de los módulos.",
+     "correcta": false,
+     "why": "El contactor conecta y desconecta el circuito principal de alta tensión."
+    },
+    {
+     "texto": "El sistema debe mantener la batería entre 0 °C y 10 °C para su óptimo desempeño.",
+     "correcta": false,
+     "why": "El deck fija el intervalo óptimo entre 25 °C y 40 °C."
+    },
+    {
+     "texto": "La gestión térmica solo actúa durante la carga rápida del vehículo.",
+     "correcta": false,
+     "why": "Actúa en carga y descarga para mantener la temperatura de operación."
+    },
+    {
+     "texto": "La solución predominante de enfriamiento es el aire a alta presión.",
+     "correcta": false,
+     "why": "La solución predominante es el enfriamiento por líquido, con bomba de agua y tuberías."
+    },
+    {
+     "texto": "El HVIL y el MSD son componentes del sistema de entretenimiento.",
+     "correcta": false,
+     "why": "Son conexiones de seguridad del sistema de alta tensión."
+    },
+    {
+     "texto": "El fusible interrumpe el circuito en milisegundos ante un cortocircuito.",
+     "correcta": true,
+     "why": "Es la protección que describe el deck para el sistema de alta tensión."
+    },
+    {
+     "texto": "El fusible se rearma automáticamente después de un cortocircuito.",
+     "correcta": false,
+     "why": "El fusible interrumpe el circuito en milisegundos y debe sustituirse."
+    },
+    {
+     "texto": "El enfriamiento predominante es por líquido, con bomba de agua y tuberías.",
+     "correcta": true,
+     "why": "El deck describe el líquido como solución predominante y el aire de alta eficiencia como alternativa."
+    },
+    {
+     "texto": "El sistema de gestión térmica busca mantener la batería entre 25 °C y 40 °C.",
+     "correcta": true,
+     "why": "Ese intervalo garantiza desempeño, vida útil y seguridad."
+    }
+   ],
+   "respuesta_correcta": [
+    6,
+    8,
+    9
+   ],
+   "feedback": "La gestión térmica mantiene la batería entre 25 °C y 40 °C con enfriamiento por líquido y calefacción PTC cuando hace frío. En el sistema de alta tensión, el contactor conmuta el circuito principal, el fusible lo interrumpe ante un cortocircuito y el HVIL con el MSD son las conexiones de seguridad que no deben confundirse.",
+   "explicacion": "La temperatura óptima de 25 °C a 40 °C y el enfriamiento por líquido son los datos clave de la gestión térmica; el fusible, el contactor y las conexiones de seguridad pertenecen al sistema eléctrico de alta tensión.",
+   "malentendido": "Asignar el enfriamiento del paquete al PTC o creer que el fusible se rearma solo.",
+   "tags": [
+    "bateria",
+    "gestion-termica",
+    "alta-tension"
+   ],
+   "alt": null,
+   "num": 161
+  },
+  {
+   "id": "q36-3",
+   "modulo": "36",
+   "tipo": "multiple_choice",
+   "enunciado": "Diagnóstico de una diferencia de voltaje excesiva entre celdas: ¿cuáles tres criterios o acciones son correctos?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es de diagnóstico y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F84·s15]",
+   "concepto": "c36-1",
+   "dificultad": "intermedia",
+   "nivel": "analizar",
+   "opciones": [
+    {
+     "texto": "La diferencia de voltaje excesiva se corrige solo borrando el código P0AA8.",
+     "correcta": false,
+     "why": "El código señala el problema; hay que corregir la uniformidad de las celdas."
+    },
+    {
+     "texto": "Para una diferencia leve se recomienda sustituir de inmediato todos los módulos.",
+     "correcta": false,
+     "why": "La diferencia leve se corrige con carga lenta y balanceo pasivo."
+    },
+    {
+     "texto": "La resistencia interna normal de un módulo debe ser superior a 100 mΩ.",
+     "correcta": false,
+     "why": "El valor normal es menor de 30 mΩ; más de 50 mΩ indica degradación grave."
+    },
+    {
+     "texto": "En celdas de fosfato de hierro y litio, una diferencia mayor de 50 mV exige sustituir todo el paquete.",
+     "correcta": false,
+     "why": "Más de 50 mV requiere atención; la sustitución se valora a partir de 300 mV."
+    },
+    {
+     "texto": "La prueba de capacidad se realiza midiendo solo el voltaje en reposo.",
+     "correcta": false,
+     "why": "Se hace con un ciclo de carga y descarga para medir la capacidad real."
+    },
+    {
+     "texto": "El balanceo activo se usa únicamente cuando la diferencia supera los 300 mV.",
+     "correcta": false,
+     "why": "El balanceo activo se emplea en diferencias moderadas, antes de sustituir módulos."
+    },
+    {
+     "texto": "El medidor de resistencia interna no aporta información sobre la salud de la celda.",
+     "correcta": false,
+     "why": "Es la herramienta esencial para evaluar el estado de salud de las celdas."
+    },
+    {
+     "texto": "Medir la resistencia interna de los módulos: el valor normal es menor de 30 mΩ.",
+     "correcta": true,
+     "why": "El deck fija ese valor de referencia para evaluar la salud de las celdas."
+    },
+    {
+     "texto": "En celdas de fosfato de hierro y litio, una diferencia mayor de 50 mV requiere atención.",
+     "correcta": true,
+     "why": "El deck usa ese umbral como señal de alerta para revisar el balanceo."
+    },
+    {
+     "texto": "Para una diferencia leve, usar carga lenta prolongada o balanceo pasivo.",
+     "correcta": true,
+     "why": "El balanceo pasivo nativo del BMS corrige diferencias pequeñas."
+    }
+   ],
+   "respuesta_correcta": [
+    7,
+    8,
+    9
+   ],
+   "feedback": "El diagnóstico combina datos y medición física: una diferencia mayor de 50 mV en fosfato de hierro y litio exige atención, la resistencia interna normal es menor de 30 mΩ y la diferencia leve se corrige con carga lenta o balanceo pasivo. Solo las diferencias severas, o una resistencia interna superior a 50 mΩ, justifican sustituir módulos.",
+   "explicacion": "El procedimiento es leer el voltaje de celda, medir la resistencia interna y decidir el método de reparación según la gravedad: balanceo pasivo, balanceo activo o sustitución de módulos.",
+   "malentendido": "Sustituir el paquete ante cualquier diferencia o ignorar la resistencia interna.",
+   "tags": [
+    "bateria",
+    "voltaje",
+    "diagnostico"
+   ],
+   "alt": null,
+   "num": 162
+  },
+  {
+   "id": "q36-4",
+   "modulo": "36",
+   "tipo": "negative_choice",
+   "enunciado": "Sobre la falla de enclavamiento de alta tensión (HVIL), ¿cuáles tres afirmaciones NO son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es de diagnóstico y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F84·s20]",
+   "concepto": "c36-1",
+   "dificultad": "intermedia",
+   "nivel": "analizar",
+   "opciones": [
+    {
+     "texto": "Los terminales desplazados hacia atrás en el conector son una causa posible.",
+     "correcta": false,
+     "why": "Sí es correcta: el deck los incluye entre las causas."
+    },
+    {
+     "texto": "La tapa del puerto de carga mal cerrada también puede activar la alarma.",
+     "correcta": false,
+     "why": "Sí es correcta: el deck lo menciona como causa posible."
+    },
+    {
+     "texto": "La continuidad normal del bucle HVIL debe ser infinita.",
+     "correcta": true,
+     "why": "No es correcta: la continuidad normal debe ser inferior a 1 Ω."
+    },
+    {
+     "texto": "La alarma se lee con el equipo de diagnóstico como código relacionado con el bucle.",
+     "correcta": false,
+     "why": "Sí es correcta: el deck menciona el código BMS_A192."
+    },
+    {
+     "texto": "Si un conector de alta tensión no está bien insertado puede activar la alarma.",
+     "correcta": false,
+     "why": "Sí es correcta: el deck lo incluye entre las causas de la falla."
+    },
+    {
+     "texto": "La falla de HVIL solo afecta el aire acondicionado y no impide energizar.",
+     "correcta": true,
+     "why": "No es correcta: el vehículo no puede ponerse en alto voltaje."
+    },
+    {
+     "texto": "Un arnés dañado suele reemplazarse completo, sin empalmes no autorizados.",
+     "correcta": false,
+     "why": "Sí es correcta: el deck prohíbe los empalmes no autorizados."
+    },
+    {
+     "texto": "La resistencia normal del circuito de enclavamiento debe ser inferior a 1 Ω.",
+     "correcta": false,
+     "why": "Sí es correcta: ese es el valor de continuidad que indica el deck."
+    },
+    {
+     "texto": "Se diagnostica por tramos midiendo la continuidad del circuito con multímetro.",
+     "correcta": false,
+     "why": "Sí es correcta: la revisión por tramos con resistencia es el método descrito."
+    },
+    {
+     "texto": "El HVIL puede puentearse sin riesgo para probar si el vehículo energiza.",
+     "correcta": true,
+     "why": "No es correcta: puentear anula una protección de seguridad."
+    }
+   ],
+   "respuesta_correcta": [
+    2,
+    5,
+    9
+   ],
+   "feedback": "El HVIL es un bucle de seguridad en serie: si un conector queda flojo, su terminal se desplaza o el arnés se rompe, el vehículo no energiza y aparece el código correspondiente. La continuidad normal es inferior a 1 Ω, el arnés se reemplaza completo y puentear el bucle está prohibido porque anula la protección.",
+   "explicacion": "La revisión por tramos con multímetro localiza la interrupción; la reparación correcta es restablecer la conexión con clic firme o sustituir el arnés o el interruptor dañado.",
+   "malentendido": "Pensar que el HVIL se puede puentear para probar o que su continuidad normal es infinita.",
+   "tags": [
+    "bateria",
+    "hvil",
+    "seguridad"
+   ],
+   "alt": null,
+   "num": 163
+  },
+  {
+   "id": "q36-5",
+   "modulo": "36",
+   "tipo": "image_hotspot",
+   "enunciado": "Señala las botas aislantes del equipo de protección personal para alta tensión.",
+   "imagen": "media/preguntas/q36_5_senala_las_botas_aislantes_del_equipo_de.jpg",
+   "imagen_ancho": 1200,
+   "imagen_alto": 1200,
+   "zona_correcta": {
+    "tipo": "rect",
+    "x": 0.68,
+    "y": 0.57,
+    "w": 0.31,
+    "h": 0.38
+   },
+   "tolerancia": 0.02,
+   "fuente": "[F84·s28]",
+   "concepto": "c36-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "feedback": "Las botas dieléctricas aíslan al técnico del potencial de masa y son parte del EPP obligatorio en trabajos con el pack. Se inspeccionan antes de cada uso y se sustituyen si presentan grietas, cortes o rigidez.",
+   "puntuacion": {
+    "acierto": 1,
+    "error": -0.5,
+    "minimo": 0
+   },
+   "tags": [
+    "diagnostico",
+    "imagen"
+   ],
+   "num": 164
+  },
+  {
+   "id": "q37-1",
+   "modulo": "37",
+   "tipo": "multiple_choice",
+   "enunciado": "¿Cuáles tres síntomas indican una falla de comunicación del BMS?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es de síntomas y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F85·s07]",
+   "concepto": "c37-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "opciones": [
+    {
+     "texto": "El nivel de líquido refrigerante del motor de combustión baja.",
+     "correcta": false,
+     "why": "El vehículo eléctrico no tiene ese circuito asociado al BMS."
+    },
+    {
+     "texto": "La presión de las llantas se desajusta con frecuencia.",
+     "correcta": false,
+     "why": "No guarda relación con la comunicación del BMS."
+    },
+    {
+     "texto": "El equipo de diagnóstico no logra conectarse y muestra tiempo de espera de comunicación.",
+     "correcta": true,
+     "why": "La falta de respuesta del BMS al equipo de diagnóstico es un síntoma directo."
+    },
+    {
+     "texto": "El vehículo no puede energizarse ni cargarse y entra en modo de emergencia.",
+     "correcta": true,
+     "why": "El deck señala la limitación de funciones críticas por falla de comunicación."
+    },
+    {
+     "texto": "Las llantas presentan desgaste irregular en los hombros.",
+     "correcta": false,
+     "why": "Es un problema de alineación o suspensión, ajeno al BMS."
+    },
+    {
+     "texto": "El limpiaparabrisas funciona a velocidad reducida.",
+     "correcta": false,
+     "why": "Es una falla del sistema de baja tensión o del motor del limpiaparabrisas."
+    },
+    {
+     "texto": "La calefacción PTC tarda en alcanzar la temperatura deseada.",
+     "correcta": false,
+     "why": "Es un síntoma de calefacción insuficiente, no de comunicación del BMS."
+    },
+    {
+     "texto": "El SOC y la autonomía restante cambian bruscamente, quedan fijos o muestran guiones.",
+     "correcta": true,
+     "why": "El deck describe esos cambios anómalos de los valores del tablero."
+    },
+    {
+     "texto": "El radio y la pantalla de entretenimiento se reinician solos.",
+     "correcta": false,
+     "why": "No es un síntoma de comunicación del BMS descrito en el deck."
+    },
+    {
+     "texto": "El aire acondicionado tarda más en enfriar el habitáculo.",
+     "correcta": false,
+     "why": "Es un síntoma del sistema de climatización, no de la comunicación del BMS."
+    }
+   ],
+   "respuesta_correcta": [
+    2,
+    3,
+    7
+   ],
+   "feedback": "Cuando el BMS pierde comunicación, el equipo de diagnóstico no conecta, el SOC y la autonomía se vuelven erráticos y el vehículo limita funciones críticas hasta impedir la energización o la carga. Distinguir esos síntomas de una falla de climatización o de ruedas es el primer filtro del diagnóstico.",
+   "explicacion": "Los síntomas de comunicación se agrupan en tres frentes: acceso del equipo de diagnóstico, datos del tablero y funciones críticas del vehículo.",
+   "malentendido": "Atribuir cualquier falla del tablero a la comunicación del BMS.",
+   "tags": [
+    "bms",
+    "comunicacion",
+    "sintomas"
+   ],
+   "alt": null,
+   "num": 165
+  },
+  {
+   "id": "q37-2",
+   "modulo": "37",
+   "tipo": "multiple_choice",
+   "enunciado": "¿Cuáles tres afirmaciones sobre la estructura física del bus CAN son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es conceptual y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F85·s06]",
+   "concepto": "c37-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "opciones": [
+    {
+     "texto": "Los nodos CAN se comunican solo cuando el vehículo está detenido.",
+     "correcta": false,
+     "why": "El intercambio es permanente y en tiempo real durante la operación."
+    },
+    {
+     "texto": "En cada extremo del bus se coloca una resistencia de terminación de 120 Ω.",
+     "correcta": true,
+     "why": "El deck describe una resistencia de 120 Ω en cada extremo."
+    },
+    {
+     "texto": "La resistencia de terminación sirve para aumentar la velocidad del bus.",
+     "correcta": false,
+     "why": "Su función es eliminar la reflexión de la señal al final de la línea."
+    },
+    {
+     "texto": "La resistencia total del bus debe ser de aproximadamente 240 Ω.",
+     "correcta": false,
+     "why": "Con dos terminaciones de 120 Ω, la resistencia total es de aproximadamente 60 Ω."
+    },
+    {
+     "texto": "El bus CAN conecta el BMS únicamente con el tablero de instrumentos.",
+     "correcta": false,
+     "why": "Conecta BMS, VCU, MCU y otros controladores del vehículo."
+    },
+    {
+     "texto": "La resistencia de terminación elimina la reflexión de la señal al final del bus.",
+     "correcta": true,
+     "why": "Esa es la función que el deck asigna a la terminación."
+    },
+    {
+     "texto": "CAN_H y CAN_L transmiten el nivel alto y bajo de forma diferencial.",
+     "correcta": true,
+     "why": "La transmisión diferencial da alta inmunidad al ruido del entorno automotriz."
+    },
+    {
+     "texto": "El bus CAN transmite las señales por una sola línea de datos.",
+     "correcta": false,
+     "why": "Usa dos líneas, CAN_H y CAN_L, con transmisión diferencial."
+    },
+    {
+     "texto": "Cada extremo del bus lleva una resistencia de terminación de 60 Ω.",
+     "correcta": false,
+     "why": "Cada extremo lleva 120 Ω; la lectura total ronda los 60 Ω."
+    },
+    {
+     "texto": "La red de área de controladores CAN no permite intercambio en tiempo real.",
+     "correcta": false,
+     "why": "El deck la describe como autopista de información rápida y en tiempo real."
+    }
+   ],
+   "respuesta_correcta": [
+    1,
+    5,
+    6
+   ],
+   "feedback": "El bus CAN usa dos líneas diferenciales, CAN_H y CAN_L, con una terminación de 120 Ω en cada extremo: en paralelo dan unos 60 Ω, que es el valor que se verifica con el multímetro. La terminación no acelera el bus, elimina la reflexión de la señal y mantiene la calidad de la comunicación.",
+   "explicacion": "La estructura física del bus, dos líneas y dos terminaciones, explica los valores esperados de voltaje diferencial y de resistencia que se usan en el diagnóstico.",
+   "malentendido": "Confundir la resistencia de cada extremo con la resistencia total del bus.",
+   "tags": [
+    "bms",
+    "can",
+    "terminacion"
+   ],
+   "alt": null,
+   "num": 166
+  },
+  {
+   "id": "q37-3",
+   "modulo": "37",
+   "tipo": "multiple_choice",
+   "enunciado": "Con el vehículo desenergizado se mide la resistencia entre los pines 6 y 14 del conector OBD. ¿Cuáles tres lecturas e interpretaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es de diagnóstico y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F85·s09]",
+   "concepto": "c37-1",
+   "dificultad": "intermedia",
+   "nivel": "aplicar",
+   "opciones": [
+    {
+     "texto": "Una lectura de 0 Ω o muy por debajo de 60 Ω indica cortocircuito.",
+     "correcta": true,
+     "why": "La resistencia anómalamente baja delata un cortocircuito entre las líneas del bus."
+    },
+    {
+     "texto": "El valor esperado entre CAN_H y CAN_L es de 12 Ω en condiciones normales.",
+     "correcta": false,
+     "why": "El valor de referencia es de aproximadamente 60 Ω."
+    },
+    {
+     "texto": "Una lectura de infinito indica que el bus está en cortocircuito.",
+     "correcta": false,
+     "why": "Una lectura infinita indica un circuito abierto en el bus de datos."
+    },
+    {
+     "texto": "La medición de resistencia del bus se hace entre los pines 4 y 5 del OBD.",
+     "correcta": false,
+     "why": "El par correcto es el pin 6 para CAN_H y el pin 14 para CAN_L."
+    },
+    {
+     "texto": "Una lectura de 0 Ω indica que el bus está correctamente terminado.",
+     "correcta": false,
+     "why": "0 Ω o muy por debajo de 60 Ω indica cortocircuito en el bus."
+    },
+    {
+     "texto": "Si la lectura es de 60 Ω, el bus está defectuoso y debe repararse.",
+     "correcta": false,
+     "why": "60 Ω es el valor normal del bus con sus dos terminaciones."
+    },
+    {
+     "texto": "La medición debe hacerse con el encendido en ON para obtener un valor válido.",
+     "correcta": false,
+     "why": "La resistencia del bus se mide con el interruptor de encendido desconectado."
+    },
+    {
+     "texto": "Una lectura cercana a 60 Ω indica que el bus y sus terminaciones están normales.",
+     "correcta": true,
+     "why": "Dos resistencias de 120 Ω en paralelo dan aproximadamente 60 Ω."
+    },
+    {
+     "texto": "Una lectura de 120 Ω indica que las dos resistencias de terminación están bien.",
+     "correcta": false,
+     "why": "120 Ω sugiere un solo resistor de terminación en funcionamiento."
+    },
+    {
+     "texto": "Una lectura infinita indica un circuito abierto en el bus.",
+     "correcta": true,
+     "why": "El deck asocia el infinito con la interrupción del bus."
+    }
+   ],
+   "respuesta_correcta": [
+    0,
+    7,
+    9
+   ],
+   "feedback": "La prueba de resistencia del bus se hace desenergizada entre los pines 6 y 14 del OBD: cerca de 60 Ω indica dos terminaciones sanas, infinito delata un circuito abierto y 0 Ω o muy por debajo de 60 Ω señala un cortocircuito. Interpretar bien esos tres valores evita cambiar piezas sin fundamento.",
+   "explicacion": "El valor de 60 Ω resulta de dos resistencias de 120 Ω en paralelo; una lectura de 120 Ω indica que solo una terminación está operando y el infinito o el cero muestran interrupción o cortocircuito.",
+   "malentendido": "Medir la resistencia del bus con el encendido en ON o creer que 120 Ω es el valor normal.",
+   "tags": [
+    "bms",
+    "can",
+    "diagnostico"
+   ],
+   "alt": null,
+   "num": 167
+  },
+  {
+   "id": "q37-4",
+   "modulo": "37",
+   "tipo": "negative_choice",
+   "enunciado": "Sobre la pérdida de capacidad de la batería, ¿cuáles tres afirmaciones NO son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es conceptual y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F85·s17]",
+   "concepto": "c37-1",
+   "dificultad": "intermedia",
+   "nivel": "analizar",
+   "opciones": [
+    {
+     "texto": "El envejecimiento de la batería depende solo del tiempo y no de los ciclos.",
+     "correcta": true,
+     "why": "No es correcta: el envejecimiento cíclico es el factor principal."
+    },
+    {
+     "texto": "La sustitución de módulos es el medio de reparación profunda más rentable.",
+     "correcta": false,
+     "why": "Sí es correcta: el deck la describe con ese criterio."
+    },
+    {
+     "texto": "Con SOH inferior al 80 % el rendimiento de la batería disminuye significativamente.",
+     "correcta": false,
+     "why": "Sí es correcta: ese es el umbral que indica el deck."
+    },
+    {
+     "texto": "La prueba de capacidad por carga y descarga completa es el método de referencia.",
+     "correcta": false,
+     "why": "Sí es correcta: es el método que describe el deck para calcular el SOH."
+    },
+    {
+     "texto": "La calibración del SOC permite eliminar errores de estimación del software.",
+     "correcta": false,
+     "why": "Sí es correcta: el BMS reaprende y corrige su estimación."
+    },
+    {
+     "texto": "Los hábitos de uso y las temperaturas elevadas aceleran la pérdida de capacidad.",
+     "correcta": false,
+     "why": "Sí es correcta: el uso abusivo acelera el envejecimiento."
+    },
+    {
+     "texto": "El envejecimiento cíclico depende del número de ciclos de carga y descarga.",
+     "correcta": false,
+     "why": "Sí es correcta: es el factor principal de reducción de la vida útil."
+    },
+    {
+     "texto": "El SOH se calcula como capacidad nominal entre capacidad real por 100 %.",
+     "correcta": true,
+     "why": "No es correcta: la fórmula correcta es capacidad real entre capacidad nominal."
+    },
+    {
+     "texto": "El SOH se calcula como capacidad real entre capacidad nominal por 100 %.",
+     "correcta": false,
+     "why": "Sí es correcta: es la fórmula que da el deck."
+    },
+    {
+     "texto": "La capacidad perdida se recupera por completo aplicando un balanceo activo.",
+     "correcta": true,
+     "why": "No es correcta: la pérdida de capacidad es irreversible."
+    }
+   ],
+   "respuesta_correcta": [
+    0,
+    7,
+    9
+   ],
+   "feedback": "La pérdida de capacidad es irreversible y se mide con el SOH, capacidad real entre capacidad nominal. El balanceo activo mantiene la uniformidad pero no recupera capacidad, y el envejecimiento depende tanto del tiempo como de los ciclos y de los hábitos de uso, por eso las tres afirmaciones descartadas son falsas.",
+   "explicacion": "El SOH por debajo del 80 % marca la degradación significativa; la prueba de capacidad es el método de referencia y la sustitución de módulos es la reparación profunda más rentable para recuperar capacidad utilizable.",
+   "malentendido": "Creer que el balanceo o la calibración del SOC devuelven la capacidad perdida.",
+   "tags": [
+    "bms",
+    "bateria",
+    "capacidad"
+   ],
+   "alt": null,
+   "num": 168
+  },
+  {
+   "id": "q37-5",
+   "modulo": "37",
+   "tipo": "image_hotspot",
+   "enunciado": "Señala el conector de la celda pouch por donde se mide su resistencia interna con las puntas del medidor.",
+   "imagen": "media/preguntas/q37_5_conector_de_la_celda.jpg",
+   "imagen_ancho": 800,
+   "imagen_alto": 800,
+   "zona_correcta": {
+    "tipo": "rect",
+    "x": 0.13,
+    "y": 0.665,
+    "w": 0.15,
+    "h": 0.12
+   },
+   "tolerancia": 0.02,
+   "fuente": "[F85·s21]",
+   "concepto": "c37-1",
+   "dificultad": "intermedia",
+   "nivel": "aplicar",
+   "feedback": "El conector es el punto de acceso eléctrico a la celda: ahí se aplican las puntas del medidor de resistencia interna. Una lectura alta respecto a las demás celdas del módulo delata una unión deficiente o una celda degradada.",
+   "puntuacion": {
+    "acierto": 1,
+    "error": -0.5,
+    "minimo": 0
+   },
+   "tags": [
+    "diagnostico",
+    "imagen"
+   ],
+   "num": 169
+  },
+  {
+   "id": "q38-1",
+   "modulo": "38",
+   "tipo": "multiple_choice",
+   "enunciado": "¿Cuáles tres afirmaciones describen correctamente el resolver del motor de tracción?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es conceptual y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F86·s08]",
+   "concepto": "c38-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "opciones": [
+    {
+     "texto": "Una señal anormal del resolver puede impedir el arranque o descontrolar el motor.",
+     "correcta": true,
+     "why": "La precisión de la señal determina la precisión del control del motor."
+    },
+    {
+     "texto": "Su señal no influye en el arranque ni en el control del motor.",
+     "correcta": false,
+     "why": "Si la señal es anormal, el motor no arranca o corre fuera de control."
+    },
+    {
+     "texto": "Es el módulo de potencia que conmuta la corriente del motor.",
+     "correcta": false,
+     "why": "El módulo de potencia es el IGBT del controlador, no el resolver."
+    },
+    {
+     "texto": "Detecta con precisión la posición y la velocidad de giro del rotor.",
+     "correcta": true,
+     "why": "Es la base para el control vectorial del motor."
+    },
+    {
+     "texto": "Genera dos señales eléctricas, senoidal y cosenoidal, desfasadas 90 grados.",
+     "correcta": true,
+     "why": "El controlador decodifica esas señales ortogonales para calcular la posición."
+    },
+    {
+     "texto": "Sustituye al módulo IGBT cuando este falla.",
+     "correcta": false,
+     "why": "Son componentes distintos: el IGBT conmuta potencia y el resolver mide posición."
+    },
+    {
+     "texto": "Mide directamente la temperatura del estátor y del rotor.",
+     "correcta": false,
+     "why": "La temperatura se mide con sensores de temperatura, no con el resolver."
+    },
+    {
+     "texto": "Carga el capacitor del bus de alta tensión antes de energizar el motor.",
+     "correcta": false,
+     "why": "Esa función es de la precarga del circuito de alta tensión."
+    },
+    {
+     "texto": "Convierte la corriente continua de la batería en corriente alterna trifásica.",
+     "correcta": false,
+     "why": "Esa conversión la realiza el MCU mediante inversión."
+    },
+    {
+     "texto": "Reduce la corriente de irrupción del compresor del aire acondicionado.",
+     "correcta": false,
+     "why": "No tiene relación con el compresor del aire acondicionado."
+    }
+   ],
+   "respuesta_correcta": [
+    0,
+    3,
+    4
+   ],
+   "feedback": "El resolver es el ojo del sistema de tracción: detecta la posición y la velocidad del rotor con dos señales seno y coseno desfasadas 90 grados, y el controlador las decodifica para el control vectorial. Sin esa señal fiable el motor puede no arrancar o perder el control, así que su comprobación es obligatoria en el diagnóstico.",
+   "explicacion": "La inducción electromagnética convierte el ángulo del rotor en dos señales ortogonales; al decodificarlas, el MCU calcula la posición exacta y ajusta su control en tiempo real.",
+   "malentendido": "Confundir el resolver con un sensor de temperatura o con el módulo de potencia.",
+   "tags": [
+    "motor",
+    "resolver",
+    "sensores"
+   ],
+   "alt": null,
+   "num": 170
+  },
+  {
+   "id": "q38-2",
+   "modulo": "38",
+   "tipo": "multiple_choice",
+   "enunciado": "¿Cuáles tres afirmaciones sobre el motor de tracción y el MCU son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es conceptual y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F86·s02]",
+   "concepto": "c38-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "opciones": [
+    {
+     "texto": "La recuperación de energía cinética ocurre solo con el vehículo detenido.",
+     "correcta": false,
+     "why": "Ocurre al frenar o desacelerar por inercia, con el vehículo en movimiento."
+    },
+    {
+     "texto": "El motor determina la velocidad máxima, la aceleración y la capacidad de ascenso.",
+     "correcta": true,
+     "why": "Son las prestaciones que el deck atribuye al motor de tracción."
+    },
+    {
+     "texto": "El MCU recupera energía cinética durante el frenado para cargar la batería de 12 V.",
+     "correcta": false,
+     "why": "La energía recuperada se envía a la batería de tracción, no a la de 12 V."
+    },
+    {
+     "texto": "El motor de tracción entrega corriente alterna directamente a la batería.",
+     "correcta": false,
+     "why": "La batería trabaja en corriente continua; el MCU rectifica la energía recuperada."
+    },
+    {
+     "texto": "El MCU convierte la energía mecánica del motor en energía química para la batería.",
+     "correcta": false,
+     "why": "El MCU convierte corriente continua en alterna trifásica y rectifica durante la recuperación."
+    },
+    {
+     "texto": "El MCU recupera energía cinética al frenar y desacelerar por inercia.",
+     "correcta": true,
+     "why": "La recuperación de energía cinética al frenar aumenta la autonomía del vehículo."
+    },
+    {
+     "texto": "El motor de tracción funciona con corriente continua de la batería sin conversión.",
+     "correcta": false,
+     "why": "El motor trabaja con corriente alterna trifásica; el MCU la genera."
+    },
+    {
+     "texto": "El motor de tracción determina solo la autonomía y no las prestaciones del vehículo.",
+     "correcta": false,
+     "why": "Determina la velocidad máxima, la aceleración y la capacidad de ascenso."
+    },
+    {
+     "texto": "El MCU ajusta la velocidad de giro, el par y el sentido de giro del motor.",
+     "correcta": true,
+     "why": "Recibe instrucciones de la VCU y controla esos parámetros en tiempo real."
+    },
+    {
+     "texto": "El MCU es el encargado de almacenar la energía eléctrica del vehículo.",
+     "correcta": false,
+     "why": "El almacenamiento de energía corresponde al paquete de baterías, no al MCU."
+    }
+   ],
+   "respuesta_correcta": [
+    1,
+    5,
+    8
+   ],
+   "feedback": "El motor es el corazón del sistema: define velocidad máxima, aceleración y ascenso, y trabaja con corriente alterna trifásica. El MCU es el cerebro: recibe las órdenes de la VCU, ajusta velocidad, par y sentido de giro, y recupera energía cinética al frenar o desacelerar para devolverla a la batería de tracción.",
+   "explicacion": "Los papeles son complementarios: el motor convierte energía y el MCU la administra; el almacenamiento queda en el paquete de baterías y el convertidor CC/CC alimenta la red de 12 V.",
+   "malentendido": "Creer que el MCU almacena energía o que el motor funciona directamente con corriente continua.",
+   "tags": [
+    "motor",
+    "mcu",
+    "traccion"
+   ],
+   "alt": null,
+   "num": 171
+  },
+  {
+   "id": "q38-3",
+   "modulo": "38",
+   "tipo": "multiple_choice",
+   "enunciado": "Diagnóstico de una falla a tierra del devanado del estátor: ¿cuáles tres criterios o acciones son correctos?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es de diagnóstico y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F86·s14]",
+   "concepto": "c38-1",
+   "dificultad": "intermedia",
+   "nivel": "analizar",
+   "opciones": [
+    {
+     "texto": "La prueba de aislamiento se hace entre las fases U y V del devanado.",
+     "correcta": false,
+     "why": "La prueba a tierra se hace entre devanado y carcasa."
+    },
+    {
+     "texto": "Una resistencia demasiado baja permite concluir que hay falla a tierra.",
+     "correcta": true,
+     "why": "La medición cuantitativa confirma el camino de fuga hacia la carcasa."
+    },
+    {
+     "texto": "Una resistencia de aislamiento de 5 MΩ se considera normal.",
+     "correcta": false,
+     "why": "El valor de referencia normal es igual o mayor a 500 MΩ."
+    },
+    {
+     "texto": "Conectar una punta al terminal del devanado y la otra a la carcasa metálica del motor.",
+     "correcta": true,
+     "why": "Ese montaje mide el aislamiento entre devanado y tierra."
+    },
+    {
+     "texto": "El megóhmetro sustituye la medición de resistencia de las tres fases.",
+     "correcta": false,
+     "why": "Son pruebas distintas: continuidad de fases y aislamiento a tierra."
+    },
+    {
+     "texto": "El devanado con falla a tierra puede repararse con cinta aislante en el conector.",
+     "correcta": false,
+     "why": "El deck propone rebobinado profesional o sustitución del conjunto."
+    },
+    {
+     "texto": "Si la resistencia de aislamiento es baja, el devanado está en buen estado.",
+     "correcta": false,
+     "why": "Una resistencia baja indica falla a tierra o aislamiento deteriorado."
+    },
+    {
+     "texto": "El valor de aislamiento normal suele exigir 500 MΩ o más.",
+     "correcta": true,
+     "why": "El deck fija ese criterio para considerar normal el aislamiento."
+    },
+    {
+     "texto": "La prueba de aislamiento se hace con el sistema de alta tensión energizado.",
+     "correcta": false,
+     "why": "La prueba exige desenergizar y descargar el sistema antes de medir."
+    },
+    {
+     "texto": "La falla a tierra se corrige girando la manivela del megóhmetro más rápido.",
+     "correcta": false,
+     "why": "La velocidad de giro no corrige la falla; solo afecta la lectura."
+    }
+   ],
+   "respuesta_correcta": [
+    1,
+    3,
+    7
+   ],
+   "feedback": "La falla a tierra se mide con megóhmetro entre el terminal del devanado y la carcasa, con el sistema desenergizado: el aislamiento normal suele exigir 500 MΩ o más y un valor bajo confirma el camino de fuga. La reparación es profesional, con rebobinado o sustitución del conjunto, nunca con cinta aislante.",
+   "explicacion": "La prueba de aislamiento es distinta de la medición de resistencia entre fases; la primera detecta fugas a tierra y la segunda detecta circuitos abiertos o cortocircuitos entre espiras.",
+   "malentendido": "Medir aislamiento con el sistema energizado o reparar una falla a tierra con cinta.",
+   "tags": [
+    "motor",
+    "aislamiento",
+    "megohmetro"
+   ],
+   "alt": null,
+   "num": 172
+  },
+  {
+   "id": "q38-4",
+   "modulo": "38",
+   "tipo": "negative_choice",
+   "enunciado": "Sobre la falla del rodamiento del motor de tracción, ¿cuáles tres afirmaciones NO corresponden al deck?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es de diagnóstico y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F86·s11]",
+   "concepto": "c38-1",
+   "dificultad": "intermedia",
+   "nivel": "analizar",
+   "opciones": [
+    {
+     "texto": "Se localiza el origen del ruido apoyando una varilla de auscultación en la carcasa.",
+     "correcta": false,
+     "why": "Sí corresponde: la auscultación es el método que describe el deck."
+    },
+    {
+     "texto": "Se diagnostica midiendo la resistencia de las tres fases del devanado.",
+     "correcta": true,
+     "why": "No corresponde: esa prueba es del devanado del estátor, no del rodamiento."
+    },
+    {
+     "texto": "La reparación consiste en sustituir el rodamiento por uno del mismo modelo.",
+     "correcta": false,
+     "why": "Sí corresponde: es la estrategia de reparación descrita."
+    },
+    {
+     "texto": "Provoca zumbidos, roces o golpeteos periódicos durante el funcionamiento.",
+     "correcta": false,
+     "why": "Sí corresponde: son los síntomas acústicos que describe el deck."
+    },
+    {
+     "texto": "El ruido no aporta información y debe ignorarse hasta que el motor deje de girar.",
+     "correcta": true,
+     "why": "No corresponde: la auscultación es una técnica de diagnóstico del deck."
+    },
+    {
+     "texto": "Al montar el rodamiento nuevo se comprueba la concentricidad para evitar fallas prematuras.",
+     "correcta": false,
+     "why": "Sí corresponde: el deck lo indica como precaución."
+    },
+    {
+     "texto": "El rodamiento dañado se repara rebobinando el devanado del estátor.",
+     "correcta": true,
+     "why": "No corresponde: rebobinar es para fallas del devanado."
+    },
+    {
+     "texto": "Puede detectarse por fuga de grasa o aceite en las conexiones del motor.",
+     "correcta": false,
+     "why": "Sí corresponde: la inspección visual busca esas fugas."
+    },
+    {
+     "texto": "Puede producir vibración intensa del motor o de la carrocería.",
+     "correcta": false,
+     "why": "Sí corresponde: la vibración es un síntoma de la falla."
+    },
+    {
+     "texto": "Aumenta de forma anormal la temperatura en la zona del rodamiento.",
+     "correcta": false,
+     "why": "Sí corresponde: el deck lo menciona como síntoma."
+    }
+   ],
+   "respuesta_correcta": [
+    1,
+    4,
+    6
+   ],
+   "feedback": "El rodamiento se diagnostica por el ruido, la vibración y la temperatura, con auscultación y revisión de fugas de grasa, y se repara sustituyéndolo y comprobando la concentricidad al montar. Medir la resistencia de fases, ignorar el ruido o rebobinar el estátor no corresponden a esta falla mecánica.",
+   "explicacion": "La falla mecánica del rodamiento se reconoce por síntomas acústicos y vibratorios; la eléctrica del devanado se reconoce por desequilibrio de resistencia y aislamiento.",
+   "malentendido": "Confundir la falla del rodamiento con la del devanado y atribuirle pruebas eléctricas.",
+   "tags": [
+    "motor",
+    "rodamiento",
+    "diagnostico"
+   ],
+   "alt": null,
+   "num": 173
+  },
+  {
+   "id": "q38-5",
+   "modulo": "38",
+   "tipo": "image_hotspot",
+   "enunciado": "Señala el módulo IGBT de potencia del controlador del motor.",
+   "imagen": "media/preguntas/q38_5_modulo_igbt_de_potencia.jpg",
+   "imagen_ancho": 900,
+   "imagen_alto": 639,
+   "zona_correcta": {
+    "tipo": "rect",
+    "x": 0.06,
+    "y": 0.22,
+    "w": 0.87,
+    "h": 0.55
+   },
+   "tolerancia": 0.02,
+   "fuente": "[F86·s16]",
+   "concepto": "c38-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "feedback": "El módulo IGBT conmuta la corriente del motor y sus terminales disipan el calor de la conmutación. Un IGBT en corto deja el puente sin control, y el motor pierde par o se protege.",
+   "puntuacion": {
+    "acierto": 1,
+    "error": -0.5,
+    "minimo": 0
+   },
+   "tags": [
+    "diagnostico",
+    "imagen"
+   ],
+   "num": 174
+  },
+  {
+   "id": "q39-1",
+   "modulo": "39",
+   "tipo": "multiple_choice",
+   "enunciado": "¿Cuáles tres componentes internos de la unidad de distribución de alta tensión (PDU) describe el deck?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es conceptual y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F87·s07]",
+   "concepto": "c39-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "opciones": [
+    {
+     "texto": "Sensor de posición del pedal del acelerador.",
+     "correcta": false,
+     "why": "Es un sensor de la VCU para interpretar la intención del conductor."
+    },
+    {
+     "texto": "Módulo de potencia IGBT del controlador.",
+     "correcta": false,
+     "why": "El IGBT está en el MCU, no dentro de la PDU."
+    },
+    {
+     "texto": "Batería de bajo voltaje de 12 V.",
+     "correcta": false,
+     "why": "La batería de 12 V alimenta el sistema de bajo voltaje, no la PDU."
+    },
+    {
+     "texto": "Fusibles de alta tensión.",
+     "correcta": true,
+     "why": "Cortan el circuito ante cortocircuito o sobrecarga grave."
+    },
+    {
+     "texto": "Contactores principales positivo y negativo.",
+     "correcta": true,
+     "why": "Conectan y desconectan el circuito principal de alimentación de alta tensión."
+    },
+    {
+     "texto": "Compresor eléctrico del aire acondicionado.",
+     "correcta": false,
+     "why": "Es una carga de alta tensión que la PDU alimenta, no un componente interno."
+    },
+    {
+     "texto": "Contactor de precarga y resistencia de precarga.",
+     "correcta": true,
+     "why": "Cargan gradualmente el capacitor de alta tensión para evitar corrientes de irrupción."
+    },
+    {
+     "texto": "Bomba de agua del circuito de refrigeración.",
+     "correcta": false,
+     "why": "La bomba pertenece al sistema de gestión térmica."
+    },
+    {
+     "texto": "Resistor del resolver del motor de tracción.",
+     "correcta": false,
+     "why": "El resolver pertenece al motor y al MCU, no a la PDU."
+    },
+    {
+     "texto": "Radiador de calefacción del habitáculo.",
+     "correcta": false,
+     "why": "Pertenece al sistema de climatización del habitáculo, no a la distribución de alta tensión."
+    }
+   ],
+   "respuesta_correcta": [
+    3,
+    4,
+    6
+   ],
+   "feedback": "La PDU concentra los contactores principales, el contactor y la resistencia de precarga, los fusibles de alta tensión y el sensor de corriente. Identificar esos componentes permite leer su circuito y entender por qué una falla de contactor, de precarga o de fusible deja al vehículo sin alta tensión.",
+   "explicacion": "La PDU es el interruptor principal y el centro de distribución: conmuta el bus, protege con fusibles, precarga los capacitores y mide la corriente que entrega.",
+   "malentendido": "Incluir dentro de la PDU cargas externas como el compresor o sensores del pedal.",
+   "tags": [
+    "pdu",
+    "alta-tension",
+    "distribucion"
+   ],
+   "alt": null,
+   "num": 175
+  },
+  {
+   "id": "q39-2",
+   "modulo": "39",
+   "tipo": "multiple_choice",
+   "enunciado": "¿Cuáles tres componentes del sistema de carga y su función son correctos?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es conceptual y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F87·s13]",
+   "concepto": "c39-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "opciones": [
+    {
+     "texto": "El BMS controla voltaje y corriente de carga para garantizar la seguridad.",
+     "correcta": true,
+     "why": "Es su función de comandante del proceso de carga."
+    },
+    {
+     "texto": "El puerto de carga es un componente de la PDU y no una interfaz del vehículo.",
+     "correcta": false,
+     "why": "El puerto es la interfaz física que conecta el vehículo con la estación."
+    },
+    {
+     "texto": "El cargador a bordo (OBC) convierte la corriente alterna en continua.",
+     "correcta": true,
+     "why": "Es el componente central de conversión CA-CC de la carga lenta."
+    },
+    {
+     "texto": "El convertidor CC/CC eleva la tensión de 12 V a 800 V para cargar el paquete.",
+     "correcta": false,
+     "why": "El CC/CC convierte la alta tensión en 12 V para la red de bajo voltaje."
+    },
+    {
+     "texto": "El puerto de carga lenta de CA permite la carga rápida de corriente continua.",
+     "correcta": false,
+     "why": "La carga rápida usa el puerto de CC; el de CA es para carga lenta."
+    },
+    {
+     "texto": "El BMS no interviene en la comunicación con la estación de carga.",
+     "correcta": false,
+     "why": "El BMS se comunica en tiempo real con la estación de carga."
+    },
+    {
+     "texto": "El convertidor CC/CC transforma la alta tensión en 12 V para el sistema de bajo voltaje.",
+     "correcta": true,
+     "why": "Alimenta luces, limpiaparabrisas y control central, entre otros."
+    },
+    {
+     "texto": "El OBC controla directamente la temperatura de las celdas durante la carga.",
+     "correcta": false,
+     "why": "La temperatura la monitorea el BMS, que ajusta la corriente."
+    },
+    {
+     "texto": "El puerto de carga rápida de CC convierte la corriente alterna en continua.",
+     "correcta": false,
+     "why": "La conversión la hace el OBC en carga lenta; la carga rápida recibe corriente continua."
+    },
+    {
+     "texto": "El BMS solo informa el estado de la batería y no controla la carga.",
+     "correcta": false,
+     "why": "El BMS es el comandante del proceso y controla voltaje y corriente de carga."
+    }
+   ],
+   "respuesta_correcta": [
+    0,
+    2,
+    6
+   ],
+   "feedback": "En la carga lenta el OBC convierte CA en CC, el convertidor CC/CC mantiene la red de 12 V y el BMS dirige el proceso controlando voltaje y corriente mientras se comunica con la estación. El puerto es la interfaz y la carga rápida usa corriente continua directa, sin conversión del OBC.",
+   "explicacion": "Cada componente cumple una función distinta: puerto como interfaz, OBC como convertidor CA-CC, CC/CC como enlace con la red de 12 V y BMS como controlador del proceso.",
+   "malentendido": "Atribuir la conversión CA-CC al puerto de carga o la regulación de la carga al OBC.",
+   "tags": [
+    "carga",
+    "obc",
+    "bms"
+   ],
+   "alt": null,
+   "num": 176
+  },
+  {
+   "id": "q39-3",
+   "modulo": "39",
+   "tipo": "multiple_choice",
+   "enunciado": "Ante una falla del contactor de la PDU, ¿cuáles tres comprobaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es de diagnóstico y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F87·s11]",
+   "concepto": "c39-1",
+   "dificultad": "intermedia",
+   "nivel": "aplicar",
+   "opciones": [
+    {
+     "texto": "Medir la resistencia de la bobina con el sistema energizado.",
+     "correcta": false,
+     "why": "La resistencia de la bobina se mide con el sistema desenergizado."
+    },
+    {
+     "texto": "El contactor se abre y cierra repetidamente porque la batería de 12 V está nueva.",
+     "correcta": false,
+     "why": "El deck atribuye los clics repetidos a contactos quemados o a la bobina."
+    },
+    {
+     "texto": "Sustituir el fusible de alta tensión por uno de mayor capacidad para probar.",
+     "correcta": false,
+     "why": "El fusible debe mantener su especificación original por seguridad."
+    },
+    {
+     "texto": "Escuchar la PDU al energizar: un contactor sano emite un solo clic claro.",
+     "correcta": true,
+     "why": "La evaluación auditiva es el primer método que indica el deck."
+    },
+    {
+     "texto": "Medir la resistencia de la bobina con el sistema desenergizado.",
+     "correcta": true,
+     "why": "Esa medición confirma si la bobina está abierta o en cortocircuito."
+    },
+    {
+     "texto": "La falla del contactor no puede provocar pérdida de potencia en marcha.",
+     "correcta": false,
+     "why": "El deck menciona la pérdida repentina de potencia durante la conducción."
+    },
+    {
+     "texto": "El ruido de clic repetido es normal y no requiere diagnóstico.",
+     "correcta": false,
+     "why": "El deck lo describe como síntoma de contactos quemados o de la bobina."
+    },
+    {
+     "texto": "Limpiar los contactos quemados con lija y reutilizar el contactor.",
+     "correcta": false,
+     "why": "El deck no propone limar contactos; describe la falla y su diagnóstico."
+    },
+    {
+     "texto": "Un contactor pegado impide la energización porque abre el circuito.",
+     "correcta": false,
+     "why": "Un contactor pegado no abre el circuito; el síntoma es no poder cortarlo."
+    },
+    {
+     "texto": "Con el contactor cerrado, medir la continuidad entre los terminales de los contactos principales.",
+     "correcta": true,
+     "why": "Esa prueba comprueba el estado de los contactos de potencia."
+    }
+   ],
+   "respuesta_correcta": [
+    3,
+    4,
+    9
+   ],
+   "feedback": "El contactor se revisa primero de oído: un solo clic claro al cerrar es señal de buen estado. Después se mide la resistencia de la bobina con el sistema desenergizado y la continuidad de los contactos principales con el contactor cerrado; limpiar contactos quemados o aumentar el fusible no son reparaciones válidas.",
+   "explicacion": "La falla del contactor se origina en contactos quemados o pegados o en una bobina abierta; el diagnóstico combina la evaluación auditiva y la medición de bobina y contactos.",
+   "malentendido": "Medir la bobina con el sistema energizado o reutilizar contactos quemados.",
+   "tags": [
+    "pdu",
+    "contactor",
+    "diagnostico"
+   ],
+   "alt": null,
+   "num": 177
+  },
+  {
+   "id": "q39-4",
+   "modulo": "39",
+   "tipo": "negative_choice",
+   "enunciado": "Sobre el procedimiento de energización del sistema de alta tensión, ¿cuáles tres afirmaciones NO son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo es conceptual y no requiere figura.",
+   "imagen_src": null,
+   "fuente": "[F87·s08]",
+   "concepto": "c39-1",
+   "dificultad": "avanzada",
+   "nivel": "analizar",
+   "opciones": [
+    {
+     "texto": "La autoprueba se centra en la resistencia de aislamiento y en el estado del enclavamiento.",
+     "correcta": false,
+     "why": "Sí es correcta: el deck indica esos dos focos de la autoprueba."
+    },
+    {
+     "texto": "El BMS ordena el cierre del contactor de precarga al superar la autoprueba.",
+     "correcta": false,
+     "why": "Sí es correcta: ese cierre inicia la precarga."
+    },
+    {
+     "texto": "El sistema entra en READY cuando el circuito principal queda estable.",
+     "correcta": false,
+     "why": "Sí es correcta: el bus estabilizado habilita el estado READY."
+    },
+    {
+     "texto": "El contactor principal se cierra antes de que termine la precarga.",
+     "correcta": true,
+     "why": "No es correcta: el principal se cierra una vez completada la precarga."
+    },
+    {
+     "texto": "El contactor de precarga permanece cerrado durante toda la conducción.",
+     "correcta": true,
+     "why": "No es correcta: se abre al completar la precarga."
+    },
+    {
+     "texto": "Al finalizar la precarga, el BMS abre el contactor de precarga.",
+     "correcta": false,
+     "why": "Sí es correcta: la precarga deja de ser necesaria con el bus cargado."
+    },
+    {
+     "texto": "El conductor presiona el botón de inicio y el BMS se despierta y hace la autoprueba.",
+     "correcta": false,
+     "why": "Sí es correcta: es el primer paso del procedimiento."
+    },
+    {
+     "texto": "La autoprueba del BMS no revisa la resistencia de aislamiento ni el HVIL.",
+     "correcta": true,
+     "why": "No es correcta: la autoprueba revisa precisamente esos dos aspectos."
+    },
+    {
+     "texto": "El testigo READY se enciende cuando el voltaje del bus se estabiliza.",
+     "correcta": false,
+     "why": "Sí es correcta: es el último paso del procedimiento."
+    },
+    {
+     "texto": "La precarga carga el capacitor del bus a través de la resistencia de precarga.",
+     "correcta": false,
+     "why": "Sí es correcta: así se evita la corriente de irrupción."
+    }
+   ],
+   "respuesta_correcta": [
+    3,
+    4,
+    7
+   ],
+   "feedback": "La energización sigue una secuencia lógica: el BMS despierta y hace autoprueba de aislamiento y HVIL, cierra la precarga para cargar el capacitor, cierra los contactores principales al estabilizarse el bus y abre la precarga. Invertir el orden o creer que la precarga queda activa rompe la protección de los componentes.",
+   "explicacion": "La precarga limita la corriente de irrupción y los contactores principales asumen el circuito una vez cargado el bus; el testigo READY confirma que el sistema quedó estable.",
+   "malentendido": "Creer que los contactores principales cierran primero o que la precarga sigue activa en marcha.",
+   "tags": [
+    "alta-tension",
+    "energizacion",
+    "precarga"
+   ],
+   "alt": null,
+   "num": 178
+  },
+  {
+   "id": "q39-5",
+   "modulo": "39",
+   "tipo": "image_hotspot",
+   "enunciado": "Señala la cámara termográfica con la que se busca un punto caliente en el vano motor.",
+   "imagen": "media/preguntas/q39_5_senala_la_camara_termografica_con_la_que.jpg",
+   "imagen_ancho": 1080,
+   "imagen_alto": 606,
+   "zona_correcta": {
+    "tipo": "rect",
+    "x": 0.575,
+    "y": 0.16,
+    "w": 0.195,
+    "h": 0.55
+   },
+   "tolerancia": 0.02,
+   "fuente": "[F87·s22]",
+   "concepto": "c39-1",
+   "dificultad": "intermedia",
+   "nivel": "aplicar",
+   "feedback": "La cámara muestra el mapa de temperatura sin contacto; un punto caliente delata una resistencia de contacto o una celda degradada. Se compara el patrón térmico con el de un vehículo sano antes de decidir.",
+   "puntuacion": {
+    "acierto": 1,
+    "error": -0.5,
+    "minimo": 0
+   },
+   "tags": [
+    "diagnostico",
+    "imagen"
+   ],
+   "num": 179
+  },
+  {
    "id": "q80-1",
    "modulo": "EQ",
    "deck_F": "F80",
@@ -12797,7 +15724,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 140,
+   "num": 180,
    "clave_posiciones": [
     0
    ]
@@ -12892,7 +15819,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 141,
+   "num": 181,
    "clave_posiciones": [
     5
    ]
@@ -12986,7 +15913,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 142,
+   "num": 182,
    "clave_posiciones": [
     1
    ]
@@ -13080,7 +16007,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 143,
+   "num": 183,
    "clave_posiciones": [
     3
    ]
@@ -13131,7 +16058,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 144
+   "num": 184
   },
   {
    "id": "q50-10",
@@ -13179,7 +16106,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 145
+   "num": 185
   },
   {
    "id": "q50-2",
@@ -13224,7 +16151,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 146
+   "num": 186
   },
   {
    "id": "q50-3",
@@ -13272,7 +16199,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 147
+   "num": 187
   },
   {
    "id": "q50-4",
@@ -13317,7 +16244,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 148
+   "num": 188
   },
   {
    "id": "q50-5",
@@ -13362,7 +16289,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 149
+   "num": 189
   },
   {
    "id": "q50-6",
@@ -13407,7 +16334,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 150
+   "num": 190
   },
   {
    "id": "q50-7",
@@ -13455,7 +16382,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 151
+   "num": 191
   },
   {
    "id": "q50-8",
@@ -13500,7 +16427,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 152
+   "num": 192
   },
   {
    "id": "q50-9",
@@ -13548,7 +16475,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 153
+   "num": 193
   },
   {
    "id": "q51-1",
@@ -13616,7 +16543,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 154
+   "num": 194
   },
   {
    "id": "q51-10",
@@ -13684,7 +16611,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 155
+   "num": 195
   },
   {
    "id": "q51-2",
@@ -13752,7 +16679,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 156
+   "num": 196
   },
   {
    "id": "q51-3",
@@ -13820,7 +16747,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 157
+   "num": 197
   },
   {
    "id": "q51-4",
@@ -13888,7 +16815,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 158
+   "num": 198
   },
   {
    "id": "q51-5",
@@ -13956,7 +16883,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 159
+   "num": 199
   },
   {
    "id": "q51-6",
@@ -14024,7 +16951,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 160
+   "num": 200
   },
   {
    "id": "q51-7",
@@ -14092,7 +17019,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 161
+   "num": 201
   },
   {
    "id": "q51-8",
@@ -14160,7 +17087,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 162
+   "num": 202
   },
   {
    "id": "q51-9",
@@ -14228,7 +17155,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 163
+   "num": 203
   },
   {
    "id": "q52-12",
@@ -14256,7 +17183,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 164
+   "num": 204
   },
   {
    "id": "qTR-1",
@@ -14345,7 +17272,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 165,
+   "num": 205,
    "clave_posiciones": [
     1
    ]
@@ -14437,7 +17364,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 166,
+   "num": 206,
    "clave_posiciones": [
     2
    ]
@@ -14529,7 +17456,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 167,
+   "num": 207,
    "clave_posiciones": [
     2
    ]
@@ -14621,7 +17548,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 168,
+   "num": 208,
    "clave_posiciones": [
     1
    ]
@@ -14713,7 +17640,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 169,
+   "num": 209,
    "clave_posiciones": [
     0
    ]
@@ -14805,7 +17732,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 170,
+   "num": 210,
    "clave_posiciones": [
     3
    ]
@@ -14898,7 +17825,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 171,
+   "num": 211,
    "clave_posiciones": [
     2
    ]
@@ -14991,7 +17918,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 172,
+   "num": 212,
    "clave_posiciones": [
     1
    ]
@@ -15083,7 +18010,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 173,
+   "num": 213,
    "clave_posiciones": [
     3
    ]
@@ -15175,7 +18102,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 174,
+   "num": 214,
    "clave_posiciones": [
     1
    ]
@@ -15267,7 +18194,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 175,
+   "num": 215,
    "clave_posiciones": [
     2
    ]
@@ -15359,7 +18286,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 176,
+   "num": 216,
    "clave_posiciones": [
     3
    ]
@@ -15451,7 +18378,7 @@
     "error": -0.5,
     "minimo": 0
    },
-   "num": 177,
+   "num": 217,
    "clave_posiciones": [
     1
    ]
@@ -17270,12 +20197,132 @@
     "F": "F67",
     "slide": 1
    }
+  },
+  {
+   "archivo": "media/preguntas/q32_5_senala_en_la_figura_el_elemento_calefact.jpg",
+   "sha1": "d89b7cb2f3674e39b22f49ce1cbff3b70fd3db42",
+   "ancho": 1200,
+   "alto": 1200,
+   "bytes": 148577,
+   "usada_en": [
+    "q32-5"
+   ],
+   "origen": {
+    "F": "F81",
+    "slide": null
+   },
+   "alt": "Calefactor PTC con núcleo de aletas metálicas y cableado de alta tensión."
+  },
+  {
+   "archivo": "media/preguntas/q33_5_senala_en_la_figura_el_boton_test_del_me.jpg",
+   "sha1": "6ab50de587c386392414debea93c23c78246daf1",
+   "ancho": 800,
+   "alto": 800,
+   "bytes": 73804,
+   "usada_en": [
+    "q33-5"
+   ],
+   "origen": {
+    "F": "F80",
+    "slide": null
+   },
+   "alt": "Medidor de aislamiento UNI-T UT511 visto de frente, con su botón TEST."
+  },
+  {
+   "archivo": "media/preguntas/q34_5_senala_el_modulo_de_interfaz__vci__que_e.jpg",
+   "sha1": "cd866eecc5a5c1a0488dcc5a4e5fa65600b0ef53",
+   "ancho": 950,
+   "alto": 757,
+   "bytes": 66360,
+   "usada_en": [
+    "q34-5"
+   ],
+   "origen": {
+    "F": "F82",
+    "slide": null
+   },
+   "alt": "Escáner de diagnóstico con su módulo de interfaz y cable de conexión."
+  },
+  {
+   "archivo": "media/preguntas/q35_5_en_el_diagrama_de_conversion_de_energia.jpg",
+   "sha1": "cc50dfee38125bb727c358faea0ce0508b235555",
+   "ancho": 1189,
+   "alto": 578,
+   "bytes": 61001,
+   "usada_en": [
+    "q35-5"
+   ],
+   "origen": {
+    "F": "F83",
+    "slide": null
+   },
+   "alt": "Diagrama de topología del convertidor CC/CC con el puente de transistores T1 a T4."
+  },
+  {
+   "archivo": "media/preguntas/q36_5_senala_las_botas_aislantes_del_equipo_de.jpg",
+   "sha1": "c3a8dfdd9242b0001fa81f83b623b57fce913c87",
+   "ancho": 1200,
+   "alto": 1200,
+   "bytes": 178491,
+   "usada_en": [
+    "q36-5"
+   ],
+   "origen": {
+    "F": "F84",
+    "slide": null
+   },
+   "alt": "Equipo de protección personal: traje, guantes, careta y botas dieléctricas."
+  },
+  {
+   "archivo": "media/preguntas/q39_5_senala_la_camara_termografica_con_la_que.jpg",
+   "sha1": "f309fde1b22da4a0bfae12335e4e310d6cd332d3",
+   "ancho": 1080,
+   "alto": 606,
+   "bytes": 88473,
+   "usada_en": [
+    "q39-5"
+   ],
+   "origen": {
+    "F": "F87",
+    "slide": null
+   },
+   "alt": "Cámara termográfica roja apuntando al vano motor de un híbrido."
+  },
+  {
+   "archivo": "media/preguntas/q37_5_conector_de_la_celda.jpg",
+   "sha1": "8c8785e3026452b886884e70edec0d42f5003d1d",
+   "ancho": 800,
+   "alto": 800,
+   "bytes": 60539,
+   "usada_en": [
+    "q37-5"
+   ],
+   "origen": {
+    "F": "F84",
+    "slide": 7
+   },
+   "alt": "Celda pouch con su conector y cables de medición."
+  },
+  {
+   "archivo": "media/preguntas/q38_5_modulo_igbt_de_potencia.jpg",
+   "sha1": "5f83ed405ec2db2089e699559e4c6fcca34fc1b0",
+   "ancho": 900,
+   "alto": 639,
+   "bytes": 44650,
+   "usada_en": [
+    "q38-5"
+   ],
+   "origen": {
+    "F": "F86",
+    "slide": 16
+   },
+   "alt": "Módulo IGBT de potencia con su placa base y terminales."
   }
  ],
  "compat": {
   "nota": "Proyección al motor de 4 opciones / 1 correcta (eval/api/lib/eval-bank.mjs).",
   "archivo": "export/eval_compat.json",
-  "reactivos_proyectados": 145
+  "reactivos_proyectados": 177
  },
  "integracion": {
   "motor": "eval-bank.mjs exige 4 opciones únicas y 1 correcta; el formato v2 usa 10 y 3.",

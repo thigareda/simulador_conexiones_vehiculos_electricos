@@ -1,13 +1,13 @@
 ---
 id: G14
 titulo: "Grafo de conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.13"
+version: "2.16"
 tipo: grafo
 cluster: integrador
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80]
-n_nodos: 481
-n_aristas: 683
-actualizado: 2026-12-09
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89]
+n_nodos: 491
+n_aristas: 697
+actualizado: 2026-12-10
 documento_hermano: "Conocimiento_acumulado.md"
 ---
 
@@ -89,7 +89,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | **F79** | 12b–18b, 26b y 27b — didácticas del bloque nuevo (9 `.pptx` + 9 `.pdf`) | `[F79·s01]`…`[F79·s14]` |
 | **F80** | Equipos e instrumentos para talleres de vehículos de combustión y electrificados (13 diapositivas) | `[F80]` |
 
-> **Nomenclatura (v2.10).** En diciembre de 2026 las dos carpetas se renumeraron **00–31** para que el orden
+> **Nomenclatura (v2.10, ampliada a 00–39 en v2.14).** En diciembre de 2026 las dos carpetas se renumeraron **00–31** para que el orden
 > de archivo coincida con el temario (tabla completa en el `Anexo E` del documento hermano). Los **IDs F no
 > cambian**: los rótulos de arriba conservan el número con que llegó cada deck y esta es su equivalencia
 > actual — F43 y F46 → `21 Motor de tracción - refrigeración`; F49 → `19 Motor de tracción - tecnología y
@@ -674,7 +674,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 
 | ID | Etiqueta | Tipo | Atributos clave | Fuente |
 |---|---|---|---|---|
-| INS-CORPUS-IMAGENES | Corpus visual de las diapositivas | Instrumento | 32 decks · 892 archivos · 824 únicas · 2 574 ocurrencias · 340,1 MB | [F42·§34.5] |
+| INS-CORPUS-IMAGENES | Corpus visual de las diapositivas | Instrumento | 39 carpetas · 1 042 imágenes · 348,5 MB | [F42·§34.5] |
 | DAT-CORPUS-IMAGENES | Cifras del corpus v2 | Dato | 224 imágenes con confianza A, 96 candidatas, 20 grupos repetidos entre decks | [F42·§34.5] |
 | PROC-EXTRACCION-IMAGENES | Extracción por relación `r:embed` | Procedimiento | lee el paquete y la lámina, deduplica por `sha1` y nombra `s{slide}_{nn}_{slug}` | [F42·§34.5] |
 | PROC-CARACTERIZACION-VISUAL | Caracterización con hojas de contacto | Procedimiento | 30 miniaturas rotuladas por hoja; tipo, descripción y banderas por imagen | [F42·§34.5] |
@@ -683,15 +683,33 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 
 | ID | Etiqueta | Tipo | Atributos clave | Fuente |
 |---|---|---|---|---|
-| PRY-BANCO-PREGUNTAS | Banco de preguntas del seminario | Proyecto | 177 reactivos; 10 opciones con 3 correctas; 5 tipos; validación automática | [F42·§38] |
-| DAT-BANCO-COBERTURA | Cobertura del banco | Dato | 32 decks × 4 reactivos + 4 de equipos + 13 transversales + 32 de tipos nuevos | [F42·§38] |
-| DAT-BANCO-IMAGENES | Imágenes del banco | Dato | 115 ítems con imagen (65 %); 95 archivos; 12,2 MB | [F42·§38] |
+| PRY-BANCO-PREGUNTAS | Banco de preguntas del seminario | Proyecto | 217 reactivos; 10 opciones con 3 correctas; 5 tipos; 42 módulos; validación automática | [F42·§38] |
+| DAT-BANCO-COBERTURA | Cobertura del banco | Dato | 40 decks (00–39) × 4–5 reactivos + 4 de equipos + 13 transversales | [F42·§38] |
+| DAT-BANCO-IMAGENES | Imágenes del banco | Dato | 123 ítems con imagen (57 %); 103 archivos; 13,6 MB | [F42·§38] |
 | CON-POLARIDAD-REACTIVO | Polaridad del reactivo | Concepto | P, N, P1V y N1F; 31 pares gemelos | [F42·§38] |
 | DAT-BLUEPRINT-BANCO | Blueprint cognitivo del banco | Dato | comprender 37 · aplicar 51 · analizar 57 · recordar 0 | [F42·§38] |
 | INS-PLANTILLAS-DINAMICAS | Plantillas dinámicas | Instrumento | 12 plantillas con fórmula, parámetros y tres distractores por error | [F42·§38] |
-| PROC-VALIDACION-BANCO | Validación del banco | Procedimiento | 0 errores y 0 avisos sobre 177 reactivos | [F42·§38] |
+| PROC-VALIDACION-BANCO | Validación del banco | Procedimiento | 0 errores y 0 avisos sobre 217 reactivos | [F42·§38] |
 | INS-MEDIA-PREGUNTAS | Repositorio de medios del banco | Instrumento | `media/preguntas/`; deduplicado por sha1; ≤ 400 KB; alt ≤ 140 caracteres | [F42·§38] |
 | PREG-PILOTO-PSI | ¿Existe un piloto psicométrico? | Pregunta | sin índice de dificultad ni discriminación medida en grupo | [F42·§38] |
+### 1.23 Clúster Q · Diagnóstico, fallas y equipamiento de taller (v2.14)
+
+| ID | Etiqueta | Tipo | Atributos clave | Fuente |
+|---|---|---|---|---|
+| INS-EQUIPO-TALLER | Equipamiento del taller electrificado | Instrumento | elevador, alineador, analizador de gases, megóhmetro, escáner de batería y ecualizador | [F80·s06] |
+| PROC-METODO-DIAGNOSTICO | Método de diagnóstico en cuatro pasos | Procedimiento | síntoma → DTC → medición → causa; la medición es el paso que decide | [F82·s07] |
+| CON-DIAGRAMA-ELECTRICO | Lectura de diagramas eléctricos | Concepto | dos campos (AT y BT), símbolos, código de colores y tres formas de esquema | [F83·s08] |
+| PROC-LECTURA-DIAGRAMA | Tres técnicas de lectura | Procedimiento | seguir el camino desde la fuente, dividir por sistemas, dominar el flujo de señal | [F83·s26] |
+| TEC-TERMOGRAFIA | Termografía infrarroja de diagnóstico | Tecnología | localiza puntos calientes en conectores y módulos bajo carga | [F87·s22] |
+| FAL-BATERIA-TENSION | Falla de desequilibrio de tensión | Falla | celdas divergentes; autonomía corta y aviso de batería | [F84·s14] |
+| FAL-BMS-COMUNICACION | Falla de comunicación del BMS | Falla | el equipo no conecta o no hay datos; arnés, bus o parámetros | [F85·s07] |
+| FAL-ALARMA-TERMICA | Alarma de batería sobrecalentada | Falla | sensores, caudal y ventiladores; obliga a derivar potencia | [F84·s18] |
+| FAL-HVIL-ABIERTO | Enclavamiento de alta tensión abierto | Falla | el vehículo no energiza; se prueba la continuidad del lazo | [F84·s20] |
+| FAL-PERDIDA-CAPACIDAD | Pérdida de capacidad de la batería | Falla | envejecimiento cíclico; se gestiona, no se repara | [F85·s16] |
+| FAL-RESOLVER | Falla del resolver | Falla | el motor no arranca o lo hace a golpes; se ve en el osciloscopio | [F86·s19] |
+| FAL-CONTACTOR-PEGADO | Contactor de alta tensión pegado | Falla | queda tensión después de apagar | [F87·s11] |
+| FAL-CARGA-LENTA | Carga lenta o interrumpida | Falla | potencia limitada por temperatura o por protocolo | [F87·s17] |
+
 ## 2 · Catálogo de aristas
 
 **Convención:** `Conf.` = A/B/C; `Evidencia` = cita. Las aristas con confianza C son propuestas o interpretaciones y no deben citarse como hechos.
@@ -1467,7 +1485,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 
 | ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
 |---|---|---|---|---|---|---|
-| E14-S01 | PROC-EXTRACCION-IMAGENES | PRODUCE | INS-CORPUS-IMAGENES | A | [F42·§34.5] | 892 archivos indexados desde los 32 decks |
+| E14-S01 | PROC-EXTRACCION-IMAGENES | PRODUCE | INS-CORPUS-IMAGENES | A | [F42·§34.5] | 1 042 imágenes indexadas desde los 40 decks |
 | E14-S02 | PROC-CARACTERIZACION-VISUAL | REQUIERE | INS-CORPUS-IMAGENES | A | [F42·§34.5] | las hojas de contacto se arman con el corpus |
 | E14-S03 | INS-CORPUS-IMAGENES | HABILITA | PRY-DECK-BLOQUE-NUEVO | A | [F42·§34.5] | las didácticas nuevas usan estas imágenes |
 | E14-S04 | INS-CORPUS-IMAGENES | HABILITA | PRY-DECKS-MOTOR-TALLER | A | [F42·§34.5] | los decks de motor y taller ya tienen figuras |
@@ -1480,7 +1498,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 |---|---|---|---|---|---|---|
 | E14-EV01 | PRY-BANCO-PREGUNTAS | PARTE_DE | PRY-DIDAKTIKOS | A | [F42·§38] | material de evaluación de la plataforma |
 | E14-EV02 | PRY-BANCO-PREGUNTAS | GENERA | DAT-BANCO-COBERTURA | A | [F42·§38] | cobertura declarada por deck |
-| E14-EV03 | PRY-BANCO-PREGUNTAS | GENERA | DAT-BANCO-IMAGENES | A | [F42·§38] | 103 ítems con figura |
+| E14-EV03 | PRY-BANCO-PREGUNTAS | GENERA | DAT-BANCO-IMAGENES | A | [F42·§38] | 123 ítems con figura |
 | E14-EV04 | PRY-BANCO-PREGUNTAS | USA | INS-PLANTILLAS-DINAMICAS | A | [F42·§38] | 12 plantillas por semilla |
 | E14-EV05 | CON-POLARIDAD-REACTIVO | HABILITA | PRY-BANCO-PREGUNTAS | A | [F42·§38] | evita responder por reconocimiento |
 | E14-EV06 | DAT-BLUEPRINT-BANCO | EVIDENCIA | PRY-BANCO-PREGUNTAS | A | [F42·§38] | distribución cognitiva documentada |
@@ -1500,6 +1518,25 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-EQ04 | CMP-ECUALIZADOR-CELDAS | HABILITA | PROC-ECUALIZACION-ACTIVA | A | [F80] | iguala celdas con varios canales |
 | E14-EQ05 | PROC-SELECCION-EQUIPOS | REQUIERE | DAT-EQUIPOS-TALLER | A | [F80] | la decisión de compra parte del inventario |
 | E14-EQ06 | CMP-ESCANER-BATERIA | REQUIERE | TEC-CAN | A | [F80] | el escáner dialoga por el bus del vehículo |
+### 2.23 Clúster Q · Diagnóstico, fallas y equipamiento de taller
+
+| ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
+|---|---|---|---|---|---|---|
+| E14-T01 | PROC-METODO-DIAGNOSTICO | REQUIERE | INS-EQUIPO-TALLER | A | [F82·s07] | sin equipo no hay medición |
+| E14-T02 | PROC-METODO-DIAGNOSTICO | REQUIERE | CON-DIAGRAMA-ELECTRICO | A | [F83·s08] | el diagrama acota el circuito antes de medir |
+| E14-T03 | PROC-LECTURA-DIAGRAMA | PARTE_DE | CON-DIAGRAMA-ELECTRICO | A | [F83·s26] | las tres técnicas aplican el concepto |
+| E14-T04 | PROC-METODO-DIAGNOSTICO | ABORDA | FAL-BATERIA-TENSION | A | [F84·s14] | caso de desequilibrio |
+| E14-T05 | PROC-METODO-DIAGNOSTICO | ABORDA | FAL-BMS-COMUNICACION | A | [F85·s07] | caso de bus |
+| E14-T06 | PROC-METODO-DIAGNOSTICO | ABORDA | FAL-RESOLVER | A | [F86·s19] | caso de señal |
+| E14-T07 | FAL-ALARMA-TERMICA | LIMITA | CMP-BMS | A | [F84·s18] | la alarma obliga a derivar potencia |
+| E14-T08 | FAL-HVIL-ABIERTO | LIMITA | CON-SEGURIDAD | A | [F84·s20] | impide la energización |
+| E14-T09 | FAL-PERDIDA-CAPACIDAD | LIMITA | CMP-BATERIA-POTENCIA | B | [F85·s16] | menos energía disponible |
+| E14-T10 | FAL-CONTACTOR-PEGADO | LIMITA | CMP-PDU | A | [F87·s11] | deja AT después de apagar |
+| E14-T11 | FAL-CARGA-LENTA | LIMITA | CON-CARGA-RAPIDA | A | [F87·s17] | la carga se limita por temperatura o protocolo |
+| E14-T12 | TEC-TERMOGRAFIA | HABILITA | PROC-METODO-DIAGNOSTICO | B | [F87·s22] | localiza el punto caliente sin desmontar |
+| E14-T13 | INS-EQUIPO-TALLER | PARTE_DE | INS-CORPUS-IMAGENES | B | [F80·s10] | las figuras de equipos salen del corpus |
+| E14-T14 | PRY-BANCO-PREGUNTAS | PARTE_DE | PRY-DIDAKTIKOS | B | [F42·§38] | banco servido por el simulador |
+
 ## 3 · Vistas Mermaid
 
 ### 3.1 Mapa de clústeres
@@ -2065,14 +2102,3 @@ vacíos que el material chino no explicita.
 - Documento narrativo hermano: [`Conocimiento_acumulado.md`](Conocimiento_acumulado.md) — §21 plataforma, §22 licenciamiento, §23 mapas
 - Datos y verificación: [`Analisis_NEV/03_datos.md`](../Analisis_NEV/03_datos.md)
 - Calidad del corpus: [`Analisis_NEV/04_calidad.md`](../Analisis_NEV/04_calidad.md)
-
-
----
-
-## 8 · Extensión `v2.6.0` (09-12-2026) — Eval v2, Profesor Multi-Universidad y SimuCANConnect
-
-| ID | Etiqueta | Tipo | Atributos clave | Fuente |
-|---|---|---|---|---|
-| `PRY-EVAL-V2` | Banco de evaluación v2 | Proyecto | 177 reactivos, 5 tipos, 30 s/reactivo (300 s), orden progresivo, `/media/eval/`, detrás de `eval_banco_v2` | `CHANGELOG.md` (`v2.6.0`) |
-| `PRY-MOD-PROFESOR` | Sección Profesor multi-universidad | Proyecto | Auto-registro docente, `course_group_teachers`, QR SVG local (`qrcode-svg.js`), `unirse.html`, boletas CSV | `BDD Design/09_migracion_modulo_profesor.sql` |
-| `PRY-SIMUCANCONNECT` | SimuCANConnect | Proyecto | 23 ECUs en 5 dominios + CGW AUTOSAR, cabina conductor `W/A/S/D`, dataset 1–3 min CSV/BD | `SimuCANConnect/index.html` |

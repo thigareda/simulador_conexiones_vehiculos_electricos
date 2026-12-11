@@ -1,10 +1,10 @@
 ---
 titulo: "Conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.14"
-fecha: "2026-12-09"
+version: "2.16"
+fecha: "2026-12-10"
 sede: "Instituto Tecnológico de Zacatepec (ITZ) · Seminario en Instituto Tecnológico de Puebla (ITP)"
-alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN, ingeniería inversa de CANTest, simulador web SimuCANBus, proyecto de software, arquitectura MariaDB, despliegue productivo endurecido (SO, Nginx, API, evaluación 100 % servidor), eje de tracción integrado, gestión del vehículo y electrónica de potencia (VCU, energía, PDU, alta tensión, carga y CC/CC), manual de diagramas del AITO M7, traducción editorial de los cuatro libros chinos con figuras generadas, biblioteca de skills, biblioteca documental, sistema de grafos, corpus visual de las diapositivas (892 imágenes) y banco de preguntas con imágenes asociadas"
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80]
+alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN, ingeniería inversa de CANTest, simulador web SimuCANBus, proyecto de software, arquitectura MariaDB, despliegue productivo endurecido (SO, Nginx, API, evaluación 100 % servidor), eje de tracción integrado, gestión del vehículo y electrónica de potencia (VCU, energía, PDU, alta tensión, carga y CC/CC), manual de diagramas del AITO M7, traducción editorial de los cuatro libros chinos con figuras generadas, biblioteca de skills, biblioteca documental, sistema de grafos, corpus visual de las diapositivas (1 042 imágenes) y bloque de diagnóstico y fallas (F80–F88) y banco de preguntas con imágenes asociadas"
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89]
 estado: "Síntesis de estudio e investigación; cifras fieles al corpus, no verificadas con fuente primaria"
 documento_hermano: "Conocimiento_acumulado_grafos.md"
 documento_simulador: "../canbus-sim.md"
@@ -97,7 +97,7 @@ dejó de ser una muestra de estilo y se convirtió en un método con reglas prop
 | Biblioteca de skills | **7 skills** en formato `SKILL.md`, instaladas en DeepSeek y Antigravity | **F70** (§35.6) |
 | Prompt para Antigravity | brief de 11 fases para correr los 4 libros fuera de este entorno | §35.7 |
 
-**Bloque de gestión del vehículo y electrónica de potencia, y renumeración 00–31 en v2.10**
+**Bloque de gestión del vehículo y electrónica de potencia, y renumeración 00–31 en v2.10** (ampliada a 00–39 en v2.14)
 (07-12-2026). Llegaron nueve decks del curso de Fu Wenjun y con ellos se cerró el hueco que había
 entre la batería y el motor:
 
@@ -105,7 +105,7 @@ entre la batería y el motor:
 |---|---|---|
 | Decks nuevos | **9**: VCU, gestión de energía, PDU, seguridad de alta tensión, OBC, carga rápida, CC/CC y 12 V, eje integrado y fallas del sistema de tracción | **F71–F78** (§36, §37) |
 | Didácticas del bloque | **9 nuevas** `12b`–`18b`, `26b`, `27b` (`.pptx` + `.pdf`), notas en el 100 % de las láminas | **F79** |
-| Renumeración | ambas carpetas pasan a **00–31 sin huecos**, ordenadas por tema; los 23 originales y las 17 didácticas se renumeraron con `_work/renombrado_v3.py` | §1.3 · Anexo E |
+| Renumeración | ambas carpetas pasan a **00–31 sin huecos** (y a **00–39** desde v2.14), ordenadas por tema; los 23 originales y las 17 didácticas se renumeraron con `_work/renombrado_v3.py` | §1.3 · Anexo E |
 | Limpieza | 7 duplicados chinos de `7`–`13` y la copia cortada del manual del M7, a `_work/_papelera_20261207/`; la carpeta del manual pasa a `Manual AITO M7 2023 - diagrama eléctrico (ES)` | §33 |
 | Cartera didáctica | **26 didácticas** (17 renumeradas y revisadas + 9 nuevas), todas con `.pptx` y `.pdf` y notas en el 100 % | Anexo E · §37.8 |
 
@@ -114,8 +114,8 @@ estar descrita a ciegas:
 
 | Qué | Resultado | Registro |
 |---|---|---|
-| Cobertura | **32 decks** (00–31) en **32 carpetas**; antes 14 carpetas para 14 decks | §34.5 |
-| Archivos | **892** indexados (824 únicas vigentes + 68 heredadas) y **2 574 ocurrencias** | §34.5 |
+| Cobertura | **39 carpetas** `F##_slug` · **1 042 imágenes** · 348,5 MB | §34.5 |
+| Archivos | **1 042** indexados (974 únicas vigentes + 68 heredadas) y **3 312 ocurrencias** | §34.5 |
 | Caracterización | **224** imágenes descritas con visión (confianza A) y **96** marcadas `candidata_didactica` | §34.5 |
 | Depuración | 28 archivos renombrados a la convención `s{slide}_{nn}_{slug}`; 20 grupos de repetidas entre decks registrados | §34.5 |
 | Verificación | siete puertas automáticas en `_work/verificar_imagenes.py`, todas en verde | §34.5 |
@@ -124,6 +124,23 @@ estar descrita a ciegas:
 (13 láminas, 13 notas), que no estaba registrado y que cierra el inventario de taller con los equipos
 comunes, los de combustión y los específicos de electrificados (**F80**); y el **banco de preguntas**
 (§38) con su JSON, sus imágenes asociadas y su manifiesto de medios.
+
+**Bloque de diagnóstico y fallas en v2.14** (10-12-2026). Llegaron siete decks más del curso de Fu Wenjun y
+con ellos se cierra el temario: del equipo de taller al método de diagnóstico y de ahí a las fallas por
+sistema.
+
+| Qué | Resultado | Registro |
+|---|---|---|
+| Decks nuevos | **7** (32, 34–39): climatización, diagnóstico, lectura de diagramas, fallas de batería, de BMS, de motor/controlador y de distribución y carga | **F81–F87** (§39, §40) |
+| Renumeración | `Diapositivas chinas/` pasa a **40 decks (00–39)**; el duplicado chino del deck 32 se retiró a la papelera | Anexo E |
+| Didácticas | **8 nuevas** (32b–39b) con **3–4 láminas de imagen real** cada una | **F88** (§40.5) |
+| Corpus | **40 carpetas · 1 042 archivos · 3 312 ocurrencias · 365,5 MB · 263 candidatas** | §34.5 |
+| Banco | **209 reactivos** (177 + 32 de los temas 32–39; 8 hotspots retirados sin imagen) | §38 |
+
+**Material incorporado en v2.16** (10-12-2026): las **seis didácticas que faltaban** —temas **00, 01, 02,
+03, 04 y 07**— generadas con el motor `_work_didacticas` (16–21 láminas, notas en todas, figuras del
+corpus y PDF pareja). Con ellas la cartera didáctica queda **completa: 40 de 40**. Se registran como **F89**.
+
 ### 1.2 Cómo está organizado el conocimiento
 
 ```
@@ -210,6 +227,15 @@ La carpeta tiene **tres capas de conocimiento** y conviene no confundirlas:
 | **F79** | **12b–18b, 26b, 27b — didácticas del bloque nuevo** | **9 decks `.pptx` + 9 `.pdf`** | **Nuevo (v2.10): versión didáctica compacta de F72–F78 y de F71, con portada, mapa, 7–8 láminas de contenido, errores, autoevaluación y cierre; notas en el 100 % (§37.8)** |
 
 | **F80** | **Equipos e instrumentos para talleres de vehículos de combustión y electrificados** | **13 diapositivas + 13 notas** | **Nuevo: cuatro categorías (comunes, combustión, electrificados y resumen) con elevador, escáner OBD, alineador 3D, recuperadora de refrigerante, manómetros, analizador de gases, medidor de aislamiento, escáner de batería y ecualizador de celdas** |
+| **F81** | **32 Aire acondicionado con bomba de calor y PTC** | **34 diapositivas + 34 notas** | **Nuevo (v2.14): ciclo de bomba de calor, PTC de alta tensión, compresor eléctrico, válvula de expansión y carga de refrigerante (§39.1)** |
+| **F82** | **34 Enfoque de diagnóstico y equipos de diagnóstico** | **30 diapositivas + 30 notas** | **Nuevo (v2.14): método síntoma → DTC → medición → causa, escáner, multímetro, megóhmetro y casos BYD Tang DM-i / BAIC EV160 (§39.2)** |
+| **F83** | **35 Lectura de diagramas eléctricos y circuitos** | **30 diapositivas + 30 notas** | **Nuevo (v2.14): los dos campos del circuito, símbolos, código de colores, tres formas de esquema y tres técnicas de lectura (§39.3)** |
+| **F84** | **36 Fallas típicas del sistema de baterías** | **32 diapositivas + 32 notas** | **Nuevo (v2.14): desequilibrio de tensión, falla de comunicación del BMS, alarma térmica y HVIL, con herramientas y seguridad (§40.1)** |
+| **F85** | **37 Fallas de comunicación del BMS y fallas de batería** | **27 diapositivas + 27 notas** | **Nuevo (v2.14): diagnóstico del bus CAN del BMS, pérdida de capacidad y reparación; siete pasos de desenergización (§40.2)** |
+| **F86** | **38 Fallas del motor de tracción y su controlador** | **29 diapositivas + 29 notas** | **Nuevo (v2.14): rodamiento, rotor, devanado, IGBT, tarjeta de control y resolver; osciloscopio, megóhmetro y termografía (§40.3)** |
+| **F87** | **39 Fallas del sistema de distribución y carga de alta tensión** | **27 diapositivas + 27 notas** | **Nuevo (v2.14): HVIL, aislamiento y contactor; fallas de carga (no carga, carga lenta, corte) y herramientas (§40.4)** |
+| **F88** | **32b–39b — didácticas del bloque de diagnóstico y fallas** | **8 decks `.pptx` + 8 `.pdf`** | **Nuevo (v2.14): didácticas de 13–15 láminas con 3–4 láminas de imagen real cada una (§40.5)** |
+| **F89** | **00b–04b y 07b — didácticas de perfil, fundamentos, modelos, LSV y balanceo** | **6 decks `.pptx` + 6 `.pdf`** | **Nuevo (v2.16): versiones didácticas compactas de F04, F01, F02, F03, F39 y F40; 16–21 láminas cada una, notas en el 100 % y figuras del corpus** |
 > **Nota de nomenclatura.** Los materiales originales no traían los IDs F30–F40; se asignaron en este documento para conservar la trazabilidad. Quedan integrados al sistema sin renumerar los F1–F29.
 
 ---
@@ -251,7 +277,7 @@ La carpeta fecha sus materiales principales el 19 de noviembre de 2026 (primer d
 - Vocabulario cerrado de 20 relaciones: `ES_UN`, `PARTE_DE`, `USA`, `REQUIERE`, `HABILITA`, `LIMITA`, `COMPITE_CON`, `PRODUCE`, `REGULA`, `DEPENDE_DE`, `ANTECEDE_A`, `EVIDENCIA`, `CONTRADICE`, `BENEFICIA_A`, `ENCARECE_A`, `UBICA_EN`, `FORMACION_PARA`, `COLABORA_CON`, `ABORDA`, `GENERA`.
 - **Regla de oro:** lo que no está en el catálogo de aristas, con cita, no forma parte del grafo.
 
-El grafo consolidado de esta carpeta es [Conocimiento_acumulado_grafos.md](Conocimiento_acumulado_grafos.md) (G14 v2.12): **478 nodos y 683 aristas**, validado con 0 errores.
+El grafo consolidado de esta carpeta es [Conocimiento_acumulado_grafos.md](Conocimiento_acumulado_grafos.md) (G14 v2.15): **491 nodos y 697 aristas**, validado con 0 errores.
 
 ### 3.3 Validación
 
@@ -1104,6 +1130,12 @@ Estos aprendizajes no están en las diapositivas: son el resultado de extraer, g
 
 ---
 
+### 13.4 Deudas de producción (v2.15)
+
+| Deuda | Alcance | Cómo se cierra |
+|---|---|---|
+| Banco sin piloto | no hay dificultad ni discriminación medidas | aplicar el banco a un grupo y ajustar |
+
 ## 14 · Activos y oportunidades
 
 ### 14.1 Activos físicos y digitales
@@ -1118,7 +1150,7 @@ Estos aprendizajes no están en las diapositivas: son el resultado de extraer, g
 | **Planos 3D** | 42 piezas SolidWorks + ensamblajes | Fabricación y réplica del banco ([F34]) |
 | **Versiones didácticas 4b, 9b y 12-14b** | 50, 69 y 59 diapositivas con guion | Docencia inmediata ([F30] [F31] [F36]) |
 | **Patrón didáctico** | 7 fases, 18 tipos de lámina, checklist y plantilla de notas | Producir nuevas versiones sin empezar de cero |
-| **Sistema de grafos** | 392 nodos y 534 aristas en G00–G13; 478 y 683 en G14 | Investigación y actualización ([G00]–[G14]) |
+| **Sistema de grafos** | 392 nodos y 534 aristas en G00–G13; 491 y 697 en G14 | Investigación y actualización ([G00]–[G14]) |
 | **DOCX de integración** | 28 páginas, formato institucional | Trámite de la especialidad ([09_integracion]) |
 
 ### 14.2 Oportunidades para el ITZ
@@ -2342,7 +2374,7 @@ en el grafo), y sería la primera vez que el simulador se alimenta de un vehícu
 | `SKILL/` | 26 | 0,07 MB | **biblioteca de 7 skills** (`SKILL.md` + scripts + ejemplos) e instalador dual DeepSeek/Antigravity (§35.6) |
 | `Prompts/` | 9 | 1,3 MB | prompts de trabajo: base de datos, SimuCANBus, diapositivas didácticas, E-Prix, landing, renombrado v1/v2, traducción de libros y pistas de carreras |
 | `Imagenes caracterizadas/` | 908 JPG | 130,6 MB | imágenes extraídas y nombradas `sNN_slug`, listas para las láminas |
-| `Imagenes diapositivas chinas/` | 892 | 340,1 MB | **corpus v2** de imágenes de los 32 decks 00–31, una carpeta por deck, con catálogo, índice y caracterización visual (§34.5) |
+| `Imagenes diapositivas chinas/` | 1 042 | 365,5 MB | **corpus v3** de imágenes de los 40 decks 00–39, una carpeta por deck, con catálogo, índice y caracterización visual (§34.5) |
 | `Fotografías del curso/` | 67 | 14,1 MB | fotos de campo del taller y los equipos |
 | `Manual_NEV/` | 16 | 35,2 MB | **Manual esencial de VNE · Tomo 1** (DOCX + PDF), su `build_manual.py`, el corpus de nuevos decks y el inventario de figuras |
 | `Estilos-globales/` | 62 | 0,4 MB | CSS, SVG y HTML compartidos por el sitio y el simulador |
@@ -2383,10 +2415,10 @@ diciembre de 2026 sustituye al corpus anterior, que cubría 10 decks y describí
 
 | Cifra | Valor |
 |---|---|
-| Decks cubiertos | **32** (00–31), una carpeta por deck |
-| Archivos indexados | **892** (824 únicas vigentes + 68 heredadas del corpus v1) |
-| Ocurrencias contadas en los decks | **2 574** |
-| Peso en disco | **340,1 MB** |
+| Decks cubiertos | **39 carpetas** para los 40 decks (00–39); `F80` cubre el deck de equipos |
+| Archivos indexados | **1 042** (974 únicas vigentes + 68 heredadas del corpus v1) |
+| Ocurrencias contadas en los decks | **3 312** |
+| Peso en disco | **348,5 MB** |
 | Caracterizadas con visión (confianza A) | **224** |
 | Candidatas para didácticas | **96** |
 | Grupos de imágenes repetidas entre decks | **20** |
@@ -2411,7 +2443,7 @@ conceptuales (12–20, 26 y 27) y descripción por contexto de lámina para el r
 tema (`NN`), por concepto (`descripcion`) o por utilidad (`candidata_didactica`) sin abrir los `.pptx`. Las
 imágenes con texto en chino quedan marcadas para el pipeline de traducción (§35).
 
-**Verificación.** Siete puertas automáticas con `_work/verificar_imagenes.py`: cobertura de 32 decks,
+**Verificación.** Siete puertas automáticas con `_work/verificar_imagenes.py`: cobertura de 39 carpetas,
 integridad disco↔índice, nombres conformes sin CJK, trazabilidad `sha1`+lámina, descripciones y confianza,
 totales del catálogo y **idempotencia** (una segunda extracción escribe 0 archivos).
 
@@ -2789,21 +2821,21 @@ palabras), `puntuación` y, según el tipo, `opciones` (10 objetos con `texto`, 
 
 | Métrica | Valor |
 |---|---:|
-| Reactivos totales | **177** |
-| Decks cubiertos | **32 de 32** + `EQ` + `TR` |
-| Opción múltiple positiva | 108 |
-| Opción múltiple negativa | 37 |
+| Reactivos totales | **217** |
+| Decks cubiertos | **40 de 40** (00–39) + `EQ` + `TR` |
+| Opción múltiple positiva | 132 |
+| Opción múltiple negativa | 45 |
 | Relacionar columnas | 10 |
-| Zona caliente en imagen | 12 |
+| Zona caliente en imagen | 20 |
 | Micro-escenario con ramificación | 10 |
-| Reactivos con imagen | **115 (65,0 %)** |
-| Imágenes en `media/preguntas/` | 95 archivos · 12,2 MB |
-| Conceptos | 34 (uno por deck) |
+| Reactivos con imagen | **123 (56,7 %)** |
+| Imágenes en `media/preguntas/` | **103 archivos** |
+| Conceptos | **42** (uno por módulo) |
 | Plantillas dinámicas | 12 |
-| Proyección de compatibilidad (4 opciones / 1 correcta) | **145** |
+| Proyección de compatibilidad (4 opciones / 1 correcta) | **177** |
 
-**Dificultad:** básica 30 % · intermedia 52 % · avanzada 18 %.
-**Nivel:** comprender 24 % · aplicar 40 % · analizar 36 %.
+**Dificultad:** básica 28 % · intermedia 59 % · avanzada 13 %.
+**Nivel:** comprender 32 % · aplicar 31 % · analizar 37 %.
 
 ### 38.3 La clave triple
 
@@ -2822,7 +2854,7 @@ palabras), `puntuación` y, según el tipo, `opciones` (10 objetos con `texto`, 
 - Selección desde `indice_imagenes.csv` y de las ya usadas en v1; se descartan `requiere_traduccion`,
   `legado` y formatos `emf/wmf/gif`; ancho mínimo 640 px.
 - Normalizadas a PNG/JPG, ≤ 400 KB, deduplicadas por `sha1`, nombradas `q{ID}_{slug}`.
-- **62 reactivos sin imagen** con `sin_imagen` motivado: los 20 de matching/ramificación (no la
+- **94 reactivos sin imagen** con `sin_imagen` motivado: los 20 de matching/ramificación (no la
   necesitan), 4 de F80 (deck sin corpus visual) y el resto por falta de figura pertinente o por riesgo
   de revelar la respuesta.
 
@@ -2877,15 +2909,117 @@ cargando sus 60 reactivos.
 
 ---
 
-## 39 · Actualización de Plataforma Didaktikos `v2.6.0` (9 de diciembre de 2026)
+## 39 · Equipamiento, método de diagnóstico y lectura de diagramas (F80 · F82 · F83)
 
-1. **SimuCANConnect (`SimuCANConnect/`):** simulador interactivo multi-dominio (`PT-CAN`, `CH-CAN`, `BD-CAN`, `ADAS-CAN`, `DIAG-CAN` + `Central Gateway` AUTOSAR) con Vista del Conductor (`W`/`S`/`A`/`D`, `↑`/`↓` marcha `P/R/N/D`), tablero completo de cabina, física EV en tiempo real y grabador de datasets de 1 a 3 minutos exportable a CSV o guardado híbrido (`/api/v1/simucan/datasets` + `localStorage`).
-2. **Unificación de Hub de demos (`hub.html`) y Mapa del Sitio (`MAPA_DEL_SITIO.md`):** consolidación de todos los simuladores, evaluación y documentos en `hub.html` con tarjetas `.module-card` y árbol editable en `MAPA_DEL_SITIO.md`.
-3. **Evaluación v2 ("Efecto Antigravity", `eval/` + `api/lib/eval-bank-v2.mjs`):**
-   - Banco de **177 reactivos** (`108 multiple_choice`, `37 negative_choice`, `12 image_hotspot`, `10 matching_columns`, `10 scenario_branching`), 10 opciones / 3 correctas en selección, orden progresivo (`basica → intermedia → avanzada`), `30 s` por reactivo (`300 s` totales), `95` imágenes en `/media/eval/` y soporte a modo `practice` (`POST /api/v1/eval/attempts/:code/check-item`), detrás de `feature_flags.eval_banco_v2`.
-4. **Sección Profesor Multi-Universidad e Invitaciones QR (`profesor/`, `unirse.html`, `api/lib/teacher-routes.mjs`):**
-   - Auto-registro docente multi-universidad (`POST /api/v1/teachers/register`), gestión de grupos (`course_group_teachers`), invitaciones por enlace/QR SVG local (`group_invite_links`, `site/js/vendor/qrcode-svg.js`), auto-registro de alumnos con contraseña propia (`/unirse.html`), administración de altas/movimientos/bajas y exportación de boletas CSV.
-   - Esquema actualizado en `BDD Design/02_ddl_schema_didaktikos_mariadb.sql`, migraciones `08` y `09`, y paquete autocontenido en `Prompts servidor/`.
+Tres decks que no enseñan un sistema del vehículo, sino **cómo se trabaja en él**: con qué equipo, con qué
+método y con qué documento.
+
+### 39.1 El taller electrificado (F80)
+
+El deck de equipos ordena el taller en **cuatro categorías**: equipos comunes (elevador, alineador, prensa de
+muelles, herramientas), de combustión (analizador de gases, maletín de compresión), de electrificados
+(medidor de aislamiento, escáner de batería, ecualizador de celdas, recuperadora de refrigerante) y un
+resumen. La idea que ordena el deck es que **el equipo define el alcance del diagnóstico**: sin medidor de
+aislamiento no se puede afirmar nada sobre el sistema de alta tensión ([F80·s06] [F80·s10] [F80·s11]).
+
+### 39.2 El método de diagnóstico (F82)
+
+El enfoque que propone el deck es una cadena de cuatro pasos: **síntoma → código de falla (DTC) → medición →
+causa**. Los casos BYD Tang DM-i y BAIC EV160 sirven de hilo conductor ([F82·s07] [F82·s19]).
+
+| Herramienta | Para qué sirve | Límite |
+|---|---|---|
+| Escáner de diagnóstico | leer y borrar DTC, datos en vivo, pruebas activas | no dice si el cable está roto |
+| Multímetro / pinza | tensión, continuidad, corriente | no ve picos rápidos |
+| Megóhmetro | aislamiento de devanados y del sistema | hay que desenergizar y descargar |
+| Termografía | puntos calientes en conectores y módulos | requiere carga para ser útil |
+
+La seguridad no es un apéndice: el deck entra al taller con EPP y con el vehículo desenergizado ([F82·s05]).
+
+### 39.3 Leer un diagrama eléctrico (F83)
+
+El deck parte de una división que conviene memorizar: los **dos campos** del circuito (alta tensión, la
+«arteria»; baja tensión, el «sistema nervioso») y los **tres sistemas** (batería de tracción, OBC y VCU)
+([F83·s04]–[F83·s07]).
+
+Para leer un esquema hacen falta cuatro cosas ([F83·s08]–[F83·s11]):
+
+1. **Símbolos**: batería, relé, fusible, motor, resistencia, condensador, conector.
+2. **Código de colores del cable**: R rojo, B negro, y las combinaciones de dos colores.
+3. **Forma del esquema**: esquema eléctrico, diagrama de conexiones y diagrama de bloques.
+4. **Ruta**: de la fuente de energía al consumidor, y del sensor a la masa.
+
+Las tres técnicas de lectura cierran el método: **seguir el camino desde la fuente**, **dividir por sistemas**
+y **dominarlo por el flujo de señal** ([F83·s26]–[F83·s28]). El caso BYD e5 aplica las tres al sistema de
+alta tensión completo ([F83·s21] [F83·s22]).
+
+### 39.4 Qué aporta al curso
+
+§19–§37 explicaban **cómo funciona** el vehículo; este bloque explica **cómo se trabaja en él**. Y da la
+herramienta que faltaba para leer el resto del temario: un diagrama eléctrico real.
+
+---
+
+## 40 · Fallas por sistema: del síntoma a la causa (F81 · F84–F87)
+
+Los cinco decks de fallas comparten un mismo patrón: **síntoma que el cliente describe → prueba que lo
+acota → componente que se confirma → reparación y verificación**. Cambia el sistema, no el método.
+
+### 40.1 Batería de tracción (F84)
+
+Composición (celda, módulo, BMS, gestión térmica y alta tensión) y cuatro fallas típicas:
+
+| Falla | Síntoma | Prueba que la confirma |
+|---|---|---|
+| Desequilibrio de tensión | autonomía corta, aviso de batería | medición celda a celda y balanceo |
+| Falla de comunicación del BMS | el vehículo no arranca, sin datos de batería | DTC + continuidad del bus CAN |
+| Sobrecalentamiento | alarma térmica y derivación de potencia | sensores, caudal y ventiladores |
+| HVIL abierto | no energiza | continuidad del lazo de enclavamiento |
+
+El deck insiste en la seguridad: EPP, desenergización verificada y respuesta ante emergencias
+([F84·s12]–[F84·s21] [F84·s28]–[F84·s31]).
+
+### 40.2 Comunicación del BMS y fallas anormales (F85)
+
+Dos familias. La primera es la **falla de comunicación**: el equipo de diagnóstico no conecta o los datos no
+llegan; se diagnostica midiendo continuidad y tensión del bus, revisando el arnés y los parámetros del BMS
+([F85·s07]–[F85·s11]). La segunda es la **falla anormal de batería**: diferencia de tensión excesiva
+(balanceo activo, módulos de 8 celdas) y **pérdida de capacidad**, que se reconoce como irreversible y se
+gestiona, no se «repara» ([F85·s13]–[F85·s18]).
+
+### 40.3 Motor de tracción y controlador (F86)
+
+Seis fallas, ordenadas por coste de diagnóstico:
+
+1. **Rodamiento**: ruido que crece con la velocidad ([F86·s11]).
+2. **Rotor**: desmagnetización de los imanes, pérdida de par ([F86·s12]).
+3. **Devanado del estator**: espiras en corto o falla a tierra ([F86·s13] [F86·s14]).
+4. **IGBT del MCU**: el vehículo no arranca y el tablero acusa el sistema de tracción ([F86·s16] [F86·s17]).
+5. **Tarjeta de control**: sin comunicación con el MCU ([F86·s18]).
+6. **Resolver**: el motor no arranca o lo hace a golpes; se comprueba con osciloscopio ([F86·s19] [F86·s20]).
+
+### 40.4 Distribución y carga de alta tensión (F87)
+
+En la distribución: **HVIL**, **aislamiento** y **contactor** (no cierra, no abre o se pega). En la carga:
+**no carga**, **carga lenta** e **interrupción automática** ([F87·s09]–[F87·s18]). El diagnóstico se apoya en
+megóhmetro y cámara termográfica, y se cierra con la desenergización y las prohibiciones de trabajo
+([F87·s20]–[F87·s26]).
+
+### 40.5 La versión didáctica del bloque (F88)
+
+Ocho didácticas (32b–39b) de 13–15 láminas cada una, con **3–4 láminas de imagen real** tomadas del corpus
+visual (§34.5) y su crédito en el pie, notas en el 100 % de las láminas y PDF de revisión.
+
+### 40.6 Qué cambia en el conocimiento
+
+1. **El temario se cierra por el final lógico**: del equipo (F80) al método (F82) y del diagrama (F83) a la
+   falla concreta en cada sistema (F84–F87).
+2. **Aparece el patrón común de diagnóstico**, que no estaba explícito en §24–§37: síntoma, DTC, medición,
+   causa, reparación, verificación.
+3. **Se cruzan los bloques anteriores**: §18 (seguridad de AT), §27 (bus CAN), §28–§31 (pruebas) y §37 (PDU,
+   carga, CC/CC) son ahora las herramientas con las que se diagnostica.
+4. **Lo que falta**: el bloque no cubre caja de cambios, frenos ni dirección; su alcance es el sistema de
+   alta tensión y el tren motriz.
 
 ---
 
@@ -2993,14 +3127,19 @@ cargando sus 60 reactivos.
 | Normas chinas de carga de CC | GB/T 20234.3 · GB/T 27930 · GB/T 18487 | [F77·s18] |
 | Toma de CC GB/T | 9 pines: DC+, DC−, PE y señales CC1/CC2 | [F77·s19] |
 | Convertidor CC/CC | eficiencia > 95 % · salida 13,5–14,5 V | [F78·s06] |
-| Corpus de imágenes de las diapositivas | 892 archivos · 824 únicas · 2 574 ocurrencias · 340,1 MB | §34.5 |
+| Corpus de imágenes de las diapositivas | 1 042 archivos · 974 únicas · 3 312 ocurrencias · 365,5 MB | §34.5 |
 | Imágenes caracterizadas con visión | 224 de 824 (confianza A) | §34.5 |
 | Imágenes candidatas para didácticas | 96 | §34.5 |
 | Repetidas entre decks | 20 grupos con su mejor copia | §34.5 |
-| Banco de preguntas | 177 reactivos · 115 con imagen (65 %) · 12 dinámicas | §38 |
-| Cobertura del banco | 4 reactivos por deck en los 32 decks (00–31) | §38.2 |
+| Corpus visual tras la tanda de diagnóstico | 1 042 archivos · 974 únicas · 3 312 ocurrencias · 365,5 MB | §34.5 |
+| Decks del temario | **40** (00–39) | Anexo E |
+| Didácticas publicadas | **34** (26 + 8 con láminas de imagen) | §40.5 |
+| Banco de evaluación v2 | **217 reactivos** · 42 módulos · 42 conceptos | §38 |
+| Banco de preguntas | **217 reactivos** · 123 con imagen (57 %) · 42 módulos · 42 conceptos · 12 dinámicas | §38 |
+| Cobertura del banco | 4 o más reactivos por deck en los 40 decks (00–39) | §38.2 |
 | Opciones por reactivo | 10 opciones · 3 correctas · azar 1/120 | §38.3 |
 | Tipos de reactivo | 5: múltiple, negativa, relacionar, hotspot y ramificación | §38.5 |
+| Cartera didáctica | 40 de 40 decks con `.pptx` + `.pdf` (F89) | Anexo E |
 | Imágenes del banco | 95 archivos · 12,2 MB · deduplicadas por sha1 | §38.4 |
 | Pares gemelos | 31 (misma situación, respuesta invertida) | §38.3 |
 | Equipos de taller | 4 categorías: comunes, combustión, electrificados y resumen (F80) | [F80] |
@@ -3101,6 +3240,8 @@ cargando sus 60 reactivos.
 | §34 | G14 (N, N3) | Biblioteca, prompts, imágenes caracterizadas, corpus visual v2 y manual propio (F42·§34) |
 | §36 | G14 (O) | Estructuras y puntos de falla del sistema de tracción (F71) |
 | §37 | G14 (O) | VCU, gestión de energía, PDU, seguridad de AT, OBC, carga rápida y CC/CC (F72–F79) |
+| §39 | G14 (Q) | Equipamiento de taller, método de diagnóstico y lectura de diagramas (F80, F82, F83) |
+| §40 | G14 (Q) | Fallas por sistema: batería, BMS, motor/controlador y distribución y carga (F81, F84–F88) |
 | §38 | G14 (O) | Banco de preguntas: cobertura, polaridad, imágenes, dinámicas y validación |
 | §8 | G05, G06 | Mercado y producto |
 | §9 | G07, G12 | Política y normatividad |
@@ -3109,7 +3250,7 @@ cargando sus 60 reactivos.
 | §14 | G08, G09 | México, capacidades y activos |
 | Anexo D | G14 (C, K) | Motor de simulación, parámetros y casos de validación |
 
-**Estado del grafo hermano:** G14 v2.12, **478 nodos y 683 aristas**, 16 clústeres (A–P) y 11 vistas
+**Estado del grafo hermano:** G14 v2.15, **491 nodos y 697 aristas**, 17 clústeres (A–Q) y 11 vistas
 Mermaid. Cualquier cambio en las tablas de este documento debe reflejarse allí y viceversa; los conteos
 se recalculan, no se copian.
 
@@ -3280,7 +3421,7 @@ parásita de 50 mA consume **1,2 Ah al día**: 36 Ah en un mes, más de la mitad
 
 ---
 
-## Anexo E · Renumeración 00–31 (diciembre 2026)
+## Anexo E · Renumeración 00–39 (diciembre 2026)
 
 Las dos carpetas del seminario se renumeraron para que el orden de los archivos sea el orden del temario.
 Las citas de este documento usan los **IDs F** (estables); esta tabla traduce de número viejo a número nuevo
@@ -3289,14 +3430,14 @@ originales y 27 de didácticas, en dos fases).
 
 | NN | Título del original | Antes | Didáctica |
 |---|---|---|---|
-| 00 | Perfil profesional - Liu Xinlei | 00 | — |
-| 01 | Conceptos básicos y desarrollo industrial | 01 | — |
-| 02 | Fundamentos de electricidad y electrónica | 02 | — |
-| 03 | Modelos de NEV | 03 | — |
-| 04 | Vehículos eléctricos de baja velocidad | **14** | — |
+| 00 | Perfil profesional - Liu Xinlei | 00 | sí |
+| 01 | Conceptos básicos y desarrollo industrial | 01 | sí |
+| 02 | Fundamentos de electricidad y electrónica | 02 | sí |
+| 03 | Modelos de NEV | 03 | sí |
+| 04 | Vehículos eléctricos de baja velocidad | **14** | sí |
 | 05 | Estructura y funcionamiento del vehículo completo | 04 | 05 |
 | 06 | Sistema de alta tensión y operación segura | 05 | 06-07 (fusión) |
-| 07 | Balanceo de celdas | 06 | 06-07 (fusión) |
+| 07 | Balanceo de celdas | 06 | 07 (y 06-07, fusión) |
 | 08 | Batería de potencia | 07 | 08 |
 | 09 | Sistema de gestión de batería (BMS) | 08 | 09 |
 | 10 | Enfriamiento y mantenimiento de la batería | 09 | 10 |
@@ -3321,14 +3462,23 @@ originales y 27 de didácticas, en dos fases).
 | 29 | Pruebas de circuitos del controlador | 20 | 29 |
 | 30 | Desmontaje y montaje de componentes mecánicos | 21 | 30 |
 | 31 | Reductor y diferencial | 22 | 31 |
+| 32 | Aire acondicionado con bomba de calor y PTC | **nuevo (v2.14)** | 32 |
+| 33 | Equipos e instrumentos para talleres | **nuevo (v2.12)** | 33 |
+| 34 | Enfoque de diagnóstico y equipos de diagnóstico | **nuevo (v2.14)** | 34 |
+| 35 | Lectura de diagramas eléctricos y circuitos | **nuevo (v2.14)** | 35 |
+| 36 | Fallas típicas del sistema de baterías | **nuevo (v2.14)** | 36 |
+| 37 | Fallas de comunicación del BMS y fallas de batería | **nuevo (v2.14)** | 37 |
+| 38 | Fallas del motor de tracción y su controlador | **nuevo (v2.14)** | 38 |
+| 39 | Fallas del sistema de distribución y carga de alta tensión | **nuevo (v2.14)** | 39 |
 
 **Bloques del temario:** 00–03 contexto y fundamentos · 04–11 vehículo y batería · 12–18 gestión,
-distribución y carga · 19–27 cadena de tracción · 28–31 pruebas y mantenimiento.
+distribución y carga · 19–27 cadena de tracción · 28–31 pruebas y mantenimiento · **32–39 climatización,
+diagnóstico, lectura de diagramas y fallas por sistema**.
 
-**Cartera didáctica:** 26 decks en `Diapositivas didácticas/` (17 renumerados y revisados + 9 nuevos), cada
-uno con `.pptx` y `.pdf`, notas en el 100 % de las láminas y auditoría con `_work/audit_didacticas.py`.
-La carpeta `Diapositivas chinas/` quedó con **32 originales** y dos carpetas ajenas al temario: `CAN BUS/` y
-`Manual AITO M7 2023 - diagrama eléctrico (ES)`.
+**Cartera didáctica:** **40 decks** en `Diapositivas didácticas/` —**cobertura completa 00–39**—, cada uno
+con `.pptx` y `.pdf`, notas en el 100 % de las láminas y auditoría con `_work/audit_didacticas.py`.
+La carpeta `Diapositivas chinas/` quedó con **40 originales** (00–39) y dos carpetas ajenas al temario:
+`CAN BUS/` y `Manual AITO M7 2023 - diagrama eléctrico (ES)`.
 
 **Histórico.** Los 7 decks `7电动汽车…`–`13电动汽车…` eran copias idénticas de los decks `7.`–`13.` (mismo
 texto, mismas notas, mismas imágenes) y se movieron a `_work/_papelera_20261207/`.
