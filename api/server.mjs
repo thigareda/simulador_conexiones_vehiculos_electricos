@@ -419,6 +419,16 @@ async function buildUserEnvelope(user) {
 // =============================================================================
 // ROUTER PRINCIPAL
 // =============================================================================
+async function isDeferredReleaseGateEnabled(db) {
+  const row = await db.queryOne("SELECT is_enabled FROM feature_flags WHERE flag_key = 'eval.deferred_release_gate' LIMIT 1");
+  return row ? Boolean(row.is_enabled) : false;
+}
+
+function isReleaseDateReached(releaseAtValue) {
+  const releaseMs = parseUtcDateMs(releaseAtValue);
+  return Number.isFinite(releaseMs) && releaseMs <= Date.now();
+}
+
 const server = http.createServer(async (req, res) => {
   const ip = getClientIp(req);
   if (!apiLimiter.check(ip)) {
@@ -1015,8 +1025,8 @@ const server = http.createServer(async (req, res) => {
                 max_infractions, release_at
          FROM eval_exams WHERE is_active = 1 ORDER BY id ASC LIMIT 1`
       );
-      const releaseMs = exam ? parseUtcDateMs(exam.release_at) : NaN;
-      const isReleased = Number.isFinite(releaseMs) && releaseMs <= Date.now();
+      const deferredGate = await isDeferredReleaseGateEnabled(db);
+      const isReleased = !deferredGate || isReleaseDateReached(exam?.release_at);
       const canSeeScores = isReleased || hasRole(authUser, "profesor_evaluador", "admin_global");
 
       // Revisar si existe un intento en progreso: si expiró, cerrarlo y calificarlo en servidor
@@ -1515,8 +1525,8 @@ const server = http.createServer(async (req, res) => {
       if (!attempt || attempt.student_user_id !== authUser.userId) {
         return sendJson(res, 404, { ok: false, error: "attempt_not_found" });
       }
-      const releaseMs = parseUtcDateMs(attempt.release_at);
-      const isReleased = (Number.isFinite(releaseMs) && releaseMs <= Date.now()) || hasRole(authUser, "profesor_evaluador", "admin_global");
+      const deferredGate = await isDeferredReleaseGateEnabled(db);
+      const isReleased = !deferredGate || isReleaseDateReached(attempt.release_at) || hasRole(authUser, "profesor_evaluador", "admin_global");
 
       if (attempt.status === "voided_by_infractions" && body.reason === "violation") {
         const startMs = parseUtcDateMs(attempt.started_at);
@@ -1595,8 +1605,8 @@ const server = http.createServer(async (req, res) => {
       if (attempt.status === "in_progress") {
         return sendJson(res, 409, { ok: false, error: "attempt_still_in_progress" });
       }
-      const releaseMs = parseUtcDateMs(attempt.release_at);
-      const isReleased = (Number.isFinite(releaseMs) && releaseMs <= Date.now()) || isStaff;
+      const deferredGate = await isDeferredReleaseGateEnabled(db);
+      const isReleased = !deferredGate || isReleaseDateReached(attempt.release_at) || isStaff;
       if (!isReleased) {
         return sendJson(res, 403, { ok: false, error: "results_not_released_yet", releaseAt: toUtcIso(attempt.release_at) });
       }
@@ -1865,8 +1875,9 @@ const server = http.createServer(async (req, res) => {
         topicTotals.set(Number(row.module_number), prev);
       }
 
+      const deferredGate = await isDeferredReleaseGateEnabled(db);
       const evaluationHistory = evalAttempts.map((a) => {
-        const released = isAdminOrProf || new Date(a.release_at).getTime() <= Date.now();
+        const released = !deferredGate || isAdminOrProf || new Date(a.release_at).getTime() <= Date.now();
         const score = a.teacher_override_score_pct ?? a.auto_score_pct;
         return {
           attemptCode: a.attempt_code,

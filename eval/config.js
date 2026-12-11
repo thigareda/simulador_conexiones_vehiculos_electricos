@@ -8,10 +8,8 @@
  *   totalSeconds = 165 s (2:45) como tope duro, siempre por debajo de 3 min.
  *
  * RETROALIMENTACIÓN
- *   Por seguridad académica, la calificación y las respuestas correctas solo
- *   se muestran a partir de `releaseAt` (fecha de cierre para todo el grupo).
- *   Para revisar el módulo antes de esa fecha, cambia `releaseAt` por una
- *   fecha pasada en una copia local; no lo publiques así.
+ *   La calificación y las respuestas correctas se muestran de inmediato al
+ *   finalizar cada intento (`releaseAt` en fecha pasada).
  */
 window.EVAL_CONFIG = {
   questionCount: 10,
@@ -19,7 +17,7 @@ window.EVAL_CONFIG = {
   totalSeconds: 165,
   composition: { mc: 6, case: 2, dynamic: 2 },
   maxInfractions: 2,
-  releaseAt: "2026-12-17T23:59:59-06:00",
+  releaseAt: "2026-01-01T00:00:00-06:00",
   attemptsKey: "didaktikos.eval.attempts",
   currentKey: "didaktikos.eval.current",
   maxStoredAttempts: 30
