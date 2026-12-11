@@ -1,0 +1,208 @@
+{
+  "version": "1.0",
+  "fuente": "ISO 15031-5 / SAE J1979",
+  "nota": "modo 01 = datos actuales; modo 02 = cuadro congelado. El PID 42 no forma parte del cuadro congelado estándar: si el equipo lo muestra, se etiqueta como extensión.",
+  "total": 20,
+  "pids": [
+    {
+      "pid": "04",
+      "nombre": "Carga calculada",
+      "bytes": 1,
+      "formula": "A*100/255",
+      "unidad": "%",
+      "min": 0,
+      "max": 100,
+      "uso": "vivo"
+    },
+    {
+      "pid": "05",
+      "nombre": "Temperatura del refrigerante",
+      "bytes": 1,
+      "formula": "A-40",
+      "unidad": "°C",
+      "min": -40,
+      "max": 215,
+      "uso": "vivo+congelado"
+    },
+    {
+      "pid": "06",
+      "nombre": "STFT banco 1",
+      "bytes": 1,
+      "formula": "(A-128)*100/128",
+      "unidad": "%",
+      "min": -100,
+      "max": 99.2,
+      "uso": "vivo+congelado"
+    },
+    {
+      "pid": "07",
+      "nombre": "LTFT banco 1",
+      "bytes": 1,
+      "formula": "(A-128)*100/128",
+      "unidad": "%",
+      "min": -100,
+      "max": 99.2,
+      "uso": "vivo+congelado"
+    },
+    {
+      "pid": "0A",
+      "nombre": "Presión de combustible",
+      "bytes": 1,
+      "formula": "A*3",
+      "unidad": "kPa",
+      "min": 0,
+      "max": 765,
+      "uso": "vivo"
+    },
+    {
+      "pid": "0B",
+      "nombre": "Presión del múltiple (MAP)",
+      "bytes": 1,
+      "formula": "A",
+      "unidad": "kPa",
+      "min": 0,
+      "max": 255,
+      "uso": "vivo+congelado"
+    },
+    {
+      "pid": "0C",
+      "nombre": "RPM del motor",
+      "bytes": 2,
+      "formula": "(A*256+B)/4",
+      "unidad": "rpm",
+      "min": 0,
+      "max": 16383.75,
+      "uso": "vivo+congelado"
+    },
+    {
+      "pid": "0D",
+      "nombre": "Velocidad del vehículo",
+      "bytes": 1,
+      "formula": "A",
+      "unidad": "km/h",
+      "min": 0,
+      "max": 255,
+      "uso": "vivo+congelado"
+    },
+    {
+      "pid": "0E",
+      "nombre": "Avance de encendido",
+      "bytes": 1,
+      "formula": "A/2-64",
+      "unidad": "°",
+      "min": -64,
+      "max": 63.5,
+      "uso": "vivo+congelado"
+    },
+    {
+      "pid": "0F",
+      "nombre": "Temperatura de admisión",
+      "bytes": 1,
+      "formula": "A-40",
+      "unidad": "°C",
+      "min": -40,
+      "max": 215,
+      "uso": "vivo+congelado"
+    },
+    {
+      "pid": "10",
+      "nombre": "Flujo de aire MAF",
+      "bytes": 2,
+      "formula": "(A*256+B)/100",
+      "unidad": "g/s",
+      "min": 0,
+      "max": 655.35,
+      "uso": "vivo"
+    },
+    {
+      "pid": "11",
+      "nombre": "Posición del acelerador",
+      "bytes": 1,
+      "formula": "A*100/255",
+      "unidad": "%",
+      "min": 0,
+      "max": 100,
+      "uso": "vivo+congelado"
+    },
+    {
+      "pid": "14",
+      "nombre": "O2 B1S1",
+      "bytes": 1,
+      "formula": "A/200",
+      "unidad": "V",
+      "min": 0,
+      "max": 1.275,
+      "uso": "vivo+congelado"
+    },
+    {
+      "pid": "15",
+      "nombre": "O2 B1S2",
+      "bytes": 1,
+      "formula": "A/200",
+      "unidad": "V",
+      "min": 0,
+      "max": 1.275,
+      "uso": "vivo"
+    },
+    {
+      "pid": "1C",
+      "nombre": "Norma OBD del vehículo",
+      "bytes": 1,
+      "formula": "A",
+      "unidad": "-",
+      "min": 0,
+      "max": 255,
+      "uso": "vivo"
+    },
+    {
+      "pid": "1F",
+      "nombre": "Tiempo desde el arranque",
+      "bytes": 2,
+      "formula": "A*256+B",
+      "unidad": "s",
+      "min": 0,
+      "max": 65535,
+      "uso": "vivo"
+    },
+    {
+      "pid": "21",
+      "nombre": "Distancia recorrida con MIL encendida",
+      "bytes": 2,
+      "formula": "A*256+B",
+      "unidad": "km",
+      "min": 0,
+      "max": 65535,
+      "uso": "vivo"
+    },
+    {
+      "pid": "31",
+      "nombre": "Distancia desde el borrado de DTC",
+      "bytes": 2,
+      "formula": "A*256+B",
+      "unidad": "km",
+      "min": 0,
+      "max": 65535,
+      "uso": "vivo"
+    },
+    {
+      "pid": "33",
+      "nombre": "Presión barométrica",
+      "bytes": 1,
+      "formula": "A",
+      "unidad": "kPa",
+      "min": 0,
+      "max": 255,
+      "uso": "vivo"
+    },
+    {
+      "pid": "42",
+      "nombre": "Tensión del módulo de control",
+      "bytes": 2,
+      "formula": "(A*256+B)/1000",
+      "unidad": "V",
+      "min": 0,
+      "max": 65.535,
+      "uso": "vivo"
+    }
+  ]
+}

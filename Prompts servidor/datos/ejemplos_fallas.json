@@ -1,0 +1,75 @@
+{
+  "version": "1.0",
+  "nota": "Dos registros completos que sirven de fixture y de plantilla. Uno genérico (G) y uno del corpus (C).",
+  "fallas": [
+    {
+      "id": "OBG-P0115",
+      "origen": "obd_practica",
+      "componente": "CMP-ECT",
+      "sistema": "Motor e inyección",
+      "modo_falla": "Circuito del sensor de temperatura del refrigerante abierto",
+      "dtc": "P0115",
+      "tipo_dtc": "G",
+      "modulo": "ECM",
+      "monitor": "continuo",
+      "vehiculos": [
+        "aveo-2018",
+        "spark-2019",
+        "versa-2020",
+        "corolla-2019",
+        "focus-2018",
+        "civic-2020"
+      ],
+      "pids_afectados": [
+        {
+          "pid": "05",
+          "delta": -40,
+          "modo": "abierto"
+        }
+      ],
+      "testigo": "MIL",
+      "freeze_frame": true,
+      "ciclos_para_confirmar": 2,
+      "permanente_al_borrar": true,
+      "prueba_activa": {
+        "componente": "ventilador",
+        "respuesta_esperada": "enciende a 97 °C",
+        "respuesta_con_falla": "enciende antes de tiempo"
+      },
+      "procedencia": "G",
+      "cita": null
+    },
+    {
+      "id": "F-209",
+      "origen": "corpus_curso",
+      "componente": "CMP-MAZO-AT",
+      "sistema": "SIS-DISTRIBUCION-AT",
+      "modo_falla": "Aislamiento del mazo de AT dañado por roce o fricción",
+      "dtc": "P0AA6",
+      "tipo_dtc": "C",
+      "modulo": "PDU",
+      "monitor": "continuo",
+      "vehiculos": [
+        "byd-e5"
+      ],
+      "pids_afectados": [
+        {
+          "pid": "42",
+          "delta": 0,
+          "modo": "corte"
+        }
+      ],
+      "testigo": "Alta tensión",
+      "freeze_frame": false,
+      "ciclos_para_confirmar": 1,
+      "permanente_al_borrar": true,
+      "prueba_activa": {
+        "componente": "contactores",
+        "respuesta_esperada": "cierran",
+        "respuesta_con_falla": "no cierran"
+      },
+      "procedencia": "C",
+      "cita": "[F87·s10]"
+    }
+  ]
+}
