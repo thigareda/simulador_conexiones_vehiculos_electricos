@@ -46,6 +46,16 @@ La LGMSV tampoco llena ese hueco. La ley es de seguridad vial, no de electromovi
 
 Queda la pregunta que el ponente deja al auditorio: cuál es la normativa actual de México para los LSEV, si conviene comprar los vehículos completos o desarrollarlos, y si el país puede fabricarlos o proponer reglamentos y normas [F39·s16].
 
+### Galería y esquemas del tema
+
+![Esquema del deck 04.](../site/media/wiki/f09/s14_20_vehiculo_electrico_baja_velocidad.png "Fig. 09.1 · Esquema del deck 04. [F39·s14] · Confianza B")
+
+![Esquema del deck 04.](../site/media/wiki/f09/s14_19_vehiculo_electrico_baja_velocidad.png "Fig. 09.2 · Esquema del deck 04. [F39·s14] · Confianza B")
+
+![Esquema del deck 04.](../site/media/wiki/f09/s18_24_vehiculo_electrico_baja_velocidad.png "Fig. 09.3 · Esquema del deck 04. [F39·s18] · Confianza B")
+
+![Esquema de la lámina «Precio inicial: 28.800 yuanes. Autonomía: de 125 a 245 km.».](../site/media/wiki/f09/s15_21_precio_inicial_28_800_yuanes_autonomia_d.png "Fig. 09.4 · Esquema de la lámina «Precio inicial: 28.800 yuanes. Autonomía: de 125 a 245 km.». [F39·s15] · Confianza B")
+
 ## Cifras citadas
 
 | Dato | Cifra | Fuente |

@@ -202,23 +202,40 @@ ok("Landing, login y wiki son públicas");
 /* ------------------------------------------------------- 5. wiki */
 
 const EXPECTED = {
-  f01: ["land_m01_title", 5],
-  f02: ["land_m02_title", 5],
-  f03: ["land_m03_title", 5],
-  f04: ["land_m04_title", 5],
-  f05: ["land_m05_title", 5],
-  f06: ["land_m06_title", 5],
-  f07: ["land_m07_title", 5],
-  f08: ["land_m08_title", 5],
-  f09: ["land_m09_title", 5],
-  f10: ["land_m10_title", 5],
-  f11: ["wiki_a11_title", 1],
-  f12: ["wiki_a12_title", 1]
+  f01: ["land_m01_title", 5, 4],
+  f02: ["land_m02_title", 5, 4],
+  f03: ["land_m03_title", 5, 4],
+  f04: ["land_m04_title", 5, 4],
+  f05: ["land_m05_title", 5, 4],
+  f06: ["land_m06_title", 5, 4],
+  f07: ["land_m07_title", 5, 4],
+  f08: ["land_m08_title", 5, 4],
+  f09: ["land_m09_title", 5, 4],
+  f10: ["land_m10_title", 5, 4],
+  f11: ["wiki_a11_title", 1, 0],
+  f12: ["wiki_a12_title", 1, 4],
+  f13: ["land_m13_title", 5, 4],
+  f14: ["land_m14_title", 5, 4],
+  f15: ["land_m15_title", 5, 4],
+  f16: ["land_m16_title", 5, 4],
+  f17: ["land_m17_title", 5, 4],
+  f18: ["land_m18_title", 5, 4],
+  f19: ["land_m19_title", 5, 4],
+  f20: ["land_m20_title", 5, 4],
+  f21: ["land_m21_title", 5, 4],
+  f22: ["land_m22_title", 5, 4],
+  f23: ["land_m23_title", 5, 4],
+  f24: ["land_m24_title", 5, 2],
+  f25: ["land_m25_title", 5, 4],
+  f26: ["land_m26_title", 5, 4],
+  f27: ["land_m27_title", 5, 0],
+  f28: ["land_m28_title", 5, 0],
+  f29: ["land_m29_title", 5, 0]
 };
 
 const articlesDir = path.join(root, "wiki", "articles");
 const articleFiles = fs.readdirSync(articlesDir).filter((name) => name.endsWith(".md")).sort();
-if (articleFiles.length !== 12) fail(`wiki: se esperaban 12 artículos, hay ${articleFiles.length}`);
+if (articleFiles.length !== 29) fail(`wiki: se esperaban 29 artículos, hay ${articleFiles.length}`);
 
 for (const file of articleFiles) {
   const text = fs.readFileSync(path.join(articlesDir, file), "utf8");
@@ -229,14 +246,22 @@ for (const file of articleFiles) {
   const headings = (text.match(/^## /gm) || []).length;
   if (headings < meta[1]) fail(`${file}: se esperaban ≥${meta[1]} secciones ## y hay ${headings}`);
   const citations = text.match(/\[F\d+·[snp]\d+\]/g) || [];
-  if (id !== "f11" && citations.length < 4) fail(`${file}: solo ${citations.length} citas`);
+  if (citations.length < meta[2]) fail(`${file}: solo ${citations.length} citas (mínimo ${meta[2]})`);
+  for (const m of text.matchAll(/^!\[[^\]]*\]\(([^)\s]+)/gm)) {
+    const imgPath = path.resolve(root, "wiki", m[1]);
+    if (!fs.existsSync(imgPath)) fail(`${file}: imagen inexistente "${m[1]}"`);
+  }
+  for (const m of text.matchAll(/^:::anim\s+([a-z0-9-]+)/gm)) {
+    const animPath = path.join(root, "wiki", "animaciones", "defs", `anim-${m[1]}.js`);
+    if (!fs.existsSync(animPath)) fail(`${file}: animación inexistente "${m[1]}"`);
+  }
 }
 
 const wikiData = read("wiki/wiki-data.js");
 for (const id of Object.keys(EXPECTED)) {
   if (!wikiData.includes(`${id}:`)) fail(`wiki-data.js: falta ${id}`);
 }
-ok("Wiki: 12 artículos y payload completo");
+ok("Wiki: 29 artículos, imágenes y animaciones verificadas");
 
 /* --------------------------------------------------------- resultado */
 

@@ -16,7 +16,7 @@ const wikiDir = path.resolve(here, "..");
 const articlesDir = path.join(wikiDir, "articles");
 const outFile = path.join(wikiDir, "wiki-data.js");
 
-const EXPECTED_IDS = ["f01", "f02", "f03", "f04", "f05", "f06", "f07", "f08", "f09", "f10", "f11", "f12"];
+const EXPECTED_IDS = Array.from({ length: 29 }, (_, idx) => "f" + String(idx + 1).padStart(2, "0"));
 
 const files = fs
   .readdirSync(articlesDir)
@@ -34,8 +34,10 @@ for (const name of files) {
   }
   payload[id] = text + "\n";
   const citations = (text.match(/\[F\d+·[snp]\d+\]/g) || []).length;
+  const images = (text.match(/^!\[[^\]]*\]\([^)]+\)/gm) || []).length;
+  const anims = (text.match(/^:::anim\s+[a-z0-9-]+/gm) || []).length;
   const words = text.split(/\s+/).filter(Boolean).length;
-  stats.push({ id, name, citations, words });
+  stats.push({ id, name, citations, images, anims, words });
 }
 
 const missing = EXPECTED_IDS.filter((id) => !payload[id]);
@@ -62,9 +64,11 @@ const body = "window.WIKI_ARTICLES = {\n" +
 fs.writeFileSync(outFile, header + body, "utf8");
 
 const totalCitations = stats.reduce((sum, item) => sum + item.citations, 0);
+const totalImages = stats.reduce((sum, item) => sum + item.images, 0);
+const totalAnims = stats.reduce((sum, item) => sum + item.anims, 0);
 const totalWords = stats.reduce((sum, item) => sum + item.words, 0);
 for (const item of stats) {
-  console.log(`${item.id}  ${String(item.words).padStart(5)} palabras  ${String(item.citations).padStart(3)} citas  ${item.name}`);
+  console.log(`${item.id}  ${String(item.words).padStart(5)} pal  ${String(item.citations).padStart(3)} citas  ${String(item.images).padStart(2)} img  ${String(item.anims).padStart(2)} anim  ${item.name}`);
 }
-console.log(`\nTotal: ${stats.length} artículos · ${totalWords} palabras · ${totalCitations} citas`);
+console.log(`\nTotal: ${stats.length} artículos · ${totalWords} palabras · ${totalCitations} citas · ${totalImages} imágenes · ${totalAnims} animaciones`);
 console.log(`Escrito: ${outFile} (${Math.round(fs.statSync(outFile).size / 1024)} KB)`);

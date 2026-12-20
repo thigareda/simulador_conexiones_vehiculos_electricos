@@ -50,6 +50,18 @@ Al frenar, el motor genera y devuelve energía por el mismo camino. La frenada e
 
 En un sedán urbano, de 2 947 kJ de frenada 1 287 kJ —el 44 %— se pierden en pastillas; rodadura 1 130 kJ y aerodinámica 530 kJ [F30·s29]. Recuperar aporta 10 a 30 % más autonomía en ciudad y 15 % menos consumo [F30·s19].
 
+### Galería y esquemas del tema
+
+:::anim flujo-energia-bev "Animación interactiva · Flujo bidireccional de energía en BEV: tracción vs frenado regenerativo [F30·s17]"
+
+![Esquema de la lámina «II. Vehículo eléctrico híbrido».](../site/media/wiki/f04/s62_52_4_cuarto_metodo_de_clasificacion.png "Fig. 04.1 · Esquema de la lámina «II. Vehículo eléctrico híbrido». [F37·s62] · Confianza B")
+
+![Esquema de la lámina «I. Vehículo eléctrico a batería».](../site/media/wiki/f04/s36_35_fusible.png "Fig. 04.2 · Esquema de la lámina «I. Vehículo eléctrico a batería». [F37·s36] · Confianza B")
+
+![Esquema de la lámina «I. Vehículo eléctrico a batería».](../site/media/wiki/f04/s04_07_sistema_de_visualizacion_de_informacion.png "Fig. 04.3 · Esquema de la lámina «I. Vehículo eléctrico a batería». [F37·s04] · Confianza B")
+
+![Esquema de la lámina «I. Vehículo eléctrico a batería».](../site/media/wiki/f04/s13_17_carga_desde_la_red_electrica.png "Fig. 04.4 · Esquema de la lámina «I. Vehículo eléctrico a batería». [F37·s13] · Confianza B")
+
 ## Cifras citadas
 
 | Dato | Cifra | Fuente |

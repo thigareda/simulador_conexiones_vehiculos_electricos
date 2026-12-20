@@ -96,6 +96,8 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 > control`; F51 → `20 Motor de tracción - cableado y bus CAN`; F55–F58 → `22`–`25`; F59–F62 → `28`–`31`;
 > F67 → `26`; F30 → `05`; F31 → `08`; F36 → `09`; F41 → `06-07`; F47 → `10`; F48 → `11`; F50 → `19`.
 
+| **F106** | Uniformización y enriquecimiento de las 53 didácticas | `[F106]` |
+
 ### 0.2 Los dieciséis clústeres
 
 | Clúster | Nodos | Pregunta |

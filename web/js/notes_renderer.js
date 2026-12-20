@@ -190,6 +190,8 @@
     if (/^\s*([-*_])(?:\s*\1){2,}\s*$/.test(line)) return true;
     if (/^\s*>\s?/.test(line)) return true;
     if (/^(\s*)([-*+]|\d+\.)\s+(.*)$/.test(line)) return true;
+    if (/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$/.test(line)) return true;
+    if (/^:::anim\s+([a-z0-9-]+)(?:\s+"([^"]*)")?\s*$/.test(line)) return true;
     if (line.indexOf("|") !== -1 && idx + 1 < lines.length && parseTableSeparator(lines[idx + 1])) return true;
     return false;
   }
@@ -253,6 +255,40 @@
       if (/^\s*([-*_])(?:\s*\1){2,}\s*$/.test(line)) {
         closeListStack();
         htmlParts.push("<hr>");
+        i++;
+        continue;
+      }
+
+      // Bloque de imagen standalone ![alt](url "pie")
+      var imgMatch = line.match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$/);
+      if (imgMatch) {
+        closeListStack();
+        var imgAlt = imgMatch[1] || "";
+        var imgUrl = decodeBasicEntities(imgMatch[2] || "").trim();
+        var imgCap = imgMatch[3] || imgAlt;
+        if (isSafeUrl(imgUrl)) {
+          htmlParts.push(
+            '<figure class="wiki-figure"><img src="' + escapeHtml(imgUrl) + '" alt="' + escapeHtml(imgAlt) +
+            '" loading="lazy" decoding="async" data-lightbox="1">' +
+            (imgCap ? "<figcaption>" + renderInline(imgCap) + "</figcaption>" : "") +
+            "</figure>"
+          );
+        } else {
+          htmlParts.push("<p>" + escapeHtml(line) + "</p>");
+        }
+        i++;
+        continue;
+      }
+
+      // Directiva de animación segura :::anim id "titulo"
+      var animMatch = line.match(/^:::anim\s+([a-z0-9-]+)(?:\s+"([^"]*)")?\s*$/);
+      if (animMatch) {
+        closeListStack();
+        var animId = animMatch[1];
+        var animCap = animMatch[2] || "";
+        htmlParts.push(
+          '<div class="wiki-anim-slot" data-anim-id="' + escapeHtml(animId) + '" data-anim-caption="' + escapeHtml(animCap) + '"></div>'
+        );
         i++;
         continue;
       }

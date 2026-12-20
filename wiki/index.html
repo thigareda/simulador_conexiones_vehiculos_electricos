@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-tokens.css">
   <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-components.css">
   <link rel="stylesheet" href="../site/css/site.css">
+  <link rel="stylesheet" href="animaciones/wiki-anim.css">
   <link rel="icon" type="image/svg+xml" href="../web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
 </head>
 <body class="site">
@@ -81,6 +82,7 @@
     <div class="wiki-layout">
       <aside class="wiki-nav" aria-label="Índice del wiki">
         <h2 data-i18n="wiki_all">Todos los temas</h2>
+        <input type="search" id="wiki_search" class="wiki-search" placeholder="Buscar en el wiki..." data-i18n-placeholder="wiki_search_placeholder" aria-label="Buscar en el wiki">
         <ul class="wiki-nav-list" id="wiki_nav_list"></ul>
       </aside>
 
@@ -154,6 +156,21 @@
   <script src="../web/js/notes_renderer.js"></script>
   <script src="../site/js/site.js"></script>
   <script src="wiki-data.js"></script>
+  <script src="animaciones/wiki-anim.js"></script>
+  <script src="animaciones/defs/anim-flujo-energia-bev.js"></script>
+  <script src="animaciones/defs/anim-precarga-pdu-at.js"></script>
+  <script src="animaciones/defs/anim-balanceo-pasivo-activo.js"></script>
+  <script src="animaciones/defs/anim-igbt-inversor-pwm.js"></script>
+  <script src="animaciones/defs/anim-circuitos-enfriamiento-pack.js"></script>
+  <script src="animaciones/defs/anim-bomba-calor-hvac.js"></script>
+  <script src="animaciones/defs/anim-motor-pmsm-vs-asincrono.js"></script>
+  <script src="animaciones/defs/anim-motor-bldc-conmutacion.js"></script>
+  <script src="animaciones/defs/anim-reductor-diferencial-eaxle.js"></script>
+  <script src="animaciones/defs/anim-bus-can-arbitraje.js"></script>
+  <script src="animaciones/defs/anim-soc-fuga-termica-bms.js"></script>
+  <script src="animaciones/defs/anim-carga-cccv-obc-dc.js"></script>
+  <script src="animaciones/defs/anim-modos-phev-erev.js"></script>
+  <script src="animaciones/defs/anim-chasis-xbywire-frenado.js"></script>
   <script src="wiki.js"></script>
 </body>
 </html>

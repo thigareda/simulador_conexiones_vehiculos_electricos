@@ -1,5 +1,15 @@
 # CHANGELOG · Didaktikos Electromovilidad
 
+## v2.8.0 — 20 de diciembre de 2026 · Wiki v3 (29 artículos, 90 imágenes curadas y 14 animaciones didácticas)
+
+### Contenido, imágenes y animaciones (`wiki/`, `site/media/wiki/`, `web/js/notes_renderer.js`)
+- Ampliado el wiki de 12 a **29 artículos** (`f01–f29`, 25 137 palabras, 855 citas `[F#·s/n/p#]`), cubriendo los **48 decks (`00–47`)**, las secciones `§0–§46`, los anexos `A–E`, el ecosistema de simuladores/escáner/evaluación v2 y la base AMEF.
+- Curadas y optimizadas **88 imágenes** (+ 2 GIF existentes) en `site/media/wiki/f##/` con `wiki/tools/curate-wiki-images.py` y `manifest.json` (cero `.emf`/`.wmf`, lightbox accesible y fondo claro en modo oscuro).
+- Construido motor `wiki/animaciones/wiki-anim.js` + `wiki-anim.css` (100 % CSP `script-src 'self'` y `file://`) con **14 animaciones didácticas interactivas** en 3 olas (flujo BEV, precarga PDU/HVIL, balanceo, PWM IGBT, enfriamiento, bomba de calor, PMSM vs asíncrono, BLDC, e-axle, bus CAN, fuga térmica Anexo D, carga CC-CV, PHEV/EREV y frenado X-by-Wire).
+- Ampliado `web/js/notes_renderer.js` para `![alt](url "pie")` y `:::anim id "titulo"`, `wiki/wiki.js` con 5 grupos + buscador local, `site/js/site-i18n.js` (`es`/`en`/`zh` sincronizados), `BDD Design/12_migracion_wiki_v3.sql`, `wiki/tools/sync-wiki-db.mjs` y `docs/nginx-wiki-media.conf.example`.
+
+---
+
 ## v2.7.0 — 11 de diciembre de 2026 · Escáner de diagnóstico OBD-II / UDS (`escaner/`) y Sistema Experto AMEF
 
 ### Base de datos y datos (`BDD Design/`, `escaner/data/`)

@@ -50,6 +50,18 @@ Las cuatro reglas de hierro son: cortar, verificar y etiquetar; equipo aislante 
 
 La verificación se hace con multímetro CAT III, comprobado contra una fuente conocida antes y después de medir; se mide entre positivo y negativo y de cada polo a chasis, con valor y hora. Un cero medido en el punto equivocado no significa nada.
 
+### Galería y esquemas del tema
+
+:::anim precarga-pdu-at "Animación interactiva · Secuencia de precarga, bucle HVIL y descarga segura de alta tensión [F74·s14]"
+
+![Esquema de la lámina «1.2 Sistema de alta tensión».](../site/media/wiki/f07/s05_04_puerto_de_carga_lenta_ca.png "Fig. 07.1 · Esquema de la lámina «1.2 Sistema de alta tensión». [F38·s05] · Confianza B")
+
+![Esquema de la lámina «Sistema de alta tensión y normas de operación de Vehículos de Nueva En».](../site/media/wiki/f07/s01_03_sistema_de_alta_tension_y_normas_de_oper.png "Fig. 07.2 · Esquema de la lámina «Sistema de alta tensión y normas de operación de Vehículos de Nueva En». [F38·s01] · Confianza B")
+
+![Esquema de la lámina «Sistema de alta tensión y normas de operación de Vehículos de Nueva En».](../site/media/wiki/f07/s01_02_sistema_de_alta_tension_y_normas_de_oper.png "Fig. 07.3 · Esquema de la lámina «Sistema de alta tensión y normas de operación de Vehículos de Nueva En». [F38·s01] · Confianza B")
+
+![Esquema de la lámina «II. Protección de seguridad de alta tensión y uso de equipos de protec».](../site/media/wiki/f07/s25_14_calzado_botas_aislantes_principios_de_pr.png "Fig. 07.4 · Esquema de la lámina «II. Protección de seguridad de alta tensión y uso de equipos de protec». [F38·s25] · Confianza B")
+
 ## Cifras citadas
 
 | Dato | Cifra | Fuente |

@@ -41,6 +41,16 @@ China produjo y vendió 9.5 millones de unidades en 2023, con 35.7 % de penetrac
 
 Geely ilustra la rampa: pasó de 82,200 NEV en 2021 a 1,687,767 en 2025, con 56 % de penetración [F3·s20]. La lectura del corpus es que el salto se apoya en modelos de entrada como el Xingyuan, no en una tecnología superior [F3·s20] [F3·s21]. En México el patrón cambia: 147,000 electrificados en 2025 y 9.4 % de penetración, con 76.5 % de HEV [F1·s39]. El país se electrifica por la puerta del híbrido.
 
+### Galería y esquemas del tema
+
+![Esquema de la lámina «El GAC Toyota bZ3X, un SUV eléctrico inteligente de clase A+, con prec».](../site/media/wiki/f03/s11_14_4_toyota.jpg "Fig. 03.1 · Esquema de la lámina «El GAC Toyota bZ3X, un SUV eléctrico inteligente de clase A+, con prec». [F03·s11] · Confianza B")
+
+![Esquema del deck 03.](../site/media/wiki/f03/s12_15_3_toyota.png "Fig. 03.2 · Esquema del deck 03. [F03·s12] · Confianza B")
+
+![Esquema de la lámina «BYD Seagull 2025».](../site/media/wiki/f03/s06_09_2_byd.png "Fig. 03.3 · Esquema de la lámina «BYD Seagull 2025». [F03·s06] · Confianza B")
+
+![Esquema de la lámina «6. Geely Xingyuan».](../site/media/wiki/f03/s19_22_6_geely_xingyuan.png "Fig. 03.4 · Esquema de la lámina «6. Geely Xingyuan». [F03·s19] · Confianza B")
+
 ## Cifras citadas
 
 | Dato | Cifra | Fuente |

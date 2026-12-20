@@ -2366,3 +2366,82 @@ html[lang="zh-CN"] .auth-title { font-size: clamp(1.5rem, 2.8vw, 1.85rem); }
   border-radius: 999px;
   background: var(--ddk-accent);
 }
+
+/* Wiki v3 · Imágenes, lightbox, buscador y grupos */
+.wiki-search {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--ddk-border-subtle);
+  background: var(--ddk-bg-surface);
+  color: var(--ddk-text-primary);
+  font-size: 0.82rem;
+}
+
+.wiki-nav-group {
+  margin-top: 10px;
+  padding: 4px 8px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ddk-accent-strong);
+  list-style: none;
+}
+
+.wiki-figure {
+  margin: 1.2rem 0;
+  padding: 10px;
+  border-radius: var(--ddk-radius-md);
+  border: 1px solid var(--ddk-border-subtle);
+  background: var(--ddk-bg-surface-soft);
+  text-align: center;
+}
+
+.wiki-figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #ffffff;
+  cursor: zoom-in;
+}
+
+.wiki-figure figcaption {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--ddk-text-secondary);
+}
+
+.wiki-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(10, 6, 20, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.wiki-lightbox img {
+  max-width: 94vw;
+  max-height: 90vh;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.wiki-lightbox-close {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: #1a132b;
+  color: #ffffff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}

@@ -41,7 +41,34 @@
 | **LTO** | Titanato de litio: 2,4 V, altísima potencia y vida, baja energía específica (dato externo al corpus) |
 | **Peukert** | Ley empírica que corrige la capacidad disponible según el régimen de descarga |
 | **AFE** | *Analog front-end*: circuito que mide y digitaliza la tensión de cada grupo |
+| **CAN** | *Controller Area Network*: bus serie diferencial multi-maestro de BOSCH (años 80), hasta 1 Mbps |
+| **Dominante / recesivo** | Nivel lógico 0 (3,5 V / 1,5 V) / nivel lógico 1 (2,5 V / 2,5 V); el 0 gana el arbitraje |
+| **SOF / EOF** | Inicio de trama (1 bit dominante) / fin de trama (7 bits recesivos) |
+| **DLC** | *Data Length Code*: 4 bits que codifican 0–8 bytes de datos |
+| **DBC** | Archivo que describe mensajes, señales y factores de un bus para decodificarlo |
+| **IDR0–IDR3** | Registros del controlador CAN donde se reparte el identificador extendido de 29 bits |
+| **SNA** | *Signal Not Available*: código bruto que marca un dato inválido |
+| **Terminación** | Resistencia de 120 Ω en cada extremo físico del bus; ≈60 Ω entre CAN_H y CAN_L |
 | **SPDX** | Identificador estándar de licencia en la cabecera de cada archivo |
+| **Eje de tracción integrado (e-axle)** | Conjunto que reúne motor, reductor, diferencial y eje motriz en una sola unidad |
+| **«Tres en uno» / «varios en uno»** | Grados de integración del eje: motor+inversor+reductor, y luego más componentes |
+| **NVH** | Ruido, vibración y aspereza (*Noise, Vibration, Harshness*): confort acústico y vibratorio |
+| **GCU** | Unidad de control del cargador (*Ground/Charger Control Unit* según el fabricante): gobierna la carga |
+| **PDU** | Unidad de distribución de potencia: reparte la alta tensión entre los consumidores |
+| **HVIL** | Interbloqueo de alta tensión: bucle de señal que corta la AT antes de separar un conector |
+| **LIN** | Bus serie de bajo costo y una sola línea, para periféricos lentos |
+| **T-BOX** | Módulo de telemetría del vehículo: conecta el auto con la nube |
+| **智驾 (zhì jià)** | «Conducción inteligente»: acabado con asistentes avanzados y dominio de automatización |
+| **ESC / EPB / EPS** | Control de estabilidad / freno de estacionamiento eléctrico / dirección asistida eléctrica |
+| **IBOOSTER** | Servofreno eléctrico inteligente (Bosch) |
+| **Reactivo** | Pregunta de examen con opciones, clave y justificación por opción |
+| **Polaridad (P / N)** | Enunciado positivo («cuál es») o negativo («cuál NO es») |
+| **P1V / N1F** | Una sola verdadera entre tres falsas / una sola falsa entre tres verdaderas |
+| **Par gemelo** | Dos reactivos de la misma situación con la respuesta invertida |
+| **Blueprint** | Distribución planificada de reactivos por nivel cognitivo y dificultad |
+| **Distractor** | Opción falsa que encarna un malentendido documentado |
+| **Banco dinámico** | Plantilla que genera cifras distintas en cada intento |
+| **Cobertura** | Reactivos por deck; mínimo exigido en este banco |
 
 ## Cómo usarlo
 

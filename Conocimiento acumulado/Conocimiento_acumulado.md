@@ -1,10 +1,10 @@
 ---
 titulo: "Conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.21"
+version: "2.22"
 fecha: "2026-12-20"
 sede: "Instituto Tecnológico de Zacatepec (ITZ) · Seminario en Instituto Tecnológico de Puebla (ITP)"
 alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN, ingeniería inversa de CANTest, simulador web SimuCANBus, proyecto de software, arquitectura MariaDB, despliegue productivo endurecido (SO, Nginx, API, evaluación 100 % servidor), eje de tracción integrado, gestión del vehículo y electrónica de potencia (VCU, energía, PDU, alta tensión, carga y CC/CC), manual de diagramas del AITO M7, traducción editorial de los cuatro libros chinos con figuras generadas, biblioteca de skills, biblioteca documental, sistema de grafos, corpus visual de las diapositivas (1 042 imágenes) y bloque de diagnóstico y fallas (F80–F88), arquitecturas híbridas, chasis X-by-Wire, industria mexicana, normativa y manual AITO M7 traducido y banco de preguntas con imágenes asociadas"
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105]
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105, F106]
 estado: "Síntesis de estudio e investigación; cifras fieles al corpus, no verificadas con fuente primaria"
 documento_hermano: "Conocimiento_acumulado_grafos.md"
 documento_simulador: "../canbus-sim.md"
@@ -167,7 +167,17 @@ piloto con `Simulador/api/lib/piloto-routes.mjs` y la página `Simulador/eval/pi
 | Didácticas | **13 nuevas**: 40b–47b (con imágenes), D01–D03 (documentos) y M01–M02 (manual) | **F99, F105** |
 | Banco | 217 → **257 reactivos** (módulos 40–47) | §38 |
 
-### 1.2 Cómo está organizado el conocimiento
+
+**Uniformización y enriquecimiento de las didácticas en v2.22** (20-12-2026). Las **53 didácticas** quedaron
+bajo un único patrón (el del motor `_work_didacticas/engine.py`, §17):
+
+| Qué | Resultado | Registro |
+|---|---|---|
+| Legadas reescritas | **9** (05, 06-07, 08, 09, 10, 11, 19, 20, 21) pasaron de 13–69 láminas heterogéneas al patrón compacto de 13–15 | **F106** |
+| Imágenes por etiqueta | **17** decks del motor sin figuras (12–18 y 22–31) y las 9 reescritas recibieron 3–4 láminas `figura` con imágenes del corpus seleccionadas por `etiquetas` | F106 · §34.6 |
+| Verificación | 53 `.pptx` + 53 `.pdf`, notas en el 100 %, auditoría 0 avisos | §17 |
+
+### 1.2 Cómo está organizado el conocimiento### 1.2 Cómo está organizado el conocimiento
 
 ```
 Carpeta raíz
@@ -278,6 +288,7 @@ La carpeta tiene **tres capas de conocimiento** y conviene no confundirlas:
 | **F103** | **Texto traducido del manual AITO M7 (árbol ES)** | **279 `.md` en 5 secciones** | **Nuevo (v2.19): texto extraído con pypdf y traducido al español; sin URL ni token; el manual de 6 200 p. solo con índice (§46)** |
 | **F104** | **Fotos del laboratorio de Federico** | **15 imágenes** | **Nuevo (v2.19): extraídas del DOCX y guardadas en `Fotografías del curso/`** |
 | **F105** | **D01–D03 y M01–M02 — didácticas documentales y del manual** | **5 decks `.pptx` + 5 `.pdf`** | **Nuevo (v2.19): marco normativo, paquetes formativos, laboratorio, guía de lectura y contenido del manual (§45–§46)** |
+| **F106** | **Uniformización y enriquecimiento de las 53 didácticas** | **9 reescritas + 17 con imágenes** | **Nuevo (v2.22): las 9 didácticas legadas se reescribieron con el motor compacto y se insertaron 3–4 láminas `figura` por etiqueta del corpus en los 17 decks del motor que no tenían imagen (§17)** |
 > **Nota de nomenclatura.** Los materiales originales no traían los IDs F30–F40; se asignaron en este documento para conservar la trazabilidad. Quedan integrados al sistema sin renumerar los F1–F29.
 
 ---
@@ -2519,10 +2530,7 @@ comercial.
 
 Para re-etiquetar o ampliar el vocabulario se edita `VOCAB` en `_work/catalogo_v2.py` y se reejecuta.
 
-> **Pendiente de verificación visual (v2.21).** Los 8 rectángulos de zona caliente del banco (q40-5…q47-5) y las
-> 5 fotos de `D03` están marcados como pendientes: se validaron por rango y contenido, pero no píxel a píxel
-> porque el modelo activo no lee imágenes. La skill **`verificacion-visual-corpus`** documenta el procedimiento y
-> la lista exacta (`SKILL/verificacion-visual-corpus/references/pendientes.md`).
+Verificación visual (hotspots y fotos de D03) completada el 2026-12-20 con Gemini/Antigravity (6 hotspots ajustados y 2 reportados sin cambios por desajuste de imagen: `q41-5` muestra calzado aislante y `q45-5` muestra un chasis de combustión sin diagrama EMB/EBB; 5 leyendas de `D03` actualizadas y recompiladas).
 
 ## 35 · Traducción editorial de los cuatro libros: del escaneo a la figura generada (F69 · F70)
 Esta sección sustituye a la «muestra de estilo» de v2.8. Lo que empezó como una prueba de restauración
@@ -3793,3 +3801,12 @@ La carpeta `Diapositivas chinas/` quedó con **48 originales** (00–47) y dos c
 
 **Histórico.** Los 7 decks `7电动汽车…`–`13电动汽车…` eran copias idénticas de los decks `7.`–`13.` (mismo
 texto, mismas notas, mismas imágenes) y se movieron a `_work/_papelera_20261207/`.
+
+---
+
+## 47 · Actualización integral del Wiki Didaktikos v3 (20-12-2026)
+
+- **Cobertura ampliada:** El wiki del portal (`Simulador/wiki/`) pasó de 12 artículos (`f01–f12`) a **29 artículos (`f01–f29`)**, `25 137` palabras y `855` citas verificables `[F#·s/n/p#]`, cubriendo los **48 decks (`00–47`)**, `§0–§46`, `Anexos A–E`, el escáner OBD-II/UDS (`escaner/`), la evaluación v2 (`257` reactivos) y la base AMEF (`114` fallas).
+- **Imágenes curadas:** `wiki/tools/curate-wiki-images.py` filtró `.emf`/`.wmf`/iconos/plantillas/duplicados desde `indice_imagenes.csv` (`1 098` filas) y publicó **88 imágenes optimizadas** (+ 2 GIF existentes) en `Simulador/site/media/wiki/f##/` con `manifest.json` y lightbox accesible.
+- **Animaciones didácticas:** Motor `wiki/animaciones/wiki-anim.js` + `wiki-anim.css` (100 % CSP `script-src 'self'` y `file://`, `IntersectionObserver`, `prefers-reduced-motion`, tokens `--ddk-*`) con **14 animaciones interactivas** en 3 olas (`flujo-energia-bev`, `precarga-pdu-at`, `balanceo-pasivo-activo`, `igbt-inversor-pwm`, `circuitos-enfriamiento-pack`, `bomba-calor-hvac`, `motor-pmsm-vs-asincrono`, `motor-bldc-conmutacion`, `reductor-diferencial-eaxle`, `bus-can-arbitraje`, `soc-fuga-termica-bms`, `carga-cccv-obc-dc`, `modos-phev-erev`, `chasis-xbywire-frenado`).
+- **Infraestructura y verificación:** `notes_renderer.js` ampliado para `![alt](url "pie")` y `:::anim`; `site-i18n.js` sincronizado en `es`/`en`/`zh` (`347` claves); `BDD Design/12_migracion_wiki_v3.sql`, `wiki/tools/sync-wiki-db.mjs` y `docs/nginx-wiki-media.conf.example` creados; `node tools/verify-site.mjs` en verde sin problemas.

@@ -52,6 +52,18 @@ El megóhmetro se calibra antes de usarlo: con la manivela a 120 r/min y los ter
 
 La regla de oro cabe en una frase: **naranja = alta tensión**, y nada se toca energizado. El orden es cortar, esperar la descarga de los condensadores, verificar ausencia de tensión y solo entonces intervenir [F30·s08] [F30·s33]. Antes de abrir un mazo, el técnico deja el MSD fuera y el contactor abierto, y trata el naranja como vivo hasta que el multímetro demuestre lo contrario.
 
+### Galería y esquemas del tema
+
+:::anim igbt-inversor-pwm "Animación interactiva · Puente trifásico de IGBT y síntesis PWM senoidal [F2·n19]"
+
+![Esquema de la lámina «I. Diodo, diodo emisor de luz, transistor, transistor MOS, IGBT».](../site/media/wiki/f02/s04_05_anodo.png "Fig. 02.1 · Esquema de la lámina «I. Diodo, diodo emisor de luz, transistor, transistor MOS, IGBT». [F02·s04] · Confianza B")
+
+![Esquema de la lámina «I. Diodo, diodo emisor de luz, transistor, transistor MOS, IGBT».](../site/media/wiki/f02/s09_14_region_p.png "Fig. 02.2 · Esquema de la lámina «I. Diodo, diodo emisor de luz, transistor, transistor MOS, IGBT». [F02·s09] · Confianza B")
+
+![Esquema de la lámina «El esquema estructural del transistor MOS de canal N tipo enriquecimie».](../site/media/wiki/f02/s18_26_aluminio.png "Fig. 02.3 · Esquema de la lámina «El esquema estructural del transistor MOS de canal N tipo enriquecimie». [F02·s18] · Confianza B")
+
+![Esquema de la lámina «I. Diodo, diodo emisor de luz, transistor, transistor MOS, IGBT».](../site/media/wiki/f02/s20_28_frecuencia_de_conmutacion_superior_a_100.png "Fig. 02.4 · Esquema de la lámina «I. Diodo, diodo emisor de luz, transistor, transistor MOS, IGBT». [F02·s20] · Confianza B")
+
 ## Cifras citadas
 
 | Dato | Cifra | Fuente |

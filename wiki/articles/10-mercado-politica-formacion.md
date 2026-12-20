@@ -59,6 +59,8 @@ Faltan cuatro cosas: electrónica de potencia (IGBT y SiC, inversores, cargadore
 
 La respuesta es un módulo NEV transversal de 26 créditos, entre octavo y noveno semestre: fundamentos del vehículo eléctrico, almacenamiento y BMS, electrónica de potencia y tracción, normativa y seguridad automotriz, y un laboratorio integrador [F21·p14] [F22·p01]. El total cumple el rango oficial de 25 a 35 créditos [F21·p14] [F22·p01]. El alcance debe declararse desde el inicio: el módulo forma especialistas, no homologa un vehículo; el producto es un prototipo a escala o un banco de pruebas.
 
+### Galería y esquemas del tema
+
 ## Cifras citadas
 
 | Dato | Cifra | Fuente |

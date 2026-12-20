@@ -49,6 +49,14 @@ El BMS no decide a ciegas. Recorre una cadena fija: grupos en serie, multiplexor
 
 La precisión importa porque en LFP la meseta es plana: un 10 % de SOC cabe en 10-20 mV, de modo que un error de 5 mV puede ocultar un desequilibrio real o inventar uno inexistente [F40·s02]. El diagnóstico del balanceo se apoya en el ΔV y en cuatro fallas típicas: resistencia abierta, MOS en corto, canal de medición muerto y celda agotada [F40·s02]. El protocolo de campo cabe en 10 minutos: cargar al 100 %, dejar enchufado 12 h y volver a medir. Si el ΔV sigue alto, el balanceo no actúa; si un grupo bajó solo, hay una rama en corto [F40·s02].
 
+### Galería y esquemas del tema
+
+:::anim balanceo-pasivo-activo "Animación interactiva · Balanceo pasivo (disipación Joule) vs activo (transferencia de carga) [F41·s11]"
+
+![Esquema de la lámina «2. Adquisición de señales y balanceo del BMS».](../site/media/wiki/f08/s01_01_2_adquisicion_de_senales_y_balanceo_del.png "Fig. 08.1 · Esquema de la lámina «2. Adquisición de señales y balanceo del BMS». [F40·s01] · Confianza B")
+
+![Fotografía de la lámina «2. Adquisición de señales y balanceo del BMS».](../site/media/wiki/f08/s02_04_2_adquisicion_de_senales_y_balanceo_del.jpg "Fig. 08.2 · Fotografía de la lámina «2. Adquisición de señales y balanceo del BMS». [F40·s02] · Confianza B")
+
 ## Cifras citadas
 
 | Dato | Cifra | Fuente |

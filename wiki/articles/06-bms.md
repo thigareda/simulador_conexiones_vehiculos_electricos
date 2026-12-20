@@ -57,6 +57,18 @@ Los tres relojes ordenan la operación:
 | Segundos | Control | Derating o corte | [F36·s03] |
 | Horas | Estimación | Error de autonomía | [F36·s03] |
 
+### Galería y esquemas del tema
+
+:::anim soc-fuga-termica-bms "Simulación interactiva · Modelo electrotérmico BMS, C-rate y falla térmica R×10 [Anexo D.1]"
+
+![Esquema de la lámina «I. Composición y lógica de funcionamiento del sistema de gestión de ba».](../site/media/wiki/f06/s04_06_senal_de_control.png "Fig. 06.1 · Esquema de la lámina «I. Composición y lógica de funcionamiento del sistema de gestión de ba». [F35·s04] · Confianza B")
+
+![Esquema de la lámina «Caso 1 de circuito de ecualización activa — Condensador - tipo adyacen».](../site/media/wiki/f06/s36_27_condensador_c1_portador_de_energia.png "Fig. 06.2 · Esquema de la lámina «Caso 1 de circuito de ecualización activa — Condensador - tipo adyacen». [F35·s36] · Confianza B")
+
+![Esquema de la lámina «I. Composición y lógica de funcionamiento del sistema de gestión de ba».](../site/media/wiki/f06/s05_07_adaptador_de_alimentacion.png "Fig. 06.3 · Esquema de la lámina «I. Composición y lógica de funcionamiento del sistema de gestión de ba». [F35·s05] · Confianza B")
+
+![Esquema de la lámina «4.2 Ecualización activa».](../site/media/wiki/f06/s35_26_4_2_ecualizacion_activa.png "Fig. 06.4 · Esquema de la lámina «4.2 Ecualización activa». [F35·s35] · Confianza B")
+
 ## Cifras citadas
 
 | Dato | Cifra | Fuente |

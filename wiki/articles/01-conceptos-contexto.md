@@ -41,6 +41,18 @@ Las rutas no forman un ranking de calidad, sino una escala de dependencia de inf
 
 El mercado confirma ese orden. China superó 9,5 millones de unidades en 2023, con 35,7 % de penetración y más de 80 % de consumo privado [F1·s36]. México vendió cerca de 147 000 electrificados en 2025, el 9,4 % de los vehículos nuevos: 112 400 HEV, 13 700 PHEV y 21 000 BEV, así que el híbrido convencional sigue siendo la opción principal [F1·s39]. La política local evita subsidios grandes: la Estrategia Nacional de Movilidad Eléctrica (2023) fija electrificar los ligeros hacia 2050, y el T-MEC condiciona el arancel cero al valor agregado regional [F1·s40].
 
+### Galería y esquemas del tema
+
+:::anim flujo-energia-bev "Animación interactiva · Cadena de energía NEV/BEV: tracción, regeneración y carga [F30·s17]"
+
+![Esquema de la lámina «Clasificación».](../site/media/wiki/f01/s13_16_clasificacion_principal_de_vehiculos_de.png "Fig. 01.1 · Esquema de la lámina «Clasificación». [F01·s13] · Confianza B")
+
+![Esquema de la lámina «Proyecto de coche solar para estudiantes universitarios».](../site/media/wiki/f01/s09_13_7_proyecto_de_coche_solar_para_estudiant.png "Fig. 01.2 · Esquema de la lámina «Proyecto de coche solar para estudiantes universitarios». [F04·s09] · Confianza B")
+
+![Esquema de la lámina «En 1900, el famoso ingeniero automotriz alemán Ferdinand Porsche fabri».](../site/media/wiki/f01/s27_50_breve_historia_del_desarrollo_global_de.png "Fig. 01.3 · Esquema de la lámina «En 1900, el famoso ingeniero automotriz alemán Ferdinand Porsche fabri». [F01·s27] · Confianza B")
+
+![Esquema de la lámina «Proyecto de I+D de vehículos eléctricos híbridos gasolina-eléctrico».](../site/media/wiki/f01/s03_04_sistema_de_gestion_y_control_dinamico_dc.png "Fig. 01.4 · Esquema de la lámina «Proyecto de I+D de vehículos eléctricos híbridos gasolina-eléctrico». [F04·s03] · Confianza B")
+
 ## Cifras citadas
 
 | Dato | Cifra | Fuente |

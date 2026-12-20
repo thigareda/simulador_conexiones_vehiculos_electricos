@@ -51,6 +51,16 @@ La seguridad se juega en la propagación: se dispara por sobrecarga, cortocircui
 
 Al final manda la tarea: turismo urbano pide LFP, berlina de largo alcance NCM/NCA, híbrido NiMH o litio pequeño, autobús LFP, camión de largo recorrido pila de combustible y arranque plomo-ácido [F31·s65]. La pregunta que ordena todo es si se necesita energía, potencia o vida [F31·s65].
 
+### Galería y esquemas del tema
+
+![Esquema de la lámina «I. Resumen de la batería de potencia».](../site/media/wiki/f05/s06_09_bateria_quimica.png "Fig. 05.1 · Esquema de la lámina «I. Resumen de la batería de potencia». [F32·s06] · Confianza B")
+
+![Esquema de la lámina «II. Tipos de estructura y tecnología de agrupación».](../site/media/wiki/f05/s39_27_n_unidades.png "Fig. 05.2 · Esquema de la lámina «II. Tipos de estructura y tecnología de agrupación». [F32·s39] · Confianza B")
+
+![Esquema de la lámina «II. Tipos de estructura y tecnología de agrupación».](../site/media/wiki/f05/s35_21_paquete_de_bateria.png "Fig. 05.3 · Esquema de la lámina «II. Tipos de estructura y tecnología de agrupación». [F32·s35] · Confianza B")
+
+![Esquema de la lámina «V. Batería de iones de litio».](../site/media/wiki/f05/s57_37_esquema_del_proceso_de_carga.png "Fig. 05.4 · Esquema de la lámina «V. Batería de iones de litio». [F32·s57] · Confianza B")
+
 ## Cifras citadas
 
 | Dato | Cifra | Fuente |

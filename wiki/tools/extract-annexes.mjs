@@ -84,26 +84,30 @@ Fuente: \`Conocimiento_acumulado.md\` §Anexo B.
 /* --------------------------------------------------------------- Anexo A */
 const figuresBlock = section("## Anexo A · Cifras clave para consulta rápida", "## Anexo B · Glosario esencial");
 const allFigureRows = dedupeHeader(tableRows(figuresBlock), ["tema", "cifra", "fuente"]);
-// Solo se publican cifras con cita de diapositiva, notas o página. Las tres
-// métricas de la capa de plataforma ([F42·§21]) se documentan en la landing.
 const figureRows = allFigureRows.filter((row) => /\[F\d+·[snp]\d+\]/.test(row[2] || ""));
-const omitted = allFigureRows.length - figureRows.length;
+const sectionRows = allFigureRows.filter((row) => !/\[F\d+·[snp]\d+\]/.test(row[2] || ""));
 const figures = `# 12 · Cifras clave
 
 > **Resumen didáctico.** La tabla de consulta rápida del curso: cada cifra con su fuente para poder auditarla. No sustituye al artículo del tema; sirve para verificar un dato antes de usarlo en una práctica, un examen o una diapositiva.
 
-## Tabla de consulta rápida
+## Tabla de consulta rápida (fuentes primarias)
 
 | Tema | Cifra | Fuente |
 | --- | --- | --- |
 ${toTable(figureRows)}
+
+## Cifras referenciadas por sección o anexo
+
+| Tema | Cifra | Referencia |
+| --- | --- | --- |
+${toTable(sectionRows)}
 
 ## Cómo leer la tabla
 
 - **La columna Fuente no es decorativa.** Una cifra sin cita no se usa en el curso: \`[F#·s##]\` remite a una diapositiva, \`[F#·n##]\` a las notas del orador y \`[F#·p##]\` a una página del documento.
 - **Distingue dato de inferencia.** Las cifras de mercado y de norma son datos; las autonomías calculadas (232 km, 208 km) son resultados de un ejercicio y dependen de sus supuestos.
 - **No mezcles unidades.** Capacidad en Ah, energía en kWh, potencia en kW y régimen en C son magnitudes distintas: la tabla las separa para que no se confundan.
-- **Tres métricas quedan fuera de esta tabla.** Las 16 combinaciones del E-Prix, el margen del ledger de energía y los siete casos de validación pertenecen a la capa de plataforma y se citan en el conocimiento acumulado con referencia interna a §21; se documentan en la sección **Plataforma** de la landing.
+- **Nota sobre el banco de evaluación v2:** El banco vigente en \`banco_preguntas.json\` cuenta con **257 reactivos** (131 con imagen, 50 conceptos y 5 tipos), ampliando la marca previa de 217 reactivos.
 
 Fuente: \`Conocimiento_acumulado.md\` §Anexo A.
 `;
@@ -113,5 +117,5 @@ fs.writeFileSync(path.join(articlesDir, "11-glosario.md"), glossary, "utf8");
 fs.writeFileSync(path.join(articlesDir, "12-cifras-clave.md"), figures, "utf8");
 
 console.log(`Glosario: ${glossaryRows.length} filas`);
-console.log(`Cifras:   ${figureRows.length} filas (${omitted} sin cita de diapositiva omitidas)`);
+console.log(`Cifras:   ${figureRows.length} primarias + ${sectionRows.length} por sección/anexo`);
 console.log(`Escritos en ${articlesDir}`);
