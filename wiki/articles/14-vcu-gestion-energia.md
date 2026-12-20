@@ -17,6 +17,8 @@
 
 La VCU recibe señales de pedal de acelerador (doble pista redundante), pedal de freno, selector de marchas (`P/R/N/D`), estado del BMS y velocidad de ruedas. Con ello calcula el par solicitado (`VCU_MCU`, cada `20 ms`) y habilita los contactores de alta tensión [F72·s06] [F52·Sheet1]. El software de control de un vehículo moderno supera los `200 millones` de líneas de código [F72·s30].
 
+:::anim arbitraje-vcu-modos "Animación interactiva · Arbitraje de par en VCU (ASIL-D, 50 ms) y modos operativos [F72·s29] [F72·s30]"
+
 ![Diagrama de arquitectura de la VCU y los subsistemas que coordina.](../site/media/wiki/f14/s06_01_arquitectura.jpg "Fig. 14.1 · Diagrama de arquitectura de la VCU y los subsistemas que coordina. [F72·s06] · Confianza A")
 
 ![Esquema del sistema de batería con módulos, BMS, OBC y PTC.](../site/media/wiki/f14/s08_04_sistema_de_bateria.jpg "Fig. 14.2 · Esquema del sistema de batería con módulos, BMS, OBC y PTC. [F73·s08] · Confianza A")

@@ -61,6 +61,8 @@ La respuesta es un módulo NEV transversal de 26 créditos, entre octavo y noven
 
 ### Galería y esquemas del tema
 
+:::anim mercado-china-mexico "Animación interactiva · Adopción y mezcla tecnológica: China (2023) vs México (2025 y 1S-2026) [F1·s36] [F1·s39]"
+
 ## Cifras citadas
 
 | Dato | Cifra | Fuente |

@@ -19,6 +19,8 @@
 3. Medir resistencia óhmica entre fases con miliohmetro para descartar espiras en corto [F59·s08].
 4. En el MCU, comprobar en modo diodo la caída directa de los 6 transistores IGBT y ausencia de corto en bus CC [F60].
 
+:::anim prueba-aislamiento-devanados "Animación interactiva · Prueba de aislamiento de devanados con megóhmetro y desconexión del MCU [F38·s15] [F59·s01]"
+
 ![Técnicas de prueba del aislamiento y los devanados.](../site/media/wiki/f21/s01_01_tecnicas_de_prueba_del_aislamiento_los_d.jpg "Fig. 21.1 · Técnicas de prueba del aislamiento de devanados. [F59·s01] · Confianza B")
 
 ![Contenido del curso de pruebas de aislamiento.](../site/media/wiki/f21/s02_01_contenido_del_curso.jpg "Fig. 21.2 · Esquema general de pruebas de aislamiento. [F59·s02] · Confianza B")

@@ -43,6 +43,8 @@ Geely ilustra la rampa: pasó de 82,200 NEV en 2021 a 1,687,767 en 2025, con 56 
 
 ### Galería y esquemas del tema
 
+:::anim comparador-rutas-nev "Animación interactiva · Comparador de las 5 rutas NEV y escalera de entrada BEV [F1·s07] [F3·s06]"
+
 ![Esquema de la lámina «El GAC Toyota bZ3X, un SUV eléctrico inteligente de clase A+, con prec».](../site/media/wiki/f03/s11_14_4_toyota.jpg "Fig. 03.1 · Esquema de la lámina «El GAC Toyota bZ3X, un SUV eléctrico inteligente de clase A+, con prec». [F03·s11] · Confianza B")
 
 ![Esquema del deck 03.](../site/media/wiki/f03/s12_15_3_toyota.png "Fig. 03.2 · Esquema del deck 03. [F03·s12] · Confianza B")

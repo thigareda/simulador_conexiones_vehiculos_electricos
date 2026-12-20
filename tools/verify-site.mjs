@@ -254,6 +254,9 @@ for (const file of articleFiles) {
   for (const m of text.matchAll(/^:::anim\s+([a-z0-9-]+)/gm)) {
     const animPath = path.join(root, "wiki", "animaciones", "defs", `anim-${m[1]}.js`);
     if (!fs.existsSync(animPath)) fail(`${file}: animación inexistente "${m[1]}"`);
+    if (!read("wiki/index.html").includes(`animaciones/defs/anim-${m[1]}.js`)) {
+      fail(`${file}: animación "${m[1]}" no cargada en wiki/index.html`);
+    }
   }
 }
 

@@ -62,6 +62,8 @@ En un sedán urbano, de 2 947 kJ de frenada 1 287 kJ —el 44 %— se pierden en
 
 ![Esquema de la lámina «I. Vehículo eléctrico a batería».](../site/media/wiki/f04/s13_17_carga_desde_la_red_electrica.png "Fig. 04.4 · Esquema de la lámina «I. Vehículo eléctrico a batería». [F37·s13] · Confianza B")
 
+![Animación del servofreno de vacío en vehículo](../site/media/wiki/f04/servofreno_vacio.gif "Fig. 04.G1 · Principio de funcionamiento del servofreno [F37·s49] · Confianza B")
+
 ## Cifras citadas
 
 | Dato | Cifra | Fuente |

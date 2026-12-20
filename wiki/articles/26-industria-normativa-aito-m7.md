@@ -20,6 +20,8 @@
 | AITO M7 (protección) | `5` cajas de fusibles (vano, maletero, cabina, distribución, batería) | [F68] |
 | México (2026–2027) | Kia EV3, Jeep Recon Toluca, BMW, VinFast, Olinia | [F98] |
 
+:::anim red-can-aito-m7 "Animación interactiva · Topología de los 6 buses CAN + 2 LIN y 5 cajas de fusibles del AITO M7 [F68] [F103]"
+
 ![Curso de diseño de camión de volteo eléctrico de 25 t.](../site/media/wiki/f26/s01_01_curso_diseno_de_camion_de_volteo_electri.png "Fig. 26.1 · Diseño de camión de volteo eléctrico de 25 toneladas. [F94·s01] · Confianza B")
 
 ![Monografía automotriz de plantas VE en México 2026.](../site/media/wiki/f26/s01_01_monografia_automotriz_mexico_2026.png "Fig. 26.2 · Panorama de plantas de vehículos eléctricos en México. [F98·s01] · Confianza B")

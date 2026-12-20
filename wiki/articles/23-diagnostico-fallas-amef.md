@@ -25,6 +25,8 @@
 | Comunicación (`SIS-COMUNICACION`) | `13` | Bus CAN off, pérdida de terminación `60 Ω`, timeout VCU |
 | Carrocería y ADAS (`SIS-CARROCERIA-ADAS`) | `11` | Falla EPS, EPB, sensores de cámara/radar |
 
+:::anim arbol-diagnostico-amef "Animación interactiva · Método diagnóstico en 5 etapas y calculadora de riesgo AMEF (RPN = S × O × D) [F82·s07] [F90]"
+
 ![Normas de seguridad y proceso básico del diagnóstico.](../site/media/wiki/f23/s07_01_el_proceso_basico_del_diagnostico_el_met.jpg "Fig. 23.1 · Proceso básico del diagnóstico y normas de seguridad. [F82·s07] · Confianza A")
 
 ![Esquema de la red de alta tensión: EAC, PDU, PTC y BMS.](../site/media/wiki/f23/s09_04_enclavamiento.jpg "Fig. 23.2 · Red de alta tensión y bucle de enclavamiento. [F87·s09] · Confianza A")

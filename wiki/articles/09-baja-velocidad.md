@@ -48,6 +48,8 @@ Queda la pregunta que el ponente deja al auditorio: cuál es la normativa actual
 
 ### Galería y esquemas del tema
 
+:::anim umbral-lsev-lgmsv "Animación interactiva · Clasificación normativa LGMSV / VEMEPE / NOM-194 y densidad energética LSEV [F19·p21] [F20·p01]"
+
 ![Esquema del deck 04.](../site/media/wiki/f09/s14_20_vehiculo_electrico_baja_velocidad.png "Fig. 09.1 · Esquema del deck 04. [F39·s14] · Confianza B")
 
 ![Esquema del deck 04.](../site/media/wiki/f09/s14_19_vehiculo_electrico_baja_velocidad.png "Fig. 09.2 · Esquema del deck 04. [F39·s14] · Confianza B")

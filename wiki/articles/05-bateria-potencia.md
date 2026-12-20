@@ -53,6 +53,8 @@ Al final manda la tarea: turismo urbano pide LFP, berlina de largo alcance NCM/N
 
 ### Galería y esquemas del tema
 
+:::anim estructura-celda-pack-blade "Animación interactiva · Reacción Li⁺ en celda y estructura CTM (40 %) vs Blade CTP (60 %) [F31·s04] [F31·s64]"
+
 ![Esquema de la lámina «I. Resumen de la batería de potencia».](../site/media/wiki/f05/s06_09_bateria_quimica.png "Fig. 05.1 · Esquema de la lámina «I. Resumen de la batería de potencia». [F32·s06] · Confianza B")
 
 ![Esquema de la lámina «II. Tipos de estructura y tecnología de agrupación».](../site/media/wiki/f05/s39_27_n_unidades.png "Fig. 05.2 · Esquema de la lámina «II. Tipos de estructura y tecnología de agrupación». [F32·s39] · Confianza B")
