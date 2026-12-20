@@ -3,29 +3,29 @@
  "version": "2.0",
  "fecha": "2026-12-10",
  "conocimiento": "Conocimiento_acumulado.md v2.13",
- "total_reactivos": 217,
+ "total_reactivos": 257,
  "meta": {
   "opciones_por_reactivo": 10,
   "correctas_por_reactivo": 3,
   "por_tipo": {
-   "multiple_choice": 132,
-   "negative_choice": 45,
-   "image_hotspot": 20,
+   "multiple_choice": 156,
+   "negative_choice": 53,
+   "image_hotspot": 28,
    "matching_columns": 10,
    "scenario_branching": 10
   },
   "por_dificultad": {
-   "intermedia": 130,
-   "basica": 59,
-   "avanzada": 28
+   "intermedia": 148,
+   "basica": 73,
+   "avanzada": 36
   },
   "por_nivel": {
-   "comprender": 66,
-   "analizar": 78,
-   "aplicar": 73
+   "comprender": 82,
+   "analizar": 90,
+   "aplicar": 85
   },
-  "con_imagen": 123,
-  "conceptos": 42,
+  "con_imagen": 131,
+  "conceptos": 50,
   "azar_acierto_pleno": 0.00833,
   "puntuacion": {
    "acierto": 1,
@@ -284,6 +284,54 @@
    "codigo": "39",
    "titulo": "Fallas del sistema de distribución y carga de alta tensión",
    "fuente": "F87",
+   "reactivos": 5
+  },
+  {
+   "codigo": "40",
+   "titulo": "Sistema híbrido enchufable - estructura y modos de funcionamiento",
+   "fuente": "F91",
+   "reactivos": 5
+  },
+  {
+   "codigo": "41",
+   "titulo": "Vehículo eléctrico de autonomía extendida y extensor de autonomía",
+   "fuente": "F92",
+   "reactivos": 5
+  },
+  {
+   "codigo": "42",
+   "titulo": "Normas de reparación, mantenimiento y gestión de seguridad",
+   "fuente": "F93",
+   "reactivos": 5
+  },
+  {
+   "codigo": "43",
+   "titulo": "Camión de volteo eléctrico de 25 t",
+   "fuente": "F94",
+   "reactivos": 5
+  },
+  {
+   "codigo": "44",
+   "titulo": "Chasis X-by-Wire",
+   "fuente": "F95",
+   "reactivos": 5
+  },
+  {
+   "codigo": "45",
+   "titulo": "Evolución del frenado",
+   "fuente": "F96",
+   "reactivos": 5
+  },
+  {
+   "codigo": "46",
+   "titulo": "Reglamento FSAE China 2026",
+   "fuente": "F97",
+   "reactivos": 5
+  },
+  {
+   "codigo": "47",
+   "titulo": "Plantas de VE en México",
+   "fuente": "F98",
    "reactivos": 5
   }
  ],
@@ -623,6 +671,70 @@
    "term": "Distribución y carga de alta tensión",
    "definition": "La PDU distribuye la energía del paquete mediante contactores principales, contactor y resistencia de precarga, fusibles y sensor de corriente; el sistema de carga añade el puerto, el cargador a bordo, el convertidor CC/CC y el control del BMS.",
    "source": "[F87·s07]"
+  },
+  {
+   "id": "c40-1",
+   "deck": "40",
+   "F": "F91",
+   "term": "Sistema híbrido enchufable (PHEV)",
+   "definition": "El PHEV combina el motor de combustión y el tanque de un vehículo convencional con una batería de tracción de gran capacidad, un motor de tracción y un puerto de carga; su diferencia fundamental frente al HEV es que permite la recarga externa y soporta largas distancias en modo solo eléctrico.",
+   "source": "[F91·s02]"
+  },
+  {
+   "id": "c41-1",
+   "deck": "41",
+   "F": "F92",
+   "term": "Vehículo eléctrico de autonomía extendida (EREV)",
+   "definition": "El EREV es un híbrido en serie: el motor de combustión funciona solo como extensor de autonomía y acciona el generador; en todas las condiciones el vehículo lo impulsa el motor eléctrico y el térmico nunca mueve las ruedas.",
+   "source": "[F92·s02]"
+  },
+  {
+   "id": "c42-1",
+   "deck": "42",
+   "F": "F93",
+   "term": "Normas de reparación y seguridad de alto voltaje",
+   "definition": "La reparación de vehículos de nuevas energías exige desenergización, verificación de ausencia de voltaje y EPP completo; el voltaje del tren motriz (300-800 V) supera con creces el de seguridad para el cuerpo humano (36 V).",
+   "source": "[F93·s04]"
+  },
+  {
+   "id": "c43-1",
+   "deck": "43",
+   "F": "F94",
+   "term": "Camión de volteo eléctrico de 25 t",
+   "definition": "El camión 6×4 100 % eléctrico equilibra carga útil, autonomía, potencia y costo: con PBT de 25 t, batería LFP de 380 kWh (≈2,7 t) y doble motor de 440 kW pico, su carga útil queda 2-3 t por debajo de la de un diésel por el peso de batería y motores.",
+   "source": "[F94·s01]"
+  },
+  {
+   "id": "c44-1",
+   "deck": "44",
+   "F": "F95",
+   "term": "Chasis X-by-Wire",
+   "definition": "El X-by-Wire sustituye la transmisión mecánica e hidráulica por señal eléctrica: los sensores captan la intención del conductor, el controlador calcula y un actuador ejecuta; desaparecen la columna de dirección y las tuberías hidráulicas.",
+   "source": "[F95·s03]"
+  },
+  {
+   "id": "c45-1",
+   "deck": "45",
+   "F": "F96",
+   "term": "Evolución del sistema de frenado del chasis",
+   "definition": "El frenado evoluciona del fricción tradicional al electrónico e inteligente, empujado por la electrificación, la conducción autónoma y normas más estrictas; los materiales buscan ligereza, resistencia al calor y sostenibilidad.",
+   "source": "[F96·s03]"
+  },
+  {
+   "id": "c46-1",
+   "deck": "46",
+   "F": "F97",
+   "term": "Reglamento FSAE China 2026",
+   "definition": "El certamen tiene tres categorías (FSCC combustión, FSEC eléctrica, FSAC autónoma); las pruebas estáticas suman 325 puntos (300 en autónomo) y las dinámicas 675 (700 en autónomo), para un total general de 1000 puntos.",
+   "source": "[F97·s03]"
+  },
+  {
+   "id": "c47-1",
+   "deck": "47",
+   "F": "F98",
+   "term": "Plantas de vehículos eléctricos en México",
+   "definition": "México ya fabrica BEV localmente (Kia EV3 y Jeep Recon) mediante reconversión de plantas; BMW, VinFast y Olinia apuntan a 2027, mientras Tesla está en pausa y BYD sigue importando.",
+   "source": "[F98·s02]"
   }
  ],
  "preguntas": [
@@ -18350,6 +18462,2286 @@
     "herramienta"
    ],
    "alt": "Cámara termográfica infrarroja apuntando al vano motor de un vehículo eléctrico."
+  },
+  {
+   "id": "q40-1",
+   "modulo": "40",
+   "tipo": "multiple_choice",
+   "enunciado": "Según la definición esencial del vehículo híbrido enchufable (PHEV), ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F91·s02]",
+   "concepto": "c40-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "Combina el motor de combustión y el tanque de un vehículo convencional con un motor de tracción y un puerto de carga.",
+     "correcta": true,
+     "why": "Es la integración de ambas formas de potencia que define al PHEV."
+    },
+    {
+     "texto": "Se recarga únicamente con el motor de combustión en marcha, sin puerto de carga externo.",
+     "correcta": false,
+     "why": "Esa es una característica del HEV convencional; el PHEV añade el puerto de carga externa."
+    },
+    {
+     "texto": "A diferencia del HEV, permite usar puntos de recarga para recargar la batería de forma externa.",
+     "correcta": true,
+     "why": "La carga externa es la diferencia más fundamental entre PHEV y HEV."
+    },
+    {
+     "texto": "Su batería es más pequeña que la de un HEV para mantener bajo el peso.",
+     "correcta": false,
+     "why": "Al contrario, el PHEV lleva una batería de mayor capacidad que el HEV."
+    },
+    {
+     "texto": "Su batería de mayor capacidad que la del HEV le permite recorrer largas distancias en modo solo eléctrico.",
+     "correcta": true,
+     "why": "La mayor capacidad soporta largas distancias en modo eléctrico puro."
+    },
+    {
+     "texto": "No incorpora motor de tracción, solo motor de combustión y generador.",
+     "correcta": false,
+     "why": "El PHEV sí incorpora motor de tracción; es parte de su definición."
+    },
+    {
+     "texto": "Su motor de combustión siempre impulsa las ruedas de forma directa.",
+     "correcta": false,
+     "why": "El PHEV puede circular en modo solo eléctrico sin que intervenga el térmico."
+    },
+    {
+     "texto": "Prescinde del tanque de combustible porque solo usa electricidad.",
+     "correcta": false,
+     "why": "El PHEV conserva el tanque de combustible del vehículo convencional."
+    },
+    {
+     "texto": "Es idéntico a un BEV y no necesita motor de combustión.",
+     "correcta": false,
+     "why": "El PHEV es un híbrido: mantiene el motor de combustión, a diferencia del BEV."
+    },
+    {
+     "texto": "Su puerto de carga solo sirve para alimentar accesorios de 12 V.",
+     "correcta": false,
+     "why": "El puerto de carga recarga la batería de tracción, no los accesorios."
+    }
+   ]
+  },
+  {
+   "id": "q40-2",
+   "modulo": "40",
+   "tipo": "multiple_choice",
+   "enunciado": "Sobre las topologías del PHEV (serie, paralelo y combinada), ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F91·s09]",
+   "concepto": "c40-1",
+   "dificultad": "intermedia",
+   "nivel": "comprender",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "En la topología en serie, el motor de combustión actúa como extensor de autonomía y solo acciona el generador.",
+     "correcta": true,
+     "why": "La tracción procede por completo del motor de tracción; el térmico solo genera."
+    },
+    {
+     "texto": "En la topología en paralelo, el motor de combustión no puede impulsar las ruedas de forma directa.",
+     "correcta": false,
+     "why": "En paralelo ambos motores pueden impulsar directamente las ruedas."
+    },
+    {
+     "texto": "En paralelo, el motor de combustión y el eléctrico pueden impulsar las ruedas de forma independiente o acoplada.",
+     "correcta": true,
+     "why": "Sus trayectorias de entrega de potencia son independientes pero también pueden acoplarse."
+    },
+    {
+     "texto": "La configuración combinada es la más simple y económica de desarrollar.",
+     "correcta": false,
+     "why": "La combinada integra serie y paralelo; la de menor dificultad de desarrollo es la serie."
+    },
+    {
+     "texto": "La configuración combinada alterna serie a baja velocidad y paralelo a alta velocidad para equilibrar economía y potencia.",
+     "correcta": true,
+     "why": "Es la solución óptima: serie en ciudad y paralelo o directo en crucero."
+    },
+    {
+     "texto": "En serie, a velocidad alta y constante el ahorro de combustible es mayor que en paralelo.",
+     "correcta": false,
+     "why": "En serie las múltiples conversiones generan pérdidas; a alta velocidad el paralelo ahorra más."
+    },
+    {
+     "texto": "BYD DM-i, Geely Leishen Hi·X, Toyota THS y Honda i-MMD usan topología exclusivamente en serie.",
+     "correcta": false,
+     "why": "Son ejemplos de configuración combinada serie-paralelo, no solo en serie."
+    },
+    {
+     "texto": "En paralelo, el arranque y parada del térmico en congestión mejora el NVH frente a la serie.",
+     "correcta": false,
+     "why": "Es al revés: en paralelo el arranque frecuente empeora NVH y consumo frente a la serie."
+    },
+    {
+     "texto": "La topología en serie requiere un complejo grupo de embrague de acoplamiento.",
+     "correcta": false,
+     "why": "El embrague complejo es propio de la configuración en paralelo, no de la serie."
+    },
+    {
+     "texto": "En la topología en serie, el motor de combustión impulsa directamente las ruedas junto con el motor eléctrico.",
+     "correcta": false,
+     "why": "En serie el térmico no impulsa las ruedas; solo acciona el generador."
+    }
+   ]
+  },
+  {
+   "id": "q40-3",
+   "modulo": "40",
+   "tipo": "multiple_choice",
+   "enunciado": "En el sistema súper híbrido BYD DM-i, ¿cuáles tres afirmaciones coinciden con su arquitectura y modos?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F91·s18]",
+   "concepto": "c40-1",
+   "dificultad": "avanzada",
+   "nivel": "aplicar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "Su motor es de ciclo Otto y 2,0 L para maximizar la potencia.",
+     "correcta": false,
+     "why": "Usa motor de ciclo Atkinson, 1.5L/1.5T, optimizado para el ahorro de energía."
+    },
+    {
+     "texto": "Su motor Xiaoyun de ciclo Atkinson alcanza una eficiencia térmica máxima del 43,04 %.",
+     "correcta": true,
+     "why": "Es el valor declarado para el motor 1.5L/1.5T del DM-i."
+    },
+    {
+     "texto": "En ciudad y a baja velocidad, el motor de combustión impulsa directamente las ruedas.",
+     "correcta": false,
+     "why": "En ciudad predomina el modo eléctrico o en serie; la tracción por motor supera el 90 %."
+    },
+    {
+     "texto": "A más de 65 km/h, el motor de combustión impulsa directamente las ruedas.",
+     "correcta": true,
+     "why": "Por encima de 65 km/h el sistema entra en tracción directa del térmico."
+    },
+    {
+     "texto": "Durante la aceleración intensa solo actúa el motor de combustión.",
+     "correcta": false,
+     "why": "En aceleración intensa interviene en paralelo el motor P3; ambas fuentes entregan par."
+    },
+    {
+     "texto": "En ciudad, la tracción por el motor representa menos del 50 %.",
+     "correcta": false,
+     "why": "La lámina declara más del 90 % de tracción por el motor en ciudad."
+    },
+    {
+     "texto": "Su batería es de fosfato de hierro y litio de 380 kWh.",
+     "correcta": false,
+     "why": "Ese dato corresponde a otro sistema; la lámina del DM-i no declara esa capacidad."
+    },
+    {
+     "texto": "Prescinde del puerto de carga porque solo funciona en serie.",
+     "correcta": false,
+     "why": "El DM-i es un PHEV y cuenta con interfaz de carga, batería y tanque."
+    },
+    {
+     "texto": "Usa una transmisión DHT Pro de tres marchas para dividir la potencia.",
+     "correcta": false,
+     "why": "La DHT Pro de tres marchas es del Geely Leishen Hi·X; el DM-i usa E-CVT de una sola marcha."
+    },
+    {
+     "texto": "Emplea una configuración de dos motores P1+P3 con estructura E-CVT de una sola marcha.",
+     "correcta": true,
+     "why": "Así simplifica la transmisión y reduce las pérdidas mecánicas."
+    }
+   ]
+  },
+  {
+   "id": "q40-4",
+   "modulo": "40",
+   "tipo": "negative_choice",
+   "enunciado": "Sobre los modos de funcionamiento del PHEV, ¿cuáles tres afirmaciones NO son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F91·s11]",
+   "concepto": "c40-1",
+   "dificultad": "intermedia",
+   "nivel": "analizar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "En modo de tracción directa, el térmico se conecta a las ruedas a través del embrague.",
+     "correcta": false,
+     "why": "Sí es correcta: a más de 60-80 km/h el térmico impulsa por sí solo vía embrague."
+    },
+    {
+     "texto": "En el modo de recuperación, la batería alimenta al motor para que actúe como motor y acelere.",
+     "correcta": true,
+     "why": "No es correcta: en recuperación el motor se invierte y actúa como generador al deslizar o frenar."
+    },
+    {
+     "texto": "En el modo de recuperación, la energía cinética se convierte en eléctrica y se almacena.",
+     "correcta": false,
+     "why": "Sí es correcta: las ruedas mueven el motor como generador y recargan la batería."
+    },
+    {
+     "texto": "En modo eléctrico, el motor de combustión arranca y acciona el generador para recargar.",
+     "correcta": true,
+     "why": "No es correcta: en modo eléctrico el térmico permanece completamente detenido."
+    },
+    {
+     "texto": "La carga durante la marcha mantiene el nivel de carga cuando el SOC cae del umbral.",
+     "correcta": false,
+     "why": "Sí es correcta: el térmico prioriza el generador para mantener la carga."
+    },
+    {
+     "texto": "El modo de recuperación reduce el desgaste de las pastillas de freno mecánicas.",
+     "correcta": false,
+     "why": "Sí es correcta: la regeneración alivia la carga de los frenos de fricción."
+    },
+    {
+     "texto": "La carga externa se realiza con el vehículo estacionado mediante estaciones o fuentes portátiles.",
+     "correcta": false,
+     "why": "Sí es correcta: la carga externa complementa la energía con el vehículo parado."
+    },
+    {
+     "texto": "En modo de tracción eléctrica, el motor de combustión permanece detenido y solo trabaja el motor de tracción.",
+     "correcta": false,
+     "why": "Sí es correcta: en modo eléctrico el tren motriz funciona solo con el motor de tracción."
+    },
+    {
+     "texto": "En modo de tracción en serie, el motor de combustión impulsa directamente las ruedas.",
+     "correcta": true,
+     "why": "No es correcta: en serie el térmico solo acciona el generador y no mueve las ruedas."
+    },
+    {
+     "texto": "En modo de tracción en paralelo, el térmico y el eléctrico entregan potencia simultáneamente.",
+     "correcta": false,
+     "why": "Sí es correcta: en paralelo combinan sus fuerzas hacia las ruedas."
+    }
+   ]
+  },
+  {
+   "id": "q40-5",
+   "modulo": "40",
+   "tipo": "image_hotspot",
+   "enunciado": "Señala en el diagrama la caja de distribución de alto voltaje del sistema DM-i, que concentra los contactores y reparte la energía hacia el motor y los demás componentes.",
+   "imagen": "media/preguntas/q40_5_caja_distribucion_alto_voltaje.jpg",
+   "sin_imagen": null,
+   "fuente": "[F91·s18]",
+   "concepto": "c40-1",
+   "dificultad": "intermedia",
+   "nivel": "aplicar",
+   "imagen_src": "F91_phev/s18_01_4_1_caso_1_sistema_super_hibrido_byd_dm.png",
+   "imagen_ancho": 815,
+   "imagen_alto": 351,
+   "zona_correcta": {
+    "tipo": "rect",
+    "x": 0.42,
+    "y": 0.26,
+    "w": 0.24,
+    "h": 0.46
+   },
+   "zonas_distractoras": [],
+   "tolerancia": 0.02,
+   "feedback": "La caja de distribución de alto voltaje concentra los contactores y reparte la energía de la batería hacia el motor y los componentes de alta tensión; es el nodo central del diagrama del DM-i."
+  },
+  {
+   "id": "q41-1",
+   "modulo": "41",
+   "tipo": "multiple_choice",
+   "enunciado": "Según la definición del vehículo eléctrico de autonomía extendida (EREV), ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F92·s02]",
+   "concepto": "c41-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "Carece de batería de tracción porque depende del combustible.",
+     "correcta": false,
+     "why": "Lleva batería de tracción; es su principal fuente en modo eléctrico."
+    },
+    {
+     "texto": "Es un híbrido en paralelo en el que motor y térmico se acoplan.",
+     "correcta": false,
+     "why": "Es en serie; el térmico no se acopla a las ruedas."
+    },
+    {
+     "texto": "Se denomina 'vehículo eléctrico puro con su propio banco de energía' por su tanque de hidrógeno.",
+     "correcta": false,
+     "why": "El 'banco de energía de combustible' se refiere al extensor con motor de combustión, no a hidrógeno."
+    },
+    {
+     "texto": "No puede recargarse desde la red eléctrica.",
+     "correcta": false,
+     "why": "El EREV se recarga desde la red y además usa el extensor para reponer carga."
+    },
+    {
+     "texto": "Su autonomía combinada es corta y genera ansiedad de autonomía.",
+     "correcta": false,
+     "why": "Ofrece gran autonomía combinada sin ansiedad, por el extensor."
+    },
+    {
+     "texto": "Es un tipo especial de vehículo híbrido en serie que usa energía eléctrica y combustible.",
+     "correcta": true,
+     "why": "Así lo define la lámina: híbrido en serie con dos fuentes de potencia."
+    },
+    {
+     "texto": "Su motor de combustión impulsa directamente las ruedas a alta velocidad.",
+     "correcta": false,
+     "why": "El térmico nunca impulsa las ruedas; solo acciona el generador."
+    },
+    {
+     "texto": "El motor de combustión funciona únicamente como extensor de autonomía accionando el generador.",
+     "correcta": true,
+     "why": "Esa es su única función: generar electricidad, no mover el vehículo."
+    },
+    {
+     "texto": "En todas las condiciones de operación el vehículo lo impulsa el motor de combustión.",
+     "correcta": false,
+     "why": "Lo impulsa el motor eléctrico en todas las condiciones."
+    },
+    {
+     "texto": "En todas las condiciones de operación, el vehículo es impulsado por el motor eléctrico.",
+     "correcta": true,
+     "why": "El motor entrega el par a las ruedas; el térmico solo genera."
+    }
+   ]
+  },
+  {
+   "id": "q41-2",
+   "modulo": "41",
+   "tipo": "multiple_choice",
+   "enunciado": "Al comparar el EREV con el BEV y el PHEV, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F92·s03]",
+   "concepto": "c41-1",
+   "dificultad": "intermedia",
+   "nivel": "comprender",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "El EREV tiene una experiencia de conducción entre la de un vehículo de combustión y la de uno eléctrico.",
+     "correcta": false,
+     "why": "Esa descripción es del PHEV; el EREV ofrece conducción casi puramente eléctrica."
+    },
+    {
+     "texto": "El EREV y el PHEV comparten la misma arquitectura de tren motriz.",
+     "correcta": false,
+     "why": "El EREV es en serie y el PHEV es serie-paralelo; son distintas."
+    },
+    {
+     "texto": "El EREV depende de las estaciones de carga sin posibilidad de repostar.",
+     "correcta": false,
+     "why": "El EREV puede repostar combustible y usar el extensor, evitando la dependencia."
+    },
+    {
+     "texto": "El BEV tiene gran autonomía combinada y sin ansiedad de autonomía.",
+     "correcta": false,
+     "why": "El BEV es quien padece ansiedad de autonomía en viajes largos."
+    },
+    {
+     "texto": "El EREV tiene estructura serie-paralelo con trabajo colaborativo del motor y el térmico.",
+     "correcta": false,
+     "why": "Esa es la arquitectura del PHEV; el EREV es estructura en serie."
+    },
+    {
+     "texto": "El EREV usa el motor de combustión solo como extensor, sin impulsar las ruedas en ningún momento.",
+     "correcta": true,
+     "why": "Es su diferencia central frente al PHEV, que sí usa el térmico en tracción."
+    },
+    {
+     "texto": "El BEV incorpora un motor de combustión como extensor de autonomía.",
+     "correcta": false,
+     "why": "El BEV no tiene motor de combustión; depende por completo de la batería."
+    },
+    {
+     "texto": "El BEV depende por completo de la batería y se preocupa por la autonomía en viajes largos.",
+     "correcta": true,
+     "why": "Sin extensor, el BEV depende de las estaciones de carga."
+    },
+    {
+     "texto": "El PHEV solo funciona en modo eléctrico y nunca usa el motor de combustión.",
+     "correcta": false,
+     "why": "El PHEV sí usa el térmico como fuente importante de potencia a alta velocidad."
+    },
+    {
+     "texto": "El PHEV puede impulsar directamente las ruedas con el motor de combustión a altas velocidades.",
+     "correcta": true,
+     "why": "En el PHEV el térmico es fuente de potencia y puede mover las ruedas."
+    }
+   ]
+  },
+  {
+   "id": "q41-3",
+   "modulo": "41",
+   "tipo": "multiple_choice",
+   "enunciado": "Sobre la estrategia de arranque y parada del extensor de autonomía, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F92·s16]",
+   "concepto": "c41-1",
+   "dificultad": "avanzada",
+   "nivel": "aplicar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "Al arrancar, el extensor impulsa directamente las ruedas traseras.",
+     "correcta": false,
+     "why": "El extensor solo genera electricidad; nunca impulsa las ruedas."
+    },
+    {
+     "texto": "El mantenimiento del nivel de carga (SOC) no puede activarse de forma manual.",
+     "correcta": false,
+     "why": "Se activa manualmente por el usuario y la VCU mantiene el nivel objetivo."
+    },
+    {
+     "texto": "El mantenimiento de SOC sirve para descargar la batería antes de un tramo congestionado.",
+     "correcta": false,
+     "why": "Sirve para reservar energía antes de tramos difíciles, no para descargar."
+    },
+    {
+     "texto": "El extensor arranca cuando el SOC supera el 90 % para mantener la carga máxima.",
+     "correcta": false,
+     "why": "Arranca cuando el SOC cae al umbral inferior, normalmente 20 %."
+    },
+    {
+     "texto": "Cuando el SOC cae al umbral inferior (generalmente 20 %), la VCU ordena arrancar el extensor.",
+     "correcta": true,
+     "why": "La VCU envía el comando de inicio para entrar en modo de generación."
+    },
+    {
+     "texto": "La orden de arranque la emite directamente el generador sin intervenir la VCU.",
+     "correcta": false,
+     "why": "Es la VCU la que envía el comando de arranque al extensor."
+    },
+    {
+     "texto": "La VCU ordena parar cuando el SOC vuelve al límite superior (25 %-30 %).",
+     "correcta": true,
+     "why": "Al alcanzar el límite superior se detiene y vuelve a la tracción eléctrica."
+    },
+    {
+     "texto": "El extensor se detiene únicamente cuando el conductor apaga el vehículo.",
+     "correcta": false,
+     "why": "También se detiene por lógica: SOC en el límite superior o condiciones que priorizan tracción eléctrica."
+    },
+    {
+     "texto": "El extensor se detiene también en condiciones que priorizan la tracción eléctrica, como cuesta abajo o avance lento.",
+     "correcta": true,
+     "why": "Esas condiciones disparan la orden de parada de la VCU."
+    },
+    {
+     "texto": "El umbral de arranque del extensor es del 60 % de SOC.",
+     "correcta": false,
+     "why": "El umbral inferior es de aproximadamente 20 %, no 60 %."
+    }
+   ]
+  },
+  {
+   "id": "q41-4",
+   "modulo": "41",
+   "tipo": "negative_choice",
+   "enunciado": "Sobre el motor de combustión especial y el generador del extensor de autonomía, ¿cuáles tres afirmaciones NO son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F92·s14]",
+   "concepto": "c41-1",
+   "dificultad": "intermedia",
+   "nivel": "analizar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "El motor usa ejes de equilibrado y soportes hidráulicos para reducir NVH.",
+     "correcta": false,
+     "why": "Sí es correcta: suavizan vibraciones y ruido al arrancar."
+    },
+    {
+     "texto": "La eficiencia térmica del motor puede alcanzar el 38 %-44 %.",
+     "correcta": false,
+     "why": "Sí es correcta: es el rango declarado por el ciclo Atkinson/Miller."
+    },
+    {
+     "texto": "El motor de combustión usa ciclo Atkinson o Miller para elevar la eficiencia térmica.",
+     "correcta": false,
+     "why": "Sí es correcta: esos ciclos elevan la eficiencia al 38 %-44 %."
+    },
+    {
+     "texto": "El motor de combustión del extensor es un motor convencional de vehículo de gasolina.",
+     "correcta": true,
+     "why": "No es correcta: es un motor especial híbrido optimizado para generación."
+    },
+    {
+     "texto": "Suele ser un motor turboalimentado de baja cilindrada, de 1,2 a 1,5 L.",
+     "correcta": false,
+     "why": "Sí es correcta: baja cilindrada y alta potencia en volumen reducido."
+    },
+    {
+     "texto": "El punto de funcionamiento del motor lo regula el conductor con el pedal.",
+     "correcta": true,
+     "why": "No es correcta: lo controla con precisión la VCU para operar en el rango más eficiente."
+    },
+    {
+     "texto": "El generador suele ser un síncrono de imanes permanentes (PMSM).",
+     "correcta": false,
+     "why": "Sí es correcta: es la unidad de generación central del sistema."
+    },
+    {
+     "texto": "La eficiencia de generación del generador es de apenas el 20 %-30 %.",
+     "correcta": true,
+     "why": "No es correcta: la eficiencia de generación suele alcanzar el 92 %-96 %."
+    },
+    {
+     "texto": "El generador entrega de 30 a 80 kW en un espacio compacto.",
+     "correcta": false,
+     "why": "Sí es correcta: es su rango de potencia con alta densidad."
+    },
+    {
+     "texto": "El generador suele integrarse con el volante del motor de combustión.",
+     "correcta": false,
+     "why": "Sí es correcta: se omite el mecanismo de transmisión redundante."
+    }
+   ]
+  },
+  {
+   "id": "q41-5",
+   "modulo": "41",
+   "tipo": "image_hotspot",
+   "enunciado": "Señala en la fotografía los guantes aislantes, parte del equipo de protección personal obligatorio en los trabajos de alto voltaje.",
+   "imagen": "media/preguntas/q41_5_guantes_aislantes.jpg",
+   "sin_imagen": null,
+   "fuente": "[F92·s24]",
+   "concepto": "c41-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "imagen_src": "F92_erev/s24_02_5_1_equipo_de.jpg",
+   "imagen_ancho": 800,
+   "imagen_alto": 800,
+   "zona_correcta": {
+    "tipo": "rect",
+    "x": 0.28,
+    "y": 0.22,
+    "w": 0.44,
+    "h": 0.34
+   },
+   "zonas_distractoras": [],
+   "tolerancia": 0.02,
+   "feedback": "Los guantes aislantes con capacidad de 1000 V o superior son obligatorios para aislar las manos durante cualquier intervención en el sistema de alto voltaje."
+  },
+  {
+   "id": "q42-1",
+   "modulo": "42",
+   "tipo": "multiple_choice",
+   "enunciado": "Según las características de la reparación de vehículos de nuevas energías, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F93·s04]",
+   "concepto": "c42-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "El voltaje del tren motriz suele estar entre 300 V y 800 V, muy por encima de los 36 V de seguridad.",
+     "correcta": true,
+     "why": "Por eso una operación inadecuada puede provocar descarga eléctrica."
+    },
+    {
+     "texto": "El voltaje de seguridad para el cuerpo humano es de 110 V.",
+     "correcta": false,
+     "why": "El voltaje de seguridad considerado es de 36 V, muy inferior al del tren motriz."
+    },
+    {
+     "texto": "La batería contiene sustancias activas; un daño físico puede causar fugas, combustión o explosión.",
+     "correcta": true,
+     "why": "Es el riesgo químico propio de la batería de tracción."
+    },
+    {
+     "texto": "El diagnóstico no requiere equipos especializados ni análisis de software.",
+     "correcta": false,
+     "why": "La complejidad del sistema exige equipos de diagnóstico especializados."
+    },
+    {
+     "texto": "El desmontaje de componentes de alto voltaje exige desenergización y verificación de ausencia de voltaje.",
+     "correcta": true,
+     "why": "Es la particularidad del mantenimiento frente a los vehículos de combustión."
+    },
+    {
+     "texto": "Las normas de reparación son idénticas a las de los vehículos de combustión.",
+     "correcta": false,
+     "why": "Difieren sustancialmente por el riesgo de alto voltaje."
+    },
+    {
+     "texto": "El embalamiento térmico solo puede desencadenarse por causas mecánicas.",
+     "correcta": false,
+     "why": "Puede ser por causas mecánicas, eléctricas o térmicas, solas o combinadas."
+    },
+    {
+     "texto": "La penetración con un clavo es una causa térmica del embalamiento.",
+     "correcta": false,
+     "why": "La penetración con clavo es una causa mecánica; la sobrecarga es eléctrica."
+    },
+    {
+     "texto": "El cortocircuito interno es un factor mecánico del embalamiento térmico.",
+     "correcta": false,
+     "why": "El cortocircuito interno es una causa eléctrica del embalamiento."
+    },
+    {
+     "texto": "El sistema de batería, motor y control no se integra con el bus CAN.",
+     "correcta": false,
+     "why": "Están estrechamente integrados con el bus CAN del vehículo."
+    }
+   ]
+  },
+  {
+   "id": "q42-2",
+   "modulo": "42",
+   "tipo": "multiple_choice",
+   "enunciado": "Sobre la norma GB/T 44510-2024, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F93·s07]",
+   "concepto": "c42-1",
+   "dificultad": "avanzada",
+   "nivel": "analizar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "Permite reparar sistemas de alto voltaje sin certificado si se trabaja en pareja.",
+     "correcta": false,
+     "why": "El certificado es requisito obligatorio, además del sistema de dos personas."
+    },
+    {
+     "texto": "Los trabajos deben realizarse en un área específica, seca, ventilada y con zona de aislamiento delimitada.",
+     "correcta": true,
+     "why": "Es la especificación del sitio operativo de la norma."
+    },
+    {
+     "texto": "Antes de operar no es necesario liberar la electricidad estática del cuerpo.",
+     "correcta": false,
+     "why": "La norma obliga a liberar la electricidad estática humana antes de operar."
+    },
+    {
+     "texto": "Solo se inicia la reparación tras confirmar voltaje menor a 36 V en los terminales de salida de alto voltaje.",
+     "correcta": true,
+     "why": "Además debe cumplir la resistencia de aislamiento."
+    },
+    {
+     "texto": "Las herramientas pueden ser metálicas comunes sin aislamiento.",
+     "correcta": false,
+     "why": "Las herramientas deben tener características de aislamiento."
+    },
+    {
+     "texto": "Basta una sola persona para operar en sistemas de alto voltaje.",
+     "correcta": false,
+     "why": "Se exige el sistema de operación de dos personas."
+    },
+    {
+     "texto": "El EPP es opcional si la operación es breve.",
+     "correcta": false,
+     "why": "El EPP calificado debe usarse durante todo el proceso."
+    },
+    {
+     "texto": "La zona de aislamiento no necesita advertencias visibles.",
+     "correcta": false,
+     "why": "Debe delimitarse con advertencias claramente visibles."
+    },
+    {
+     "texto": "Esta norma solo aplica a vehículos de combustión interna.",
+     "correcta": false,
+     "why": "Es la norma técnica general para reparación de vehículos de nuevas energías."
+    },
+    {
+     "texto": "Exige el 'Certificado para operaciones especiales de electricista de bajo voltaje' para trabajar en alto voltaje.",
+     "correcta": true,
+     "why": "Sin él se prohíbe reparar sistemas de alto voltaje."
+    }
+   ]
+  },
+  {
+   "id": "q42-3",
+   "modulo": "42",
+   "tipo": "multiple_choice",
+   "enunciado": "En el 'método de siete pasos' de desenergización, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F93·s12]",
+   "concepto": "c42-1",
+   "dificultad": "intermedia",
+   "nivel": "aplicar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "La espera es de 5 segundos para que descarguen los capacitores.",
+     "correcta": false,
+     "why": "La espera es de al menos 10-15 minutos para la descarga pasiva."
+    },
+    {
+     "texto": "Se espera al menos 10-15 minutos para que los capacitores del bus completen la descarga.",
+     "correcta": true,
+     "why": "Es el paso 03 de espera del método."
+    },
+    {
+     "texto": "El detector de voltaje puede ser de cualquier categoría sin calibrar.",
+     "correcta": false,
+     "why": "Debe ser calibrado, con categoría no inferior a CAT III, 1000 V."
+    },
+    {
+     "texto": "La verificación confirma que el voltaje es inferior a 36 V con un detector CAT III, 1000 V.",
+     "correcta": true,
+     "why": "Es el paso 04 de verificación de ausencia de voltaje."
+    },
+    {
+     "texto": "Si hay voltaje residual, se deja que se disipe solo sin intervenir.",
+     "correcta": false,
+     "why": "Se debe realizar una descarga forzada con herramienta específica."
+    },
+    {
+     "texto": "El etiquetado de advertencia es opcional.",
+     "correcta": false,
+     "why": "Se coloca un letrero 'Peligro: alto voltaje. Prohibido cerrar el circuito'."
+    },
+    {
+     "texto": "Una sola persona puede operar y supervisar a la vez.",
+     "correcta": false,
+     "why": "Se exige 'una persona opera y otra supervisa' durante todo el trabajo."
+    },
+    {
+     "texto": "El bloqueo físico del dispositivo de desenergización está prohibido.",
+     "correcta": false,
+     "why": "Se recomienda bloquear físicamente para evitar reconexión por error."
+    },
+    {
+     "texto": "La desenergización comienza retirando el arnés de potencia de alto voltaje.",
+     "correcta": false,
+     "why": "Primero se pone OFF, se desconecta el negativo de 12 V y se retira el MSD."
+    },
+    {
+     "texto": "La desenergización incluye poner el encendido en OFF, desconectar el negativo de 12 V y retirar el MSD.",
+     "correcta": true,
+     "why": "Son los tres pasos del primer bloque (desenergización)."
+    }
+   ]
+  },
+  {
+   "id": "q42-4",
+   "modulo": "42",
+   "tipo": "negative_choice",
+   "enunciado": "Sobre el equipo de protección personal (EPP) y las reglas de seguridad, ¿cuáles tres afirmaciones NO son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F93·s09]",
+   "concepto": "c42-1",
+   "dificultad": "intermedia",
+   "nivel": "analizar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "Se puede tocar componentes de alto voltaje con el cuerpo sudoroso o ropa húmeda.",
+     "correcta": true,
+     "why": "No es correcta: está estrictamente prohibido con humedad."
+    },
+    {
+     "texto": "El calzado aislante debe mantenerse seco y sin daños.",
+     "correcta": false,
+     "why": "Sí es correcta: las suelas deben ofrecer buen aislamiento."
+    },
+    {
+     "texto": "Los lentes de seguridad son opcionales en trabajos de alto voltaje.",
+     "correcta": true,
+     "why": "No es correcta: protegen del arco, salpicaduras e impactos."
+    },
+    {
+     "texto": "El casco es obligatorio al desmontar y montar el paquete de baterías.",
+     "correcta": false,
+     "why": "Sí es correcta: se exige casco en esas operaciones."
+    },
+    {
+     "texto": "La ropa resistente al fuego protege frente a incendios eléctricos.",
+     "correcta": false,
+     "why": "Sí es correcta: es parte del EPP frente a incendios."
+    },
+    {
+     "texto": "Sin EPP completo está prohibido cualquier trabajo en alto voltaje.",
+     "correcta": false,
+     "why": "Sí es correcta: es la regla de seguridad inquebrantable."
+    },
+    {
+     "texto": "El EPP se debe usar completo y aprobado durante todo el proceso.",
+     "correcta": false,
+     "why": "Sí es correcta: es la regla inquebrantable del deck."
+    },
+    {
+     "texto": "Los guantes aislantes deben soportar al menos 1,5 veces el voltaje del sistema.",
+     "correcta": false,
+     "why": "Sí es correcta: es el requisito de voltaje nominal de los guantes."
+    },
+    {
+     "texto": "Se permite trabajar con relojes y anillos si se usa EPP completo.",
+     "correcta": true,
+     "why": "No es correcta: se prohíbe trabajar con accesorios metálicos."
+    },
+    {
+     "texto": "Antes de trabajar es obligatorio comprobar la hermeticidad de los guantes.",
+     "correcta": false,
+     "why": "Sí es correcta: la hermeticidad se comprueba antes de usar."
+    }
+   ]
+  },
+  {
+   "id": "q42-5",
+   "modulo": "42",
+   "tipo": "image_hotspot",
+   "enunciado": "Señala en la figura los guantes aislantes que se inspeccionan de forma visual y de hermeticidad antes de usarlos en alto voltaje.",
+   "imagen": "media/preguntas/q42_5_guantes_aislantes_inspeccion.jpg",
+   "sin_imagen": null,
+   "fuente": "[F93·s10]",
+   "concepto": "c42-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "imagen_src": "F93_normas_seguridad/s10_03_inspeccion_visual.jpg",
+   "imagen_ancho": 1400,
+   "imagen_alto": 1400,
+   "zona_correcta": {
+    "tipo": "rect",
+    "x": 0.32,
+    "y": 0.28,
+    "w": 0.4,
+    "h": 0.4
+   },
+   "zonas_distractoras": [],
+   "tolerancia": 0.02,
+   "feedback": "La inspección de guantes aislantes revisa primero la superficie (grietas, roturas, envejecimiento) y luego la hermeticidad por compresión manual, antes de cualquier trabajo de alto voltaje."
+  },
+  {
+   "id": "q43-1",
+   "modulo": "43",
+   "tipo": "multiple_choice",
+   "enunciado": "Según los principales datos de diseño del camión de volteo eléctrico, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F94·s03]",
+   "concepto": "c43-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "La pendiente teórica del vehículo es del 15 %.",
+     "correcta": false,
+     "why": "La pendiente teórica es del 38,6 %."
+    },
+    {
+     "texto": "El camión es de tracción 4×2 y motor único.",
+     "correcta": false,
+     "why": "Es 6×4 con doble motor, uno por eje motor."
+    },
+    {
+     "texto": "La norma de ensayo de autonomía es GB 7258.",
+     "correcta": false,
+     "why": "La de autonomía y consumo es GB/T 18386.2-2022."
+    },
+    {
+     "texto": "No considera versión de batería intercambiable.",
+     "correcta": false,
+     "why": "Contempla GB/T 40032.2-2025 para batería intercambiable."
+    },
+    {
+     "texto": "El peso bruto total se puede modificar para ganar carga.",
+     "correcta": false,
+     "why": "El PBT de 25 000 kg está fijado por la normativa."
+    },
+    {
+     "texto": "Tiene un peso bruto total de 25 000 kg y tracción 6×4.",
+     "correcta": true,
+     "why": "Es el dato principal del diseño del camión."
+    },
+    {
+     "texto": "Su recorrido diario previsto es de hasta 500 km.",
+     "correcta": false,
+     "why": "El recorrido diario es de hasta 200 km con carga rápida."
+    },
+    {
+     "texto": "El recorrido diario es de hasta 200 km, con carga rápida.",
+     "correcta": true,
+     "why": "Define la capacidad de batería necesaria."
+    },
+    {
+     "texto": "La garantía del sistema eléctrico es de 2 años o 50 000 km.",
+     "correcta": false,
+     "why": "La garantía es de 8 años o 1,2 millones de km."
+    },
+    {
+     "texto": "La garantía del sistema eléctrico es de 8 años o 1,2 millones de km.",
+     "correcta": true,
+     "why": "Es el compromiso de garantía declarado."
+    }
+   ]
+  },
+  {
+   "id": "q43-2",
+   "modulo": "43",
+   "tipo": "multiple_choice",
+   "enunciado": "En el cálculo de la capacidad de batería, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F94·s09]",
+   "concepto": "c43-1",
+   "dificultad": "avanzada",
+   "nivel": "aplicar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "El consumo se calcula sin considerar el frenado regenerativo.",
+     "correcta": false,
+     "why": "Se considera el frenado regenerativo para fijar 1,58 kWh/km."
+    },
+    {
+     "texto": "La batería seleccionada es de 280 kWh.",
+     "correcta": false,
+     "why": "La batería seleccionada es de 380 kWh."
+    },
+    {
+     "texto": "La autonomía se obtiene multiplicando consumo por distancia sin dividir por SOC.",
+     "correcta": false,
+     "why": "Se divide el consumo diario entre la ventana SOC para dimensionar."
+    },
+    {
+     "texto": "El consumo en mina es de 1,0 kWh/km.",
+     "correcta": false,
+     "why": "En mina es de unos 1,78 kWh/km y 1,7 kWh/km en carretera."
+    },
+    {
+     "texto": "El consumo combinado se estima en 2,5 kWh/km.",
+     "correcta": false,
+     "why": "El consumo considerado es de 1,58 kWh/km en servicio urbano."
+    },
+    {
+     "texto": "El consumo diario es de 316 kWh, resultado de 200 km por 1,58 kWh/km.",
+     "correcta": true,
+     "why": "200 × 1,58 = 316 kWh diarios."
+    },
+    {
+     "texto": "La ventana SOC usada es de 0,95.",
+     "correcta": false,
+     "why": "La ventana SOC es 0,85; se divide 316 entre 0,85."
+    },
+    {
+     "texto": "Con ventana SOC de 0,85 se requieren unos 372 kWh, redondeados a una batería de 380 kWh.",
+     "correcta": true,
+     "why": "316 ÷ 0,85 ≈ 372 kWh, por eso se elige 380 kWh."
+    },
+    {
+     "texto": "Con 350 kWh la autonomía superaría los 200 km.",
+     "correcta": false,
+     "why": "350 × 0,85 ÷ 1,58 ≈ 188 km, inferior al objetivo."
+    },
+    {
+     "texto": "Con 350 kWh la autonomía sería de unos 188 km, por debajo del objetivo de 200 km.",
+     "correcta": true,
+     "why": "Por eso la capacidad se aumenta a 380 kWh."
+    }
+   ]
+  },
+  {
+   "id": "q43-3",
+   "modulo": "43",
+   "tipo": "multiple_choice",
+   "enunciado": "Sobre la disposición de la batería, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F94·s14]",
+   "concepto": "c43-1",
+   "dificultad": "intermedia",
+   "nivel": "aplicar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "La opción de toda a los lados tiene centro de gravedad alto.",
+     "correcta": false,
+     "why": "A los lados el centro de gravedad es bajo, pero falta despeje."
+    },
+    {
+     "texto": "El camión usa una sola batería de 380 kWh en un solo bloque trasero.",
+     "correcta": false,
+     "why": "Usa disposición combinada: 140 kWh detrás y 120 kWh a cada lado."
+    },
+    {
+     "texto": "El centro de gravedad bajo no influye en la estabilidad.",
+     "correcta": false,
+     "why": "El centro bajo mejora la estabilidad y evita la volcadura."
+    },
+    {
+     "texto": "Toda la batería detrás de la cabina da una distribución de carga equilibrada.",
+     "correcta": false,
+     "why": "Deja el eje delantero ligero, el trasero pesado y el centro de gravedad alto."
+    },
+    {
+     "texto": "La opción de toda la batería detrás de la cabina es simple pero con mala distribución de carga.",
+     "correcta": true,
+     "why": "Eje delantero ligero, trasero pesado y centro de gravedad alto."
+    },
+    {
+     "texto": "Toda la batería a los lados maximiza el despeje al suelo.",
+     "correcta": false,
+     "why": "A los lados el centro de gravedad es bajo pero hay poco despeje y riesgo de rozar."
+    },
+    {
+     "texto": "La disposición combinada usa 140 kWh detrás de la cabina y 120 kWh a cada lado.",
+     "correcta": true,
+     "why": "Así equilibra la carga y baja el centro de gravedad unos 150 mm."
+    },
+    {
+     "texto": "La opción combinada fue descartada por su centro de gravedad alto.",
+     "correcta": false,
+     "why": "La combinada es la seleccionada, con centro de gravedad unos 150 mm más bajo."
+    },
+    {
+     "texto": "La disposición combinada equilibra la carga y deja el centro de gravedad unos 150 mm más bajo.",
+     "correcta": true,
+     "why": "Es la ventaja que motivó seleccionarla."
+    },
+    {
+     "texto": "La ubicación de la batería no afecta la carga por eje.",
+     "correcta": false,
+     "why": "Afecta mucho la carga de los ejes, por eso se elige la combinada."
+    }
+   ]
+  },
+  {
+   "id": "q43-4",
+   "modulo": "43",
+   "tipo": "negative_choice",
+   "enunciado": "En la verificación de pendiente a partir del torque en rueda, ¿cuáles tres afirmaciones NO son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F94·s13]",
+   "concepto": "c43-1",
+   "dificultad": "intermedia",
+   "nivel": "analizar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "La pendiente se expresa con el seno del ángulo.",
+     "correcta": false,
+     "why": "Sí es correcta: sen θ = 88 281 ÷ 245 250 ≈ 0,36."
+    },
+    {
+     "texto": "La masa total usada en el cálculo es de 25 t (plena carga).",
+     "correcta": false,
+     "why": "Sí es correcta: se calcula con plena carga de 25 t."
+    },
+    {
+     "texto": "La fuerza de tracción se obtiene dividiendo el torque en rueda entre el radio de llanta.",
+     "correcta": false,
+     "why": "Sí es correcta: 50 578 ÷ 0,55 ≈ 91 960 N."
+    },
+    {
+     "texto": "El torque en rueda es de 10 000 N·m.",
+     "correcta": true,
+     "why": "No es correcta: el torque en rueda es de unos 50 578 N·m."
+    },
+    {
+     "texto": "La resistencia a la rodadura se calcula con masa, gravedad y coeficiente de rodadura.",
+     "correcta": false,
+     "why": "Sí es correcta: 25 000 × 9,81 × 0,015 ≈ 3 679 N."
+    },
+    {
+     "texto": "El coeficiente de rodadura considerado es de 0,05.",
+     "correcta": true,
+     "why": "No es correcta: el coeficiente es 0,015."
+    },
+    {
+     "texto": "La fuerza de tracción neta es la fuerza de tracción menos la resistencia a la rodadura.",
+     "correcta": false,
+     "why": "Sí es correcta: 91 960 − 3 679 = 88 281 N."
+    },
+    {
+     "texto": "La pendiente teórica resultante es del 20 %.",
+     "correcta": true,
+     "why": "No es correcta: la pendiente teórica es del 38,6 % (θ ≈ 21,1°)."
+    },
+    {
+     "texto": "El radio de llanta usado es de 0,55 m.",
+     "correcta": false,
+     "why": "Sí es correcta: es el radio considerado en el cálculo."
+    },
+    {
+     "texto": "La pendiente real puede ser menor si el centro de gravedad está retrasado o hay baja adherencia.",
+     "correcta": false,
+     "why": "Sí es correcta: es una nota de cautela del deck."
+    }
+   ]
+  },
+  {
+   "id": "q43-5",
+   "modulo": "43",
+   "tipo": "image_hotspot",
+   "enunciado": "Señala en la ilustración el camión de volteo 6×4 100 % eléctrico para escombros urbanos y acarreo corto.",
+   "imagen": "media/preguntas/q43_5_camion_volteo_electrico.jpg",
+   "sin_imagen": null,
+   "fuente": "[F94·s01]",
+   "concepto": "c43-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "imagen_src": "F94_camion_25t/s01_01_curso_diseno_de_camion_de_volteo_electri.png",
+   "imagen_ancho": 2047,
+   "imagen_alto": 1152,
+   "zona_correcta": {
+    "tipo": "rect",
+    "x": 0.2,
+    "y": 0.2,
+    "w": 0.6,
+    "h": 0.6
+   },
+   "zonas_distractoras": [],
+   "tolerancia": 0.02,
+   "feedback": "El camión 6×4 eléctrico lleva batería de 380 kWh y doble motor con 440 kW de potencia pico; es el objeto central de la ilustración del deck de diseño."
+  },
+  {
+   "id": "q44-1",
+   "modulo": "44",
+   "tipo": "multiple_choice",
+   "enunciado": "Sobre el chasis X-by-Wire, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F95·s03]",
+   "concepto": "c44-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "El chasis X-by-Wire transmite la fuerza por vía mecánica e hidráulica.",
+     "correcta": false,
+     "why": "El chasis tradicional es el mecánico/hidráulico; el X-by-Wire usa señal eléctrica."
+    },
+    {
+     "texto": "Los sensores captan la intención del conductor y una señal eléctrica acciona el actuador.",
+     "correcta": true,
+     "why": "El controlador calcula y el actuador ejecuta; es el esquema del X-by-Wire."
+    },
+    {
+     "texto": "El X-by-Wire conserva la columna de dirección y las tuberías hidráulicas.",
+     "correcta": false,
+     "why": "Al contrario: desaparecen la columna de dirección y las tuberías hidráulicas."
+    },
+    {
+     "texto": "Al eliminar la columna se libera cerca del 20 % del vano delantero.",
+     "correcta": true,
+     "why": "Es una de las ventajas de empaque declaradas."
+    },
+    {
+     "texto": "La respuesta del X-by-Wire es más lenta por la conversión eléctrica.",
+     "correcta": false,
+     "why": "La respuesta es más rápida: el lazo entra en milisegundos."
+    },
+    {
+     "texto": "El tacto, el retorno y la amortiguación se pueden actualizar por OTA.",
+     "correcta": true,
+     "why": "Es 'definible por software' mediante actualizaciones inalámbricas."
+    },
+    {
+     "texto": "El X-by-Wire es equivalente siempre a un X-by-Wire total sin respaldo.",
+     "correcta": false,
+     "why": "Conservar o no un respaldo mecánico define la ruta regulatoria, redundancia y costo."
+    },
+    {
+     "texto": "El lazo de control del X-by-Wire tarda segundos en responder.",
+     "correcta": false,
+     "why": "El lazo entra en los milisegundos, mucho más rápido."
+    },
+    {
+     "texto": "El X-by-Wire añade presión hidráulica al sistema.",
+     "correcta": false,
+     "why": "Elimina la presión hidráulica, por eso responde más rápido."
+    },
+    {
+     "texto": "El volante no puede retraerse en el X-by-Wire.",
+     "correcta": false,
+     "why": "Al eliminar la columna, el volante puede retraerse."
+    }
+   ]
+  },
+  {
+   "id": "q44-2",
+   "modulo": "44",
+   "tipo": "multiple_choice",
+   "enunciado": "Según la tabla de cinco subsistemas X-by-Wire, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F95·s04]",
+   "concepto": "c44-1",
+   "dificultad": "avanzada",
+   "nivel": "analizar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "El freno X-by-Wire tiene cerca del 47 % de penetración en turismos y un valor de 1600-4000 yuanes.",
+     "correcta": true,
+     "why": "Es la línea en crecimiento con mayor penetración."
+    },
+    {
+     "texto": "La dirección X-by-Wire tiene una penetración superior al 50 % en 2025.",
+     "correcta": false,
+     "why": "La dirección tiene menos del 1 % de penetración, en etapa de introducción."
+    },
+    {
+     "texto": "La dirección X-by-Wire está en introducción con menos del 1 % y unos 4000 yuanes.",
+     "correcta": true,
+     "why": "Es la línea menos penetrada de las tres clave."
+    },
+    {
+     "texto": "La suspensión neumática tiene cerca del 100 % de penetración.",
+     "correcta": false,
+     "why": "La suspensión neumática ronda el 5,4 % de penetración."
+    },
+    {
+     "texto": "El valor y la dificultad se concentran en freno, dirección y suspensión.",
+     "correcta": true,
+     "why": "Son las tres líneas donde se libra la ronda competitiva."
+    },
+    {
+     "texto": "El cambio de marcha por señal tiene cerca del 100 % de penetración.",
+     "correcta": false,
+     "why": "El cambio por señal ronda el 25 % de penetración."
+    },
+    {
+     "texto": "La propulsión X-by-Wire vale unos 10 000 yuanes por vehículo.",
+     "correcta": false,
+     "why": "La propulsión vale unos 300 yuanes; los 10 000 yuanes son de la suspensión."
+    },
+    {
+     "texto": "La suspensión es el subsistema de menor valor por vehículo.",
+     "correcta": false,
+     "why": "La suspensión es el de mayor valor, unos 10 000 yuanes."
+    },
+    {
+     "texto": "El freno y la dirección ya son estándar maduro en 2025.",
+     "correcta": false,
+     "why": "Ambos están en crecimiento/introducción; solo la propulsión es estándar maduro."
+    },
+    {
+     "texto": "La propulsión X-by-Wire tiene una penetración menor al 1 % en 2025.",
+     "correcta": false,
+     "why": "La propulsión es estándar maduro con cerca del 100 % de penetración."
+    }
+   ]
+  },
+  {
+   "id": "q44-3",
+   "modulo": "44",
+   "tipo": "multiple_choice",
+   "enunciado": "Sobre la línea del freno (servofreno, EHB y EMB), ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F95·s05]",
+   "concepto": "c44-1",
+   "dificultad": "intermedia",
+   "nivel": "aplicar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "El EMB usa líquido de frenos y tuberías para empujar las pastillas.",
+     "correcta": false,
+     "why": "El EMB es sin líquido ni tuberías: un motor empuja las pastillas vía reductor."
+    },
+    {
+     "texto": "El EMB empuja las pastillas con un motor vía reductor, sin líquido ni tuberías.",
+     "correcta": true,
+     "why": "Es la definición del freno electrónico-mecánico."
+    },
+    {
+     "texto": "La penetración del EMB en 2025 supera el 20 %.",
+     "correcta": false,
+     "why": "El EMB tiene menos del 1 % de penetración en 2025."
+    },
+    {
+     "texto": "El EMB tiene un precio unitario de unos 2500 yuanes, 1,5 veces el del EHB.",
+     "correcta": true,
+     "why": "Es el sobrecosto del EMB frente al EHB."
+    },
+    {
+     "texto": "La tasa de equipamiento de freno X-by-Wire es del 10 % en el primer semestre de 2025.",
+     "correcta": false,
+     "why": "La tasa es del 47,3 % en turismos chinos."
+    },
+    {
+     "texto": "Bosch tiene menos del 10 % del parque EHB instalado.",
+     "correcta": false,
+     "why": "Bosch concentra el 53,7 % del parque EHB."
+    },
+    {
+     "texto": "El umbral real del EMB está en el principio físico, no en el costo.",
+     "correcta": false,
+     "why": "El umbral está en el costo y la redundancia ante falla, no en la física."
+    },
+    {
+     "texto": "Los proveedores locales suman cerca del 90 % del EHB.",
+     "correcta": false,
+     "why": "Los locales suman cerca del 32,6 % del EHB instalado."
+    },
+    {
+     "texto": "El EHB elimina por completo las tuberías hidráulicas.",
+     "correcta": false,
+     "why": "El EHB conserva las tuberías; el EMB es quien las elimina."
+    },
+    {
+     "texto": "El One-box integra asistencia, ABS y ESC en un módulo y es el esquema dominante.",
+     "correcta": true,
+     "why": "El One-box representa el 86,6 % del freno X-by-Wire."
+    }
+   ]
+  },
+  {
+   "id": "q44-4",
+   "modulo": "44",
+   "tipo": "negative_choice",
+   "enunciado": "Sobre la dirección X-by-Wire y la norma GB 17675-2025, ¿cuáles tres afirmaciones NO son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F95·s07]",
+   "concepto": "c44-1",
+   "dificultad": "intermedia",
+   "nivel": "analizar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "Ante una falla de alimentación no se requiere estrategia de seguridad ni alarmas.",
+     "correcta": true,
+     "why": "No es correcta: se exige estrategia de seguridad y alarmas ante falla."
+    },
+    {
+     "texto": "El objetivo ante falla de punto único es conservar la dirección (ASIL D).",
+     "correcta": false,
+     "why": "Sí es correcta: es el objetivo ASIL D declarado."
+    },
+    {
+     "texto": "La redundancia de alimentación usa una sola fuente sin respaldo.",
+     "correcta": true,
+     "why": "No es correcta: usa doble DC/DC con respaldo de batería o supercondensador."
+    },
+    {
+     "texto": "El actuador mueve la cremallera mediante el motor.",
+     "correcta": false,
+     "why": "Sí es correcta: el motor del actuador mueve la cremallera."
+    },
+    {
+     "texto": "El tacto de dirección depende de algoritmos, con cerca de mil parámetros para el estado ideal.",
+     "correcta": false,
+     "why": "Sí es correcta: sin conexión mecánica la sensación depende de algoritmos."
+    },
+    {
+     "texto": "La comunicación usa CAN/Ethernet como canal principal.",
+     "correcta": false,
+     "why": "Sí es correcta: principal CAN/Ethernet con respaldo CAN/anillo."
+    },
+    {
+     "texto": "NIO e IM Motors ya producen dirección X-by-Wire tras la entrada en vigor.",
+     "correcta": false,
+     "why": "Sí es correcta: lo declara la lámina sobre el ritmo de producción."
+    },
+    {
+     "texto": "La GB 17675-2025 entró en vigor el 1 de julio de 2026.",
+     "correcta": false,
+     "why": "Sí es correcta: es la fecha en que eliminó la conexión mecánica obligatoria."
+    },
+    {
+     "texto": "La norma mantiene la exigencia de conexión mecánica entre volante y ruedas.",
+     "correcta": true,
+     "why": "No es correcta: la norma eliminó esa exigencia, dando base legal al X-by-Wire."
+    },
+    {
+     "texto": "La norma exige como mínimo doble canal de comunicación y doble suministro de energía.",
+     "correcta": false,
+     "why": "Sí es correcta: es el mínimo de redundancia exigido."
+    }
+   ]
+  },
+  {
+   "id": "q44-5",
+   "modulo": "44",
+   "tipo": "image_hotspot",
+   "enunciado": "Señala en la figura la pinza EMB, el freno electrónico-mecánico que empuja las pastillas con un motor sin líquido ni tuberías.",
+   "imagen": "media/preguntas/q44_5_freno_emb.jpg",
+   "sin_imagen": null,
+   "fuente": "[F95·s05]",
+   "concepto": "c44-1",
+   "dificultad": "intermedia",
+   "nivel": "aplicar",
+   "imagen_src": "F95_xbywire/s05_01_01_estado_del_arte_freno.png",
+   "imagen_ancho": 1773,
+   "imagen_alto": 1330,
+   "zona_correcta": {
+    "tipo": "rect",
+    "x": 0.6,
+    "y": 0.25,
+    "w": 0.35,
+    "h": 0.5
+   },
+   "zonas_distractoras": [],
+   "tolerancia": 0.02,
+   "feedback": "La pinza EMB integra motor y reductor para empujar directamente las pastillas: sin líquido ni tuberías, con respuesta más rápida y más libertad de empaque."
+  },
+  {
+   "id": "q45-1",
+   "modulo": "45",
+   "tipo": "multiple_choice",
+   "enunciado": "¿Cuáles tres factores explican la transformación profunda del sistema de frenado?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F96·s03]",
+   "concepto": "c45-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "La electrificación elimina por completo el frenado por fricción.",
+     "correcta": false,
+     "why": "El frenado por fricción sigue presente y se optimiza."
+    },
+    {
+     "texto": "El sistema de frenado deja de ser esencial para la seguridad.",
+     "correcta": false,
+     "why": "Sigue siendo esencial para seguridad, confort y respuesta del chasis."
+    },
+    {
+     "texto": "La conducción autónoma no depende del sistema de frenado.",
+     "correcta": false,
+     "why": "Depende críticamente del frenado para la seguridad."
+    },
+    {
+     "texto": "Las exigencias de los usuarios disminuyen con el tiempo.",
+     "correcta": false,
+     "why": "Son cada vez mayores, junto a normativas y estándares."
+    },
+    {
+     "texto": "El frenado regenerativo no interactúa con el sistema de frenado.",
+     "correcta": false,
+     "why": "Se reconfiguran el modo de frenado y el subsistema regenerativo."
+    },
+    {
+     "texto": "La expansión de la electrificación reconfigura el frenado regenerativo y la recuperación de energía.",
+     "correcta": true,
+     "why": "Es uno de los motores de la transformación."
+    },
+    {
+     "texto": "La reducción de normativas facilita sistemas de frenado más simples.",
+     "correcta": false,
+     "why": "Las normativas son más estrictas, no más laxas."
+    },
+    {
+     "texto": "Los ADAS y la conducción autónoma exigen frenados más rápidos y precisos.",
+     "correcta": true,
+     "why": "La inteligencia exige mayor rapidez y precisión."
+    },
+    {
+     "texto": "La experiencia del usuario ya no importa en el frenado.",
+     "correcta": false,
+     "why": "La sensación del pedal y el silencio son factores competitivos perceptibles."
+    },
+    {
+     "texto": "Normativas y estándares más estrictos elevan los límites de seguridad del frenado.",
+     "correcta": true,
+     "why": "Impulsan la actualización de los sistemas."
+    }
+   ]
+  },
+  {
+   "id": "q45-2",
+   "modulo": "45",
+   "tipo": "multiple_choice",
+   "enunciado": "Sobre la norma china GB 21670-2025, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F96·s06]",
+   "concepto": "c45-1",
+   "dificultad": "avanzada",
+   "nivel": "analizar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "La norma solo aplica a vehículos de carga.",
+     "correcta": false,
+     "why": "Aplica a los vehículos nuevos y su frenado/software."
+    },
+    {
+     "texto": "La norma no afecta al diseño del frenado regenerativo.",
+     "correcta": false,
+     "why": "Afecta a la prioridad del regenerativo y a la consistencia del pedal."
+    },
+    {
+     "texto": "La distancia de frenado deja de evaluarse en las pruebas.",
+     "correcta": false,
+     "why": "La distancia, la linealidad y el ABS/ESC son clave en las pruebas."
+    },
+    {
+     "texto": "La norma flexibiliza los límites de seguridad del frenado.",
+     "correcta": false,
+     "why": "Establece restricciones estrictas al modo de pedal único."
+    },
+    {
+     "texto": "Entra plenamente en vigor el 1 de enero de 2025.",
+     "correcta": false,
+     "why": "La entrada en vigor plena es el 1 de enero de 2027."
+    },
+    {
+     "texto": "Se publicó en julio de 2025 y entra plenamente en vigor el 1 de enero de 2027.",
+     "correcta": true,
+     "why": "Es el calendario de la norma."
+    },
+    {
+     "texto": "Obliga a que el modo de pedal único sea el ajuste predeterminado.",
+     "correcta": false,
+     "why": "Prohíbe que la detención total al soltar el acelerador sea el ajuste predeterminado."
+    },
+    {
+     "texto": "Los vehículos nuevos no pueden tener como ajuste predeterminado la detención total al soltar el acelerador.",
+     "correcta": true,
+     "why": "El modo debe activarse manualmente por el conductor."
+    },
+    {
+     "texto": "El modo de pedal único debe activarse solo de forma automática.",
+     "correcta": false,
+     "why": "Debe activarse manualmente mediante una acción del conductor."
+    },
+    {
+     "texto": "El modo de pedal único debe activarse manualmente mediante una acción del conductor.",
+     "correcta": true,
+     "why": "Es la restricción central de la norma."
+    }
+   ]
+  },
+  {
+   "id": "q45-3",
+   "modulo": "45",
+   "tipo": "multiple_choice",
+   "enunciado": "Sobre la innovación de materiales para reducir peso, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F96·s09]",
+   "concepto": "c45-1",
+   "dificultad": "intermedia",
+   "nivel": "aplicar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "Los compuestos cerámico-metálicos se denominan 'orgánicos'.",
+     "correcta": false,
+     "why": "Se denominan cermet; los orgánicos son otra familia."
+    },
+    {
+     "texto": "La reducción de peso sacrifica siempre el desempeño del freno.",
+     "correcta": false,
+     "why": "Se busca reducir peso sin sacrificar desempeño."
+    },
+    {
+     "texto": "El coeficiente de fricción no importa en los materiales de fricción.",
+     "correcta": false,
+     "why": "Mantenerlo estable es un objetivo central."
+    },
+    {
+     "texto": "Las pinzas de aluminio aumentan la masa no suspendida.",
+     "correcta": false,
+     "why": "Reducen la masa no suspendida y mejoran maniobrabilidad y confort."
+    },
+    {
+     "texto": "Las pinzas de aleación de aluminio reducen la masa no suspendida.",
+     "correcta": true,
+     "why": "Favorecen maniobrabilidad, confort y reducen consumo."
+    },
+    {
+     "texto": "Los discos de cerámica de carbono solo soportan temperaturas bajas.",
+     "correcta": false,
+     "why": "Soportan temperaturas extremas y alta fricción."
+    },
+    {
+     "texto": "Los discos de cerámica de carbono soportan temperaturas extremas y alta fricción.",
+     "correcta": true,
+     "why": "Originalmente de gama alta, bajarán de costo con la escala."
+    },
+    {
+     "texto": "Los discos de cerámica de carbono se usan solo en vehículos de bajo costo.",
+     "correcta": false,
+     "why": "Se usaban en gama alta y superdeportivos como Porsche y Ferrari."
+    },
+    {
+     "texto": "Los materiales de fricción compuestos incluyen cermet, orgánicos, semimetálicos y cerámicos.",
+     "correcta": true,
+     "why": "Buscan resistir altas temperaturas y estabilizar el coeficiente de fricción."
+    },
+    {
+     "texto": "El objetivo de los materiales de fricción es aumentar el ruido y el polvo.",
+     "correcta": false,
+     "why": "Buscan reducir polvo y ruido manteniendo el coeficiente estable."
+    }
+   ]
+  },
+  {
+   "id": "q45-4",
+   "modulo": "45",
+   "tipo": "negative_choice",
+   "enunciado": "Sobre las dos rutas tecnológicas del frenado (fricción y electrónico), ¿cuáles tres afirmaciones NO son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F96·s13]",
+   "concepto": "c45-1",
+   "dificultad": "intermedia",
+   "nivel": "analizar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "El electrónico permite curvas de control más flexibles y distribución de fuerza precisa.",
+     "correcta": false,
+     "why": "Sí es correcta: es ventaja del EMB/EBB."
+    },
+    {
+     "texto": "La seguridad funcional del electrónico se rige por ISO 26262.",
+     "correcta": false,
+     "why": "Sí es correcta: es el estándar citado."
+    },
+    {
+     "texto": "El frenado por fricción busca estabilizar el coeficiente de fricción y reducir la deriva térmica.",
+     "correcta": false,
+     "why": "Sí es correcta: es un objetivo de la mejora continua."
+    },
+    {
+     "texto": "El frenado electrónico EMB/EBB responde más lento que el fricción tradicional.",
+     "correcta": true,
+     "why": "No es correcta: el electrónico responde más rápido y con control más flexible."
+    },
+    {
+     "texto": "El frenado por fricción busca reducir ruido, vibración y aspereza (NVH).",
+     "correcta": false,
+     "why": "Sí es correcta: es una línea de mejora."
+    },
+    {
+     "texto": "El frenado electrónico no puede coordinarse con el regenerativo.",
+     "correcta": true,
+     "why": "No es correcta: trabaja coordinado con el regenerativo y la gestión de energía."
+    },
+    {
+     "texto": "El electrónico permite conmutar entre regeneración y fricción controlada por software.",
+     "correcta": false,
+     "why": "Sí es correcta: sin cambios bruscos ni retrasos en el pedal."
+    },
+    {
+     "texto": "El frenado electrónico no requiere redundancia ni seguridad funcional.",
+     "correcta": true,
+     "why": "No es correcta: exige redundancia, modo de emergencia e ISO 26262."
+    },
+    {
+     "texto": "El frenado por fricción mejora la resistencia al calor de líquidos, juntas y pistones.",
+     "correcta": false,
+     "why": "Sí es correcta: es parte de la mejora de vida útil."
+    },
+    {
+     "texto": "El electrónico mejora la sensación del pedal (linealidad) y la fiabilidad ambiental.",
+     "correcta": false,
+     "why": "Sí es correcta: es un objetivo de la ruta electrónica."
+    }
+   ]
+  },
+  {
+   "id": "q45-5",
+   "modulo": "45",
+   "tipo": "image_hotspot",
+   "enunciado": "Señala en la figura la ruta del frenado electrónico (EMB/EBB), la vía de evolución del frenado por fricción tradicional.",
+   "imagen": "media/preguntas/q45_5_rutas_tecnologicas_frenado.jpg",
+   "sin_imagen": null,
+   "fuente": "[F96·s12]",
+   "concepto": "c45-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "imagen_src": "F96_frenado/s12_01_rutas_tecnologicas.png",
+   "imagen_ancho": 692,
+   "imagen_alto": 425,
+   "zona_correcta": {
+    "tipo": "rect",
+    "x": 0.55,
+    "y": 0.2,
+    "w": 0.4,
+    "h": 0.6
+   },
+   "zonas_distractoras": [],
+   "tolerancia": 0.02,
+   "feedback": "La ruta electrónica EMB/EBB ofrece respuesta más rápida, distribución precisa de la fuerza y coordinación con el frenado regenerativo; es la evolución del frenado por fricción."
+  },
+  {
+   "id": "q46-1",
+   "modulo": "46",
+   "tipo": "multiple_choice",
+   "enunciado": "Sobre las tres categorías del certamen FSAE China 2026, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F97·s03]",
+   "concepto": "c46-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "FSCC es la categoría eléctrica.",
+     "correcta": false,
+     "why": "FSCC es la Fórmula de Combustión; la eléctrica es FSEC."
+    },
+    {
+     "texto": "FSCC es la Fórmula de Combustión, con motor de combustión.",
+     "correcta": true,
+     "why": "Formula Student Combustion China."
+    },
+    {
+     "texto": "FSEC usa motor de combustión como propulsión.",
+     "correcta": false,
+     "why": "FSEC usa motor eléctrico; la de combustión es FSCC."
+    },
+    {
+     "texto": "FSAC combina motor eléctrico con sistema autónomo.",
+     "correcta": true,
+     "why": "Formula Student Autonomous China."
+    },
+    {
+     "texto": "Un equipo normal admite hasta 58 miembros.",
+     "correcta": false,
+     "why": "El normal admite máximo 29; el híbrido eléctrico-autónomo, 58."
+    },
+    {
+     "texto": "Un equipo normal tiene máximo 29 miembros y el híbrido eléctrico-autónomo 58.",
+     "correcta": true,
+     "why": "Es el límite de registro por equipo."
+    },
+    {
+     "texto": "Un miembro puede inscribirse en dos equipos a la vez.",
+     "correcta": false,
+     "why": "Un miembro no puede inscribirse en dos equipos."
+    },
+    {
+     "texto": "Solo se admiten equipos nacionales de China.",
+     "correcta": false,
+     "why": "Se admiten equipos extranjeros."
+    },
+    {
+     "texto": "Los idiomas oficiales son chino y japonés.",
+     "correcta": false,
+     "why": "Los idiomas oficiales son chino e inglés."
+    },
+    {
+     "texto": "Una universidad puede inscribir varios equipos en la misma categoría.",
+     "correcta": false,
+     "why": "Una universidad, un equipo por categoría."
+    }
+   ]
+  },
+  {
+   "id": "q46-2",
+   "modulo": "46",
+   "tipo": "multiple_choice",
+   "enunciado": "Sobre la puntuación de las pruebas dinámicas, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F97·s08]",
+   "concepto": "c46-1",
+   "dificultad": "avanzada",
+   "nivel": "aplicar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "La resistencia (Endurance) vale 300 puntos.",
+     "correcta": true,
+     "why": "Es la prueba dinámica de mayor puntuación en combustión/eléctrica."
+    },
+    {
+     "texto": "El trackdrive autónomo vale 100 puntos.",
+     "correcta": false,
+     "why": "El trackdrive autónomo vale 325 puntos."
+    },
+    {
+     "texto": "El trackdrive autónomo vale 325 puntos.",
+     "correcta": true,
+     "why": "Es la prueba dinámica autónoma de mayor peso."
+    },
+    {
+     "texto": "El total dinámico es igual para combustión/eléctrica y autónomo.",
+     "correcta": false,
+     "why": "Combustión/eléctrica suma 675 y autónomo 700."
+    },
+    {
+     "texto": "El total general del certamen es de 1000 puntos.",
+     "correcta": true,
+     "why": "Estáticas + dinámicas suman 1000 puntos."
+    },
+    {
+     "texto": "La aceleración vale 150 puntos en combustión/eléctrica.",
+     "correcta": false,
+     "why": "La aceleración vale 75 (100 en autónomo)."
+    },
+    {
+     "texto": "El skidpad vale 25 puntos.",
+     "correcta": false,
+     "why": "El skidpad vale 50 (150 en autónomo)."
+    },
+    {
+     "texto": "El eslalon de alta velocidad vale 100 puntos.",
+     "correcta": false,
+     "why": "El eslalon vale 150 (125 en autónomo)."
+    },
+    {
+     "texto": "La eficiencia se evalúa dentro de la aceleración.",
+     "correcta": false,
+     "why": "La eficiencia se evalúa junto a la resistencia, con puntuación independiente."
+    },
+    {
+     "texto": "La resistencia vale 100 puntos.",
+     "correcta": false,
+     "why": "La resistencia vale 300 puntos; la eficiencia vale 100."
+    }
+   ]
+  },
+  {
+   "id": "q46-3",
+   "modulo": "46",
+   "tipo": "multiple_choice",
+   "enunciado": "Sobre la elegibilidad de los participantes, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F97·s04]",
+   "concepto": "c46-1",
+   "dificultad": "intermedia",
+   "nivel": "aplicar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "El piloto no necesita carné de conducir vigente.",
+     "correcta": false,
+     "why": "El piloto debe mantener carné vigente en todo momento."
+    },
+    {
+     "texto": "El piloto debe mantener carné de conducir vigente en todo momento.",
+     "correcta": true,
+     "why": "Es un requisito del reglamento."
+    },
+    {
+     "texto": "Un recién titulado no puede participar en ningún caso.",
+     "correcta": false,
+     "why": "Es válido hasta 7 meses antes de la competición."
+    },
+    {
+     "texto": "El recién titulado es válido hasta 7 meses antes de la competición.",
+     "correcta": true,
+     "why": "Es la ventana de elegibilidad tras titularse."
+    },
+    {
+     "texto": "El seguro médico lo cubre la organización.",
+     "correcta": false,
+     "why": "El seguro médico personal corre a cargo del participante."
+    },
+    {
+     "texto": "La universidad no necesita ser miembro de SAE-China.",
+     "correcta": false,
+     "why": "Debe ser miembro o adherirse en los 2 meses siguientes al registro."
+    },
+    {
+     "texto": "Los estudiantes de tercer año o inferior pueden ser ilimitados.",
+     "correcta": false,
+     "why": "Debe haber al menos 3 estudiantes de tercer año o inferior."
+    },
+    {
+     "texto": "La edad mínima para participar es de 16 años.",
+     "correcta": false,
+     "why": "La edad mínima es de 18 años."
+    },
+    {
+     "texto": "Pueden participar estudiantes de máster y doctorado sin límite de número.",
+     "correcta": false,
+     "why": "Máster ≤3 miembros y doctorandos ≤3 por equipo."
+    },
+    {
+     "texto": "Los miembros deben ser mayores de 18 años.",
+     "correcta": true,
+     "why": "Es un requisito de edad del reglamento."
+    }
+   ]
+  },
+  {
+   "id": "q46-4",
+   "modulo": "46",
+   "tipo": "negative_choice",
+   "enunciado": "Sobre las normas técnicas de propulsión y chasis, ¿cuáles tres afirmaciones NO son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F97·s12]",
+   "concepto": "c46-1",
+   "dificultad": "intermedia",
+   "nivel": "analizar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "El vehículo eléctrico admite potencia ilimitada.",
+     "correcta": true,
+     "why": "No es correcta: la potencia está limitada a 80 kW."
+    },
+    {
+     "texto": "La tensión máxima del vehículo eléctrico es de 600 VDC.",
+     "correcta": false,
+     "why": "Sí es correcta: es el límite de tensión."
+    },
+    {
+     "texto": "La corriente máxima del eléctrico es de 800 A.",
+     "correcta": true,
+     "why": "No es correcta: la corriente está limitada a 500 A."
+    },
+    {
+     "texto": "La llanta debe ser de al menos 203,2 mm.",
+     "correcta": false,
+     "why": "Sí es correcta: es el requisito mínimo de llanta."
+    },
+    {
+     "texto": "El piloto abarca del percentil 5 femenino al 95 masculino.",
+     "correcta": false,
+     "why": "Sí es correcta: es el rango antropométrico considerado."
+    },
+    {
+     "texto": "Se exige antivuelco, mamparo frontal, protección lateral y absorbedor.",
+     "correcta": false,
+     "why": "Sí es correcta: son los elementos de seguridad del chasis."
+    },
+    {
+     "texto": "La recuperación de energía está permitida en el eléctrico.",
+     "correcta": false,
+     "why": "Sí es correcta: el reglamento la permite."
+    },
+    {
+     "texto": "El motor de combustión debe ser de pistón de cuatro tiempos.",
+     "correcta": false,
+     "why": "Sí es correcta: es el requisito del FSCC."
+    },
+    {
+     "texto": "La cilindrada del motor de combustión puede ser de hasta 1000 cc.",
+     "correcta": true,
+     "why": "No es correcta: la cilindrada máxima es de 710 cc."
+    },
+    {
+     "texto": "Con varios motores, la cilindrada total debe ser de 710 cc o menos.",
+     "correcta": false,
+     "why": "Sí es correcta: es el límite con múltiples motores."
+    }
+   ]
+  },
+  {
+   "id": "q46-5",
+   "modulo": "46",
+   "tipo": "image_hotspot",
+   "enunciado": "Señala en la imagen el monoplaza de la Fórmula Estudiantil de China, el vehículo de competición del certamen FSAE.",
+   "imagen": "media/preguntas/q46_5_monoplaza_fsae.jpg",
+   "sin_imagen": null,
+   "fuente": "[F97·s01]",
+   "concepto": "c46-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "imagen_src": "F97_fsae/s01_01_fsae_china_2026.jpg",
+   "imagen_ancho": 1014,
+   "imagen_alto": 676,
+   "zona_correcta": {
+    "tipo": "rect",
+    "x": 0.25,
+    "y": 0.25,
+    "w": 0.5,
+    "h": 0.5
+   },
+   "zonas_distractoras": [],
+   "tolerancia": 0.02,
+   "feedback": "El monoplaza es el vehículo con el que los equipos compiten en las pruebas estáticas y dinámicas del certamen FSAE China 2026."
+  },
+  {
+   "id": "q47-1",
+   "modulo": "47",
+   "tipo": "multiple_choice",
+   "enunciado": "Sobre el panorama de la fabricación de vehículos eléctricos en México, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F98·s02]",
+   "concepto": "c47-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "BYD y otras marcas siguen importando vehículos sin planta propia confirmada.",
+     "correcta": true,
+     "why": "No hay planta propia confirmada de BYD en México."
+    },
+    {
+     "texto": "El volumen BEV local ya es masivo.",
+     "correcta": false,
+     "why": "El volumen BEV sigue siendo limitado."
+    },
+    {
+     "texto": "La planta de Tesla ya produce el Cybertruck en México.",
+     "correcta": false,
+     "why": "Tesla está en pausa, sin inicio de obra."
+    },
+    {
+     "texto": "Olinia es un SUV eléctrico de alta velocidad.",
+     "correcta": false,
+     "why": "Olinia es un urbano de baja velocidad."
+    },
+    {
+     "texto": "La fabricación de celdas y el reciclaje ya están completos.",
+     "correcta": false,
+     "why": "Siguen en construcción."
+    },
+    {
+     "texto": "México aún no fabrica ningún BEV localmente.",
+     "correcta": false,
+     "why": "Kia y Stellantis fabrican cada una un SUV BEV localmente."
+    },
+    {
+     "texto": "Kia y Stellantis fabrican cada una un SUV BEV en líneas locales.",
+     "correcta": true,
+     "why": "Son el EV3 y el Jeep Recon."
+    },
+    {
+     "texto": "La capacidad local proviene de plantas nuevas construidas desde cero.",
+     "correcta": false,
+     "why": "Proviene de la reconversión de plantas de combustible e híbridas."
+    },
+    {
+     "texto": "BMW, VinFast y Olinia están en construcción, cierre o prototipo, con llegada hacia 2027.",
+     "correcta": true,
+     "why": "Son la próxima fase de capacidad."
+    },
+    {
+     "texto": "La planta de Tesla está en plena construcción en Monterrey.",
+     "correcta": false,
+     "why": "La planta de Tesla está en pausa."
+    }
+   ]
+  },
+  {
+   "id": "q47-2",
+   "modulo": "47",
+   "tipo": "multiple_choice",
+   "enunciado": "Sobre la planta de Kia en Pesquería y el EV3, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F98·s03]",
+   "concepto": "c47-1",
+   "dificultad": "avanzada",
+   "nivel": "analizar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "El contenido local inicial es de cerca del 80 %.",
+     "correcta": false,
+     "why": "El contenido local inicial es de cerca del 27 %, con meta de aumento."
+    },
+    {
+     "texto": "Solo abastece el mercado interno sin exportar.",
+     "correcta": false,
+     "why": "Abastece el interno y exporta a parte de Latinoamérica y Norteamérica."
+    },
+    {
+     "texto": "La planta está en San Luis Potosí.",
+     "correcta": false,
+     "why": "La planta está en Pesquería, Nuevo León."
+    },
+    {
+     "texto": "El EV3 es un SUV todoterreno.",
+     "correcta": false,
+     "why": "El EV3 es un SUV compacto; el todoterreno es el Jeep Recon."
+    },
+    {
+     "texto": "El EV3 entró en producción el 4 de agosto de 2025.",
+     "correcta": false,
+     "why": "La producción arrancó el 4 de agosto de 2026."
+    },
+    {
+     "texto": "El EV3 entró en producción el 4 de agosto de 2026.",
+     "correcta": true,
+     "why": "Es el hito declarado del primer BEV local de Kia."
+    },
+    {
+     "texto": "Es el primer PHEV fabricado localmente por Kia.",
+     "correcta": false,
+     "why": "Es un BEV (SUV compacto eléctrico), no un PHEV."
+    },
+    {
+     "texto": "Es el primer BEV fabricado localmente por Kia en México.",
+     "correcta": true,
+     "why": "Es el hito declarado de la marca."
+    },
+    {
+     "texto": "La inversión fue de US$64,9 millones.",
+     "correcta": false,
+     "why": "La inversión es de US$649 millones, con periodo 2026-2028."
+    },
+    {
+     "texto": "La inversión es de US$649 millones, con reconversión entre 2026 y 2028.",
+     "correcta": true,
+     "why": "Es el monto y el periodo declarados."
+    }
+   ]
+  },
+  {
+   "id": "q47-3",
+   "modulo": "47",
+   "tipo": "multiple_choice",
+   "enunciado": "Sobre el Jeep Recon de Stellantis Toluca, ¿cuáles tres afirmaciones son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F98·s04]",
+   "concepto": "c47-1",
+   "dificultad": "intermedia",
+   "nivel": "aplicar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "La planta no fue actualizada para vehículos eléctricos.",
+     "correcta": false,
+     "why": "Se actualizó para la próxima generación eléctrica de la marca."
+    },
+    {
+     "texto": "El Recon es un SUV compacto urbano.",
+     "correcta": false,
+     "why": "El Recon es un SUV todoterreno."
+    },
+    {
+     "texto": "La primera unidad se destinó a exportación, no al mercado mexicano.",
+     "correcta": false,
+     "why": "Se destinó al mercado mexicano."
+    },
+    {
+     "texto": "La primera unidad salió el 23 de noviembre de 2025.",
+     "correcta": false,
+     "why": "La primera unidad salió el 23 de noviembre de 2026."
+    },
+    {
+     "texto": "La primera unidad destinada al mercado mexicano salió el 23 de noviembre de 2026.",
+     "correcta": true,
+     "why": "Es el hito de salida de línea."
+    },
+    {
+     "texto": "Es el primer PHEV de la marca fabricado localmente.",
+     "correcta": false,
+     "why": "Es un BEV (SUV todoterreno eléctrico), no un PHEV."
+    },
+    {
+     "texto": "Es el primer BEV de Jeep fabricado localmente.",
+     "correcta": true,
+     "why": "Es la posición declarada del modelo."
+    },
+    {
+     "texto": "Es el primer modelo Jeep producido en México.",
+     "correcta": false,
+     "why": "Es el quinto modelo Jeep producido en México."
+    },
+    {
+     "texto": "Es el quinto modelo Jeep producido en México.",
+     "correcta": true,
+     "why": "Y el primer BEV de la marca local."
+    },
+    {
+     "texto": "La planta está en Pesquería, Nuevo León.",
+     "correcta": false,
+     "why": "La planta está en el complejo Toluca, Estado de México."
+    }
+   ]
+  },
+  {
+   "id": "q47-4",
+   "modulo": "47",
+   "tipo": "negative_choice",
+   "enunciado": "Sobre Tesla y BYD en México, ¿cuáles tres afirmaciones NO son correctas?",
+   "imagen": null,
+   "sin_imagen": "El reactivo no requiere imagen asociada.",
+   "fuente": "[F98·s07]",
+   "concepto": "c47-1",
+   "dificultad": "intermedia",
+   "nivel": "analizar",
+   "imagen_src": null,
+   "opciones": [
+    {
+     "texto": "En julio de 2025 se reporta en pausa el plan de gran planta de BYD.",
+     "correcta": false,
+     "why": "Sí es correcta: es el reporte citado."
+    },
+    {
+     "texto": "A mediano plazo coexistirán importación y ensamble local.",
+     "correcta": false,
+     "why": "Sí es correcta: es el juicio de la lámina."
+    },
+    {
+     "texto": "La Gigafactory de Tesla se anunció en 2023 para Santa Catarina, Nuevo León.",
+     "correcta": false,
+     "why": "Sí es correcta: es el anuncio original del proyecto."
+    },
+    {
+     "texto": "La planta de Tesla está en construcción activa con obra iniciada.",
+     "correcta": true,
+     "why": "No es correcta: el proyecto está pausado y sin inicio de obra."
+    },
+    {
+     "texto": "La inversión estimada de Tesla ronda US$5 000 millones y hasta 6 000 empleos.",
+     "correcta": false,
+     "why": "Sí es correcta: es la inversión estimada."
+    },
+    {
+     "texto": "BYD ya cuenta con planta propia confirmada en México.",
+     "correcta": true,
+     "why": "No es correcta: BYD importa y no tiene planta propia confirmada."
+    },
+    {
+     "texto": "BYD lidera ventas en México con vehículos importados.",
+     "correcta": false,
+     "why": "Sí es correcta: importa desde terceros países."
+    },
+    {
+     "texto": "El gobierno confirmó haber recibido un plan formal de inversión de BYD.",
+     "correcta": true,
+     "why": "No es correcta: el gobierno afirma no haber recibido plan formal."
+    },
+    {
+     "texto": "Tesla fue pausada en 2024 y sin inicio de obra hasta la fecha.",
+     "correcta": false,
+     "why": "Sí es correcta: es el estado del proyecto."
+    },
+    {
+     "texto": "BYD evaluó tres sitios en 2023.",
+     "correcta": false,
+     "why": "Sí es correcta: en 2023 evaluó tres sitios."
+    }
+   ]
+  },
+  {
+   "id": "q47-5",
+   "modulo": "47",
+   "tipo": "image_hotspot",
+   "enunciado": "Señala en la fotografía el SUV eléctrico Kia EV3, el primer BEV fabricado localmente por Kia en México.",
+   "imagen": "media/preguntas/q47_5_kia_ev3.jpg",
+   "sin_imagen": null,
+   "fuente": "[F98·s03]",
+   "concepto": "c47-1",
+   "dificultad": "basica",
+   "nivel": "comprender",
+   "imagen_src": "F98_plantas_mexico/s03_01_kia_pesqueria_el_ev3_entro_en_produccion.jpg",
+   "imagen_ancho": 1280,
+   "imagen_alto": 720,
+   "zona_correcta": {
+    "tipo": "rect",
+    "x": 0.2,
+    "y": 0.15,
+    "w": 0.6,
+    "h": 0.7
+   },
+   "zonas_distractoras": [],
+   "tolerancia": 0.02,
+   "feedback": "El EV3 es el SUV compacto eléctrico (BEV) de Kia que entró en producción el 4 de agosto de 2026 en Pesquería, Nuevo León."
   }
  ],
  "dinamicas": [
@@ -20277,6 +22669,118 @@
    "ancho": 1080,
    "alto": 606,
    "bytes": 142910
+  },
+  {
+   "archivo": "media/preguntas/q40_5_caja_distribucion_alto_voltaje.jpg",
+   "usada_en": [
+    "q40-5"
+   ],
+   "origen": {
+    "F": "F91",
+    "slide": 18
+   },
+   "sha1": "8fdf0ca7882ff705003008861e29df5cf62ee231",
+   "ancho": 815,
+   "alto": 351,
+   "bytes": 260076
+  },
+  {
+   "archivo": "media/preguntas/q41_5_guantes_aislantes.jpg",
+   "usada_en": [
+    "q41-5"
+   ],
+   "origen": {
+    "F": "F92",
+    "slide": 24
+   },
+   "sha1": "1870adc4d4e8e007dde2b9c72b0300521bee4387",
+   "ancho": 800,
+   "alto": 800,
+   "bytes": 163934
+  },
+  {
+   "archivo": "media/preguntas/q42_5_guantes_aislantes_inspeccion.jpg",
+   "usada_en": [
+    "q42-5"
+   ],
+   "origen": {
+    "F": "F93",
+    "slide": 10
+   },
+   "sha1": "57f9d6db6090662a4aa92f381f6f5c612f193d84",
+   "ancho": 1400,
+   "alto": 1400,
+   "bytes": 264899
+  },
+  {
+   "archivo": "media/preguntas/q43_5_camion_volteo_electrico.jpg",
+   "usada_en": [
+    "q43-5"
+   ],
+   "origen": {
+    "F": "F94",
+    "slide": 1
+   },
+   "sha1": "19b1cc83796b559a174b592942d0fb6cf8c759b3",
+   "ancho": 2047,
+   "alto": 1152,
+   "bytes": 3399758
+  },
+  {
+   "archivo": "media/preguntas/q44_5_freno_emb.jpg",
+   "usada_en": [
+    "q44-5"
+   ],
+   "origen": {
+    "F": "F95",
+    "slide": 5
+   },
+   "sha1": "9cab3038acbc3dd8fbfc4d9a32a9e90e6dcf6c73",
+   "ancho": 1773,
+   "alto": 1330,
+   "bytes": 3040135
+  },
+  {
+   "archivo": "media/preguntas/q45_5_rutas_tecnologicas_frenado.jpg",
+   "usada_en": [
+    "q45-5"
+   ],
+   "origen": {
+    "F": "F96",
+    "slide": 12
+   },
+   "sha1": "a222328c2c9759ada413211301f8344f2c6079e8",
+   "ancho": 692,
+   "alto": 425,
+   "bytes": 272058
+  },
+  {
+   "archivo": "media/preguntas/q46_5_monoplaza_fsae.jpg",
+   "usada_en": [
+    "q46-5"
+   ],
+   "origen": {
+    "F": "F97",
+    "slide": 1
+   },
+   "sha1": "951da9a2e32ce5607709009f192a93729ef69b11",
+   "ancho": 1014,
+   "alto": 676,
+   "bytes": 107455
+  },
+  {
+   "archivo": "media/preguntas/q47_5_kia_ev3.jpg",
+   "usada_en": [
+    "q47-5"
+   ],
+   "origen": {
+    "F": "F98",
+    "slide": 3
+   },
+   "sha1": "0e77bd5289555428c9d3f06164acfb23bbe4b45c",
+   "ancho": 1280,
+   "alto": 720,
+   "bytes": 61471
   }
  ],
  "compat": {

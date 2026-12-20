@@ -1,13 +1,13 @@
 ---
 id: G14
 titulo: "Grafo de conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.18"
+version: "2.20"
 tipo: grafo
 cluster: integrador
 fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90]
-n_nodos: 496
-n_aristas: 704
-actualizado: 2026-12-10
+n_nodos: 509
+n_aristas: 718
+actualizado: 2026-12-20
 documento_hermano: "Conocimiento_acumulado.md"
 ---
 
@@ -679,6 +679,8 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | DAT-CORPUS-IMAGENES | Cifras del corpus v2 | Dato | 224 imágenes con confianza A, 96 candidatas, 20 grupos repetidos entre decks | [F42·§34.5] |
 | PROC-EXTRACCION-IMAGENES | Extracción por relación `r:embed` | Procedimiento | lee el paquete y la lámina, deduplica por `sha1` y nombra `s{slide}_{nn}_{slug}` | [F42·§34.5] |
 | PROC-CARACTERIZACION-VISUAL | Caracterización con hojas de contacto | Procedimiento | 30 miniaturas rotuladas por hoja; tipo, descripción y banderas por imagen | [F42·§34.5] |
+| DAT-CORPUS-ETIQUETAS | Corpus etiquetado | Dato | 1 098 imágenes con etiquetas temáticas; 90 etiquetas únicas, 24 temáticas | [F42·§34.6] |
+| PROC-ETIQUETADO-CORPUS | Etiquetado temático del corpus | Procedimiento | vocabulario VOCAB extraído del glosario y las secciones; coincidencia sobre descripción, nombre y lámina | [F42·§34.6] |
 
 ### 1.15 Clúster P · Evaluación y banco de preguntas
 
@@ -711,7 +713,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | FAL-CONTACTOR-PEGADO | Contactor de alta tensión pegado | Falla | queda tensión después de apagar | [F87·s11] |
 | FAL-CARGA-LENTA | Carga lenta o interrumpida | Falla | potencia limitada por temperatura o por protocolo | [F87·s17] |
 
-### 1.16 Clúster Q · Diagnóstico y fallas
+### 1.16 Clúster Q2 · Base de fallas y AMEF (F90, v2.17)
 
 | ID | Etiqueta | Tipo | Atributos clave | Fuente |
 |---|---|---|---|---|
@@ -720,6 +722,23 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | DAT-AMEF-ESCALA | Escalas AMEF y umbral de acción | Dato | S/O/D 1–10; RPN = S×O×D; AP H/M/L; acción si S ≥ 9, RPN > 100 o S ≥ 7 y O ≥ 6 | [F90] |
 | INS-ARBOL-DIAGNOSTICO | Árboles de diagnóstico por sistema | Insight | 7 árboles acíclicos que convierten el síntoma en una prueba discriminante | [F90] |
 | DAT-FALLAS-VACIOS | Vacíos de la base de fallas | Dato | sin tabla de DTC, 68 ocurrencias estimadas, 8 fallas con confianza C | [F90] |
+
+### 1.24 Clúster R · Arquitecturas híbridas, chasis, industria y manual M7 (v2.19)
+
+| ID | Etiqueta | Tipo | Atributos clave | Fuente |
+|---|---|---|---|---|
+| TEC-EXTENSOR-AUTONOMIA | Extensor de autonomía | Tecnología | motor de combustión dedicado + generador síncrono de imanes; arranque/parada y mantenimiento de SOC | [F92·s13] |
+| CON-XBYWIRE | Chasis X-by-Wire | Concepto | actuadores por señal eléctrica sin enlace mecánico; freno, dirección, suspensión y propulsión | [F95·s03] |
+| CON-FRENADO-EVOLUCION | Evolución del frenado | Concepto | de la fricción al electrónico; integración al control del vehículo | [F96·s13] |
+| CON-CHASIS-SW | Chasis por software | Concepto | hardware fijo, experiencia iterativa por actualización | [F95·s13] |
+| DAT-CHASIS-MERCADO | Mercado del chasis inteligente | Dato | de 46 600 a 117 100 M en cinco años | [F95·s11] |
+| DAT-FSAE-2026 | Reglamento FSAE China 2026 | Dato | FSCC/FSEC/FSAC; estáticas y dinámicas puntuadas; sanción −20 puntos | [F97·s06] |
+| DAT-CAMION-25T | Camión de volteo eléctrico de 25 t | Dato | LFP 380 kWh; consumo ≈1,78 kWh/km en mina; pendiente ≥ 30 % | [F94·s09] |
+| CON-PLANTAS-MX | Plantas de VE en México | Concepto | Kia EV3, Jeep Recon y JAC PHEV en producción; BMW/VinFast/Olinia 2027 | [F98·s03] |
+| DAT-NORMA-44510 | Norma GB/T 44510-2024 | Dato | certificado para ejercer la reparación de vehículos de nueva energía | [F93·s07] |
+| INS-MANUAL-M7-TRADUCIDO | Manual AITO M7 traducido | Instrumento | 279 PDF en 5 secciones renombrados; árbol ES con un .md por PDF | [F103] |
+| DAT-M7-BUSES-6 | Seis buses CAN y dos LIN del M7 | Dato | BD, CH, EV1, EV2, INFO, T-BOX/ADS + 2 LIN | [F103] |
+
 ## 2 · Catálogo de aristas
 
 **Convención:** `Conf.` = A/B/C; `Evidencia` = cita. Las aristas con confianza C son propuestas o interpretaciones y no deben citarse como hechos.
@@ -1558,6 +1577,31 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-DG05 | INS-ARBOL-DIAGNOSTICO | HABILITA | PRY-DIDAKTIKOS | A | [F90] | flujo de preguntas del sistema experto |
 | E14-DG06 | DAT-FALLAS-VACIOS | ABORDA | PRY-BASE-FALLAS | C | [F90] | deuda declarada: DTC y frecuencias |
 | E14-DG07 | DAT-FALLAS-114 | EVIDENCIA | PROC-DESENERGIZACION | A | [F90] | las fallas de AT exigen corte y verificación |
+
+### 2.24 Clúster R · Arquitecturas híbridas, chasis, industria y manual M7
+
+| ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
+|---|---|---|---|---|---|---|
+| E14-U01 | TEC-EXTENSOR-AUTONOMIA | PARTE_DE | CON-EREV | A | [F92·s13] | el extensor es el corazón del EREV |
+| E14-U02 | CON-PHEV | USA | CMP-MOTOR-TRACCION | B | [F91·s06] | combina combustión y eléctrico |
+| E14-U03 | CON-XBYWIRE | REQUIERE | CON-FRENADO-EVOLUCION | A | [F95·s05] | el freno es el primer actuador by-wire |
+| E14-U04 | CON-CHASIS-SW | PARTE_DE | CON-XBYWIRE | A | [F95·s13] | chasis por software |
+| E14-U05 | DAT-CHASIS-MERCADO | EVIDENCIA | CON-XBYWIRE | A | [F95·s11] | 46 600 → 117 100 M |
+| E14-U06 | DAT-FSAE-2026 | REGULA | CON-XBYWIRE | B | [F97·s11] | requisitos de autónomos |
+| E14-U07 | DAT-CAMION-25T | EVIDENCIA | CMP-BATERIA-POTENCIA | B | [F94·s10] | LFP 380 kWh |
+| E14-U08 | CON-PLANTAS-MX | PRODUCE | CMP-MOTOR-TRACCION | B | [F98·s03] | ensamblan vehículos con motor de tracción |
+| E14-U09 | DAT-NORMA-44510 | REGULA | CON-SEGURIDAD | A | [F93·s06] | seguridad de reparación |
+| E14-U10 | INS-MANUAL-M7-TRADUCIDO | EVIDENCIA | CMP-PDU | A | [F103] | documenta la PDU del M7 |
+| E14-U11 | DAT-M7-BUSES-6 | EVIDENCIA | INS-MANUAL-M7-TRADUCIDO | A | [F103] | los buses están en el manual |
+
+### 2.25 Clúster N3 · Etiquetado del corpus
+
+| ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
+|---|---|---|---|---|---|---|
+| E14-V01 | PROC-ETIQUETADO-CORPUS | PRODUCE | DAT-CORPUS-ETIQUETAS | A | [F42·§34.6] | 1 098 imágenes etiquetadas |
+| E14-V02 | PROC-ETIQUETADO-CORPUS | REQUIERE | INS-CORPUS-IMAGENES | A | [F42·§34.6] | etiqueta sobre el corpus |
+| E14-V03 | DAT-CORPUS-ETIQUETAS | PARTE_DE | INS-CORPUS-IMAGENES | A | [F42·§34.6] | etiquetas por imagen |
+
 ## 3 · Vistas Mermaid
 
 ### 3.1 Mapa de clústeres

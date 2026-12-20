@@ -1,10 +1,10 @@
 ---
 titulo: "Conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.18"
-fecha: "2026-12-10"
+version: "2.21"
+fecha: "2026-12-20"
 sede: "Instituto Tecnológico de Zacatepec (ITZ) · Seminario en Instituto Tecnológico de Puebla (ITP)"
-alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN, ingeniería inversa de CANTest, simulador web SimuCANBus, proyecto de software, arquitectura MariaDB, despliegue productivo endurecido (SO, Nginx, API, evaluación 100 % servidor), eje de tracción integrado, gestión del vehículo y electrónica de potencia (VCU, energía, PDU, alta tensión, carga y CC/CC), manual de diagramas del AITO M7, traducción editorial de los cuatro libros chinos con figuras generadas, biblioteca de skills, biblioteca documental, sistema de grafos, corpus visual de las diapositivas (1 042 imágenes) y bloque de diagnóstico y fallas (F80–F88) y banco de preguntas con imágenes asociadas"
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90]
+alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN, ingeniería inversa de CANTest, simulador web SimuCANBus, proyecto de software, arquitectura MariaDB, despliegue productivo endurecido (SO, Nginx, API, evaluación 100 % servidor), eje de tracción integrado, gestión del vehículo y electrónica de potencia (VCU, energía, PDU, alta tensión, carga y CC/CC), manual de diagramas del AITO M7, traducción editorial de los cuatro libros chinos con figuras generadas, biblioteca de skills, biblioteca documental, sistema de grafos, corpus visual de las diapositivas (1 042 imágenes) y bloque de diagnóstico y fallas (F80–F88), arquitecturas híbridas, chasis X-by-Wire, industria mexicana, normativa y manual AITO M7 traducido y banco de preguntas con imágenes asociadas"
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105]
 estado: "Síntesis de estudio e investigación; cifras fieles al corpus, no verificadas con fuente primaria"
 documento_hermano: "Conocimiento_acumulado_grafos.md"
 documento_simulador: "../canbus-sim.md"
@@ -94,7 +94,7 @@ dejó de ser una muestra de estilo y se convirtió en un método con reglas prop
 | Naturaleza real de los escaneos | 4 PDF bitonales, doble página, izquierda recortada 15 %, trama de 3–11 px | **F69** (§35.1) |
 | Política de imágenes | tablas → estilo X · figuras → **generadas nuevas en español** · lo ilegible → incidencia | §35.3 |
 | Muestra de `CHINO 3` | 5 páginas, 12 imágenes: 8 aprobadas, 1 excepción, 2 pendientes, 1 tabla VNE | §35.4 |
-| Biblioteca de skills | **7 skills** en formato `SKILL.md`, instaladas en DeepSeek y Antigravity | **F70** (§35.6) |
+| Biblioteca de skills | **9 skills** en formato `SKILL.md`, instaladas en DeepSeek y Antigravity | **F70** (§35.6) |
 | Prompt para Antigravity | brief de 11 fases para correr los 4 libros fuera de este entorno | §35.7 |
 
 **Bloque de gestión del vehículo y electrónica de potencia, y renumeración 00–31 en v2.10** (ampliada a 00–39 en v2.14)
@@ -156,6 +156,16 @@ corpus y PDF pareja). Con ellas la cartera didáctica queda **completa: 40 de 40
 Las **cinco formas** del piloto (A–E, 20 anclas, 217 reactivos cubiertos) viven en
 `_work/piloto/formas.json`; el analizador, en `_work/piloto/analizar_piloto.py`. El servidor publica el
 piloto con `Simulador/api/lib/piloto-routes.mjs` y la página `Simulador/eval/piloto.html`.
+
+**Material incorporado en v2.19** (17-12-2026). Tres naturalezas nuevas, integradas según su tipo:
+
+| Qué | Resultado | Registro |
+|---|---|---|
+| Decks nuevos | **8** (40–47): PHEV, EREV, normas de reparación, camión de volteo 25 t, chasis X-by-Wire, frenado, reglamento FSAE y plantas de VE en México; renumerados con dos fases; 3 duplicados a la papelera | **F91–F98** (§42–§45) |
+| Documentos Word | marco normativo (docx+pdf), paquetes formativos por carrera y 15 fotos de laboratorio; renombrados y reubicados | **F100–F101, F104** |
+| Manual AITO M7 | carpetas y 279 PDF renombrados al español; **texto traducido a un árbol ES**; manual de reparación de 6 200 p. (solo índice traducido); didácticas de guía y contenido | **F102–F103, F105** (§46) |
+| Didácticas | **13 nuevas**: 40b–47b (con imágenes), D01–D03 (documentos) y M01–M02 (manual) | **F99, F105** |
+| Banco | 217 → **257 reactivos** (módulos 40–47) | §38 |
 
 ### 1.2 Cómo está organizado el conocimiento
 
@@ -231,7 +241,7 @@ La carpeta tiene **tres capas de conocimiento** y conviene no confundirlas:
 | **F67** | **5. Tecnología del conjunto de eje de tracción eléctrica integrado** | **30 diapositivas** | **Nuevo (Fu Wenjun): definición y ventajas del e-axle, cadena batería-inversor-motor-reductor-diferencial, componentes, integración «3 en 1» a «varios en uno», NVH, casos Tesla/BYD/Hande Axle, tendencias 800 V/SiC y salidas profesionales** |
 | **F68** | **Diagrama eléctrico del Huawei AITO M7 (versión de conducción inteligente, 2023)** | **278 PDF en 5 secciones · 129,9 MB** | **Nuevo: manual de producción con símbolos y códigos, 86 documentos de conectores, 28 de cajas y fusibles, 129 circuitos de sistema (BMS, PDU, GCU, motor, HVIL, AT, 6 buses CAN) y 28 puntos de masa** |
 | **F69** | **Los cuatro libros de texto chinos (`libros de chino/`)** | **4 PDF · 739 páginas · 136,9 MB** | **Nuevo (v2.9, 04-12-2026): CHINO 1 (204), chino 2 (286), CHINO 3 (99) y CHINO4 (150); escaneos bitonales a doble página; CHINO 3 = 新能源汽车动力蓄电池. Base de la traducción editorial y de la generación de figuras (§35)** |
-| **F70** | **Biblioteca de skills del proyecto (`SKILL/`)** | **7 skills · instalador dual** | **Nuevo (v2.9): traducción, escaneos, tablas VNE, figuras, glosario, diapositivas y generación de imágenes; formato `SKILL.md` compatible con DeepSeek (`.dsh/skills/`) y Antigravity (`.agents/skills/`) (§35.6)** |
+| **F70** | **Biblioteca de skills del proyecto (`SKILL/`)** | **9 skills · instalador dual** | **Nuevo (v2.9): traducción, escaneos, tablas VNE, figuras, glosario, diapositivas y generación de imágenes; formato `SKILL.md` compatible con DeepSeek (`.dsh/skills/`) y Antigravity (`.agents/skills/`) (§35.6)** |
 | **F71** | **27 Estructuras y fallas del sistema de tracción** | **30 diapositivas + 30 notas** | **Nuevo (v2.10, Fu Wenjun): composición del sistema de tracción (motor, MCU, reductor, enfriamiento), mapa de fallas por componente, proceso de diagnóstico, multímetro y cuatro casos resueltos (§36)** |
 | **F72** | **12 VCU - funciones y estrategias de control** | **31 diapositivas + 31 notas** | **Nuevo (v2.10, Fu Wenjun): la VCU como centro de decisión, hardware (AURIX/S32K), cinco funciones (intención del conductor, energía, tracción y frenado, energización, diagnóstico), estrategias EMS y de par en lazo cerrado, red CAN y tendencias (§37.1)** |
 | **F73** | **13 Gestión de la energía y modos de funcionamiento** | **29 diapositivas + 29 notas** | **Nuevo (v2.10, Fu Wenjun): EMS, los tres sistemas eléctricos, modo EV, frenado regenerativo, casos Tesla (pedal único) y BYD DM-i, estimación de SOC, balanceo y diagnóstico (§37.2)** |
@@ -253,6 +263,21 @@ La carpeta tiene **tres capas de conocimiento** y conviene no confundirlas:
 | **F88** | **32b–39b — didácticas del bloque de diagnóstico y fallas** | **8 decks `.pptx` + 8 `.pdf`** | **Nuevo (v2.14): didácticas de 13–15 láminas con 3–4 láminas de imagen real cada una (§40.5)** |
 | **F89** | **00b–04b y 07b — didácticas de perfil, fundamentos, modelos, LSV y balanceo** | **6 decks `.pptx` + 6 `.pdf`** | **Nuevo (v2.16): versiones didácticas compactas de F04, F01, F02, F03, F39 y F40; 16–21 láminas cada una, notas en el 100 % y figuras del corpus** |
 | **F90** | **Base de fallas y soluciones (`fallas_y_soluciones.json`)** | **114 fallas · 7 sistemas · 59 componentes · 55 reglas** | **Nuevo (v2.17): destilado de F27, F36–F39, F71, F74–F75, F81–F87, L1–L4; AMEF con S/O/D/RPN/AP y árboles de diagnóstico** |
+| **F91** | **40 Sistema híbrido enchufable - estructura y modos de funcionamiento** | **28 diapositivas + 28 notas** | **Nuevo (v2.19, Fu Wenjun): topologías serie/paralelo/mixta, seis modos (EV, serie, paralelo, directo, recuperación, carga), casos BYD DM-i y Geely Leishen Hi·X, fallas y seguridad (§42)** |
+| **F92** | **41 Vehículo eléctrico de autonomía extendida y extensor de autonomía** | **27 diapositivas + 27 notas** | **Nuevo (v2.19): EREV vs BEV/PHEV, componentes del extensor (motor de combustión dedicado + generador), estrategia de arranque/parada y mantenimiento de SOC, tres fallas típicas (§42)** |
+| **F93** | **42 Normas de reparación, mantenimiento y gestión de seguridad** | **27 diapositivas + 27 notas** | **Nuevo (v2.19): sistema chino de normas (GB/T 44510-2024), inspección de guantes, desenergización, flujo de mantenimiento, taller y cualificación profesional (§45)** |
+| **F94** | **43 Camión de volteo eléctrico de 25 t - diseño** | **18 diapositivas + 18 notas** | **Nuevo (v2.19): caso de diseño 6×4; LFP 380 kWh, doble motor, pendiente ≥ 30 %, consumo ≈1,78 kWh/km en mina, GB/T 18386.2 (§44)** |
+| **F95** | **44 Chasis X-by-Wire - estado del arte y tendencias** | **15 diapositivas + 15 notas** | **Nuevo (v2.19): EHB/EMB, dirección sin respaldo mecánico, suspensión y propulsión; mercado 46 600 → 117 100 M en 5 años; chasis por software (§43)** |
+| **F96** | **45 Evolución del sistema de frenado del chasis** | **19 diapositivas + 19 notas** | **Nuevo (v2.19): materiales, rutas tecnológicas (fricción vs electrónico), demanda de mercado y cinco desafíos (§43)** |
+| **F97** | **46 Reglamento FSAE China 2026** | **14 diapositivas + 14 notas** | **Nuevo (v2.19): FSCC/FSEC/FSAC, pruebas estáticas y dinámicas con puntuación, requisitos de autónomos y sanciones (§43)** |
+| **F98** | **47 Plantas de vehículos eléctricos en México** | **9 diapositivas + 9 notas** | **Nuevo (v2.19): Kia Pesquería (EV3), Stellantis Toluca (Jeep Recon), JAC/Giant Motors (PHEV), BMW/VinFast/Olinia 2027, Tesla en pausa (§44)** |
+| **F99** | **40b–47b — didácticas de los ocho decks nuevos** | **8 decks `.pptx` + 8 `.pdf`** | **Nuevo (v2.19): didácticas de 13–15 láminas con 3–4 láminas de imagen real cada una (§42–§44)** |
+| **F100** | **Marco normativo de la electromovilidad en México (corte 2026-12-14)** | **DOCX 70 párrafos + PDF** | **Nuevo (v2.19): NOM, NMX, ISO y reglamentos aplicables a diseño, fabricación, pruebas y mantenimiento (§45)** |
+| **F101** | **Paquetes formativos de normatividad por carrera** | **DOCX 94 párrafos** | **Nuevo (v2.19): ISC, Electromecánica e Industrial con su marco normativo (§45)** |
+| **F102** | **Manual de reparación AITO M7 2023 (ADAS y estándar)** | **PDF · 6 200 páginas** | **Nuevo (v2.19): manual de taller completo; complementa a F68 (manual de diagramas) (§46)** |
+| **F103** | **Texto traducido del manual AITO M7 (árbol ES)** | **279 `.md` en 5 secciones** | **Nuevo (v2.19): texto extraído con pypdf y traducido al español; sin URL ni token; el manual de 6 200 p. solo con índice (§46)** |
+| **F104** | **Fotos del laboratorio de Federico** | **15 imágenes** | **Nuevo (v2.19): extraídas del DOCX y guardadas en `Fotografías del curso/`** |
+| **F105** | **D01–D03 y M01–M02 — didácticas documentales y del manual** | **5 decks `.pptx` + 5 `.pdf`** | **Nuevo (v2.19): marco normativo, paquetes formativos, laboratorio, guía de lectura y contenido del manual (§45–§46)** |
 > **Nota de nomenclatura.** Los materiales originales no traían los IDs F30–F40; se asignaron en este documento para conservar la trazabilidad. Quedan integrados al sistema sin renumerar los F1–F29.
 
 ---
@@ -2388,7 +2413,7 @@ en el grafo), y sería la primera vez que el simulador se alimenta de un vehícu
 |---|---:|---:|---|
 | `libros de chino/` | 4 PDF | 136,9 MB | CHINO 1, 2, 3 y 4: los libros de texto que alimentan la traducción |
 | `libros de electromovilidad/` | 194 | 49,1 MB | carpeta editorial: muestra de `CHINO 3` (texto, recortes, **figuras generadas en español**, tabla VNE, inventarios e informes) y el **prompt de Antigravity** |
-| `SKILL/` | 26 | 0,07 MB | **biblioteca de 7 skills** (`SKILL.md` + scripts + ejemplos) e instalador dual DeepSeek/Antigravity (§35.6) |
+| `SKILL/` | 26 | 0,07 MB | **biblioteca de 9 skills** (`SKILL.md` + scripts + ejemplos) e instalador dual DeepSeek/Antigravity (§35.6) |
 | `Prompts/` | 9 | 1,3 MB | prompts de trabajo: base de datos, SimuCANBus, diapositivas didácticas, E-Prix, landing, renombrado v1/v2, traducción de libros y pistas de carreras |
 | `Imagenes caracterizadas/` | 908 JPG | 130,6 MB | imágenes extraídas y nombradas `sNN_slug`, listas para las láminas |
 | `Imagenes diapositivas chinas/` | 1 042 | 365,5 MB | **corpus v3** de imágenes de los 40 decks 00–39, una carpeta por deck, con catálogo, índice y caracterización visual (§34.5) |
@@ -2463,6 +2488,41 @@ imágenes con texto en chino quedan marcadas para el pipeline de traducción (§
 **Verificación.** Siete puertas automáticas con `_work/verificar_imagenes.py`: cobertura de 39 carpetas,
 integridad disco↔índice, nombres conformes sin CJK, trazabilidad `sha1`+lámina, descripciones y confianza,
 totales del catálogo y **idempotencia** (una segunda extracción escribe 0 archivos).
+
+### 34.6 Etiquetado temático del corpus (v2.20, 20-12-2026)
+
+Cada imagen del corpus lleva, además de `tipo`, `descripcion`, `flags` y `confianza`, un campo **`etiquetas`**
+con las etiquetas temáticas que la describen. Las etiquetas se **extraen del conocimiento acumulado** —glosario
+(Anexo B), secciones (§0–§46) y etiquetas de nodos del grafo— y se asocian por coincidencia sobre la
+descripción, el nombre del archivo y el título de la lámina de origen.
+
+| Métrica | Valor |
+|---|---|
+| Imágenes etiquetadas | **1 098 de 1 098** |
+| Etiquetas únicas | **90** |
+| Categorías de etiqueta | `F##` (fuente), `NN` (bloque temático), `tipo` (fotografía/diagrama/…), y etiqueta temática |
+
+Las 24 etiquetas temáticas canónicas (además de tipo y bloque): batería de potencia, BMS, motor de tracción,
+controlador/inversor, PDU y distribución, alta tensión, protección y seguridad, carga y conversión, control del
+vehículo (VCU/EMS), comunicación y bus, frenado, dirección, suspensión, chasis y plataforma, térmico y
+climatización, transmisión y reductor, eje integrado (e-axle), diagnóstico y mantenimiento, equipos de taller,
+híbrido, autonomía extendida, competición (FSAE), industria y mercado, normativa y reglamento, camión/vehículo
+comercial.
+
+**Archivos que la caracterizan** (la fuente de verdad es el índice):
+
+| Archivo | Qué contiene |
+|---|---|
+| `Imagenes diapositivas chinas/indice_imagenes.csv` | 1 098 filas con `tipo`, `descripcion`, `flags`, `confianza` y **`etiquetas`** (separadas por `;`) |
+| `Imagenes diapositivas chinas/catalogo_imagenes.md` | inventario legible: tabla por deck con etiquetas por imagen y **Índice de etiquetas** con el conteo |
+| `_work/catalogo_v2.py` | generador del catálogo; contiene el vocabulario `VOCAB` (etiqueta → palabras clave) |
+
+Para re-etiquetar o ampliar el vocabulario se edita `VOCAB` en `_work/catalogo_v2.py` y se reejecuta.
+
+> **Pendiente de verificación visual (v2.21).** Los 8 rectángulos de zona caliente del banco (q40-5…q47-5) y las
+> 5 fotos de `D03` están marcados como pendientes: se validaron por rango y contenido, pero no píxel a píxel
+> porque el modelo activo no lee imágenes. La skill **`verificacion-visual-corpus`** documenta el procedimiento y
+> la lista exacta (`SKILL/verificacion-visual-corpus/references/pendientes.md`).
 
 ## 35 · Traducción editorial de los cuatro libros: del escaneo a la figura generada (F69 · F70)
 Esta sección sustituye a la «muestra de estilo» de v2.8. Lo que empezó como una prueba de restauración
@@ -2542,7 +2602,7 @@ Ese lote dejó además el inventario `imagenes.csv` (tipo, estado, caption origi
 
 ### 35.6 La biblioteca de skills (`SKILL/`, F70)
 
-Siete skills en formato `SKILL.md` (frontmatter `name`, `description`, `whenToUse`), instalables en dos destinos: `.dsh/skills/` (DeepSeek) y `.agents/skills/` (Antigravity).
+Nueve skills en formato `SKILL.md` (frontmatter `name`, `description`, `whenToUse`), instalables en dos destinos: `.dsh/skills/` (DeepSeek) y `.agents/skills/` (Antigravity).
 
 | Skill | Qué encapsula |
 |---|---|
@@ -2553,6 +2613,8 @@ Siete skills en formato `SKILL.md` (frontmatter `name`, `description`, `whenToUs
 | `glosario-electromovilidad` | terminología LATAM y equivalencias chino→español |
 | `diapositivas-didacticas` | orden, nombres y versiones didácticas del seminario |
 | `generate-image` | generación con OpenAI o Gemini (requiere clave) |
+| `imagenes-diapositivas` | corpus visual de las diapositivas: extracción, catálogo, índice y siete puertas |
+| `verificacion-visual-corpus` | confirmación píxel a píxel de zonas calientes y leyendas reales de fotografías (requiere visión) |
 
 Instalación: `powershell -ExecutionPolicy Bypass -File SKILL\install.ps1` (o `-Target dsh` / `-Target antigravity`, y `-Link` para enlaces).
 
@@ -2838,16 +2900,16 @@ palabras), `puntuación` y, según el tipo, `opciones` (10 objetos con `texto`, 
 
 | Métrica | Valor |
 |---|---:|
-| Reactivos totales | **217** |
-| Decks cubiertos | **40 de 40** (00–39) + `EQ` + `TR` |
-| Opción múltiple positiva | 132 |
-| Opción múltiple negativa | 45 |
+| Reactivos totales | **257** |
+| Decks cubiertos | **48 de 48** (00–47) + `EQ` + `TR` |
+| Opción múltiple positiva | 156 |
+| Opción múltiple negativa | 53 |
 | Relacionar columnas | 10 |
-| Zona caliente en imagen | 20 |
+| Zona caliente en imagen | 28 |
 | Micro-escenario con ramificación | 10 |
-| Reactivos con imagen | **123 (56,7 %)** |
-| Imágenes en `media/preguntas/` | **103 archivos** |
-| Conceptos | **42** (uno por módulo) |
+| Reactivos con imagen | **131 (51,0 %)** |
+| Imágenes en `media/preguntas/` | **111 archivos** |
+| Conceptos | **50** (uno por módulo) |
 | Plantillas dinámicas | 12 |
 | Proyección de compatibilidad (4 opciones / 1 correcta) | **177** |
 
@@ -3110,6 +3172,143 @@ en la alta tensión.
 
 **Plan del piloto psicométrico:** [Piloto_psicometrico.md](Piloto_psicometrico.md) (diseño, muestra, criterios y calendario).
 
+## 42 · Arquitecturas híbridas: PHEV y EREV (F91 · F92)
+
+Dos decks que cierran la familia de arquitecturas que §5 dejó abierta: el **híbrido enchufable** y el
+**vehículo de autonomía extendida**. Son el puente entre el BEV (batería como única fuente) y el híbrido
+convencional.
+
+### 42.1 PHEV: estructura y modos (F91)
+
+La clave del PHEV es que **combina un motor de combustión y un motor eléctrico** y que su batería se carga
+también por la red ([F91·s02]). Tres topologías básicas: **serie** (el motor de combustión solo genera),
+**paralelo** (ambos empujan las ruedas) y **serie-paralelo** ([F91·s07]–[F91·s09]).
+
+| Modo | Cuándo entra |
+|---|---|
+| Tracción eléctrica | batería con carga suficiente ([F91·s11]) |
+| Serie | SOC bajo o demanda estable ([F91·s12]) |
+| Paralelo | carga alta, aceleración intensa ([F91·s13]) |
+| Tracción directa | crucero a velocidad alta ([F91·s14]) |
+| Recuperación | frenada o inercia ([F91·s15]) |
+| Carga externa | conectado a la red ([F91·s16]) |
+
+Casos: **BYD DM-i** (serie-paralelo con motor dedicado de alta eficiencia) y **Geely Leishen Hi·X**
+([F91·s18]–[F91·s20]). Fallas típicas: no carga y síntomas en el puerto ([F91·s22]).
+
+### 42.2 EREV y extensor de autonomía (F92)
+
+El EREV **siempre** es eléctrico en las ruedas: el motor de combustión no mueve el vehículo, mueve un
+**generador** que recarga la batería ([F92·s02] [F92·s07]). Frente al BEV, elimina la ansiedad de autonomía;
+frente al PHEV, la mecánica es más simple porque no hay caja que acople dos tracciones ([F92·s03]).
+
+- **Componentes:** batería de tracción + motor eléctrico + **extensor de autonomía** (motor de combustión
+  dedicado + generador síncrono de imanes permanentes) ([F92·s13]–[F92·s15]).
+- **Cuatro modos:** EV, extensión de autonomía, recuperación y carga en reposo ([F92·s08]–[F92·s11]).
+- **Control:** arranque/parada del extensor por umbrales y **mantenimiento del SOC** en una banda
+  ([F92·s16] [F92·s17]).
+- **Fallas:** no arranca, generación insuficiente, vibración/ruido ([F92·s20]–[F92·s22]).
+
+### 42.3 Qué aporta
+
+§5 describía HEV/EREV/FCEV desde la arquitectura; estos dos decks dan el **detalle operativo** (modos y
+fallas) que faltaba para diagnosticar en taller.
+
+---
+
+## 43 · Chasis inteligente: X-by-Wire, frenado y FSAE (F95 · F96 · F97)
+
+### 43.1 Chasis X-by-Wire (F95)
+
+El chasis pasa **de la mecánica a la señal eléctrica**: se eliminan los enlaces hidráulicos/mecánicos entre
+el actuador y el mando ([F95·s03]). Cinco subsistemas: freno, dirección, suspensión, propulsión y chasis
+([F95·s04]).
+
+- **Freno:** el EHB (electrohidráulico) ya escala; el **EMB** (electromecánico puro) cruza a producción con
+  paridad de costo hacia 2028 ([F95·s05] [F95·s06]).
+- **Dirección:** la norma **GB 17675** se abre y arranca la producción sin columna mecánica; la redundancia y
+  el tacto deciden ([F95·s07] [F95·s08]).
+- **Mercado:** de **46 600 a 117 100 millones** en cinco años ([F95·s11]).
+- **Tendencia:** control de **dominio de chasis** (XYZ), chasis **por software** y chasis «patineta»
+  ([F95·s12]–[F95·s14]).
+
+### 43.2 Evolución del frenado (F96)
+
+Transformación multidimensional: mercado electrificado, normativas más estrictas, materiales ligeros y
+resistentes al calor, y dos rutas —**mejora del frenado por fricción** y **expansión del electrónico**
+([F96·s03]–[F96·s13]). El frenado se integra al control del vehículo y la demanda pasa de seguridad a
+confort ([F96·s14] [F96·s15]). Cinco desafíos y cuatro hitos cierran el deck ([F96·s17] [F96·s18]).
+
+### 43.3 Reglamento FSAE China 2026 (F97)
+
+Tres categorías —**FSCC** (combustión), **FSEC** (eléctrico) y **FSAC** (autónomo)— con pruebas estáticas y
+dinámicas puntuadas: aceleración 75/100, skidpad, eslalon 150/125, resistencia y eficiencia
+([F97·s03] [F97·s06]–[F97·s10]). Cilindrada ≤ 710 cc para combustión y sanciones de −20 puntos por infracción
+([F97·s12] [F97·s13]). Es el vínculo directo del seminario con la competición estudiantil.
+
+---
+
+## 44 · La industria: camión de volteo eléctrico y plantas en México (F94 · F98)
+
+### 44.1 El caso de diseño del camión de 25 t (F94)
+
+Un ejercicio completo de **ingeniería de vehículo**: camión de volteo 6×4 para minas y escombros, que
+equilibra peso, dimensiones, autonomía y costo ([F94·s03] [F94·s04]).
+
+| Parámetro | Valor | Fuente |
+|---|---|---|
+| Dimensiones (L×A×H) | 9 600 × 2 550 × 3 450 mm | [F94·s06] |
+| PBT / vacío | 25 t / 17,5 t | [F94·s18] |
+| Carga por eje delantero | 7 000 kg (doble dirección) | [F94·s08] |
+| Consumo en mina / carretera | ≈1,78 / ≈1,7 kWh/km | [F94·s09] |
+| Batería | LFP **380 kWh** | [F94·s10] |
+| Prestaciones | vel. máx. ≥ 85 km/h · pendiente ≥ 30 % | [F94·s11] |
+| Norma | GB/T 18386.2-2022 | [F94·s16] |
+
+### 44.2 Plantas de vehículos eléctricos en México (F98)
+
+México ya tiene **producción nacional** de eléctricos, aunque incipiente: **Kia Pesquería** (EV3, 2026) y
+**Stellantis Toluca** (Jeep Recon) ya salen de línea; **JAC / Giant Motors** ensambla PHEV con capacidad de
+ingeniería ([F98·s03]–[F98·s05]). Hacia 2027 se programan **BMW, VinFast y Olinia**; **Tesla** (Gigafactory
+Monterrey) está en pausa y BYD sigue importando ([F98·s06] [F98·s07]). La proveeduría de baterías está aún
+en desarrollo ([F98·s08] [F98·s09]).
+
+---
+
+## 45 · Normativa, seguridad y cualificación (F93 · F100 · F101)
+
+El deck 42 y los dos documentos de `Normatividad/` forman un mismo bloque: **las reglas del oficio**.
+
+- **F93 (normas de reparación):** el sistema chino de normas con **GB/T 44510-2024** como certificado para
+  ejercer, la inspección de guantes aislantes, el procedimiento de desenergización, las especificaciones de
+  componentes de alta tensión, el flujo de mantenimiento (preinspección → diagnóstico → reparación →
+  inspección final) y la cualificación profesional ([F93·s06]–[F93·s25]).
+- **F100 (marco normativo de México):** NOM, NMX, ISO y reglamentos aplicables al diseño, fabricación,
+  pruebas y mantenimiento, con fecha de corte 14-12-2026.
+- **F101 (paquetes formativos):** cómo se reparte esa normativa por carrera —Sistemas Computacionales,
+  Electromecánica e Industrial— como material de aula.
+
+---
+
+## 46 · Manual AITO M7: traducido, con guía de lectura y didácticas (F102–F105)
+
+§33 describía el manual de diagramas (F68) como material **en chino y sin indexar**. En v2.19 esa deuda se
+cierra en tres pasos:
+
+1. **Renombrado**: las cinco secciones y los 279 PDF pasan a nombres en español (conservando el orden y las
+   variantes 2WD/4WD/estándar/ADAS).
+2. **Traducción (F103):** el texto de cada PDF se extrae con `pypdf` y se traduce a un **árbol paralelo
+   `Texto traducido (ES)/`** con un `.md` por PDF —sin las URLs con token que traían los encabezados—; del
+   **manual de reparación de 6 200 páginas** (F102) se traduce el índice general y los títulos de capítulo.
+3. **Didácticas (F105):** `M01` (guía de lectura: símbolos → conector → circuito → diagnóstico) y `M02`
+   (contenido y casos: los seis buses CAN y dos LIN, la cadena de alta tensión BMS/PDU/GCU/motor/HVIL, las
+   cinco cajas de fusibles y los puntos de masa).
+
+Con esto el manual pasa de ser una carpeta opaca a una **fuente consultable en español**, y es la primera vez
+que el simulador tiene a mano los diagramas reales de un vehículo de producción.
+
+---
+
 ## Anexo A · Cifras clave para consulta rápida
 
 | Tema | Cifra | Fuente |
@@ -3221,7 +3420,15 @@ en la alta tensión.
 | Corpus visual tras la tanda de diagnóstico | 1 042 archivos · 974 únicas · 3 312 ocurrencias · 365,5 MB | §34.5 |
 | Decks del temario | **40** (00–39) | Anexo E |
 | Didácticas publicadas | **34** (26 + 8 con láminas de imagen) | §40.5 |
-| Banco de evaluación v2 | **217 reactivos** · 42 módulos · 42 conceptos | §38 |
+| Banco de evaluación v2 | **257 reactivos** · 50 módulos · 50 conceptos | §38 |
+| Camión de volteo 25 t | LFP 380 kWh · consumo ≈1,78 kWh/km en mina · pendiente ≥ 30 % | [F94·s09]–[F94·s11] |
+| Chasis X-by-Wire: mercado | 46 600 → 117 100 M en cinco años | [F95·s11] |
+| FSAE China 2026 | FSCC/FSEC/FSAC · cilindrada ≤ 710 cc · sanción −20 puntos | [F97·s03] [F97·s12] [F97·s13] |
+| Norma china de reparación | GB/T 44510-2024 | [F93·s07] |
+| Plantas VE en México | Kia EV3 (2026) · Jeep Recon (Toluca) · BMW/VinFast/Olinia 2027 | [F98] |
+| Manual AITO M7 | 279 PDF · 5 secciones · 6 buses CAN + 2 LIN · 5 cajas de fusibles | [F103] |
+| Manual de reparación M7 | 6 200 páginas | [F102] |
+| Corpus etiquetado | 1 098 imágenes · 90 etiquetas · 24 temáticas | §34.6 |
 | Banco de preguntas | **217 reactivos** · 123 con imagen (57 %) · 42 módulos · 42 conceptos · 12 dinámicas | §38 |
 | Cobertura del banco | 4 o más reactivos por deck en los 40 decks (00–39) | §38.2 |
 | Opciones por reactivo | 10 opciones · 3 correctas · azar 1/120 | §38.3 |
@@ -3332,6 +3539,11 @@ en la alta tensión.
 | §40 | G14 (Q) | Fallas por sistema: batería, BMS, motor/controlador y distribución y carga (F81, F84–F88) |
 | §38 | G14 (O) | Banco de preguntas: cobertura, polaridad, imágenes, dinámicas y validación |
 | §41 | G14 (Q) | Base de fallas, AMEF y árboles de diagnóstico (F90) |
+| §42 | G14 (R) | Arquitecturas híbridas: PHEV y EREV (F91–F92) |
+| §43 | G14 (R) | Chasis inteligente: X-by-Wire, frenado y FSAE (F95–F97) |
+| §44 | G14 (R) | Industria: camión de volteo 25 t y plantas en México (F94, F98) |
+| §45 | G14 (R) | Normativa, seguridad y cualificación (F93, F100–F101) |
+| §46 | G14 (R) | Manual AITO M7 traducido: guía y didácticas (F102–F105) |
 | §8 | G05, G06 | Mercado y producto |
 | §9 | G07, G12 | Política y normatividad |
 | §10 | G11, G13 | Formación y propuesta ISIC |
@@ -3339,7 +3551,7 @@ en la alta tensión.
 | §14 | G08, G09 | México, capacidades y activos |
 | Anexo D | G14 (C, K) | Motor de simulación, parámetros y casos de validación |
 
-**Estado del grafo hermano:** G14 v2.17, **496 nodos y 704 aristas**, 17 clústeres (A–Q) y 11 vistas
+**Estado del grafo hermano:** G14 v2.20, **509 nodos y 718 aristas**, 19 clústeres (A–R + N2, N3, Q2) y 11 vistas
 Mermaid. Cualquier cambio en las tablas de este documento debe reflejarse allí y viceversa; los conteos
 se recalculan, no se copian.
 
@@ -3510,7 +3722,7 @@ parásita de 50 mA consume **1,2 Ah al día**: 36 Ah en un mes, más de la mitad
 
 ---
 
-## Anexo E · Renumeración 00–39 (diciembre 2026)
+## Anexo E · Renumeración 00–47 (diciembre 2026)
 
 Las dos carpetas del seminario se renumeraron para que el orden de los archivos sea el orden del temario.
 Las citas de este documento usan los **IDs F** (estables); esta tabla traduce de número viejo a número nuevo
@@ -3559,28 +3771,25 @@ originales y 27 de didácticas, en dos fases).
 | 37 | Fallas de comunicación del BMS y fallas de batería | **nuevo (v2.14)** | 37 |
 | 38 | Fallas del motor de tracción y su controlador | **nuevo (v2.14)** | 38 |
 | 39 | Fallas del sistema de distribución y carga de alta tensión | **nuevo (v2.14)** | 39 |
+| 40 | Sistema híbrido enchufable - estructura y modos de funcionamiento | **nuevo (v2.19)** | 40 |
+| 41 | Vehículo eléctrico de autonomía extendida y extensor de autonomía | **nuevo (v2.19)** | 41 |
+| 42 | Normas de reparación, mantenimiento y gestión de seguridad | **nuevo (v2.19)** | 42 |
+| 43 | Camión de volteo eléctrico de 25 t - diseño | **nuevo (v2.19)** | 43 |
+| 44 | Chasis X-by-Wire - estado del arte y tendencias | **nuevo (v2.19)** | 44 |
+| 45 | Evolución del sistema de frenado del chasis | **nuevo (v2.19)** | 45 |
+| 46 | Reglamento FSAE China 2026 | **nuevo (v2.19)** | 46 |
+| 47 | Plantas de vehículos eléctricos en México | **nuevo (v2.19)** | 47 |
 
 **Bloques del temario:** 00–03 contexto y fundamentos · 04–11 vehículo y batería · 12–18 gestión,
-distribución y carga · 19–27 cadena de tracción · 28–31 pruebas y mantenimiento · **32–39 climatización,
-diagnóstico, lectura de diagramas y fallas por sistema**.
+distribución y carga · 19–27 cadena de tracción · 28–31 pruebas y mantenimiento · 32–39 climatización,
+diagnóstico, lectura de diagramas y fallas por sistema · **40–41 arquitecturas híbridas · 42–47 chasis,
+industria, normativa y competición**.
 
-**Cartera didáctica:** **40 decks** en `Diapositivas didácticas/` —**cobertura completa 00–39**—, cada uno
-con `.pptx` y `.pdf`, notas en el 100 % de las láminas y auditoría con `_work/audit_didacticas.py`.
-La carpeta `Diapositivas chinas/` quedó con **40 originales** (00–39) y dos carpetas ajenas al temario:
-`CAN BUS/` y `Manual AITO M7 2023 - diagrama eléctrico (ES)`.
+**Cartera didáctica:** **53 decks** en `Diapositivas didácticas/` —cobertura **00–47** más las series
+documental (**D01–D03**) y del manual (**M01–M02**)—, cada uno con `.pptx` y `.pdf`, notas en el 100 % de las
+láminas y auditoría con `_work/audit_didacticas.py`.
+La carpeta `Diapositivas chinas/` quedó con **48 originales** (00–47) y dos carpetas ajenas al temario:
+`CAN BUS/` y `Manual AITO M7 2023 - diagrama eléctrico (ES)` (ya renombrada y traducida, §46).
 
 **Histórico.** Los 7 decks `7电动汽车…`–`13电动汽车…` eran copias idénticas de los decks `7.`–`13.` (mismo
 texto, mismas notas, mismas imágenes) y se movieron a `_work/_papelera_20261207/`.
-
----
-
-## 42 · Escáner de diagnóstico OBD-II / UDS (`escaner_obd`) [F89] [F90]
-
-- **Fuentes:** **F89** (Especificación funcional del escáner virtual OBD-II / CAN / UDS y norma SAE J2012 / ISO 15031-5 / ISO 15765-4 / ISO 3779) y **F90** (Catálogo validado de 38 DTC, 20 PIDs OBD-II, 8 vehículos de práctica con VIN ISO 3779 y acoplamiento determinista falla→PIDs).
-- **Invariantes del protocolo simulado:**
-  1. Cada falla activa modifica de forma determinista al menos 2 PIDs coherentes en Modo 01 (`Live Data`) y genera su DTC legible en Modos 03/07/0A.
-  2. Reparar físicamente la falla no borra el DTC almacenado hasta ejecutar Modo 04 (`Clear DTC`) o completar ciclos limpios.
-  3. Ejecutar Modo 04 sin reparar la falla mueve el código a estado **permanente (Modo 0A)** y penaliza en Modo Examen.
-  4. Los 8 vehículos de práctica cumplen el dígito verificador ISO 3779 y la coherencia vehículo↔código (`P2002`/`P2452` exclusivos de diésel TDI, `P0A3F`/`P0A1C`/`P0AA6`/`P1C8E-04` exclusivos de BEV).
-  5. Persistencia en MariaDB mediante `11_escaner_obd.sql` (`diag_dtc_catalog`, `diag_pid_catalog`, `diag_vehicles`, `diag_sessions`) y `/api/v1/diag/sessions*`.
-
