@@ -184,6 +184,8 @@
       login_google: "Continuar con Google",
       login_google_unavailable:
         "Google no está disponible sin conexión. Usa la cuenta de demostración.",
+      login_google_error:
+        "No se pudo completar el acceso con Google. Inténtalo de nuevo o usa tu cuenta local.",
       login_back: "Volver al sitio",
       login_next_notice: "Al entrar irás a la ruta solicitada.",
 
@@ -413,7 +415,18 @@
       hub_group_diag_desc: "Escáner virtual, lectura y borrado de DTC, datos en vivo y modo examen.",
       tag_diag: "Diagnóstico & UDS",
       demo_escaner: "Escáner de diagnóstico OBD-II",
-      demo_escaner_desc: "38 códigos DTC (genéricos, ejemplo y corpus NEV), 20 PIDs en vivo, cuadro congelado, pruebas activas y evaluación por semilla."
+      demo_escaner_desc: "38 códigos DTC (genéricos, ejemplo y corpus NEV), 20 PIDs en vivo, cuadro congelado, pruebas activas y evaluación por semilla.",
+      piloto_doc_title: "Piloto psicométrico · Didaktikos Electromovilidad",
+      nav_eval: "Evaluación",
+      nav_diag: "Diagnóstico",
+      diag_nav_faults: "Fallas AMEF",
+      diag_nav_tree: "Árbol guiado",
+      sc_doc_title: "SimuCANConnect · Simulador de Red CAN Bus EV",
+      sc_brand_title: "Simulador de Red CAN Bus EV",
+      sc_brand_sub: "Simulación · Redes CAN · AUTOSAR · Diagnóstico",
+      sc_back: "⬅ Volver a Didaktikos",
+      sc_nav_net: "🔗 Red CAN",
+      sc_nav_traffic: "📡 Tráfico en Vivo"
     },
 
     en: {
@@ -583,6 +596,8 @@
       login_google: "Continue with Google",
       login_google_unavailable:
         "Google is unavailable offline. Use the demo account.",
+      login_google_error:
+        "Could not complete Google sign-in. Please try again or use your local account.",
       login_back: "Back to the site",
       login_next_notice: "After signing in you will go to the requested route.",
 
@@ -811,7 +826,18 @@
       hub_group_diag_desc: "Virtual scanner, DTC read/clear, live PID data, and exam mode.",
       tag_diag: "Diagnostics & UDS",
       demo_escaner: "OBD-II Diagnostic Scanner",
-      demo_escaner_desc: "38 DTCs (generic, example, and NEV corpus), 20 live PIDs, freeze frame, active tests, and seeded exam."
+      demo_escaner_desc: "38 DTCs (generic, example, and NEV corpus), 20 live PIDs, freeze frame, active tests, and seeded exam.",
+      piloto_doc_title: "Psychometric Pilot · Didaktikos Electromobility",
+      nav_eval: "Evaluation",
+      nav_diag: "Diagnostics",
+      diag_nav_faults: "AMEF Faults",
+      diag_nav_tree: "Guided Tree",
+      sc_doc_title: "SimuCANConnect · EV CAN Bus Simulator",
+      sc_brand_title: "Electric Vehicle CAN Bus Simulator",
+      sc_brand_sub: "Simulation · CAN Networks · AUTOSAR · Diagnostics",
+      sc_back: "⬅ Back to Didaktikos",
+      sc_nav_net: "🔗 CAN Network",
+      sc_nav_traffic: "📡 Live Traffic"
     },
 
     zh: {
@@ -969,6 +995,7 @@
       login_or: "或",
       login_google: "使用 Google 继续",
       login_google_unavailable: "离线时无法使用 Google，请使用演示账号。",
+      login_google_error: "无法完成 Google 登录。请重试或使用本地账号。",
       login_back: "返回站点",
       login_next_notice: "登录后你将被带到所请求的页面。",
 
@@ -1182,7 +1209,18 @@
       hub_group_diag_desc: "虚拟诊断仪、故障码读写与清除、实时数据流与考核模式。",
       tag_diag: "诊断与 UDS",
       demo_escaner: "OBD-II 诊断扫描仪",
-      demo_escaner_desc: "38 个故障码（通用、示例与新能源课程库）、20 个实时 PID、冻结帧、动作测试与随机种子考核。"
+      demo_escaner_desc: "38 个故障码（通用、示例与新能源课程库）、20 个实时 PID、冻结帧、动作测试与随机种子考核。",
+      piloto_doc_title: "心理测量试点 · Didaktikos 电动出行",
+      nav_eval: "测评",
+      nav_diag: "故障诊断",
+      diag_nav_faults: "AMEF 故障库",
+      diag_nav_tree: "引导诊断树",
+      sc_doc_title: "SimuCANConnect · 电动汽车 CAN 总线仿真器",
+      sc_brand_title: "电动汽车 CAN 总线仿真器",
+      sc_brand_sub: "仿真 · CAN 网络 · AUTOSAR · 诊断",
+      sc_back: "⬅ 返回 Didaktikos",
+      sc_nav_net: "🔗 CAN 网络",
+      sc_nav_traffic: "📡 实时总线流量"
     }
   });
 })();

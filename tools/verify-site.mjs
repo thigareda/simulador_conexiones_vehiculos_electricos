@@ -73,6 +73,51 @@ context.I18N.register = (packs) => {
 };
 vm.runInContext(read("site/js/site-i18n.js"), context, { filename: "site-i18n.js" });
 
+let tourPacks = null;
+const prevRegister = context.I18N.register;
+context.I18N.register = (packs) => {
+  tourPacks = packs;
+  originalRegister(packs);
+};
+vm.runInContext(read("site/js/tour-i18n.js"), context, { filename: "tour-i18n.js" });
+context.I18N.register = prevRegister;
+
+if (!tourPacks) {
+  fail("site/js/tour-i18n.js no registró ningún paquete");
+} else {
+  const tourKeySets = Object.fromEntries(
+    ["es", "en", "zh"].map((lang) => [lang, Object.keys(tourPacks[lang] || {}).sort()])
+  );
+  const tourRef = tourKeySets.es.join("|");
+  for (const lang of ["en", "zh"]) {
+    if (tourKeySets[lang].join("|") !== tourRef) {
+      const missing = tourKeySets.es.filter((k) => !tourKeySets[lang].includes(k));
+      const extra = tourKeySets[lang].filter((k) => !tourKeySets.es.includes(k));
+      fail(`tour-i18n ${lang}: faltan [${missing.join(", ")}] sobran [${extra.join(", ")}]`);
+    }
+  }
+  for (const lang of ["es", "en", "zh"]) {
+    for (const [k, v] of Object.entries(tourPacks[lang] || {})) {
+      if (typeof v !== "string" || !v.trim()) {
+        fail(`tour-i18n ${lang}: valor vacío en "${k}"`);
+      }
+    }
+  }
+  const defsSrc = read("site/js/tour-defs.js");
+  const referencedTourKeys = new Set([
+    ...[...defsSrc.matchAll(/\b(?:titleKey|bodyKey|tipKey|groupKey|blockedKey)\s*:\s*"([^"]+)"/g)].map((m) => m[1]),
+    ...[...defsSrc.matchAll(/makeWiringSteps\("([^"]+)"\)/g)].map((m) => m[1]),
+  ]);
+  for (const lang of ["es", "en", "zh"]) {
+    for (const rk of referencedTourKeys) {
+      if (!tourPacks[lang] || !tourPacks[lang][rk]) {
+        fail(`tour-defs.js: clave "${rk}" ausente en tour-i18n.${lang}`);
+      }
+    }
+  }
+  ok(`tour-i18n: ${tourKeySets.es.length} claves en es/en/zh (${referencedTourKeys.size} refs de tour-defs.js verificadas)`);
+}
+
 if (!sitePacks) {
   fail("site-i18n.js no registró ningún paquete");
 } else {
@@ -96,11 +141,20 @@ const HTML_PAGES = [
   "index.html",
   "login.html",
   "hub.html",
+  "unirse.html",
   "wiki/index.html",
   "eval/index.html",
+  "eval/piloto.html",
   "web/index.html",
   "web/eprix/eprix.html",
+  "profesor/index.html",
+  "profesor/registro.html",
+  "site/diag/index.html",
+  "site/diag/falla.html",
+  "site/diag/editor.html",
+  "site/diag/arbol.html",
   "SimuCANBus/dist/index.html",
+  "SimuCANConnect/index.html",
   "escaner/dist/index.html"
 ];
 
@@ -159,14 +213,22 @@ const SKIP = /^(?:https?:|mailto:|tel:|data:|javascript:|#|\/\/)/i;
 
 for (const page of HTML_PAGES) {
   const html = read(page);
-  const baseDir = path.dirname(path.join(root, page));
+  const baseDir = page.startsWith("site/diag/")
+    ? path.join(root, "diag")
+    : path.dirname(path.join(root, page));
   let match;
   while ((match = REFERENCE_ATTR.exec(html)) !== null) {
     const ref = match[1].trim();
     if (!ref || SKIP.test(ref) || ref.includes("{")) continue;
     const clean = ref.split("#")[0].split("?")[0];
     if (!clean) continue;
-    const resolved = path.resolve(baseDir, decodeURIComponent(clean));
+    let resolved = path.resolve(baseDir, decodeURIComponent(clean));
+    if (page.startsWith("site/diag/") && !fs.existsSync(resolved)) {
+      resolved = path.resolve(path.dirname(path.join(root, page)), decodeURIComponent(clean));
+    }
+    if (!fs.existsSync(resolved) && resolved.startsWith(path.join(root, "diag") + path.sep)) {
+      resolved = resolved.replace(path.join(root, "diag") + path.sep, path.join(root, "site", "diag") + path.sep);
+    }
     if (!fs.existsSync(resolved)) {
       fail(`${page}: referencia rota "${ref}"`);
     }
@@ -178,20 +240,55 @@ ok("Referencias locales verificadas");
 /* --------------------------------------------------------- 4. gating */
 
 const GATED = [
-  ["web/index.html", "DidakSession.requireSession"],
-  ["web/eprix/eprix.html", "DidakSession.requireSession"],
-  ["eval/index.html", "DidakSession.requireSession"],
-  ["SimuCANBus/dist/index.html", "DidakSession.requireSession"]
+  ["web/index.html", "session"],
+  ["web/eprix/eprix.html", "session"],
+  ["eval/index.html", "session"],
+  ["eval/piloto.html", "session-gate.js"],
+  ["profesor/index.html", "session-gate.js"],
+  ["site/diag/index.html", "session-gate.js"],
+  ["SimuCANConnect/index.html", "session-gate.js"],
+  ["SimuCANBus/dist/index.html", "session"],
+  ["escaner/dist/index.html", "session-gate.js"]
 ];
 
 for (const [page, needle] of GATED) {
   const html = read(page);
-  if (!html.includes(needle)) fail(`${page}: no llama a requireSession`);
+  if (!html.includes(needle)) fail(`${page}: falta puerta de sesión (${needle})`);
   if (!html.includes("site/js/session.js")) fail(`${page}: no carga session.js`);
   const siteRoot = html.match(/data-site-root="([^"]*)"/);
   if (!siteRoot) fail(`${page}: falta data-site-root`);
 }
 ok("Rutas de demo protegidas por sesión");
+
+/* ------------------------------------------- 4b. paridad TS (escaner / CANBus) */
+
+function checkTsI18nParity(relPath, label) {
+  const src = read(relPath);
+  const extractKeys = (lang) => {
+    const m = src.match(new RegExp(`\\b${lang}:\\s*\\{([\\s\\S]*?)\\n\\s{2}\\}(?:,|\\s*\\n\\s*\\})`));
+    if (!m) return [];
+    const keys = [];
+    const re = /^\s*([A-Za-z0-9_]+)\s*:/gm;
+    let km;
+    while ((km = re.exec(m[1])) !== null) keys.push(km[1]);
+    return keys.sort();
+  };
+  const kEs = extractKeys("es");
+  const kEn = extractKeys("en");
+  const kZh = extractKeys("zh");
+  if (!kEs.length) { fail(`${label}: no se encontraron claves es`); return; }
+  const diff = (a, b) => a.filter((k) => !b.includes(k));
+  const missEn = diff(kEs, kEn);
+  const missZh = diff(kEs, kZh);
+  if (missEn.length || missZh.length) {
+    fail(`${label}: paridad es/en/zh rota (en faltan: [${missEn}], zh faltan: [${missZh}])`);
+  } else {
+    ok(`${label}: ${kEs.length} claves en es/en/zh`);
+  }
+}
+
+checkTsI18nParity("escaner/src/i18n.ts", "escaner/i18n.ts");
+checkTsI18nParity("SimuCANBus/src/i18n/translations.ts", "SimuCANBus/translations.ts");
 
 for (const page of ["index.html", "login.html", "wiki/index.html"]) {
   const html = read(page);

@@ -530,7 +530,111 @@
     bindDynamicHandlers(data);
   }
 
+  function renderTourProfilePanel() {
+    var host = document.getElementById("ddk_tour_profile_panel");
+    var dt = window.DidakTour;
+    if (!host || !dt) return;
+    var st = dt.getState();
+    var keys = dt.getTourKeys();
+
+    host.textContent = "";
+
+    var head = document.createElement("div");
+    head.className = "ddk-tour-profile-head";
+
+    var info = document.createElement("div");
+    var h = document.createElement("h3");
+    h.className = "ddk-tour-profile-title";
+    h.textContent = "🎓 " + dt.t("tour_profile_title");
+    var p = document.createElement("p");
+    p.className = "ddk-tour-profile-desc";
+    p.textContent = dt.t("tour_profile_desc");
+    info.appendChild(h);
+    info.appendChild(p);
+
+    var ctrls = document.createElement("div");
+    ctrls.className = "ddk-tour-profile-controls";
+
+    var switchLabel = document.createElement("label");
+    switchLabel.className = "ddk-tour-switch";
+    var cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = Boolean(st.autoEnabled);
+    cb.addEventListener("change", function () {
+      dt.setAutoEnabled(cb.checked);
+    });
+    var switchText = document.createElement("span");
+    switchText.textContent = dt.t("tour_profile_auto_label");
+    switchLabel.appendChild(cb);
+    switchLabel.appendChild(switchText);
+
+    var resetAllBtn = document.createElement("button");
+    resetAllBtn.type = "button";
+    resetAllBtn.className = "ddk-tour-btn";
+    resetAllBtn.textContent = dt.t("tour_profile_reset_all");
+    resetAllBtn.addEventListener("click", function () {
+      dt.resetTour("all");
+      dt.showToast(dt.t("tour_profile_toast_reset_all"));
+    });
+
+    ctrls.appendChild(switchLabel);
+    ctrls.appendChild(resetAllBtn);
+    head.appendChild(info);
+    head.appendChild(ctrls);
+
+    var grid = document.createElement("div");
+    grid.className = "ddk-tour-grid";
+
+    keys.forEach(function (k) {
+      var item = st.items && st.items[k];
+      var status = item && (item.status === "completed" || item.status === "skipped") ? item.status : "pending";
+
+      var card = document.createElement("div");
+      card.className = "ddk-tour-item";
+
+      var left = document.createElement("div");
+      left.className = "ddk-tour-item-info";
+
+      var name = document.createElement("span");
+      name.className = "ddk-tour-item-name";
+      name.textContent = dt.t("tour_name_" + k);
+
+      var badge = document.createElement("span");
+      badge.className = "ddk-tour-badge ddk-tour-badge--" + status;
+      badge.textContent = dt.t("tour_status_" + status);
+
+      left.appendChild(name);
+      left.appendChild(badge);
+
+      var resetBtn = document.createElement("button");
+      resetBtn.type = "button";
+      resetBtn.className = "ddk-tour-btn ddk-tour-btn--ghost";
+      resetBtn.textContent = dt.t("tour_profile_reset_one");
+      resetBtn.disabled = status === "pending";
+      resetBtn.addEventListener("click", function () {
+        dt.resetTour(k);
+        dt.showToast(dt.t("tour_profile_toast_reset_one"));
+      });
+
+      card.appendChild(left);
+      card.appendChild(resetBtn);
+      grid.appendChild(card);
+    });
+
+    host.appendChild(head);
+    host.appendChild(grid);
+  }
+
+  function bootTourProfile() {
+    if (!window.DidakTour) return;
+    renderTourProfilePanel();
+    window.DidakTour.syncFromServer().then(renderTourProfilePanel);
+    window.addEventListener("ddk:tours-updated", renderTourProfilePanel);
+    window.addEventListener("sim:langchange", renderTourProfilePanel);
+  }
+
   function bootDashboard() {
+    bootTourProfile();
     if (!window.DidakApi || !window.DidakApi.isHttpOrigin()) return;
     Promise.all([
       window.DidakApi.get("dashboard"),

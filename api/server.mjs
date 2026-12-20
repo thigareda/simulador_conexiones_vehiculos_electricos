@@ -25,6 +25,7 @@ import {
 import { handleTeacherRoutes } from "./lib/teacher-routes.mjs";
 import { handlePilotoRoutes } from "./lib/piloto-routes.mjs";
 import { handleDiagRoutes } from "./lib/diag-routes.mjs";
+import { verifyGoogleIdToken } from "./lib/google-oauth.mjs";
 import {
   hashPassword,
   verifyPassword,
@@ -40,12 +41,15 @@ import {
   hasPermission,
   hasRole,
   safeNextPath,
+  applyToursPatch,
+  MAX_EXTRA_UI_SETTINGS_BYTES,
 } from "./lib/security.mjs";
 
 const PORT = Number(process.env.APP_PORT || 4000);
 const HOST = process.env.APP_HOST || "127.0.0.1";
 const COOKIE_NAME = process.env.SESSION_COOKIE_NAME || "ddk_sid";
 const SESSION_TTL = Number(process.env.SESSION_TTL_SECONDS || 86400);
+const GOOGLE_OAUTH_CLIENT_ID = String(process.env.GOOGLE_OAUTH_CLIENT_ID || "").trim();
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || "https://didaktikos.com.mx,https://www.didaktikos.com.mx,http://127.0.0.1:4000,http://localhost:4000")
   .split(",")
   .map((s) => s.trim())
@@ -474,6 +478,248 @@ const server = http.createServer(async (req, res) => {
     // -------------------------------------------------------------------------
     // 2. AUTENTICACIÓN Y SESIONES (Módulo 1)
     // -------------------------------------------------------------------------
+    if (method === "GET" && path === "/api/v1/auth/config") {
+      return sendJson(res, 200, {
+        ok: true,
+        google: {
+          enabled: Boolean(GOOGLE_OAUTH_CLIENT_ID),
+          clientId: GOOGLE_OAUTH_CLIENT_ID || null,
+        },
+      });
+    }
+
+    if (method === "POST" && path === "/api/v1/auth/google") {
+      if (!loginLimiter.check(`login:${ip}`)) {
+        return sendJson(res, 429, { ok: false, code: "rate_limited", error: "Demasiados intentos; espera un minuto." });
+      }
+      if (!GOOGLE_OAUTH_CLIENT_ID) {
+        return sendJson(res, 503, { ok: false, code: "google_not_configured", error: "Google OAuth no está configurado en el servidor." });
+      }
+
+      const body = await readJsonBody(req);
+      const credential = String(body.credential || body.idToken || "").trim();
+      const nextPath = safeNextPath(body.next);
+      if (!credential) {
+        return sendJson(res, 400, { ok: false, code: "missing_credential", error: "Falta la credencial de Google." });
+      }
+
+      let googleProfile;
+      try {
+        googleProfile = await verifyGoogleIdToken(credential, GOOGLE_OAUTH_CLIENT_ID);
+      } catch (err) {
+        await db.query(
+          `INSERT INTO auth_access_logs (user_id, attempted_username, event_type, auth_provider, requested_path, ip_address, user_agent, failure_code)
+           VALUES (NULL, ?, 'login_failed', 'google', ?, ?, ?, ?)`,
+          [
+            "google_oauth",
+            nextPath,
+            ip,
+            String(req.headers["user-agent"] || "").slice(0, 255),
+            String(err?.message || "invalid_google_token").slice(0, 60),
+          ]
+        );
+        return sendJson(res, 401, {
+          ok: false,
+          code: "invalid_google_token",
+          error: "No se pudo verificar la cuenta de Google en el servidor.",
+        });
+      }
+
+      const rawToken = randomTokenHex(32);
+      const tokenHash = sha256Hex(rawToken);
+      const sessionUuid = crypto.randomUUID();
+      let isNewUser = false;
+      let accountBlocked = null;
+      let resolvedUsername = "";
+
+      await db.withTransaction(async (tx) => {
+        const oauthRow = await tx.queryOne(
+          `SELECT o.id AS oauth_id, o.user_id, u.username, u.email, u.account_status, u.deleted_at, u.primary_role_hint
+             FROM user_oauth_identities o
+             JOIN users u ON u.id = o.user_id
+            WHERE o.provider = 'google' AND o.provider_subject_id = ?
+            LIMIT 1`,
+          [googleProfile.sub]
+        );
+
+        let userId = null;
+
+        if (oauthRow) {
+          if (oauthRow.deleted_at || oauthRow.account_status !== "active") {
+            accountBlocked = oauthRow.account_status || "suspended";
+            return;
+          }
+          userId = oauthRow.user_id;
+          resolvedUsername = oauthRow.username;
+
+          await tx.query(
+            `UPDATE user_oauth_identities
+                SET provider_email = ?, avatar_picture_url = ?, raw_profile_json = ?, last_authenticated_at = UTC_TIMESTAMP(3)
+              WHERE id = ?`,
+            [
+              googleProfile.email,
+              googleProfile.picture,
+              JSON.stringify(googleProfile.rawPayload),
+              oauthRow.oauth_id,
+            ]
+          );
+          await tx.query(
+            `UPDATE users
+                SET last_login_at = UTC_TIMESTAMP(3),
+                    email_verified_at = COALESCE(email_verified_at, UTC_TIMESTAMP(3))
+              WHERE id = ?`,
+            [userId]
+          );
+        } else {
+          const existingByEmail = await tx.queryOne(
+            `SELECT id, username, account_status, deleted_at
+               FROM users
+              WHERE LOWER(email) = ? AND deleted_at IS NULL
+              LIMIT 1`,
+            [googleProfile.email]
+          );
+
+          if (existingByEmail) {
+            if (existingByEmail.account_status !== "active") {
+              accountBlocked = existingByEmail.account_status || "suspended";
+              return;
+            }
+            userId = existingByEmail.id;
+            resolvedUsername = existingByEmail.username;
+
+            await tx.query(
+              `INSERT INTO user_oauth_identities (user_id, provider, provider_subject_id, provider_email, avatar_picture_url, raw_profile_json, last_authenticated_at)
+               VALUES (?, 'google', ?, ?, ?, ?, UTC_TIMESTAMP(3))`,
+              [
+                userId,
+                googleProfile.sub,
+                googleProfile.email,
+                googleProfile.picture,
+                JSON.stringify(googleProfile.rawPayload),
+              ]
+            );
+            await tx.query(
+              `UPDATE users
+                  SET last_login_at = UTC_TIMESTAMP(3),
+                      email_verified_at = COALESCE(email_verified_at, UTC_TIMESTAMP(3))
+                WHERE id = ?`,
+              [userId]
+            );
+          } else {
+            isNewUser = true;
+            let baseUser = String(googleProfile.email.split("@")[0] || "usuario")
+              .toLowerCase()
+              .replace(/[^a-z0-9._-]+/g, ".")
+              .replace(/^[._-]+|[._-]+$/g, "")
+              .slice(0, 24);
+            if (baseUser.length < 3) baseUser = `usr.${baseUser || "google"}`;
+
+            let candidate = baseUser;
+            for (let attempt = 0; attempt < 8; attempt++) {
+              const dup = await tx.queryOne(
+                "SELECT id FROM users WHERE LOWER(username) = ? LIMIT 1",
+                [candidate]
+              );
+              if (!dup) break;
+              const suffix = crypto.randomInt(100, 9999);
+              candidate = `${baseUser.slice(0, 27)}.${suffix}`;
+            }
+            resolvedUsername = candidate;
+
+            const publicId = crypto.randomUUID();
+            const studentRole = await tx.queryOne("SELECT id FROM roles WHERE code = 'alumno' LIMIT 1");
+            const noviceRank = await tx.queryOne("SELECT id FROM gamification_ranks WHERE rank_code = 'novato' LIMIT 1");
+
+            const insUser = await tx.query(
+              `INSERT INTO users (public_id, username, email, password_hash, password_algo, primary_role_hint, account_status, email_verified_at, last_login_at)
+               VALUES (?, ?, ?, NULL, 'external_only', 'alumno', 'active', UTC_TIMESTAMP(3), UTC_TIMESTAMP(3))`,
+              [publicId, resolvedUsername, googleProfile.email]
+            );
+            userId = insUser.insertId;
+
+            await tx.query(
+              `INSERT INTO user_profiles (user_id, display_name, first_name, last_name, second_last_name, avatar_url)
+               VALUES (?, ?, ?, ?, ?, COALESCE(?, 'web/vendor/didaktikos/assets/png/avatares/avatar-alumno-novato-sky.png'))`,
+              [
+                userId,
+                googleProfile.fullName,
+                googleProfile.firstName,
+                googleProfile.lastName,
+                googleProfile.secondLastName,
+                googleProfile.picture,
+              ]
+            );
+            await tx.query(
+              `INSERT INTO user_preferences (user_id, lang_code, theme_code, dark_mode, sound_enabled)
+               VALUES (?, 'es', 'sky', 1, 1)`,
+              [userId]
+            );
+            if (studentRole) {
+              await tx.query(
+                `INSERT INTO user_roles (user_id, role_id, assignment_note, is_active)
+                 VALUES (?, ?, 'Auto-registro Google OAuth', 1)`,
+                [userId, studentRole.id]
+              );
+            }
+            if (noviceRank) {
+              await tx.query(
+                `INSERT INTO user_gamification_state (user_id, current_rank_id, current_level, total_xp_points, spendable_coins, current_streak_days, best_streak_days, last_activity_date)
+                 VALUES (?, ?, 1, 0, 0, 1, 1, UTC_DATE())`,
+                [userId, noviceRank.id]
+              );
+            }
+            await tx.query(
+              `INSERT INTO user_oauth_identities (user_id, provider, provider_subject_id, provider_email, avatar_picture_url, raw_profile_json, last_authenticated_at)
+               VALUES (?, 'google', ?, ?, ?, ?, UTC_TIMESTAMP(3))`,
+              [
+                userId,
+                googleProfile.sub,
+                googleProfile.email,
+                googleProfile.picture,
+                JSON.stringify(googleProfile.rawPayload),
+              ]
+            );
+            await writeAuditLog(tx, {
+              actorUserId: userId,
+              actorRoleCode: "alumno",
+              actionCode: "USER_REGISTERED_GOOGLE",
+              targetTable: "users",
+              targetRecordId: userId,
+              beforeState: null,
+              afterState: { username: resolvedUsername, email: googleProfile.email, provider: "google", role: "alumno" },
+              req,
+            });
+          }
+        }
+
+        await tx.query(
+          `INSERT INTO user_sessions (session_token_id, user_id, token_sha256, auth_method, ip_address, user_agent, next_redirect_path, expires_at)
+           VALUES (?, ?, ?, 'google_oauth', ?, ?, ?, DATE_ADD(UTC_TIMESTAMP(3), INTERVAL ? SECOND))`,
+          [sessionUuid, userId, tokenHash, ip, String(req.headers["user-agent"] || "").slice(0, 255), nextPath, SESSION_TTL]
+        );
+        await tx.query(
+          `INSERT INTO auth_access_logs (user_id, attempted_username, event_type, auth_provider, requested_path, ip_address, user_agent)
+           VALUES (?, ?, 'oauth_login', 'google', ?, ?, ?)`,
+          [userId, resolvedUsername, nextPath, ip, String(req.headers["user-agent"] || "").slice(0, 255)]
+        );
+      });
+
+      if (accountBlocked) {
+        return sendJson(res, 403, { ok: false, code: "account_inactive", error: "La cuenta está suspendida o inactiva." });
+      }
+
+      const fakeReq = { headers: { cookie: `${COOKIE_NAME}=${rawToken}` } };
+      const authUser = await authenticateRequest(fakeReq, db, COOKIE_NAME);
+      const envelope = await buildUserEnvelope(authUser);
+
+      return sendJson(
+        res,
+        isNewUser ? 201 : 200,
+        { ok: true, isNewUser, user: envelope },
+        { "Set-Cookie": serializeSessionCookie(COOKIE_NAME, rawToken, SESSION_TTL, isHttpsRequest(req)) }
+      );
+    }
+
     if (method === "POST" && path === "/api/v1/auth/login") {
       if (!loginLimiter.check(`login:${ip}`)) {
         return sendJson(res, 429, { ok: false, code: "rate_limited", error: "Demasiados intentos; espera un minuto." });
@@ -716,6 +962,12 @@ const server = http.createServer(async (req, res) => {
       const authUser = await authenticateRequest(req, db, COOKIE_NAME);
       if (!authUser) return sendJson(res, 401, { ok: false, error: "unauthorized" });
       const body = await readJsonBody(req);
+      if (!body || typeof body !== "object" || Array.isArray(body)) {
+        return sendJson(res, 400, { ok: false, error: "invalid_preferences_payload" });
+      }
+      if (body.tours !== undefined && Buffer.byteLength(JSON.stringify(body.tours), "utf8") > MAX_EXTRA_UI_SETTINGS_BYTES) {
+        return sendJson(res, 400, { ok: false, error: "extra_ui_settings_too_large" });
+      }
       const validLangs = new Set(["es", "en", "zh"]);
       const validThemes = new Set(["sky", "golden", "coral", "aquamarine", "purple"]);
       const lang = validLangs.has(body.lang) ? body.lang : authUser.preferences.lang;
@@ -723,16 +975,45 @@ const server = http.createServer(async (req, res) => {
       const darkMode = body.darkMode !== undefined ? (body.darkMode ? 1 : 0) : (authUser.preferences.darkMode ? 1 : 0);
       const soundEnabled = body.soundEnabled !== undefined ? (body.soundEnabled ? 1 : 0) : (authUser.preferences.soundEnabled ? 1 : 0);
 
-      await db.query(
-        `INSERT INTO user_preferences (user_id, lang_code, theme_code, dark_mode, sound_enabled)
-         VALUES (?, ?, ?, ?, ?)
-         ON DUPLICATE KEY UPDATE lang_code = VALUES(lang_code), theme_code = VALUES(theme_code),
-           dark_mode = VALUES(dark_mode), sound_enabled = VALUES(sound_enabled)`,
-        [authUser.userId, lang, theme, darkMode, soundEnabled]
-      );
+      let extraSettingsSerialized = null;
+      let toursResult = authUser.preferences.tours;
+      if (body.tours !== undefined) {
+        const merged = applyToursPatch(authUser.extraUiSettings, body.tours);
+        if (!merged.ok) {
+          return sendJson(res, 400, { ok: false, error: merged.error });
+        }
+        extraSettingsSerialized = merged.serialized;
+        toursResult = merged.tours;
+      }
+
+      if (extraSettingsSerialized !== null) {
+        await db.query(
+          `INSERT INTO user_preferences (user_id, lang_code, theme_code, dark_mode, sound_enabled, extra_ui_settings_json)
+           VALUES (?, ?, ?, ?, ?, ?)
+           ON DUPLICATE KEY UPDATE lang_code = VALUES(lang_code), theme_code = VALUES(theme_code),
+             dark_mode = VALUES(dark_mode), sound_enabled = VALUES(sound_enabled),
+             extra_ui_settings_json = VALUES(extra_ui_settings_json)`,
+          [authUser.userId, lang, theme, darkMode, soundEnabled, extraSettingsSerialized]
+        );
+      } else {
+        await db.query(
+          `INSERT INTO user_preferences (user_id, lang_code, theme_code, dark_mode, sound_enabled)
+           VALUES (?, ?, ?, ?, ?)
+           ON DUPLICATE KEY UPDATE lang_code = VALUES(lang_code), theme_code = VALUES(theme_code),
+             dark_mode = VALUES(dark_mode), sound_enabled = VALUES(sound_enabled)`,
+          [authUser.userId, lang, theme, darkMode, soundEnabled]
+        );
+      }
       return sendJson(res, 200, {
         ok: true,
-        preferences: { lang, theme, darkMode: Boolean(darkMode), soundEnabled: Boolean(soundEnabled) },
+        preferences: {
+          lang,
+          theme,
+          darkMode: Boolean(darkMode),
+          soundEnabled: Boolean(soundEnabled),
+          notificationsEnabled: Boolean(authUser.preferences.notificationsEnabled),
+          tours: toursResult,
+        },
       });
     }
 

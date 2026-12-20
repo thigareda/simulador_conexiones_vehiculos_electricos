@@ -14,19 +14,16 @@ function didaktikosHubGatePlugin(): Plugin {
     transformIndexHtml(html) {
       const gateSnippet = [
         '  <link rel="icon" type="image/svg+xml" href="../../web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg" />',
+        '  <link rel="stylesheet" href="../../web/vendor/didaktikos/css/didaktikos-tokens.css" />',
+        '  <link rel="stylesheet" href="../../site/css/tour.css" />',
         '  <!-- Puerta de acceso Didaktikos: sin sesión activa redirige a ../../login.html -->',
         '  <script src="../../site/js/api.js"></script>',
         '  <script src="../../site/js/session.js"></script>',
-        '  <script>',
-        '    (function () {',
-        '      if (!window.DidakSession) {',
-        '        document.documentElement.style.visibility = "hidden";',
-        '        window.location.replace("../../login.html");',
-        '        return;',
-        '      }',
-        '      DidakSession.requireSession({ loginPath: "../../login.html" });',
-        '    })();',
-        '  </script>',
+        '  <!-- Puerta de acceso CSP-safe: invoca DidakSession.requireSession -->',
+        '  <script src="../../site/js/session-gate.js" data-login-path="../../login.html"></script>',
+        '  <script src="../../site/js/tour-i18n.js" defer></script>',
+        '  <script src="../../site/js/tour-engine.js" defer></script>',
+        '  <script src="../../site/js/tour-defs.js" defer></script>',
       ].join('\n');
 
       let out = html.replace(

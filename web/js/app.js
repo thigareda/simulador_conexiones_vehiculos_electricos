@@ -36,6 +36,44 @@ document.addEventListener("DOMContentLoaded", () => {
   let lastNonNotesView = "home";
   let eprixInitialized = false;
 
+  function activeTourKey() {
+    if (currentView === "simulator") return simulator && simulator.currentModuleKey ? simulator.currentModuleKey : null;
+    if (currentView === "batteryLab" || currentView === "autonomy" || currentView === "eprix") return currentView;
+    return null;
+  }
+
+  function updateTourButton(viewName) {
+    const tourBtn = document.getElementById("btn_ddk_tour");
+    if (!tourBtn) return;
+    const key = activeTourKey();
+    if (key && window.DidakTour) {
+      tourBtn.removeAttribute("hidden");
+      window.DidakTour.maybeAutoStart(key, {
+        delayMs: 650,
+        guard: () => activeTourKey() === key,
+      });
+    } else {
+      tourBtn.setAttribute("hidden", "");
+      if (window.DidakTour && window.DidakTour.isActive()) {
+        window.DidakTour.stop("dismissed");
+      }
+    }
+  }
+
+  if (window.DidakTour && typeof window.DidakTour.setActiveKeyResolver === "function") {
+    window.DidakTour.setActiveKeyResolver(activeTourKey);
+  }
+
+  const tourLaunchBtn = document.getElementById("btn_ddk_tour");
+  if (tourLaunchBtn) {
+    tourLaunchBtn.addEventListener("click", () => {
+      const key = activeTourKey();
+      if (key && window.DidakTour) {
+        window.DidakTour.start(key, { manual: true });
+      }
+    });
+  }
+
   function switchView(viewName) {
     if (currentView === "autonomy" && viewName !== "autonomy" && window.AutonomyLab) {
       window.AutonomyLab.pause();
@@ -131,6 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     sounds.playClick();
     window.scrollTo({ top: 0, behavior: "smooth" });
+    updateTourButton(viewName);
   }
 
   const t = (key, ...args) => (window.I18N ? window.I18N.t(key, ...args) : key);

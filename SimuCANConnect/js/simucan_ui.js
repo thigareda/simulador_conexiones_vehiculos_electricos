@@ -531,5 +531,7 @@
 
     // Render inicial
     renderAll(bus.getSnapshot());
+
+    window.DidakTour?.maybeAutoStart("simucanconnect", { delayMs: 700 });
   });
 })();

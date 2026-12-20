@@ -12,6 +12,24 @@
 
     if (typeof window.initEPrix === "function") {
       window.initEPrix("eprix_app_root", { seed: seed });
+      if (window.DidakTour) {
+        var launchBtn = document.createElement("button");
+        launchBtn.type = "button";
+        launchBtn.className = "ddk-tour-launch-btn ddk-tour-launch-btn--accent ddk-tour-launch-btn--floating";
+        launchBtn.textContent = "🎓 " + window.DidakTour.t("tour_launch_label");
+        launchBtn.title = window.DidakTour.t("tour_launch_title");
+        launchBtn.setAttribute("aria-label", launchBtn.title);
+        launchBtn.addEventListener("click", function () {
+          window.DidakTour.start("eprix", { manual: true });
+        });
+        window.addEventListener("sim:langchange", function () {
+          launchBtn.textContent = "🎓 " + window.DidakTour.t("tour_launch_label");
+          launchBtn.title = window.DidakTour.t("tour_launch_title");
+          launchBtn.setAttribute("aria-label", launchBtn.title);
+        });
+        document.body.appendChild(launchBtn);
+        window.DidakTour.maybeAutoStart("eprix", { delayMs: 800 });
+      }
     } else {
       var root = document.getElementById("eprix_app_root");
       if (root) {

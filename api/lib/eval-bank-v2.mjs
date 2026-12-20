@@ -237,12 +237,16 @@ function preparar(q, order, rng) {
 
 export function normalizeMediaPathV2(rawPath) {
   if (!rawPath) return null;
-  const s = String(rawPath).trim();
-  if (!s) return null;
-  if (s.startsWith("/media/eval/")) return s;
-  if (s.startsWith("media/eval/")) return "/" + s;
-  if (s.startsWith("media/preguntas/")) return "/media/eval/" + s.slice("media/preguntas/".length);
-  return s;
+  const s = String(rawPath).trim().replace(/\\/g, "/");
+  if (!s || s.includes("\0")) return null;
+  let normalized = s;
+  if (s.startsWith("media/eval/")) normalized = "/" + s;
+  else if (s.startsWith("media/preguntas/")) normalized = "/media/eval/" + s.slice("media/preguntas/".length);
+  if (normalized.split("/").some((seg) => seg === "..")) return null;
+  if (normalized.startsWith("/media/eval/") || normalized.startsWith("https://")) {
+    return normalized;
+  }
+  return null;
 }
 
 /** Devuelve solo lo que el navegador necesita para pintar. Sin claves ni feedback. */

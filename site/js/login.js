@@ -8,18 +8,35 @@
 (function () {
   "use strict";
 
-  var GOOGLE_CLIENT_ID = "804801707494-0lkbdmrv5pagfat99l15v7c3c6ud04t2.apps.googleusercontent.com";
+  var DEFAULT_GOOGLE_CLIENT_ID = "804801707494-0lkbdmrv5pagfat99l15v7c3c6ud04t2.apps.googleusercontent.com";
   var GOOGLE_SRC = "https://accounts.google.com/gsi/client";
   var HUB = "hub.html";
+  var activeGoogleClientId = DEFAULT_GOOGLE_CLIENT_ID;
+  var googleEnabled = true;
+  var googleConfigLoaded = false;
 
   function t(key) {
     return window.I18N && typeof window.I18N.t === "function" ? window.I18N.t(key) : key;
   }
 
-  function showError(key) {
+  function isSignupActive() {
+    var panelSignup = document.getElementById("panel_signup");
+    return Boolean(panelSignup && !panelSignup.hidden);
+  }
+
+  function showError(key, customText) {
+    if (isSignupActive()) {
+      var sBox = document.getElementById("signup_error");
+      if (sBox) {
+        sBox.textContent = customText || t(key);
+        sBox.hidden = false;
+        sBox.setAttribute("data-error-key", key);
+        return;
+      }
+    }
     var box = document.getElementById("login_error");
     if (!box) return;
-    box.textContent = t(key);
+    box.textContent = customText || t(key);
     box.hidden = false;
     box.setAttribute("data-error-key", key);
 
@@ -95,12 +112,31 @@
 
   function handleGoogleCredential(response) {
     if (!response || !response.credential) {
-      showError("login_error_credentials");
+      showError("login_google_error");
       return;
     }
+
+    if (window.DidakApi && window.DidakApi.isHttpOrigin() && window.DidakSession.loginGoogleAsync) {
+      var googleBtn = document.getElementById("login_google");
+      if (googleBtn) googleBtn.disabled = true;
+      window.DidakSession.loginGoogleAsync(response.credential).then(function (result) {
+        if (googleBtn) googleBtn.disabled = false;
+        if (result && result.ok) {
+          window.DidakSession.redirectAfterLogin(HUB);
+          return;
+        }
+        if (result && result.offline) {
+          showError("login_google_unavailable");
+          return;
+        }
+        showError("login_google_error", (result && result.error) || null);
+      });
+      return;
+    }
+
     var payload = decodeJwtPayload(response.credential);
     if (!payload) {
-      showError("login_error_credentials");
+      showError("login_google_error");
       return;
     }
     finish({
@@ -112,22 +148,99 @@
     });
   }
 
-  function renderGoogle() {
-    var googleId = window.google && window.google.accounts && window.google.accounts.id;
-    if (!googleId) return false;
+  function renderGoogleButtonFallback(googleId) {
+    var slot = document.getElementById("login_google_slot");
+    if (!slot || typeof googleId.renderButton !== "function") return false;
     try {
-      googleId.initialize({
-        client_id: GOOGLE_CLIENT_ID,
-        callback: handleGoogleCredential,
-        auto_select: false,
-        ux_mode: "popup",
-        context: "signin"
+      slot.innerHTML = "";
+      var mode = document.documentElement.getAttribute("data-mode") === "light" ? "outline" : "filled_black";
+      googleId.renderButton(slot, {
+        theme: mode,
+        size: "large",
+        text: "continue_with",
+        shape: "rectangular",
+        width: Math.min(360, slot.parentElement ? slot.parentElement.clientWidth - 4 : 320)
       });
-      googleId.prompt();
+      var googleBtn = document.getElementById("login_google");
+      if (googleBtn && slot.childElementCount > 0) {
+        googleBtn.hidden = true;
+      }
       return true;
     } catch (_) {
       return false;
     }
+  }
+
+  function renderGoogle(triggerPrompt) {
+    var googleId = window.google && window.google.accounts && window.google.accounts.id;
+    if (!googleId || !activeGoogleClientId) return false;
+    try {
+      googleId.initialize({
+        client_id: activeGoogleClientId,
+        callback: handleGoogleCredential,
+        auto_select: false,
+        ux_mode: "popup",
+        context: isSignupActive() ? "signup" : "signin"
+      });
+      var rendered = renderGoogleButtonFallback(googleId);
+      if (triggerPrompt) {
+        googleId.prompt(function (notification) {
+          if (notification && (notification.isNotDisplayed() || notification.isSkippedMoment())) {
+            renderGoogleButtonFallback(googleId);
+          }
+        });
+      }
+      return rendered;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function loadGoogleConfig() {
+    if (googleConfigLoaded || !window.DidakApi || !window.DidakApi.isHttpOrigin()) {
+      return Promise.resolve();
+    }
+    return window.DidakApi.get("auth/config").then(function (res) {
+      googleConfigLoaded = true;
+      if (res && res.ok && res.data && res.data.google) {
+        googleEnabled = Boolean(res.data.google.enabled);
+        if (res.data.google.clientId) {
+          activeGoogleClientId = String(res.data.google.clientId);
+        }
+      }
+    }).catch(function () {});
+  }
+
+  function ensureGoogleScript(triggerPrompt, silent) {
+    loadGoogleConfig().then(function () {
+      if (!googleEnabled || !activeGoogleClientId) {
+        if (!silent) showError("login_google_error");
+        return;
+      }
+      if (renderGoogle(triggerPrompt)) return;
+
+      var existing = document.getElementById("ddk_gsi_client");
+      if (existing) {
+        existing.addEventListener("load", function () {
+          if (!renderGoogle(triggerPrompt) && !silent) showError("login_google_error");
+        }, { once: true });
+        return;
+      }
+      var script = document.createElement("script");
+      script.id = "ddk_gsi_client";
+      script.src = GOOGLE_SRC;
+      script.async = true;
+      script.defer = true;
+      script.onload = function () {
+        if (!renderGoogle(triggerPrompt) && !silent) showError("login_google_error");
+      };
+      script.onerror = function () {
+        if (!silent) {
+          showError(!navigator.onLine ? "login_google_unavailable" : "login_google_error");
+        }
+      };
+      document.head.appendChild(script);
+    });
   }
 
   function startGoogle() {
@@ -136,25 +249,7 @@
       showError("login_google_unavailable");
       return;
     }
-    if (renderGoogle()) return;
-
-    var existing = document.getElementById("ddk_gsi_client");
-    if (existing) {
-      existing.addEventListener("load", function () { renderGoogle(); });
-      return;
-    }
-    var script = document.createElement("script");
-    script.id = "ddk_gsi_client";
-    script.src = GOOGLE_SRC;
-    script.async = true;
-    script.defer = true;
-    script.onload = function () {
-      if (!renderGoogle()) showError("login_google_unavailable");
-    };
-    script.onerror = function () {
-      showError("login_google_unavailable");
-    };
-    document.head.appendChild(script);
+    ensureGoogleScript(true, false);
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -298,15 +393,20 @@
     var googleBtn = document.getElementById("login_google");
     if (googleBtn) {
       googleBtn.addEventListener("click", startGoogle);
+      if (window.DidakApi && window.DidakApi.isHttpOrigin() && navigator.onLine) {
+        ensureGoogleScript(false, true);
+      }
     }
 
     // Si el idioma cambia con un error visible, se retraduce el mensaje.
     window.addEventListener("sim:langchange", function () {
-      var box = document.getElementById("login_error");
-      if (box && !box.hidden) {
-        var key = box.getAttribute("data-error-key");
-        if (key) box.textContent = t(key);
-      }
+      ["login_error", "signup_error"].forEach(function (id) {
+        var box = document.getElementById(id);
+        if (box && !box.hidden) {
+          var key = box.getAttribute("data-error-key");
+          if (key) box.textContent = t(key);
+        }
+      });
     });
   });
 })();

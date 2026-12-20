@@ -31,8 +31,12 @@ const config = {
 const COLS = ["folio", "forma", "item", "puntaje", "marcadas", "tiempo_s", "sexo", "carrera"];
 
 function csvCell(v) {
-  const s = v === null || v === undefined ? "" : String(v);
-  return /[",;\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  if (v === null || v === undefined) return "";
+  let s = String(v);
+  if (typeof v === "string" && /^[=+\-@\t\r]/.test(s)) {
+    s = "'" + s;
+  }
+  return /[",;\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
 async function main() {

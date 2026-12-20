@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="purple" data-mode="dark">
+<html lang="es" data-theme="purple" data-mode="dark" data-doc-title="sc_doc_title" data-site-root="../">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,7 +12,11 @@
   <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-components.css">
   <link rel="stylesheet" href="../web/css/didaktikos-theme-bridge.css">
   <link rel="stylesheet" href="css/simucan.css">
+  <link rel="stylesheet" href="../site/css/tour.css">
   <link rel="icon" href="../web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg" type="image/svg+xml">
+  <script src="../site/js/api.js"></script>
+  <script src="../site/js/session.js"></script>
+  <script src="../site/js/session-gate.js" data-login-path="../login.html"></script>
 </head>
 <body class="sc-page">
 
@@ -23,16 +27,23 @@
         <img src="../web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg" alt="Didaktikos">
       </div>
       <div>
-        <div class="brand-title">Electric Vehicle CAN Bus Simulator</div>
-        <div class="brand-subtitle">Simulación · Redes CAN · AUTOSAR · Diagnóstico</div>
+        <div class="brand-title" data-i18n="sc_brand_title">Electric Vehicle CAN Bus Simulator</div>
+        <div class="brand-subtitle" data-i18n="sc_brand_sub">Simulación · Redes CAN · AUTOSAR · Diagnóstico</div>
       </div>
     </div>
 
     <nav class="nav-links">
-      <a class="nav-btn" href="../web/index.html">⬅ Volver a Didaktikos</a>
-      <a class="nav-btn active" href="#topologia">🔗 Red CAN</a>
-      <a class="nav-btn" href="#trafico">📡 Live Traffic</a>
+      <a class="nav-btn" href="../web/index.html" data-i18n="sc_back">⬅ Volver a Didaktikos</a>
+      <a class="nav-btn active" href="#topologia" data-i18n="sc_nav_net">🔗 Red CAN</a>
+      <a class="nav-btn" href="#trafico" data-i18n="sc_nav_traffic">📡 Tráfico en Vivo</a>
       <a class="nav-btn" href="#autosar">🧱 AUTOSAR</a>
+      <button type="button" class="ddk-tour-launch-btn ddk-tour-launch-btn--accent" id="btn_sc_tour" data-tour-launch="simucanconnect" data-i18n-title="tour_launch_title" title="Abrir guía interactiva de este simulador">🎓 <span data-i18n="tour_launch_label">Tour</span></button>
+
+      <div class="site-lang" role="group" aria-label="Language selector">
+        <button class="lang-btn active" data-lang="es" title="Español" aria-pressed="true">ES</button>
+        <button class="lang-btn" data-lang="en" title="English" aria-pressed="false">EN</button>
+        <button class="lang-btn" data-lang="zh" title="中文 (普通话)" aria-pressed="false">中文</button>
+      </div>
 
       <div class="ddk-theme-controls" role="group" aria-label="Temas y modo Didaktikos">
         <div class="ddk-theme-dots">
@@ -53,6 +64,9 @@
   </header>
 
   <main class="sc-container" id="topologia">
+    <div class="ddk-tour-inline-bar">
+      <button type="button" class="ddk-tour-launch-btn ddk-tour-launch-btn--accent" data-tour-launch="simucanconnect" data-i18n-title="tour_launch_title" title="Abrir guía interactiva de este simulador">🎓 <span data-i18n="tour_launch_label">Tour</span></button>
+    </div>
     <!-- Fila de 5 KPIs -->
     <section class="sc-kpi-grid" aria-label="Indicadores de Red CAN">
       <div class="sc-kpi-card">
@@ -335,8 +349,13 @@
     <span id="sc_footer_status">Sistema Listo</span>
   </footer>
 
-  <script src="../site/js/api.js"></script>
+  <script src="../web/js/i18n.js"></script>
+  <script src="../site/js/site-i18n.js"></script>
+  <script src="../site/js/tour-i18n.js"></script>
+  <script src="../site/js/tour-engine.js"></script>
+  <script src="../site/js/tour-defs.js"></script>
   <script src="../web/js/theme.js"></script>
+  <script src="../site/js/site.js"></script>
   <script src="js/driver_sim.js"></script>
   <script src="js/nodes.js"></script>
   <script src="js/can_bus.js"></script>

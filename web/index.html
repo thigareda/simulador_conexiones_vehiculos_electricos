@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="vendor/didaktikos/css/didaktikos-tokens.css">
   <link rel="stylesheet" href="vendor/didaktikos/css/didaktikos-components.css">
   <link rel="stylesheet" href="css/didaktikos-theme-bridge.css">
+  <link rel="stylesheet" href="../site/css/tour.css">
   <link rel="icon" href="vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg" type="image/svg+xml">
   <!-- Puerta de acceso: sin sesión activa esta ruta redirige a ../login.html -->
   <script src="../site/js/api.js"></script>
@@ -46,6 +47,7 @@
       <a class="nav-btn nav-btn--link" href="../hub.html" data-i18n="nav_hub">Hub de demos</a>
       <a class="nav-btn nav-btn--link" href="../wiki/index.html" data-i18n="nav_wiki">Wiki</a>
       <button class="nav-btn" id="nav_back" style="display: none;" data-i18n="nav_back">⬅ Volver</button>
+      <button type="button" class="ddk-tour-launch-btn ddk-tour-launch-btn--accent" id="btn_ddk_tour" hidden data-i18n-title="tour_launch_title" title="Abrir guía interactiva de este simulador">🎓 <span data-i18n="tour_launch_label">Tour</span></button>
       <div class="ddk-theme-controls" role="group" aria-label="Temas y modo Didaktikos">
         <div class="ddk-theme-dots">
           <button class="ddk-dot-btn" data-ddk-theme="sky" title="Novato (Sky)" data-i18n-title="theme_novato" style="background:#7CDBD5;" aria-pressed="true"></button>
@@ -319,6 +321,9 @@
             <button class="action-btn btn-success" id="btn_solution" data-i18n="sim_btn_solution" data-i18n-title="sim_btn_solution_title" title="Mostrar/Ocultar diagrama con las conexiones correctas">
               👁 Ver Solución
             </button>
+            <button type="button" class="ddk-tour-launch-btn ddk-tour-launch-btn--accent" data-tour-launch="active" data-i18n-title="tour_launch_title" title="Abrir guía interactiva de este simulador">
+              🎓 <span data-i18n="tour_launch_label">Tour</span>
+            </button>
           </div>
         </div>
 
@@ -423,6 +428,9 @@
               <button type="button" class="speed-btn" data-speed="50">50x</button>
               <button type="button" class="speed-btn" data-speed="100">100x</button>
             </div>
+            <button type="button" class="ddk-tour-launch-btn ddk-tour-launch-btn--accent" data-tour-launch="autonomy" data-i18n-title="tour_launch_title" title="Abrir guía interactiva de este simulador">
+              🎓 <span data-i18n="tour_launch_label">Tour</span>
+            </button>
           </div>
         </div>
 
@@ -795,6 +803,9 @@
             <p data-i18n="bat_subtitle">Dimensionamiento Ns/Np, modelo electrotérmico dinámico, cargas auxiliares, inyección de fallas y telemetría BMS en tiempo real.</p>
           </div>
           <div class="battery-header-actions">
+            <button type="button" class="ddk-tour-launch-btn ddk-tour-launch-btn--accent" data-tour-launch="batteryLab" data-i18n-title="tour_launch_title" title="Abrir guía interactiva de este simulador">
+              🎓 <span data-i18n="tour_launch_label">Tour</span>
+            </button>
             <button class="btn-neon-action" id="btn_battery_tutorial" data-i18n="bat_btn_tutorial">📖 Tutorial / Guía Rápida</button>
             <button class="btn-outline-action" id="btn_battery_back">⬅ Volver</button>
           </div>
@@ -1259,6 +1270,11 @@
 
     <!-- Vista 8: E-Prix Didaktikos (Módulo de Carreras y Baterías de Tracción) -->
     <section class="app-view" id="view_eprix" style="padding: 0; max-width: 100%;">
+      <div class="ddk-tour-inline-bar">
+        <button type="button" class="ddk-tour-launch-btn ddk-tour-launch-btn--accent" data-tour-launch="eprix" data-i18n-title="tour_launch_title" title="Abrir guía interactiva de este simulador">
+          🎓 <span data-i18n="tour_launch_label">Tour</span>
+        </button>
+      </div>
       <div id="eprix_integrated_root"></div>
     </section>
 
@@ -1538,6 +1554,9 @@
   <script src="js/data.js"></script>
   <script src="js/i18n.js"></script>
   <script src="../site/js/site-i18n.js"></script>
+  <script src="../site/js/tour-i18n.js"></script>
+  <script src="../site/js/tour-engine.js"></script>
+  <script src="../site/js/tour-defs.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/simulator.js"></script>
   <script src="js/notes_data.js"></script>

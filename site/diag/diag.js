@@ -603,9 +603,19 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     var page = document.body.getAttribute("data-diag-page");
-    if (page === "index") initIndex();
+    if (page === "index") {
+      initIndex();
+      if (window.DidakTour) {
+        window.DidakTour.maybeAutoStart("diag_amef", { delayMs: 700 });
+      }
+    }
     else if (page === "detail") initDetail();
     else if (page === "editor") initEditor();
-    else if (page === "tree") initTree();
+    else if (page === "tree") {
+      initTree();
+      if (window.DidakTour) {
+        window.DidakTour.maybeAutoStart("diag_amef", { delayMs: 700 });
+      }
+    }
   });
 })();

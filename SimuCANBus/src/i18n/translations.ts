@@ -42,6 +42,7 @@ export const TRANSLATIONS: Record<UiLang, Record<string, string>> = {
     exportCsv: 'Exportar CSV',
     exportCan: 'Exportar .can',
     backToHub: '← Hub de demos',
+    tourBtn: 'Tour',
   },
   en: {
     appTitle: 'SimuCANBus',
@@ -84,6 +85,7 @@ export const TRANSLATIONS: Record<UiLang, Record<string, string>> = {
     exportCsv: 'Export CSV',
     exportCan: 'Export .can',
     backToHub: '← Demo hub',
+    tourBtn: 'Tour',
   },
   zh: {
     appTitle: 'SimuCANBus',
@@ -126,5 +128,6 @@ export const TRANSLATIONS: Record<UiLang, Record<string, string>> = {
     exportCsv: '导出 CSV',
     exportCan: '导出 .can',
     backToHub: '← 返回演示中心',
+    tourBtn: '导览',
   },
 };

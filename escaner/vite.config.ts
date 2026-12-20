@@ -13,10 +13,14 @@ function didaktikosScannerGatePlugin(): Plugin {
       const gateSnippet = [
         '  <link rel="icon" type="image/svg+xml" href="../../web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg" />',
         '  <link rel="stylesheet" href="../../web/vendor/didaktikos/css/didaktikos-tokens.css" />',
+        '  <link rel="stylesheet" href="../../site/css/tour.css" />',
         '  <script src="../../site/js/api.js"></script>',
         '  <script src="../../site/js/session.js"></script>',
         '  <script src="../../site/js/session-gate.js" data-login-path="../../login.html"></script>',
         '  <script src="../../web/js/sim-tracker.js" defer></script>',
+        '  <script src="../../site/js/tour-i18n.js" defer></script>',
+        '  <script src="../../site/js/tour-engine.js" defer></script>',
+        '  <script src="../../site/js/tour-defs.js" defer></script>',
       ].join("\n");
 
       let out = html.replace(

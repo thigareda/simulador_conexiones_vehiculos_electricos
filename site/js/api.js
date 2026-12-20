@@ -48,9 +48,13 @@
   }
 
   function syncPreferences(partial) {
-    if (!isHttpOrigin()) return;
-    if (!window.DidakSession || !window.DidakSession.isActive()) return;
-    request("PATCH", "user/preferences", partial).catch(function () {});
+    if (!isHttpOrigin()) return Promise.resolve({ ok: false, offline: true, status: 0, data: null });
+    if (!window.DidakSession || !window.DidakSession.isActive()) {
+      return Promise.resolve({ ok: false, offline: true, status: 0, data: null });
+    }
+    return request("PATCH", "user/preferences", partial).catch(function () {
+      return { ok: false, offline: true, status: 0, data: null };
+    });
   }
 
   window.DidakApi = {

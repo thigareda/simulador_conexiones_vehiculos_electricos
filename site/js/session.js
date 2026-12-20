@@ -184,6 +184,12 @@
     return { ok: true, user: profile };
   }
 
+  function isLocalDevOrigin() {
+    var proto = window.location.protocol;
+    var host = window.location.hostname;
+    return proto === "file:" || host === "localhost" || host === "127.0.0.1" || host === "::1";
+  }
+
   function loginAsync(username, password, nextPath) {
     var user = String(username == null ? "" : username).trim();
     var pass = String(password == null ? "" : password);
@@ -199,7 +205,10 @@
       next: nextPath || readNextParam() || ""
     }).then(function (res) {
       if (res.offline) {
-        return login(user, pass);
+        if (isLocalDevOrigin()) {
+          return login(user, pass);
+        }
+        return { ok: false, code: "offline", error: "No hay conexión con el servidor de autenticación." };
       }
       if (!res.ok || !res.data || !res.data.ok || !res.data.user) {
         var code = (res.data && res.data.code) || "credentials";
@@ -233,6 +242,36 @@
         };
       }
       return applyServerUserEnvelope(res.data.user);
+    });
+  }
+
+  function loginGoogleAsync(credential, nextPath) {
+    var token = String(credential || "").trim();
+    if (!token) {
+      return Promise.resolve({ ok: false, code: "missing_credential" });
+    }
+    if (!window.DidakApi || !window.DidakApi.isHttpOrigin()) {
+      return Promise.resolve({ ok: false, offline: true, code: "offline" });
+    }
+    return window.DidakApi.post("auth/google", {
+      credential: token,
+      next: nextPath || readNextParam() || ""
+    }).then(function (res) {
+      if (res.offline) {
+        return { ok: false, offline: true, code: "offline" };
+      }
+      if (!res.ok || !res.data || !res.data.ok || !res.data.user) {
+        return {
+          ok: false,
+          code: (res.data && res.data.code) || "google_auth_failed",
+          error: res.data && res.data.error
+        };
+      }
+      var applied = applyServerUserEnvelope(res.data.user);
+      if (applied && applied.ok) {
+        applied.isNewUser = Boolean(res.data.isNewUser);
+      }
+      return applied;
     });
   }
 
@@ -308,7 +347,7 @@
       return null;
     }
     // Verifica la cookie HttpOnly en MariaDB cuando corre bajo HTTP/HTTPS
-    if (user.provider !== "google" && window.DidakApi && window.DidakApi.isHttpOrigin()) {
+    if (window.DidakApi && window.DidakApi.isHttpOrigin()) {
       window.DidakApi.get("auth/me").then(function (res) {
         if (!res.offline && res.status === 401) {
           clear();
@@ -360,10 +399,14 @@
     document.querySelectorAll("[data-session-member]").forEach(function (el) {
       el.hidden = !user;
     });
+    var role = user && (user.role || user.primaryRole);
     var isStaff = Boolean(user && (
-      user.primaryRole === "profesor_evaluador" ||
-      user.primaryRole === "admin_global" ||
-      (Array.isArray(user.roles) && (user.roles.indexOf("profesor_evaluador") !== -1 || user.roles.indexOf("admin_global") !== -1))
+      role === "profesor_evaluador" ||
+      role === "admin_global" ||
+      (Array.isArray(user.roles) && user.roles.some(function (r) {
+        var code = (r && typeof r === "object") ? r.code : r;
+        return code === "profesor_evaluador" || code === "admin_global";
+      }))
     ));
     document.querySelectorAll("[data-role-staff]").forEach(function (el) {
       el.hidden = !isStaff;
@@ -402,6 +445,7 @@
     login: login,
     loginAsync: loginAsync,
     registerAsync: registerAsync,
+    loginGoogleAsync: loginGoogleAsync,
     loginWithProfile: loginWithProfile,
     logout: logout,
     requireSession: requireSession,

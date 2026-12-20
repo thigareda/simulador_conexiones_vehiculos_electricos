@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   PID_CATALOG,
   VEHICLES,
@@ -23,6 +23,8 @@ import {
   startExamSession,
 } from "./engine/simulator";
 import type { ScannerMode, SimState, TabletScreen } from "./engine/types";
+import type { ScopeParams } from "./engine/signalGenerator";
+import { OscilloscopePanel } from "./components/scope/OscilloscopePanel";
 import { SCANNER_I18N, type Lang } from "./i18n";
 
 declare global {
@@ -30,6 +32,14 @@ declare global {
     DidakSimTracker?: {
       start: (simCode: string, meta?: Record<string, unknown>) => void;
       finish: (simCode: string, opts?: Record<string, unknown>) => Promise<unknown>;
+    };
+    DidakTour?: {
+      start: (tourKey: string, opts?: { manual?: boolean; ctx?: Record<string, unknown> }) => boolean;
+      stop: (reason?: string) => void;
+      maybeAutoStart: (tourKey: string, opts?: { delayMs?: number; ctx?: Record<string, unknown>; guard?: () => boolean }) => void;
+      refreshLanguage: () => void;
+      isActive: () => boolean;
+      getActiveKey: () => string | null;
     };
   }
 }
@@ -66,10 +76,14 @@ export function App() {
   });
 
   const [state, setState] = useState<SimState>(() => createInitialState("aveo-2018", "practice"));
+  const [toolView, setToolView] = useState<"scanner" | "scope" | "can">("scanner");
   const [screen, setScreen] = useState<TabletScreen>("home");
   const [activeTestResult, setActiveTestResult] = useState<string>("");
   const [selectedDiagnosis, setSelectedDiagnosis] = useState<string>("");
   const [examRemainingSec, setExamRemainingSec] = useState<number>(0);
+  const [throttlePct, setThrottlePct] = useState<number>(18);
+  const [canBitrateKbps, setCanBitrateKbps] = useState<125 | 250 | 500 | 1000>(500);
+  const [manualScopeFaults, setManualScopeFaults] = useState<string[]>([]);
 
   const t = SCANNER_I18N[lang];
   const vehicle = useMemo(() => getVehicleById(state.vehicleId), [state.vehicleId]);
@@ -77,6 +91,31 @@ export function App() {
   const counters = useMemo(() => deriveCounters(state), [state]);
   const livePids = useMemo(() => computeLivePids(state), [state]);
   const isExam = state.mode !== "practice";
+  const modeRef = useRef<ScannerMode>(state.mode);
+  modeRef.current = state.mode;
+
+  const scopeParams: ScopeParams = useMemo(() => {
+    const dtcToScope: Record<string, string> = {
+      P0300: "fault_ckp",
+      P0301: "fault_injector",
+      P0115: "fault_ect",
+      U0100: "fault_can_loss",
+    };
+    const coupled = state.activeFaultCodes.map((c) => dtcToScope[c]).filter(Boolean);
+    const mergedFaults = Array.from(new Set([...manualScopeFaults, ...coupled]));
+    return {
+      rpm: Math.round((livePids["0C"] || 760) + throttlePct * 32),
+      throttlePct,
+      coolantTempC: livePids["05"] || 88,
+      batteryVoltV: vehicle.combustible === "electrico" ? 392 : (livePids["42"] || 13.8) * 28,
+      batteryCurrentA: +(15 + throttlePct * 2.4).toFixed(1),
+      batterySocPct: 78,
+      inverterTempC: +(38 + throttlePct * 0.35).toFixed(1),
+      vehicleSpeedKmh: Math.round(throttlePct * 1.1),
+      canBitrateKbps,
+      activeScopeFaults: mergedFaults,
+    };
+  }, [livePids, throttlePct, vehicle.combustible, canBitrateKbps, manualScopeFaults, state.activeFaultCodes]);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -91,7 +130,19 @@ export function App() {
     window.DidakSimTracker?.start("escaner_obd", {
       runMode: isExam ? "exam_lab" : "practice",
     });
+    if (isExam && window.DidakTour?.isActive() && window.DidakTour.getActiveKey() === "escaner_obd") {
+      window.DidakTour.stop("dismissed");
+    }
   }, [isExam]);
+
+  useEffect(() => {
+    if (modeRef.current !== "practice") return;
+    window.DidakTour?.maybeAutoStart("escaner_obd", {
+      delayMs: 750,
+      ctx: { isExam: () => modeRef.current !== "practice", setView: setToolView },
+      guard: () => modeRef.current === "practice",
+    });
+  }, []);
 
   useEffect(() => {
     if (!isExam || state.examSubmitted) return;
@@ -109,6 +160,7 @@ export function App() {
       localStorage.setItem("simulador_lang", next);
       window.dispatchEvent(new CustomEvent("sim:langchange", { detail: { lang: next } }));
     } catch {}
+    window.DidakTour?.refreshLanguage();
   }
 
   function switchMode(mode: ScannerMode) {
@@ -192,7 +244,7 @@ export function App() {
             <small>{t.subtitle}</small>
           </div>
         </div>
-        <div className="esc-controls">
+        <div className="esc-controls" data-tour="escaner.modes">
           <button
             type="button"
             className={`esc-btn ${state.mode === "practice" ? "esc-btn--primary" : ""}`}
@@ -240,6 +292,20 @@ export function App() {
               {l.toUpperCase()}
             </button>
           ))}
+          <button
+            type="button"
+            className="ddk-tour-launch-btn ddk-tour-launch-btn--accent"
+            aria-label={t.tour_btn}
+            title={t.tour_btn}
+            onClick={() =>
+              window.DidakTour?.start("escaner_obd", {
+                manual: true,
+                ctx: { isExam: () => modeRef.current !== "practice", setView: setToolView },
+              })
+            }
+          >
+            🎓 {t.tour_btn}
+          </button>
         </div>
       </header>
 
@@ -250,6 +316,7 @@ export function App() {
           <label style={{ fontSize: "0.78rem", fontWeight: 700 }}>{t.vehicle_label}</label>
           <select
             className="esc-select"
+            data-tour="escaner.vehicle"
             value={state.vehicleId}
             onChange={(e) => switchVehicle(e.target.value)}
           >
@@ -277,6 +344,21 @@ export function App() {
             🔄 {t.advance_cycle} (#{state.driveCycles})
           </button>
 
+          <div data-tour="escaner.throttle" style={{ padding: "8px", borderRadius: "8px", background: "rgba(255,255,255,0.03)", fontSize: "0.78rem" }}>
+            <label style={{ display: "flex", justifyContent: "space-between" }}>
+              <span>{t.throttle_load}</span>
+              <strong>{throttlePct}% ({scopeParams.rpm} RPM)</strong>
+            </label>
+            <input
+              type="range"
+              min={0}
+              max={100}
+              value={throttlePct}
+              onChange={(e) => setThrottlePct(Number(e.target.value))}
+              style={{ width: "100%" }}
+            />
+          </div>
+
           {isExam ? (
             <div
               style={{
@@ -291,7 +373,7 @@ export function App() {
               <p style={{ margin: "6px 0 0" }}>{t.exam_opaque_note}</p>
             </div>
           ) : (
-            <div className="esc-fault-list">
+            <div className="esc-fault-list" data-tour="escaner.faults">
               {vehicleDtcs.map((d) => {
                 const isOn = state.activeFaultCodes.includes(d.codigo);
                 return (
@@ -320,16 +402,69 @@ export function App() {
 
         {/* COLUMNA CENTRAL: TABLETA DE DIAGNÓSTICO (NOMINATIVO, SIN LOGO DE TERCERO) */}
         <section className="esc-tablet-bezel">
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px", flexWrap: "wrap", gap: "8px" }}>
             <strong style={{ fontSize: "0.85rem", letterSpacing: "0.06em" }}>
-              DIDAKTIKOS DIAGNOSTIC TABLET · OBD-II / CAN / UDS
+              DIDAKTIKOS DIAGNOSTIC TABLET · OBD-II / CAN / OSCILOSCOPIO 4CH
             </strong>
+            <div data-tour="escaner.views" style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
+              <button
+                type="button"
+                className={`esc-btn ${toolView === "scanner" ? "esc-btn--primary" : ""}`}
+                onClick={() => setToolView("scanner")}
+              >
+                {t.tab_scanner}
+              </button>
+              <button
+                type="button"
+                className={`esc-btn ${toolView === "scope" ? "esc-btn--primary" : ""}`}
+                onClick={() => setToolView("scope")}
+              >
+                {t.tab_scope}
+              </button>
+              <button
+                type="button"
+                className={`esc-btn ${toolView === "can" ? "esc-btn--primary" : ""}`}
+                onClick={() => setToolView("can")}
+              >
+                {t.tab_can}
+              </button>
+              <button
+                type="button"
+                className="ddk-tour-launch-btn ddk-tour-launch-btn--accent"
+                aria-label={t.tour_btn}
+                title={t.tour_btn}
+                onClick={() =>
+                  window.DidakTour?.start("escaner_obd", {
+                    manual: true,
+                    ctx: { isExam: () => modeRef.current !== "practice", setView: setToolView },
+                  })
+                }
+              >
+                🎓 {t.tour_btn}
+              </button>
+            </div>
             <span style={{ fontSize: "0.76rem", color: state.vciConnected ? "#38e5c4" : "#94a3b8" }}>
-              ● {state.vciConnected ? t.vci_connected : "VCI Desconectado"}
+              ● {state.vciConnected ? t.vci_connected : t.vci_disconnected}
             </span>
           </div>
 
-          <div className="esc-tablet-nav">
+          {toolView !== "scanner" ? (
+            <div className="esc-tablet-screen" data-tour="escaner.screen">
+              <OscilloscopePanel
+                params={scopeParams}
+                initialSubTab={toolView === "can" ? "can" : "scope"}
+                isExam={isExam}
+                onToggleScopeFault={(fid) =>
+                  setManualScopeFaults((prev) => (prev.includes(fid) ? prev.filter((x) => x !== fid) : [...prev, fid]))
+                }
+                onSetScopeFaults={setManualScopeFaults}
+                onChangeBitrate={setCanBitrateKbps}
+              />
+            </div>
+          ) : (
+            <>
+
+          <div className="esc-tablet-nav" data-tour="escaner.nav">
             <button
               type="button"
               className={`esc-btn ${state.vciConnected ? "esc-btn--primary" : ""}`}
@@ -641,6 +776,8 @@ export function App() {
               </div>
             )}
           </div>
+            </>
+          )}
         </section>
 
         {/* COLUMNA DERECHA: CONTADORES DERIVADOS Y TRAZA CAN/UDS */}

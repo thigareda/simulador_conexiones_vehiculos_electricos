@@ -91,6 +91,21 @@ export const App: React.FC = () => {
   const hasHubSession = typeof window !== 'undefined' && 'DidakSession' in window;
   const t = useCallback((key: string) => TRANSLATIONS[lang][key] ?? key, [lang]);
 
+  useEffect(() => {
+    const dt = (window as unknown as {
+      DidakTour?: {
+        maybeAutoStart: (k: string, o?: { delayMs?: number }) => void;
+        refreshLanguage: () => void;
+      };
+    }).DidakTour;
+    dt?.maybeAutoStart('simucanbus', { delayMs: 750 });
+  }, []);
+
+  useEffect(() => {
+    const dt = (window as unknown as { DidakTour?: { refreshLanguage: () => void } }).DidakTour;
+    dt?.refreshLanguage();
+  }, [lang]);
+
   const [activeTab, setActiveTab] = useState<MainTab>('monitor');
   const [transportKind, setTransportKind] = useState<TransportKind>('virtual-ev');
   const [initConfig, setInitConfig] = useState<VciInitConfig>(() => createDefaultInitConfig(250000));
@@ -379,11 +394,24 @@ export const App: React.FC = () => {
               <option value="zh">中文</option>
             </select>
           </div>
+
+          <button
+            type="button"
+            className="ddk-tour-launch-btn ddk-tour-launch-btn--accent"
+            aria-label={t('tourBtn')}
+            title={t('tourBtn')}
+            onClick={() => {
+              const dt = (window as unknown as { DidakTour?: { start: (k: string, o?: object) => void } }).DidakTour;
+              dt?.start('simucanbus', { manual: true });
+            }}
+          >
+            🎓 {t('tourBtn')}
+          </button>
         </div>
       </header>
 
       {/* Hardware / Connection Controls Bar */}
-      <div className="controls-bar">
+      <div className="controls-bar" data-tour="simucanbus.bar">
         <div className="ctrl-group">
           <span className="ctrl-label">{t('transport')}</span>
           <select
@@ -484,24 +512,28 @@ export const App: React.FC = () => {
       {/* Module Tabs (FrmAnalysis.dll 5 tools + Monitor + Filters + Serial Terminal) */}
       <nav className="tabs-bar">
         <button
+          data-tour="simucanbus.tab.monitor"
           className={`tab-btn ${activeTab === 'monitor' ? 'active' : ''}`}
           onClick={() => setActiveTab('monitor')}
         >
           <Table2 size={14} /> {t('tabMonitor')}
         </button>
         <button
+          data-tour="simucanbus.tab.dbc"
           className={`tab-btn ${activeTab === 'dbc' ? 'active' : ''}`}
           onClick={() => setActiveTab('dbc')}
         >
           <FileCode2 size={14} /> {t('tabDbc')}
         </button>
         <button
+          data-tour="simucanbus.tab.busUsage"
           className={`tab-btn ${activeTab === 'busUsage' ? 'active' : ''}`}
           onClick={() => setActiveTab('busUsage')}
         >
           <Activity size={14} /> {t('tabBusUsage')} ({busStats.currentLoadPercent.toFixed(1)}%)
         </button>
         <button
+          data-tour="simucanbus.tab.errors"
           className={`tab-btn ${activeTab === 'errors' ? 'active' : ''}`}
           onClick={() => setActiveTab('errors')}
         >
@@ -509,24 +541,28 @@ export const App: React.FC = () => {
           {errorLog.length > 0 && <span className="badge badge-red">{errorLog.length}</span>}
         </button>
         <button
+          data-tour="simucanbus.tab.fileSender"
           className={`tab-btn ${activeTab === 'fileSender' ? 'active' : ''}`}
           onClick={() => setActiveTab('fileSender')}
         >
           <FileUp size={14} /> {t('tabFileSender')}
         </button>
         <button
+          data-tour="simucanbus.tab.recorder"
           className={`tab-btn ${activeTab === 'recorder' ? 'active' : ''}`}
           onClick={() => setActiveTab('recorder')}
         >
           <Radio size={14} color={recording ? 'var(--red)' : undefined} /> {t('tabRecorder')}
         </button>
         <button
+          data-tour="simucanbus.tab.filters"
           className={`tab-btn ${activeTab === 'filters' ? 'active' : ''}`}
           onClick={() => setActiveTab('filters')}
         >
           <Filter size={14} /> {t('tabFilters')}
         </button>
         <button
+          data-tour="simucanbus.tab.serial"
           className={`tab-btn ${activeTab === 'serial' ? 'active' : ''}`}
           onClick={() => setActiveTab('serial')}
         >
