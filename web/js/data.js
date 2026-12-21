@@ -6,248 +6,1139 @@
 const SIMULATOR_DATA = {
   // Módulo 1: Práctica de Conexiones en Vehículo Eléctrico Puro (BEV)
   bevWiring: {
-    id: "bevWiring",
-    code: "Page3",
-    title: "Simulador de Cableado y Conexiones Prácticas (BEV)",
-    subtitle: "Conexión física de componentes de alta tensión, baja tensión y arnés de control",
-    canvasWidth: 1440,
-    canvasHeight: 860,
-    description: "Conecta los componentes del tren motriz eléctrico (batería de tracción, contactor DC, convertidor DC-DC, fusibles, controlador/inversor y motor trifásico). Selecciona el tipo de cable adecuado para cada circuito.",
-    cableTypes: [
-      { id: "hv_pos", name: "Alimentación Alta Tensión (+)", color: "#e63946", type: "Line", lineWidth: 4, desc: "Circuito de potencia HV positivo (rojo)" },
-      { id: "hv_neg", name: "Alimentación Alta Tensión (-)", color: "#1d2a3a", type: "Line", lineWidth: 4, desc: "Circuito de potencia HV negativo (negro)" },
-      { id: "lv_pos", name: "Alimentación Baja Tensión (+12V)", color: "#9b5de5", type: "Line", lineWidth: 3, desc: "Circuito auxiliar positivo de 12V (morado)" },
-      { id: "lv_neg", name: "Retorno Baja Tensión (-12V / Tierra)", color: "#6c757d", type: "Line", lineWidth: 3, desc: "Circuito auxiliar negativo/retorno de 12V (gris)" },
-      { id: "mcu_harness", name: "Arnés de Señales del Controlador", color: "#0077b6", type: "Line", lineWidth: 3, desc: "Señales de control de pedales, selector y tablero (azul)" }
+    "id": "bevWiring",
+    "code": "Page3",
+    "layoutVariant": "bev_panoramic_v2",
+    "title": "Simulador de Cableado y Conexiones Prácticas (BEV)",
+    "subtitle": "Conexión física de componentes de alta tensión, baja tensión y arnés de control",
+    "canvasWidth": 1920,
+    "canvasHeight": 1080,
+    "description": "Conecta los componentes del tren motriz eléctrico (batería de tracción, contactor DC, convertidor DC-DC, fusibles, controlador/inversor y motor trifásico). Selecciona el tipo de cable adecuado para cada circuito.",
+    "background": {
+      "canvasColor": "#0B111E",
+      "gridColor": "#162238",
+      "gridSize": 32,
+      "gridSvg": "img/bev_v2/bg_grid.svg"
+    },
+    "backdrop": {
+      "image": "img/bev_v2/car_xray_glow.webp",
+      "fallbackImage": "img/bev_v2/car_xray_glow.png",
+      "x": 630,
+      "y": 400,
+      "width": 630,
+      "height": 395,
+      "opacity": 0.9
+    },
+    "zones": [
+      {
+        "id": "hv_distribution",
+        "x": 36,
+        "y": 28,
+        "width": 1848,
+        "height": 334,
+        "rx": 18,
+        "stroke": "#FF7A00",
+        "fill": "rgba(255, 122, 0, 0.06)",
+        "tabLeft": {
+          "es": "ALTA TENSIÓN - VEHÍCULO ELÉCTRICO",
+          "en": "HIGH VOLTAGE - ELECTRIC VEHICLE",
+          "zh": "高压系统 - 纯电动汽车"
+        },
+        "tabCenter": {
+          "es": "ALTA TENSIÓN (HV) & DISTRIBUCIÓN",
+          "en": "HIGH VOLTAGE (HV) & DISTRIBUTION",
+          "zh": "高压电 (HV) 与配电"
+        }
+      },
+      {
+        "id": "hv_dcdc_branch",
+        "x": 36,
+        "y": 392,
+        "width": 548,
+        "height": 268,
+        "rx": 16,
+        "stroke": "rgba(255, 122, 0, 0.45)",
+        "fill": "rgba(255, 122, 0, 0.03)",
+        "tabLeft": null,
+        "tabCenter": null
+      },
+      {
+        "id": "propulsion",
+        "x": 1284,
+        "y": 406,
+        "width": 600,
+        "height": 298,
+        "rx": 18,
+        "stroke": "#06B6D4",
+        "fill": "rgba(6, 182, 212, 0.07)",
+        "tabCenter": {
+          "es": "PROPULSIÓN ELÉCTRICA",
+          "en": "ELECTRIC PROPULSION",
+          "zh": "电驱动推进系统"
+        }
+      },
+      {
+        "id": "aux_12v",
+        "x": 36,
+        "y": 738,
+        "width": 580,
+        "height": 296,
+        "rx": 18,
+        "stroke": "#00A3FF",
+        "fill": "rgba(0, 163, 255, 0.07)",
+        "tabCenter": {
+          "es": "SISTEMA AUXILIAR DE 12V",
+          "en": "12V AUXILIARY SYSTEM",
+          "zh": "12V 低压辅助系统"
+        }
+      },
+      {
+        "id": "control_signal",
+        "x": 1052,
+        "y": 738,
+        "width": 832,
+        "height": 296,
+        "rx": 18,
+        "stroke": "#10B981",
+        "fill": "rgba(16, 185, 129, 0.07)",
+        "tabCenter": {
+          "es": "SISTEMA DE CONTROL Y SEÑAL",
+          "en": "CONTROL & SIGNAL SYSTEM",
+          "zh": "控制与信号系统"
+        }
+      }
     ],
-    devices: [
+    "flowArrows": [
       {
-        id: "DCDCZHQ",
-        name: "Convertidor DC-DC",
-        desc: "Reduce el alto voltaje de tracción a 12V DC para alimentar accesorios y cargar la batería auxiliar.",
-        image: "img/dcdc_converter.png",
-        x: 100, y: 120, width: 300, height: 100,
-        color: "#2a6f97",
-        terminals: [
-          { id: "DCDCZHQ_1", name: "Entrada HV (+)", label: "Entrada +", relX: 300, relY: 50 },
-          { id: "DCDCZHQ_4", name: "Entrada HV (-)", label: "Entrada -", relX: 300, relY: 80 },
-          { id: "DCDCZHQ_2", name: "Salida 12V (+)", label: "Salida +", relX: 100, relY: 100 },
-          { id: "DCDCZHQ_3", name: "Salida 12V (-)", label: "Salida -", relX: 130, relY: 100 }
+        "x1": 292,
+        "y1": 195,
+        "x2": 312,
+        "y2": 195,
+        "color": "#FF7A00"
+      },
+      {
+        "x1": 544,
+        "y1": 195,
+        "x2": 564,
+        "y2": 195,
+        "color": "#FF7A00"
+      },
+      {
+        "x1": 824,
+        "y1": 195,
+        "x2": 844,
+        "y2": 195,
+        "color": "#FF7A00"
+      },
+      {
+        "x1": 1076,
+        "y1": 195,
+        "x2": 1096,
+        "y2": 195,
+        "color": "#FF7A00"
+      },
+      {
+        "x1": 1354,
+        "y1": 195,
+        "x2": 1374,
+        "y2": 195,
+        "color": "#FF7A00"
+      },
+      {
+        "x1": 1626,
+        "y1": 195,
+        "x2": 1646,
+        "y2": 195,
+        "color": "#FF7A00"
+      },
+      {
+        "x1": 176,
+        "y1": 362,
+        "x2": 176,
+        "y2": 402,
+        "color": "#FF7A00"
+      },
+      {
+        "x1": 310,
+        "y1": 526,
+        "x2": 334,
+        "y2": 526,
+        "color": "#FF7A00"
+      },
+      {
+        "x1": 1598,
+        "y1": 565,
+        "x2": 1620,
+        "y2": 565,
+        "color": "#06B6D4"
+      },
+      {
+        "x1": 314,
+        "y1": 896,
+        "x2": 338,
+        "y2": 896,
+        "color": "#00A3FF"
+      },
+      {
+        "x1": 1318,
+        "y1": 896,
+        "x2": 1340,
+        "y2": 896,
+        "color": "#10B981"
+      },
+      {
+        "x1": 1586,
+        "y1": 896,
+        "x2": 1608,
+        "y2": 896,
+        "color": "#10B981"
+      }
+    ],
+    "guidedStages": [
+      {
+        "stage": 1,
+        "title": {
+          "es": "Etapa 1/4 · Línea Troncal Positiva HV y Protecciones",
+          "en": "Stage 1/4 · Positive HV Trunk Line & Safety Devices",
+          "zh": "阶段 1/4 · 高压正极主干线与安全保护"
+        },
+        "rationale": {
+          "es": "La alta tensión positiva pasa siempre en serie por el paro de emergencia (MSD), el contactor DC y los fusibles antes de energizar el inversor [F30·s26, F38·s15].",
+          "en": "Positive HV always runs in series through the emergency switch (MSD), DC contactor, and fuses before energizing the inverter [F30·s26, F38·s15].",
+          "zh": "高压正极必须依次经过紧急断电开关(MSD)、直流接触器和高压熔断器后才能给逆变器供电 [F30·s26, F38·s15]。"
+        }
+      },
+      {
+        "stage": 2,
+        "title": {
+          "es": "Etapa 2/4 · Derivación HV al DC-DC y Retorno Negativo HV",
+          "en": "Stage 2/4 · HV Branch to DC-DC & Negative HV Return",
+          "zh": "阶段 2/4 · DC-DC高压支路与高压负极回路"
+        },
+        "rationale": {
+          "es": "El convertidor DC-DC toma alta tensión protegida por Fusible 1, mientras la regleta negativa cierra el retorno común de potencia [F78·s06].",
+          "en": "The DC-DC converter draws HV protected by Fuse 1, while the negative busbar closes the common power return [F78·s06].",
+          "zh": "DC-DC转换器通过熔断器1取高压电，负极汇流排闭合公共功率回路 [F78·s06]。"
+        }
+      },
+      {
+        "stage": 3,
+        "title": {
+          "es": "Etapa 3/4 · Red Auxiliar de 12V y Excitación del Contactor",
+          "en": "Stage 3/4 · 12V Auxiliary Bus & Contactor Coil Excitation",
+          "zh": "阶段 3/4 · 12V辅助电网与接触器线圈激励"
+        },
+        "rationale": {
+          "es": "Sin red de 12V y llave de encendido nadie energiza la bobina del contactor DC: la alta tensión permanece aislada por seguridad [F30·s48].",
+          "en": "Without the 12V bus and ignition key, the DC contactor coil stays de-energized and high voltage remains isolated [F30·s48].",
+          "zh": "没有12V低压电和点火开关信号，高压直流接触器线圈无法吸合，高压电保持安全隔离 [F30·s48]。"
+        }
+      },
+      {
+        "stage": 4,
+        "title": {
+          "es": "Etapa 4/4 · Propulsión Trifásica (U, V, W) y Arnés de Control",
+          "en": "Stage 4/4 · Three-Phase Propulsion (U, V, W) & Control Harness",
+          "zh": "阶段 4/4 · 三相驱动 (U, V, W) 与控制信号线束"
+        },
+        "rationale": {
+          "es": "El inversor entrega CA trifásica (U, V, W) al motor según la demanda de par recibida del pedal, selector PRND y tablero [F49·s15].",
+          "en": "The inverter feeds three-phase AC (U, V, W) to the motor according to torque commands from the pedal, PRND selector, and cluster [F49·s15].",
+          "zh": "逆变器根据加速踏板、档位开关和仪表的指令向电机输出U/V/W三相交流电 [F49·s15]。"
+        }
+      }
+    ],
+    "cableTypes": [
+      {
+        "id": "hv_pos",
+        "name": "Alta Tensión (+)",
+        "color": "#FF7A00",
+        "type": "Line",
+        "lineWidth": 4.5,
+        "desc": "Potencia HV positiva y fases de tracción (naranja)",
+        "nameI18n": {
+          "es": "Alta Tensión (+)",
+          "en": "High Voltage (+)",
+          "zh": "高压正极 (+)"
+        },
+        "descI18n": {
+          "es": "Potencia HV positiva y fases de tracción (naranja)",
+          "en": "Positive HV power & traction phases (orange)",
+          "zh": "高压正极与三相动力线（橙色）"
+        }
+      },
+      {
+        "id": "hv_neg",
+        "name": "Alta Tensión (-)",
+        "color": "#38BDF8",
+        "type": "Line",
+        "lineWidth": 4.5,
+        "desc": "Retorno de potencia HV negativo (azul cian HV)",
+        "nameI18n": {
+          "es": "Alta Tensión (-)",
+          "en": "High Voltage (-)",
+          "zh": "高压负极 (-)"
+        },
+        "descI18n": {
+          "es": "Retorno de potencia HV negativo (azul cian HV)",
+          "en": "Negative HV power return (HV cyan-blue)",
+          "zh": "高压负极回路（青蓝色）"
+        }
+      },
+      {
+        "id": "lv_pos",
+        "name": "Baja Tensión (+12V)",
+        "color": "#00A3FF",
+        "type": "Line",
+        "lineWidth": 3.5,
+        "desc": "Alimentación auxiliar positiva +12V (azul eléctrico)",
+        "nameI18n": {
+          "es": "Baja Tensión (+12V)",
+          "en": "Low Voltage (+12V)",
+          "zh": "低压电源 (+12V)"
+        },
+        "descI18n": {
+          "es": "Alimentación auxiliar positiva +12V (azul eléctrico)",
+          "en": "Auxiliary +12V positive supply (electric blue)",
+          "zh": "12V辅助正极供电（亮蓝色）"
+        }
+      },
+      {
+        "id": "lv_neg",
+        "name": "Masa / Retorno (-12V)",
+        "color": "#94A3B8",
+        "type": "Line",
+        "lineWidth": 3.5,
+        "desc": "Retorno negativo / chasis GND de 12V (gris plata)",
+        "nameI18n": {
+          "es": "Masa / Retorno (-12V)",
+          "en": "Ground / Return (-12V)",
+          "zh": "低压搭铁 (-12V)"
+        },
+        "descI18n": {
+          "es": "Retorno negativo / chasis GND de 12V (gris plata)",
+          "en": "12V negative return / chassis GND (silver grey)",
+          "zh": "12V负极搭铁回路（银灰色）"
+        }
+      },
+      {
+        "id": "mcu_harness",
+        "name": "Señales de Control",
+        "color": "#10B981",
+        "type": "Line",
+        "lineWidth": 3.5,
+        "desc": "Arnés de señales de pedal, selector y tablero (verde)",
+        "nameI18n": {
+          "es": "Señales de Control",
+          "en": "Control Signals",
+          "zh": "控制信号线束"
+        },
+        "descI18n": {
+          "es": "Arnés de señales de pedal, selector y tablero (verde)",
+          "en": "Pedal, gear selector & cluster signal harness (green)",
+          "zh": "踏板、档位与仪表控制信号（绿色）"
+        }
+      }
+    ],
+    "devices": [
+      {
+        "id": "DLDY",
+        "zone": "hv_distribution",
+        "name": "Batería de Tracción (HV)",
+        "desc": "Almacenamiento de alto voltaje (paquete de baterías de iones de litio) para la propulsión.",
+        "image": "img/bev_v2/DLDY.png",
+        "fallbackImage": "img/traction_battery.png",
+        "x": 60,
+        "y": 68,
+        "width": 230,
+        "height": 272,
+        "color": "#e53e3e",
+        "terminals": [
+          {
+            "id": "DLDY_2",
+            "name": "Polo Positivo (+)",
+            "label": "Positivo (+)",
+            "relX": 62,
+            "relY": 232,
+            "pinColor": "#EF4444"
+          },
+          {
+            "id": "DLDY_1",
+            "name": "Polo Negativo (-)",
+            "label": "Negativo (-)",
+            "relX": 168,
+            "relY": 232,
+            "pinColor": "#3B82F6"
+          }
         ]
       },
       {
-        id: "RDQ1",
-        name: "Fusible 1 (DC-DC)",
-        desc: "Protección contra sobrecorriente de entrada al convertidor DC-DC.",
-        image: "img/fuse.png",
-        x: 550, y: 170, width: 120, height: 50,
-        color: "#4a5568",
-        terminals: [
-          { id: "RDQ1_1", name: "Salida Fusible 1", label: "Salida", relX: 0, relY: 25 },
-          { id: "RDQ1_2", name: "Entrada Fusible 1", label: "Entrada", relX: 120, relY: 25 }
+        "id": "JJKG",
+        "zone": "hv_distribution",
+        "name": "Interruptor de Emergencia",
+        "desc": "Desconecta manualmente la línea de alta tensión ante incidentes o servicio técnico (MSD).",
+        "image": "img/bev_v2/JJKG.png",
+        "fallbackImage": "img/emergency_switch.png",
+        "x": 314,
+        "y": 68,
+        "width": 228,
+        "height": 272,
+        "color": "#c53030",
+        "terminals": [
+          {
+            "id": "JJKG_1",
+            "name": "Entrada desde Batería (+)",
+            "label": "Entrada",
+            "relX": 60,
+            "relY": 232,
+            "pinColor": "#FF7A00"
+          },
+          {
+            "id": "JJKG_2",
+            "name": "Salida a Contactor",
+            "label": "Salida",
+            "relX": 168,
+            "relY": 232,
+            "pinColor": "#FF7A00"
+          }
         ]
       },
       {
-        id: "DXLJQ1",
-        name: "Regleta Distribuidora Positiva",
-        desc: "Distribuye la línea positiva de alta tensión hacia el controlador y el convertidor DC-DC.",
-        image: "img/wire_connector.png",
-        x: 750, y: 170, width: 130, height: 70,
-        color: "#2d3748",
-        terminals: [
-          { id: "DXLJQ1_1", name: "Salida a DC-DC", label: "Salida", relX: 0, relY: 20 },
-          { id: "DXLJQ1_2", name: "Entrada Principal (+)", label: "Entrada +", relX: 65, relY: 70 },
-          { id: "DXLJQ1_3", name: "Salida a Controlador", label: "Salida", relX: 130, relY: 20 }
+        "id": "ZLJCQ",
+        "zone": "hv_distribution",
+        "name": "Contactor de Corriente Directa (DC)",
+        "desc": "Relé de potencia electromagnético de alta tensión que conmuta el suministro de la batería principal.",
+        "image": "img/bev_v2/ZLJCQ.png",
+        "fallbackImage": "img/dc_contactor.png",
+        "x": 566,
+        "y": 68,
+        "width": 256,
+        "height": 272,
+        "color": "#2b6cb0",
+        "terminals": [
+          {
+            "id": "ZLJCQ_1",
+            "name": "Contacto de Potencia Entrada (+)",
+            "label": "Potencia In",
+            "relX": 36,
+            "relY": 124,
+            "pinColor": "#FF7A00"
+          },
+          {
+            "id": "ZLJCQ_4",
+            "name": "Contacto de Potencia Salida (+)",
+            "label": "Potencia Out",
+            "relX": 220,
+            "relY": 124,
+            "pinColor": "#FF7A00"
+          },
+          {
+            "id": "ZLJCQ_2",
+            "name": "Bobina Control (+12V)",
+            "label": "Bobina (+)",
+            "relX": 68,
+            "relY": 232,
+            "pinColor": "#00A3FF"
+          },
+          {
+            "id": "ZLJCQ_3",
+            "name": "Bobina Control (-12V)",
+            "label": "Bobina (-)",
+            "relX": 188,
+            "relY": 232,
+            "pinColor": "#94A3B8"
+          }
         ]
       },
       {
-        id: "RDQ2",
-        name: "Fusible 2 (Controlador)",
-        desc: "Protección de alta corriente para la entrada de potencia del inversor/controlador.",
-        image: "img/fuse.png",
-        x: 950, y: 170, width: 120, height: 50,
-        color: "#4a5568",
-        terminals: [
-          { id: "RDQ2_1", name: "Entrada Fusible 2", label: "Entrada", relX: 0, relY: 25 },
-          { id: "RDQ2_2", name: "Salida Fusible 2", label: "Salida", relX: 120, relY: 45 }
+        "id": "RDQ3",
+        "zone": "hv_distribution",
+        "name": "Fusible 3 (Línea Principal HV)",
+        "desc": "Fusible maestro de protección del circuito principal de tracción.",
+        "image": "img/bev_v2/RDQ3.png",
+        "fallbackImage": "img/fuse.png",
+        "x": 846,
+        "y": 68,
+        "width": 228,
+        "height": 272,
+        "color": "#4a5568",
+        "terminals": [
+          {
+            "id": "RDQ3_1",
+            "name": "Entrada Fusible 3",
+            "label": "Entrada",
+            "relX": 62,
+            "relY": 232,
+            "pinColor": "#FF7A00"
+          },
+          {
+            "id": "RDQ3_2",
+            "name": "Salida Fusible 3",
+            "label": "Salida",
+            "relX": 166,
+            "relY": 232,
+            "pinColor": "#FF7A00"
+          }
         ]
       },
       {
-        id: "DY12V",
-        name: "Batería Auxiliar de 12V",
-        desc: "Suministra energía a los sistemas de control, computadoras, relés y contactores.",
-        image: "img/battery_12v.png",
-        x: 200, y: 300, width: 130, height: 70,
-        color: "#3182ce",
-        terminals: [
-          { id: "DY12V_1", name: "Alimentación de Control (+)", label: "Aux +", relX: 0, relY: 20 },
-          { id: "DY12V_2", name: "Terminal Positivo (+)", label: "+", relX: 25, relY: 0 },
-          { id: "DY12V_3", name: "Terminal Negativo (-)", label: "-", relX: 105, relY: 0 },
-          { id: "DY12V_4", name: "Retorno a Bobina Contactor (-)", label: "GND", relX: 130, relY: 20 }
+        "id": "DXLJQ1",
+        "zone": "hv_distribution",
+        "name": "Regleta Distribuidora Positiva",
+        "desc": "Distribuye la línea positiva de alta tensión hacia el controlador y el convertidor DC-DC.",
+        "image": "img/bev_v2/DXLJQ1.png",
+        "fallbackImage": "img/wire_connector.png",
+        "x": 1098,
+        "y": 68,
+        "width": 254,
+        "height": 272,
+        "color": "#2d3748",
+        "terminals": [
+          {
+            "id": "DXLJQ1_2",
+            "name": "Entrada Principal (+)",
+            "label": "Entrada (+)",
+            "relX": 42,
+            "relY": 232,
+            "pinColor": "#EF4444"
+          },
+          {
+            "id": "DXLJQ1_1",
+            "name": "Salida a DC-DC",
+            "label": "DC-DC (+)",
+            "relX": 127,
+            "relY": 232,
+            "pinColor": "#FF7A00"
+          },
+          {
+            "id": "DXLJQ1_3",
+            "name": "Salida a Controlador",
+            "label": "Control (+)",
+            "relX": 212,
+            "relY": 232,
+            "pinColor": "#FF7A00"
+          }
         ]
       },
       {
-        id: "DXLJQ2",
-        name: "Regleta Distribuidora Negativa",
-        desc: "Punto de unión común para el retorno de potencia negativo de alta tensión.",
-        image: "img/wire_connector.png",
-        x: 850, y: 270, width: 130, height: 63,
-        color: "#2d3748",
-        terminals: [
-          { id: "DXLJQ2_1", name: "Retorno DC-DC (-)", label: "DC-DC (-)", relX: 0, relY: 20 },
-          { id: "DXLJQ2_2", name: "Retorno Batería Tracción (-)", label: "Bat. Trac (-)", relX: 65, relY: 63 },
-          { id: "DXLJQ2_3", name: "Retorno Controlador (-)", label: "Controlador (-)", relX: 130, relY: 20 }
+        "id": "DXLJQ2",
+        "zone": "hv_distribution",
+        "name": "Regleta Distribuidora Negativa",
+        "desc": "Punto de unión común para el retorno de potencia negativo de alta tensión.",
+        "image": "img/bev_v2/DXLJQ2.png",
+        "fallbackImage": "img/wire_connector.png",
+        "x": 1376,
+        "y": 68,
+        "width": 248,
+        "height": 272,
+        "color": "#2d3748",
+        "terminals": [
+          {
+            "id": "DXLJQ2_2",
+            "name": "Retorno Batería Tracción (-)",
+            "label": "Bat. (-)",
+            "relX": 42,
+            "relY": 232,
+            "pinColor": "#3B82F6"
+          },
+          {
+            "id": "DXLJQ2_1",
+            "name": "Retorno DC-DC (-)",
+            "label": "DC-DC (-)",
+            "relX": 124,
+            "relY": 232,
+            "pinColor": "#3B82F6"
+          },
+          {
+            "id": "DXLJQ2_3",
+            "name": "Retorno Controlador (-)",
+            "label": "Control (-)",
+            "relX": 206,
+            "relY": 232,
+            "pinColor": "#3B82F6"
+          }
         ]
       },
       {
-        id: "JDQKG",
-        name: "Interruptor de Relé (Llave)",
-        desc: "Permite activar el circuito de control de 12V al encender el vehículo.",
-        image: "img/relay_switch.png",
-        x: 455, y: 350, width: 60, height: 60,
-        color: "#4a5568",
-        terminals: [
-          { id: "JDQKG_1", name: "Entrada de Control Relé", label: "Entrada", relX: 10, relY: 60 },
-          { id: "JDQKG_2", name: "Salida a Contactor", label: "Salida", relX: 50, relY: 60 }
+        "id": "RDQ2",
+        "zone": "hv_distribution",
+        "name": "Fusible 2 (Controlador)",
+        "desc": "Protección de alta corriente para la entrada de potencia del inversor/controlador.",
+        "image": "img/bev_v2/RDQ2.png",
+        "fallbackImage": "img/fuse.png",
+        "x": 1648,
+        "y": 68,
+        "width": 214,
+        "height": 272,
+        "color": "#4a5568",
+        "terminals": [
+          {
+            "id": "RDQ2_1",
+            "name": "Entrada Fusible 2",
+            "label": "Entrada",
+            "relX": 56,
+            "relY": 232,
+            "pinColor": "#FF7A00"
+          },
+          {
+            "id": "RDQ2_2",
+            "name": "Salida Fusible 2",
+            "label": "Salida",
+            "relX": 158,
+            "relY": 232,
+            "pinColor": "#FF7A00"
+          }
         ]
       },
       {
-        id: "DLDY",
-        name: "Batería de Tracción (HV)",
-        desc: "Almacenamiento de alto voltaje (paquete de baterías de iones de litio) para la propulsión.",
-        image: "img/traction_battery.png",
-        x: 80, y: 530, width: 140, height: 60,
-        color: "#e53e3e",
-        terminals: [
-          { id: "DLDY_1", name: "Polo Negativo (-)", label: "-", relX: 15, relY: 60 },
-          { id: "DLDY_2", name: "Polo Positivo (+)", label: "+", relX: 140, relY: 10 }
+        "id": "DCDCZHQ",
+        "zone": "hv_dcdc_branch",
+        "name": "Convertidor DC-DC",
+        "desc": "Reduce el alto voltaje de tracción a 12V DC para alimentar accesorios y cargar la batería auxiliar.",
+        "image": "img/bev_v2/DCDCZHQ.png",
+        "fallbackImage": "img/dcdc_converter.png",
+        "x": 54,
+        "y": 406,
+        "width": 254,
+        "height": 240,
+        "color": "#2a6f97",
+        "terminals": [
+          {
+            "id": "DCDCZHQ_1",
+            "name": "Entrada HV (+)",
+            "label": "HV (+)",
+            "relX": 40,
+            "relY": 204,
+            "pinColor": "#EF4444"
+          },
+          {
+            "id": "DCDCZHQ_4",
+            "name": "Entrada HV (-)",
+            "label": "HV (-)",
+            "relX": 98,
+            "relY": 204,
+            "pinColor": "#3B82F6"
+          },
+          {
+            "id": "DCDCZHQ_2",
+            "name": "Salida 12V (+)",
+            "label": "LV (+)",
+            "relX": 158,
+            "relY": 204,
+            "pinColor": "#00A3FF"
+          },
+          {
+            "id": "DCDCZHQ_3",
+            "name": "Salida 12V (-)",
+            "label": "LV (-)",
+            "relX": 214,
+            "relY": 204,
+            "pinColor": "#94A3B8"
+          }
         ]
       },
       {
-        id: "JJKG",
-        name: "Interruptor de Emergencia",
-        desc: "Desconecta manualmente la línea de alta tensión ante incidentes o servicio técnico (MSD).",
-        image: "img/emergency_switch.png",
-        x: 320, y: 500, width: 70, height: 70,
-        color: "#c53030",
-        terminals: [
-          { id: "JJKG_1", name: "Entrada desde Batería (+)", label: "Entrada", relX: 0, relY: 35 },
-          { id: "JJKG_2", name: "Salida a Contactor", label: "Salida", relX: 70, relY: 35 }
+        "id": "RDQ1",
+        "zone": "hv_dcdc_branch",
+        "name": "Fusible 1 (DC-DC)",
+        "desc": "Protección contra sobrecorriente de entrada al convertidor DC-DC.",
+        "image": "img/bev_v2/RDQ1.png",
+        "fallbackImage": "img/fuse.png",
+        "x": 336,
+        "y": 406,
+        "width": 230,
+        "height": 240,
+        "color": "#4a5568",
+        "terminals": [
+          {
+            "id": "RDQ1_2",
+            "name": "Entrada Fusible 1",
+            "label": "Entrada",
+            "relX": 62,
+            "relY": 204,
+            "pinColor": "#FF7A00"
+          },
+          {
+            "id": "RDQ1_1",
+            "name": "Salida Fusible 1",
+            "label": "Salida",
+            "relX": 168,
+            "relY": 204,
+            "pinColor": "#FF7A00"
+          }
         ]
       },
       {
-        id: "ZLJCQ",
-        name: "Contactor de Corriente Directa (DC)",
-        desc: "Relé de potencia electromagnético de alta tensión que conmuta el suministro de la batería principal.",
-        image: "img/dc_contactor.png",
-        x: 500, y: 500, width: 140, height: 80,
-        color: "#2b6cb0",
-        terminals: [
-          { id: "ZLJCQ_1", name: "Contacto de Potencia Entrada (+)", label: "Potencia In", relX: 0, relY: 20 },
-          { id: "ZLJCQ_2", name: "Bobina Control (+12V)", label: "Bobina +", relX: 35, relY: 0 },
-          { id: "ZLJCQ_3", name: "Bobina Control (-12V)", label: "Bobina -", relX: 105, relY: 0 },
-          { id: "ZLJCQ_4", name: "Contacto de Potencia Salida (+)", label: "Potencia Out", relX: 140, relY: 20 }
+        "id": "DDJKZQ",
+        "zone": "propulsion",
+        "name": "Controlador / Inversor (MCU)",
+        "desc": "Convierte DC a AC trifásica y controla torque, velocidad y frenado regenerativo.",
+        "image": "img/bev_v2/DDJKZQ.png",
+        "fallbackImage": "img/motor_controller.png",
+        "x": 1304,
+        "y": 448,
+        "width": 292,
+        "height": 240,
+        "color": "#2b6cb0",
+        "terminals": [
+          {
+            "id": "DDJKZQ_4",
+            "name": "Alimentación DC (+)",
+            "label": "DC (+)",
+            "relX": 30,
+            "relY": 204,
+            "pinColor": "#EF4444"
+          },
+          {
+            "id": "DDJKZQ_2",
+            "name": "Alimentación DC (-)",
+            "label": "DC (-)",
+            "relX": 78,
+            "relY": 204,
+            "pinColor": "#3B82F6"
+          },
+          {
+            "id": "DDJKZQ_5",
+            "name": "Fase de Potencia U",
+            "label": "U",
+            "relX": 126,
+            "relY": 204,
+            "pinColor": "#10B981"
+          },
+          {
+            "id": "DDJKZQ_3",
+            "name": "Fase de Potencia V",
+            "label": "V",
+            "relX": 172,
+            "relY": 204,
+            "pinColor": "#10B981"
+          },
+          {
+            "id": "DDJKZQ_1",
+            "name": "Fase de Potencia W",
+            "label": "W",
+            "relX": 218,
+            "relY": 204,
+            "pinColor": "#10B981"
+          },
+          {
+            "id": "DDJKZQ_6",
+            "name": "Puerto de Arnés de Señales",
+            "label": "Arnés",
+            "relX": 264,
+            "relY": 204,
+            "pinColor": "#10B981"
+          }
         ]
       },
       {
-        id: "RDQ3",
-        name: "Fusible 3 (Línea Principal HV)",
-        desc: "Fusible maestro de protección del circuito principal de tracción.",
-        image: "img/fuse.png",
-        x: 750, y: 500, width: 120, height: 50,
-        color: "#4a5568",
-        terminals: [
-          { id: "RDQ3_1", name: "Entrada Fusible 3", label: "Entrada", relX: 0, relY: 25 },
-          { id: "RDQ3_2", name: "Salida Fusible 3", label: "Salida", relX: 65, relY: 0 }
+        "id": "DDJ",
+        "zone": "propulsion",
+        "name": "Motor Eléctrico Trifásico",
+        "desc": "Motor síncrono o de inducción trifásico que transforma energía eléctrica en tracción mecánica.",
+        "image": "img/bev_v2/DDJ.png",
+        "fallbackImage": "img/electric_motor.png",
+        "x": 1622,
+        "y": 448,
+        "width": 242,
+        "height": 240,
+        "color": "#2c5282",
+        "terminals": [
+          {
+            "id": "DDJ_1",
+            "name": "Terminal Fase U",
+            "label": "U",
+            "relX": 56,
+            "relY": 204,
+            "pinColor": "#EF4444"
+          },
+          {
+            "id": "DDJ_2",
+            "name": "Terminal Fase V",
+            "label": "V",
+            "relX": 121,
+            "relY": 204,
+            "pinColor": "#3B82F6"
+          },
+          {
+            "id": "DDJ_3",
+            "name": "Terminal Fase W",
+            "label": "W",
+            "relX": 186,
+            "relY": 204,
+            "pinColor": "#06B6D4"
+          }
         ]
       },
       {
-        id: "DDJKZQ",
-        name: "Controlador de Motor (Inversor MCU)",
-        desc: "Convierte DC a AC trifásica y controla torque, velocidad y frenado regenerativo.",
-        image: "img/motor_controller.png",
-        x: 950, y: 550, width: 180, height: 100,
-        color: "#2b6cb0",
-        terminals: [
-          { id: "DDJKZQ_1", name: "Fase de Potencia W", label: "W", relX: 30, relY: 0 },
-          { id: "DDJKZQ_2", name: "Alimentación DC (-)", label: "-", relX: 60, relY: 0 },
-          { id: "DDJKZQ_3", name: "Fase de Potencia V", label: "V", relX: 90, relY: 0 },
-          { id: "DDJKZQ_4", name: "Alimentación DC (+)", label: "+", relX: 120, relY: 0 },
-          { id: "DDJKZQ_5", name: "Fase de Potencia U", label: "U", relX: 150, relY: 0 },
-          { id: "DDJKZQ_6", name: "Puerto de Arnés de Señales", label: "Arnés", relX: 90, relY: 100 }
+        "id": "DY12V",
+        "zone": "aux_12v",
+        "name": "Batería Auxiliar de 12V",
+        "desc": "Suministra energía a los sistemas de control, computadoras, relés y contactores.",
+        "image": "img/bev_v2/DY12V.png",
+        "fallbackImage": "img/battery_12v.png",
+        "x": 56,
+        "y": 780,
+        "width": 256,
+        "height": 236,
+        "color": "#3182ce",
+        "terminals": [
+          {
+            "id": "DY12V_2",
+            "name": "Terminal Positivo (+)",
+            "label": "Carga (+)",
+            "relX": 38,
+            "relY": 200,
+            "pinColor": "#EF4444"
+          },
+          {
+            "id": "DY12V_1",
+            "name": "Alimentación de Control (+)",
+            "label": "Aux (+)",
+            "relX": 96,
+            "relY": 200,
+            "pinColor": "#00A3FF"
+          },
+          {
+            "id": "DY12V_3",
+            "name": "Terminal Negativo (-)",
+            "label": "Carga (-)",
+            "relX": 158,
+            "relY": 200,
+            "pinColor": "#94A3B8"
+          },
+          {
+            "id": "DY12V_4",
+            "name": "Retorno a Bobina Contactor (-)",
+            "label": "GND (-)",
+            "relX": 216,
+            "relY": 200,
+            "pinColor": "#94A3B8"
+          }
         ]
       },
       {
-        id: "DDJ",
-        name: "Motor Eléctrico Trifásico",
-        desc: "Motor síncrono o de inducción trifásico que transforma energía eléctrica en tracción mecánica.",
-        image: "img/electric_motor.png",
-        x: 1170, y: 400, width: 200, height: 120,
-        color: "#2c5282",
-        terminals: [
-          { id: "DDJ_1", name: "Terminal Fase U", label: "U", relX: 100, relY: 0 },
-          { id: "DDJ_2", name: "Terminal Fase V", label: "V", relX: 130, relY: 0 },
-          { id: "DDJ_3", name: "Terminal Fase W", label: "W", relX: 160, relY: 0 }
+        "id": "JDQKG",
+        "zone": "aux_12v",
+        "name": "Interruptor de Encendido (Llave)",
+        "desc": "Permite activar el circuito de control de 12V al encender el vehículo.",
+        "image": "img/bev_v2/JDQKG.png",
+        "fallbackImage": "img/relay_switch.png",
+        "x": 340,
+        "y": 780,
+        "width": 254,
+        "height": 236,
+        "color": "#4a5568",
+        "terminals": [
+          {
+            "id": "JDQKG_1",
+            "name": "Entrada de Control Relé",
+            "label": "Entrada",
+            "relX": 68,
+            "relY": 200,
+            "pinColor": "#00A3FF"
+          },
+          {
+            "id": "JDQKG_2",
+            "name": "Salida a Contactor",
+            "label": "Salida",
+            "relX": 186,
+            "relY": 200,
+            "pinColor": "#00A3FF"
+          }
         ]
       },
       {
-        id: "JSTB",
-        name: "Pedal de Acelerador",
-        desc: "Sensor de posición de acelerador (APP) que envía la solicitud de par al controlador.",
-        image: "img/accelerator_pedal.png",
-        x: 200, y: 700, width: 80, height: 100,
-        color: "#718096",
-        terminals: [
-          { id: "JSTB", name: "Salida Señal Acelerador", label: "Señal", relX: 80, relY: 15 }
+        "id": "JSTB",
+        "zone": "control_signal",
+        "name": "Pedal de Acelerador",
+        "desc": "Sensor de posición de acelerador (APP) que envía la solicitud de par al controlador.",
+        "image": "img/bev_v2/JSTB.png",
+        "fallbackImage": "img/accelerator_pedal.png",
+        "x": 1072,
+        "y": 780,
+        "width": 244,
+        "height": 236,
+        "color": "#718096",
+        "terminals": [
+          {
+            "id": "JSTB",
+            "name": "Salida Señal Acelerador",
+            "label": "Señal",
+            "relX": 122,
+            "relY": 200,
+            "pinColor": "#10B981"
+          }
         ]
       },
       {
-        id: "DWKG",
-        name: "Selector de Marchas",
-        desc: "Palanca o mando selector de marcha (Park, Reverse, Neutral, Drive).",
-        image: "img/gear_switch.png",
-        x: 500, y: 700, width: 100, height: 100,
-        color: "#718096",
-        terminals: [
-          { id: "DWKG", name: "Salida Señal Marcha", label: "Señal", relX: 100, relY: 15 }
+        "id": "DWKG",
+        "zone": "control_signal",
+        "name": "Selector de Marchas",
+        "desc": "Palanca o mando selector de marcha (Park, Reverse, Neutral, Drive).",
+        "image": "img/bev_v2/DWKG.png",
+        "fallbackImage": "img/gear_switch.png",
+        "x": 1342,
+        "y": 780,
+        "width": 242,
+        "height": 236,
+        "color": "#718096",
+        "terminals": [
+          {
+            "id": "DWKG",
+            "name": "Salida Señal Marcha",
+            "label": "Señal",
+            "relX": 121,
+            "relY": 200,
+            "pinColor": "#10B981"
+          }
         ]
       },
       {
-        id: "YB",
-        name: "Tablero de Instrumentos",
-        desc: "Cluster digital que indica velocidad, nivel de carga (SOC), potencia y alertas.",
-        image: "img/dashboard.png",
-        x: 800, y: 700, width: 100, height: 50,
-        color: "#718096",
-        terminals: [
-          { id: "YB", name: "Entrada Señal Tablero", label: "Señal", relX: 100, relY: 15 }
+        "id": "YB",
+        "zone": "control_signal",
+        "name": "Tablero de Instrumentos",
+        "desc": "Cluster digital que indica velocidad, nivel de carga (SOC), potencia y alertas.",
+        "image": "img/bev_v2/YB.png",
+        "fallbackImage": "img/dashboard.png",
+        "x": 1610,
+        "y": 780,
+        "width": 254,
+        "height": 236,
+        "color": "#718096",
+        "terminals": [
+          {
+            "id": "YB",
+            "name": "Entrada Señal Tablero",
+            "label": "Señal",
+            "relX": 127,
+            "relY": 200,
+            "pinColor": "#10B981"
+          }
         ]
       }
     ],
-    // Respuestas válidas de conexiones en Page3
-    answers: [
-      { from: "DCDCZHQ_1", to: "RDQ1_1", color: "#e63946", type: "Line", name: "Entrada DC-DC a Fusible 1" },
-      { from: "DCDCZHQ_4", to: "DXLJQ2_1", color: "#1d2a3a", type: "Line", name: "Negativo DC-DC a Distribuidor Negativo" },
-      { from: "DCDCZHQ_3", to: "DY12V_3", color: "#6c757d", type: "Line", name: "Salida Negativa DC-DC a Batería 12V (-)" },
-      { from: "DCDCZHQ_2", to: "DY12V_2", color: "#9b5de5", type: "Line", name: "Salida Positiva DC-DC a Batería 12V (+)" },
-      { from: "DY12V_1", to: "JDQKG_1", color: "#9b5de5", type: "Line", name: "Batería 12V a Entrada Relé de Control" },
-      { from: "DY12V_4", to: "ZLJCQ_3", color: "#6c757d", type: "Line", name: "Masa Batería 12V a Bobina Contactor (-)" },
-      { from: "JDQKG_2", to: "ZLJCQ_2", color: "#9b5de5", type: "Line", name: "Salida Relé a Bobina Contactor (+)" },
-      { from: "RDQ1_2", to: "DXLJQ1_1", color: "#e63946", type: "Line", name: "Entrada Fusible 1 a Distribuidor Positivo" },
-      { from: "DXLJQ1_3", to: "RDQ2_1", color: "#e63946", type: "Line", name: "Distribuidor Positivo a Fusible 2" },
-      { from: "RDQ2_2", to: "DDJKZQ_4", color: "#e63946", type: "Line", name: "Salida Fusible 2 a Entrada (+) Controlador" },
-      { from: "DDJKZQ_1", to: "DDJ_3", color: "#e63946", type: "Line", name: "Fase W Controlador a Fase W Motor" },
-      { from: "DDJKZQ_3", to: "DDJ_2", color: "#e63946", type: "Line", name: "Fase V Controlador a Fase V Motor" },
-      { from: "DDJKZQ_5", to: "DDJ_1", color: "#e63946", type: "Line", name: "Fase U Controlador a Fase U Motor" },
-      { from: "DXLJQ1_2", to: "RDQ3_2", color: "#e63946", type: "Line", name: "Distribuidor Positivo a Fusible Principal 3" },
-      { from: "ZLJCQ_4", to: "RDQ3_1", color: "#e63946", type: "Line", name: "Salida Contactor DC a Entrada Fusible 3" },
-      { from: "JJKG_2", to: "ZLJCQ_1", color: "#e63946", type: "Line", name: "Salida Emergencia a Entrada Contactor DC" },
-      { from: "DLDY_2", to: "JJKG_1", color: "#e63946", type: "Line", name: "Batería Tracción (+) a Entrada Emergencia" },
-      { from: "DLDY_1", to: "DXLJQ2_2", color: "#1d2a3a", type: "Line", name: "Batería Tracción (-) a Distribuidor Negativo" },
-      { from: "DXLJQ2_3", to: "DDJKZQ_2", color: "#1d2a3a", type: "Line", name: "Distribuidor Negativo a Entrada (-) Controlador" },
-      { from: "JSTB", to: "DDJKZQ_6", color: "#0077b6", type: "Line", name: "Pedal Acelerador a Arnés del Controlador" },
-      { from: "DWKG", to: "DDJKZQ_6", color: "#0077b6", type: "Line", name: "Selector de Marchas a Arnés del Controlador" },
-      { from: "YB", to: "DDJKZQ_6", color: "#0077b6", type: "Line", name: "Tablero a Arnés del Controlador" }
+    "answers": [
+      {
+        "step": 1,
+        "stage": 1,
+        "from": "DLDY_2",
+        "to": "JJKG_1",
+        "cableId": "hv_pos",
+        "color": "#FF7A00",
+        "type": "Line",
+        "name": "Batería Tracción (+) a Entrada Emergencia"
+      },
+      {
+        "step": 2,
+        "stage": 1,
+        "from": "JJKG_2",
+        "to": "ZLJCQ_1",
+        "cableId": "hv_pos",
+        "color": "#FF7A00",
+        "type": "Line",
+        "name": "Salida Emergencia a Entrada Contactor DC"
+      },
+      {
+        "step": 3,
+        "stage": 1,
+        "from": "ZLJCQ_4",
+        "to": "RDQ3_1",
+        "cableId": "hv_pos",
+        "color": "#FF7A00",
+        "type": "Line",
+        "name": "Salida Contactor DC a Entrada Fusible 3"
+      },
+      {
+        "step": 4,
+        "stage": 1,
+        "from": "RDQ3_2",
+        "to": "DXLJQ1_2",
+        "cableId": "hv_pos",
+        "color": "#FF7A00",
+        "type": "Line",
+        "name": "Salida Fusible Principal 3 a Distribuidor Positivo"
+      },
+      {
+        "step": 5,
+        "stage": 1,
+        "from": "DXLJQ1_3",
+        "to": "RDQ2_1",
+        "cableId": "hv_pos",
+        "color": "#FF7A00",
+        "type": "Line",
+        "name": "Distribuidor Positivo a Fusible 2"
+      },
+      {
+        "step": 6,
+        "stage": 1,
+        "from": "RDQ2_2",
+        "to": "DDJKZQ_4",
+        "cableId": "hv_pos",
+        "color": "#FF7A00",
+        "type": "Line",
+        "name": "Salida Fusible 2 a Entrada (+) Controlador"
+      },
+      {
+        "step": 7,
+        "stage": 2,
+        "from": "DXLJQ1_1",
+        "to": "RDQ1_2",
+        "cableId": "hv_pos",
+        "color": "#FF7A00",
+        "type": "Line",
+        "name": "Distribuidor Positivo a Entrada Fusible 1"
+      },
+      {
+        "step": 8,
+        "stage": 2,
+        "from": "RDQ1_1",
+        "to": "DCDCZHQ_1",
+        "cableId": "hv_pos",
+        "color": "#FF7A00",
+        "type": "Line",
+        "name": "Salida Fusible 1 a Entrada HV (+) DC-DC"
+      },
+      {
+        "step": 9,
+        "stage": 2,
+        "from": "DLDY_1",
+        "to": "DXLJQ2_2",
+        "cableId": "hv_neg",
+        "color": "#38BDF8",
+        "type": "Line",
+        "name": "Batería Tracción (-) a Distribuidor Negativo"
+      },
+      {
+        "step": 10,
+        "stage": 2,
+        "from": "DXLJQ2_1",
+        "to": "DCDCZHQ_4",
+        "cableId": "hv_neg",
+        "color": "#38BDF8",
+        "type": "Line",
+        "name": "Distribuidor Negativo a Entrada HV (-) DC-DC"
+      },
+      {
+        "step": 11,
+        "stage": 2,
+        "from": "DXLJQ2_3",
+        "to": "DDJKZQ_2",
+        "cableId": "hv_neg",
+        "color": "#38BDF8",
+        "type": "Line",
+        "name": "Distribuidor Negativo a Entrada (-) Controlador"
+      },
+      {
+        "step": 12,
+        "stage": 3,
+        "from": "DCDCZHQ_2",
+        "to": "DY12V_2",
+        "cableId": "lv_pos",
+        "color": "#00A3FF",
+        "type": "Line",
+        "name": "Salida Positiva DC-DC a Batería 12V (+)"
+      },
+      {
+        "step": 13,
+        "stage": 3,
+        "from": "DCDCZHQ_3",
+        "to": "DY12V_3",
+        "cableId": "lv_neg",
+        "color": "#94A3B8",
+        "type": "Line",
+        "name": "Salida Negativa DC-DC a Batería 12V (-)"
+      },
+      {
+        "step": 14,
+        "stage": 3,
+        "from": "DY12V_1",
+        "to": "JDQKG_1",
+        "cableId": "lv_pos",
+        "color": "#00A3FF",
+        "type": "Line",
+        "name": "Batería 12V Aux (+) a Entrada Llave de Encendido"
+      },
+      {
+        "step": 15,
+        "stage": 3,
+        "from": "JDQKG_2",
+        "to": "ZLJCQ_2",
+        "cableId": "lv_pos",
+        "color": "#00A3FF",
+        "type": "Line",
+        "name": "Salida Llave a Bobina Contactor (+)"
+      },
+      {
+        "step": 16,
+        "stage": 3,
+        "from": "DY12V_4",
+        "to": "ZLJCQ_3",
+        "cableId": "lv_neg",
+        "color": "#94A3B8",
+        "type": "Line",
+        "name": "Masa Batería 12V a Bobina Contactor (-)"
+      },
+      {
+        "step": 17,
+        "stage": 4,
+        "from": "DDJKZQ_5",
+        "to": "DDJ_1",
+        "cableId": "hv_pos",
+        "color": "#FF7A00",
+        "type": "Line",
+        "name": "Fase U Controlador a Fase U Motor"
+      },
+      {
+        "step": 18,
+        "stage": 4,
+        "from": "DDJKZQ_3",
+        "to": "DDJ_2",
+        "cableId": "hv_pos",
+        "color": "#FF7A00",
+        "type": "Line",
+        "name": "Fase V Controlador a Fase V Motor"
+      },
+      {
+        "step": 19,
+        "stage": 4,
+        "from": "DDJKZQ_1",
+        "to": "DDJ_3",
+        "cableId": "hv_pos",
+        "color": "#FF7A00",
+        "type": "Line",
+        "name": "Fase W Controlador a Fase W Motor"
+      },
+      {
+        "step": 20,
+        "stage": 4,
+        "from": "JSTB",
+        "to": "DDJKZQ_6",
+        "cableId": "mcu_harness",
+        "color": "#10B981",
+        "type": "Line",
+        "name": "Pedal Acelerador a Arnés del Controlador"
+      },
+      {
+        "step": 21,
+        "stage": 4,
+        "from": "DWKG",
+        "to": "DDJKZQ_6",
+        "cableId": "mcu_harness",
+        "color": "#10B981",
+        "type": "Line",
+        "name": "Selector de Marchas a Arnés del Controlador"
+      },
+      {
+        "step": 22,
+        "stage": 4,
+        "from": "YB",
+        "to": "DDJKZQ_6",
+        "cableId": "mcu_harness",
+        "color": "#10B981",
+        "type": "Line",
+        "name": "Tablero a Arnés del Controlador"
+      }
     ]
   },
 

@@ -205,6 +205,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function openModule(moduleKey) {
+    const isBevV2 = moduleKey === "bevWiring";
+    if (views.simulator) {
+      views.simulator.classList.toggle("is-bev-v2", isBevV2);
+    }
+    const guidedBtn = document.getElementById("btn_guided_mode");
+    if (guidedBtn) {
+      guidedBtn.hidden = !isBevV2;
+      guidedBtn.classList.remove("is-active");
+    }
+
     simulator.loadModule(moduleKey);
     if (window.DidakSimTracker) {
       window.DidakSimTracker.start(moduleKey, { runMode: "practice" });
@@ -408,6 +418,10 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btn_undo")?.addEventListener("click", () => simulator.undo());
   document.getElementById("btn_clear")?.addEventListener("click", () => simulator.clear());
   document.getElementById("btn_solution")?.addEventListener("click", () => simulator.toggleSolution());
+  document.getElementById("btn_guided_mode")?.addEventListener("click", () => {
+    sounds.playClick();
+    simulator.toggleGuidedMode();
+  });
 
   const deleteModeBtn = document.getElementById("btn_delete_mode");
   if (deleteModeBtn) {
@@ -459,11 +473,17 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("sim:langchange", () => {
     if (simulator.moduleKey) {
       updateSimulatorHeaderAndCables(simulator.moduleKey);
+      if (typeof simulator.renderBackdropAndZones === "function") {
+        simulator.renderBackdropAndZones();
+      }
       simulator.renderDevices();
       if (simulator.lastValidation) {
         simulator.validate();
       } else {
         simulator.renderLines();
+      }
+      if (simulator.isGuidedMode && typeof simulator.updateGuidedHighlight === "function") {
+        simulator.updateGuidedHighlight(false);
       }
     }
   });

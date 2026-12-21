@@ -1,5 +1,14 @@
 # CHANGELOG · Didaktikos Electromovilidad
 
+## v2.9.0 — 21 de diciembre de 2026 · Nueva Interfaz Panorámica 16:9 BEV v2 y Tour Interactivo Trilingüe
+
+### Simulador de Cableado BEV v2 (`web/js/data.js`, `web/js/simulator.js`, `web/css/bev_wiring_v2.css`, `web/img/bev_v2/`)
+- Publicados **16 sprites isométricos 3D RGBA**, silueta **X-Ray** (`car_xray_glow.webp` + fallback `.png`) y cuadrícula técnica en `web/img/bev_v2/`, además de la maqueta de referencia en `docs/capturas/bev-v2-maqueta.webp`.
+- Actualizado `SIMULATOR_DATA.bevWiring` a `layoutVariant: "bev_panoramic_v2"` (`1920×1080`) con **5 zonas**, **12 flechas de flujo**, **5 tipos de cable**, **16 dispositivos**, **42 bornes** con `pinColor` (0 ocurrencias de `"Eatrada"`, bornes completos en `DXLJQ1`, `DXLJQ2`, `ZLJCQ`, `DCDCZHQ`, `DDJKZQ` y `DY12V`) y **22 conexiones** en **4 etapas guiadas**.
+- Implementado motor SVG unificado (`#layer_grid` → `#layer_backdrop` → `#layer_zones` → `#layer_devices` → `#layer_cables` → `#layer_pins`), validación por `cableId` + curvas Bézier suaves y **`▶ MODO GUIADO`** interactivo (`#btn_guided_mode`) con paridad trilingüe `es`/`en`/`zh` en `web/js/i18n.js`, preservando cero regresión en `bevPrinciples`, `hybridSeries`, `hybridParallel` y `hybridCombined`.
+
+---
+
 ## v2.8.0 — 20 de diciembre de 2026 · Wiki v3 (29 artículos, 91 imágenes y 22 animaciones didácticas)
 
 ### Contenido, imágenes y animaciones (`wiki/`, `site/media/wiki/`, `web/js/notes_renderer.js`)

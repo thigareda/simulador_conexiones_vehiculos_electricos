@@ -92,6 +92,12 @@
       sim_btn_clear_title: "Borrar todas las conexiones del lienzo",
       sim_btn_solution: "👁 Ver Solución",
       sim_btn_solution_title: "Mostrar/Ocultar diagrama con las conexiones correctas",
+      sim_btn_guided: "▶ MODO GUIADO",
+      sim_btn_guided_active: "⏸ MODO GUIADO (Activo)",
+      sim_btn_guided_title: "Activa el recorrido paso a paso de las 22 conexiones",
+      sim_status_guided_off: "Modo guiado desactivado. Puedes continuar conectando libremente.",
+      sim_guided_step_fmt: "Paso {0}/{1} · {2}: Conecta {3} con {4} — {5}",
+      sim_guided_complete: "¡Excelente! Completaste las 22 conexiones del recorrido guiado.",
       sim_sidebar_cables: "⚡ Tipo de Cable / Conexión",
       sim_sidebar_desc: "📋 Descripción Técnica",
       sim_sidebar_help: "💡 Instrucciones Rápidas",
@@ -269,6 +275,12 @@
       sim_btn_clear_title: "Remove all connections from the canvas",
       sim_btn_solution: "👁 Show Solution",
       sim_btn_solution_title: "Show/Hide official wiring diagram",
+      sim_btn_guided: "▶ GUIDED MODE",
+      sim_btn_guided_active: "⏸ GUIDED MODE (Active)",
+      sim_btn_guided_title: "Start step-by-step walkthrough of all 22 connections",
+      sim_status_guided_off: "Guided mode disabled. You may continue wiring freely.",
+      sim_guided_step_fmt: "Step {0}/{1} · {2}: Connect {3} to {4} — {5}",
+      sim_guided_complete: "Excellent! You completed all 22 connections in Guided Mode.",
       sim_sidebar_cables: "⚡ Wire / Connection Type",
       sim_sidebar_desc: "📋 Technical Description",
       sim_sidebar_help: "💡 Quick Instructions",
@@ -446,6 +458,12 @@
       sim_btn_clear_title: "清除画布上的所有连接",
       sim_btn_solution: "👁 查看标准答案",
       sim_btn_solution_title: "显示或隐藏官方标准接线图",
+      sim_btn_guided: "▶ 引导模式",
+      sim_btn_guided_active: "⏸ 引导模式（运行中）",
+      sim_btn_guided_title: "启动全部 22 条接线的分步引导练习",
+      sim_status_guided_off: "已关闭引导模式，你可以继续自由接线。",
+      sim_guided_step_fmt: "步骤 {0}/{1} · {2}：将 {3} 连接到 {4} — {5}",
+      sim_guided_complete: "太棒了！你已完成引导模式的全部 22 条接线。",
       sim_sidebar_cables: "⚡ 导线 / 连接类型",
       sim_sidebar_desc: "📋 技术说明",
       sim_sidebar_help: "💡 快速操作指南",
@@ -547,11 +565,11 @@
         subtitle: "Practical wiring of HV, LV components and control harnesses",
         description: "Connect the traction system components (traction battery, DC contactor, DC-DC converter, fuses, motor controller/inverter, and 3-phase motor). Select the proper wire type for each line.",
         cableTypes: {
-          hv_pos: { name: "High Voltage Positive (+)", desc: "HV positive power line (Red)" },
-          hv_neg: { name: "High Voltage Negative (-)", desc: "HV negative return line (Black)" },
-          lv_pos: { name: "Low Voltage Auxiliary (+12V)", desc: "12V auxiliary positive supply (Purple)" },
-          lv_neg: { name: "Low Voltage Return (-12V / GND)", desc: "12V negative / ground return (Gray)" },
-          mcu_harness: { name: "Controller Signal Harness", desc: "Accelerator pedal, gear selector & dashboard signals (Blue)" }
+          hv_pos: { name: "High Voltage (+)", desc: "Positive HV power & traction phases (orange)" },
+          hv_neg: { name: "High Voltage (-)", desc: "Negative HV power return (HV cyan-blue)" },
+          lv_pos: { name: "Low Voltage (+12V)", desc: "Auxiliary +12V positive supply (electric blue)" },
+          lv_neg: { name: "Ground / Return (-12V)", desc: "Auxiliary 12V ground / negative return (metallic gray)" },
+          mcu_harness: { name: "Control Signals", desc: "Accelerator pedal, gear selector & dashboard signals (emerald green)" }
         },
         devices: {
           DCDCZHQ: {
@@ -746,11 +764,11 @@
         subtitle: "高压、低压部件与控制线束的物理接线实训",
         description: "连接电动汽车电驱动系统部件（动力电池、直流接触器、DC-DC 转换器、熔断器、电机控制器/逆变器与三相电动机）。请为每条线路选择正确的导线类型。",
         cableTypes: {
-          hv_pos: { name: "高压供电正极 (+)", desc: "高压动力正极线路（红色）" },
-          hv_neg: { name: "高压供电负极 (-)", desc: "高压动力负极回路（黑色）" },
-          lv_pos: { name: "低压辅助供电 (+12V)", desc: "12V 低压辅助正极线路（紫色）" },
-          lv_neg: { name: "低压回路 (-12V / 接地)", desc: "12V 低压负极/接地回路（灰色）" },
-          mcu_harness: { name: "控制器信号线束", desc: "加速踏板、档位开关与仪表盘控制信号（蓝色）" }
+          hv_pos: { name: "高压正极 (+)", desc: "高压正极与三相动力线（橙色）" },
+          hv_neg: { name: "高压负极 (-)", desc: "高压负极回路（青蓝色）" },
+          lv_pos: { name: "低压电源 (+12V)", desc: "12V辅助正极供电（亮蓝色）" },
+          lv_neg: { name: "低压搭铁 (-12V)", desc: "12V低压负极/搭铁回路（金属灰）" },
+          mcu_harness: { name: "控制信号线束", desc: "加速踏板、档位与仪表控制信号（翠绿色）" }
         },
         devices: {
           DCDCZHQ: {
