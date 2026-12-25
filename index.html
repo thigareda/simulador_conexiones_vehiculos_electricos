@@ -1,56 +1,65 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="sky" data-mode="dark" data-doc-title="land_doc_title">
+<html lang="es" data-theme="sky" data-mode="dark" data-doc-title="home_doc_title" data-site-root="">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Seminario de Electromovilidad Puebla 2026: landing del curso, wiki con fuentes citadas y simuladores Didaktikos BEV, HEV, baterías y E-Prix.">
+  <meta name="description" content="Didaktikos®: plataforma tecnológica para aprender Diseño 3D, IoT, Robótica Móvil, Electromovilidad y Emprendimiento con simuladores interactivos, wiki citado y evaluaciones.">
   <meta name="theme-color" content="#1A132B">
-  <title>Didaktikos Electromovilidad · Seminario, wiki y simuladores</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Didaktikos · Diseño 3D, IoT, Robótica Móvil, Electromovilidad y Emprendimiento">
+  <meta property="og:description" content="Teoría con fuentes auditables, 12 simuladores deterministas en el navegador y evaluaciones con retroalimentación inmediata.">
+  <meta property="og:image" content="site/media/og/didaktikos-og.png">
+  <link rel="canonical" href="https://www.didaktikos.com.mx/">
+  <title>Didaktikos · Aprende diseño 3D, IoT, robótica móvil, electromovilidad y emprendimiento</title>
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-fonts.css">
   <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-tokens.css">
   <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-components.css">
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-csp-overrides.css">
   <link rel="stylesheet" href="site/css/site.css">
+  <link rel="stylesheet" href="site/css/home.css">
   <link rel="icon" type="image/svg+xml" href="web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
 </head>
 <body class="site">
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <a class="skip-link" href="#contenido" data-i18n="skip_content">Saltar al contenido</a>
 
   <!-- ============================================================ TOPBAR -->
   <header class="site-topbar">
     <div class="site-topbar-inner">
-      <a class="site-brand" href="index.html" aria-label="Didaktikos Electromovilidad">
+      <a class="site-brand" href="index.html" aria-label="Didaktikos Super Creativos">
         <img src="web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-coral.svg" alt="Didaktikos Super Creativos">
         <span class="site-brand-text">
           <span class="site-brand-title">DIDAKTIKOS</span>
-          <span class="site-brand-sub" data-i18n="site_brand_sub">Electromovilidad</span>
+          <span class="site-brand-sub" data-i18n="site_brand_tagline">Super Creativos</span>
         </span>
       </a>
 
-      <nav class="site-nav" aria-label="Navegación principal">
+      <button type="button" class="site-menu-toggle" data-mobile-menu-btn aria-expanded="false" aria-controls="main_site_nav" data-i18n-aria-label="nav_menu_toggle" aria-label="Abrir o cerrar menú de navegación">☰</button>
+
+      <nav class="site-nav site-nav--clean" id="main_site_nav" aria-label="Navegación principal">
         <a href="#inicio" data-nav="home" data-i18n="nav_home">Inicio</a>
-        <a href="#curso" data-i18n="nav_course">Curso</a>
-        <a href="wiki/index.html" data-i18n="nav_wiki">Wiki</a>
-        <a href="login.html" data-session-guest data-i18n="nav_login">Entrar</a>
+        <a href="#areas" data-nav="areas" data-i18n="nav_areas">Áreas</a>
+        <a href="login.html?next=hub.html" data-i18n="nav_simulators">Simuladores</a>
+        <a href="wiki/index.html" data-nav="wiki" data-i18n="nav_wiki">Wiki</a>
+        <a href="#nosotros" data-i18n="nav_about">Nosotros</a>
+        <a href="login.html" class="site-btn site-btn--coral site-btn--sm" data-session-guest data-i18n="nav_login">Entrar</a>
         <a href="hub.html" data-session-member data-i18n="nav_hub" hidden>Hub de demos</a>
       </nav>
 
       <div class="site-theme" role="group" aria-label="Tema Didaktikos">
         <div class="ddk-theme-dots">
-          <button class="ddk-dot-btn" data-ddk-theme="sky" title="Novato (Sky)" data-i18n-title="theme_novato" aria-pressed="true" style="background:#7CDBD5;"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="golden" title="Principiante (Golden)" data-i18n-title="theme_principiante" aria-pressed="false" style="background:#F9BE02;"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="coral" title="Intermedio (Coral)" data-i18n-title="theme_intermedio" aria-pressed="false" style="background:#F53240;"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" data-i18n-title="theme_avanzado" aria-pressed="false" style="background:#02C8A7;"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="purple" title="Experto (Purple)" data-i18n-title="theme_experto" aria-pressed="false" style="background:#914499;"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--sky" data-ddk-theme="sky" title="Novato (Sky)" data-i18n-title="theme_novato" aria-pressed="true"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--golden" data-ddk-theme="golden" title="Principiante (Golden)" data-i18n-title="theme_principiante" aria-pressed="false"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--coral" data-ddk-theme="coral" title="Intermedio (Coral)" data-i18n-title="theme_intermedio" aria-pressed="false"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--aquamarine" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" data-i18n-title="theme_avanzado" aria-pressed="false"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--purple" data-ddk-theme="purple" title="Experto (Purple)" data-i18n-title="theme_experto" aria-pressed="false"></button>
         </div>
-        <button class="ddk-mode-btn" id="ddk_mode_toggle" aria-pressed="true" data-i18n="mode_dark">🌙 Oscuro</button>
+        <button type="button" class="ddk-mode-btn" id="ddk_mode_toggle" aria-pressed="true" data-i18n="mode_dark">🌙 Oscuro</button>
       </div>
 
       <div class="site-lang" role="group" aria-label="Language selector">
-        <button class="lang-btn active" data-lang="es" title="Español" aria-pressed="true">ES</button>
-        <button class="lang-btn" data-lang="en" title="English" aria-pressed="false">EN</button>
-        <button class="lang-btn" data-lang="zh" title="中文 (普通话)" aria-pressed="false">中文</button>
+        <button type="button" class="lang-btn active" data-lang="es" title="Español" aria-pressed="true">ES</button>
+        <button type="button" class="lang-btn" data-lang="en" title="English" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh" title="中文 (普通话)" aria-pressed="false">中文</button>
       </div>
 
       <div class="session-chip" data-session-member hidden>
@@ -64,28 +73,48 @@
   <main id="contenido">
 
     <!-- ============================================================= HERO -->
-    <section class="hero" id="inicio">
-      <div class="hero-inner">
-        <div>
-          <span class="hero-badge" data-i18n="land_hero_badge">Seminario de Electromovilidad · Puebla 2026</span>
-          <h1 class="hero-title" data-i18n="land_hero_title">La electromovilidad se aprende simulando</h1>
-          <p class="hero-lead" data-i18n="land_hero_lead">
-            Landing del seminario, wiki del curso y simuladores Didaktikos: ocho demos interactivas de cableado BEV y HEV, diseño de baterías, autonomía, BMS y E-Prix. Teoría con fuentes y práctica que se toca.
+    <section class="home-hero" id="inicio">
+      <div class="home-hero-grid">
+        <div class="home-hero-copy">
+          <span class="hero-badge" data-i18n="home_hero_badge">Plataforma de Aprendizaje Tecnológico · Didaktikos®</span>
+          <h1 class="hero-title" data-i18n="home_hero_title">Aprende tecnología creando, simulando y emprendiendo</h1>
+          <p class="hero-lead" data-i18n="home_hero_lead">
+            Diseño 3D, IoT, robótica móvil, electromovilidad y emprendimiento en un solo ecosistema: teoría con fuentes auditables, simuladores interactivos y evaluaciones con retroalimentación inmediata.
           </p>
           <div class="hero-actions">
-            <a class="site-btn site-btn--play" href="login.html?next=hub.html" data-i18n="land_hero_cta">Entrar a los simuladores</a>
-            <a class="site-btn site-btn--ghost" href="wiki/index.html" data-i18n="land_hero_cta_sub">Explorar el wiki del curso</a>
+            <a class="site-btn site-btn--coral" href="#areas" data-i18n="home_hero_cta_primary">Explorar áreas</a>
+            <a class="site-btn site-btn--aqua-outline" href="login.html?next=hub.html" data-i18n="home_hero_cta_secondary">Ver simuladores →</a>
           </div>
           <p class="hero-note" data-i18n="land_hero_note">Acceso de demostración: usuario didaktiko · contraseña demo</p>
         </div>
 
-        <div class="hero-art" aria-hidden="true">
-          <div class="hero-ring"></div>
-          <img class="hero-mascot" src="web/vendor/didaktikos/assets/svg/simbolos/mascota-robot-golden.svg" alt="">
-          <span class="hero-chip hero-chip--a">BEV</span>
-          <span class="hero-chip hero-chip--b">HEV</span>
-          <span class="hero-chip hero-chip--c">BMS</span>
-          <span class="hero-chip hero-chip--d">E-Prix</span>
+        <div class="home-hero-visual" aria-hidden="true">
+          <div class="home-orbit">
+            <div class="home-orbit-ring"></div>
+            <img class="home-orbit-mascot" src="web/vendor/didaktikos/assets/svg/simbolos/mascota-robot-golden.svg" alt="">
+            <a class="home-orbit-node home-orbit-node--1" href="diseno-3d.html" tabindex="-1"><img src="web/vendor/didaktikos/assets/svg/areas/area-diseno-3d.svg" alt=""></a>
+            <a class="home-orbit-node home-orbit-node--2" href="iot.html" tabindex="-1"><img src="web/vendor/didaktikos/assets/svg/areas/area-iot.svg" alt=""></a>
+            <a class="home-orbit-node home-orbit-node--3" href="robotica-movil.html" tabindex="-1"><img src="web/vendor/didaktikos/assets/svg/areas/area-robotica-movil.svg" alt=""></a>
+            <a class="home-orbit-node home-orbit-node--4" href="electromovilidad.html" tabindex="-1"><img src="web/vendor/didaktikos/assets/svg/areas/area-electromovilidad.svg" alt=""></a>
+            <a class="home-orbit-node home-orbit-node--5" href="emprendimiento.html" tabindex="-1"><img src="web/vendor/didaktikos/assets/svg/areas/area-emprendimiento.svg" alt=""></a>
+          </div>
+
+          <div class="home-preview-card">
+            <svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="312" height="88" rx="12" fill="#1A132B" stroke="#02C8A7" stroke-opacity="0.45"/>
+              <path d="M22 36h26l6-12 9 22 9-18 6 8h34" stroke="#F53240" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="112" cy="36" r="4" fill="#F9BE02"/>
+              <rect x="136" y="18" width="52" height="22" rx="11" fill="#02C8A7" fill-opacity="0.25" stroke="#02C8A7" stroke-width="1.6"/>
+              <circle cx="176" cy="29" r="7" fill="#02C8A7"/>
+              <line x1="204" y1="29" x2="296" y2="29" stroke="#7CDBD5" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+              <line x1="204" y1="29" x2="264" y2="29" stroke="#F9BE02" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="264" cy="29" r="6" fill="#F9BE02"/>
+              <rect x="22" y="64" width="56" height="8" rx="4" fill="#02C8A7"/>
+              <rect x="88" y="64" width="56" height="8" rx="4" fill="#F53240"/>
+              <rect x="154" y="64" width="56" height="8" rx="4" fill="#7CDBD5"/>
+              <rect x="220" y="64" width="76" height="8" rx="4" fill="#914499"/>
+            </svg>
+          </div>
         </div>
       </div>
     </section>
@@ -93,225 +122,263 @@
     <!-- ============================================================== HUD -->
     <div class="hud-strip-wrap">
       <div class="site-hud reveal" role="list">
-        <div class="hud-stat" role="listitem"><b>10</b><span data-i18n="land_hud_modules">Módulos</span></div>
-        <div class="hud-stat" role="listitem"><b>8</b><span data-i18n="land_hud_demos">Demos</span></div>
-        <div class="hud-stat" role="listitem"><b>3</b><span data-i18n="land_hud_langs">Idiomas</span></div>
-        <div class="hud-stat" role="listitem"><b>29</b><span data-i18n="land_hud_wiki">Artículos</span></div>
-        <div class="hud-stat" role="listitem"><b>16</b><span data-i18n="land_hud_combos">Combos E-Prix</span></div>
+        <div class="hud-stat" role="listitem"><b>5</b><span data-i18n="home_hud_areas">Áreas</span></div>
+        <div class="hud-stat" role="listitem"><b>12</b><span data-i18n="home_hud_sims">Simuladores</span></div>
+        <div class="hud-stat" role="listitem"><b>29</b><span data-i18n="home_hud_wiki">Artículos wiki</span></div>
+        <div class="hud-stat" role="listitem"><b>257</b><span data-i18n="home_hud_items">Reactivos</span></div>
+        <div class="hud-stat" role="listitem"><b>3</b><span data-i18n="home_hud_langs">Idiomas</span></div>
       </div>
     </div>
 
-    <!-- ============================================================ CURSO -->
-    <section class="section" id="curso">
-      <div class="section-inner">
+    <!-- ===================================== ÁREAS DE APRENDIZAJE (5 RUTAS) -->
+    <section class="section" id="areas">
+      <div class="home-container">
         <div class="section-head reveal">
-          <span class="section-badge" data-i18n="land_learn_badge">Ruta de aprendizaje</span>
-          <h2 class="section-title" data-i18n="land_learn_title">Qué aprenderás</h2>
-          <p class="section-desc" data-i18n="land_learn_desc">
-            Diez módulos que van del concepto al taller: qué es un NEV, cómo fluye la energía, cómo se dimensiona una batería, cómo se opera la alta tensión y cómo se lee el mercado. Cada módulo enlaza su artículo del wiki y su demo.
+          <span class="section-badge" data-i18n="home_areas_badge">Rutas tecnológicas</span>
+          <h2 class="section-title" data-i18n="home_areas_title">Elige tu ruta de aprendizaje</h2>
+          <p class="section-desc" data-i18n="home_areas_desc">
+            Cinco áreas interconectadas desde el diseño CAD y la electrónica IoT hasta la robótica móvil tolerante a fallas, la electromovilidad y la innovación.
           </p>
         </div>
 
-        <div class="module-grid module-grid--course">
-          <article class="mcard reveal">
-            <div class="mcard-top">
-              <span class="mcard-num">01</span>
-              <span class="mcard-tag" data-i18n="land_module_word">Módulo</span>
+        <div class="areas-grid">
+          <!-- 1. Diseño 3D -->
+          <a class="area-card area-card--golden reveal" href="diseno-3d.html">
+            <div>
+              <div class="area-card-head">
+                <div class="area-icon-wrap"><img src="web/vendor/didaktikos/assets/svg/areas/area-diseno-3d.svg" alt=""></div>
+                <div class="area-badges">
+                  <span class="area-badge" data-i18n="area_3d_badge">CAD &amp; prototipado</span>
+                  <span class="area-status" data-i18n="area_status_soon">En construcción</span>
+                </div>
+              </div>
+              <h3 class="area-card-title" data-i18n="area_3d_title">Diseño 3D</h3>
+              <p class="area-card-desc" data-i18n="area_3d_desc">Modelado paramétrico, ensambles mecánicos e impresión 3D orientada a prototipos funcionales y mecanismos robóticos.</p>
             </div>
-            <h3 class="mcard-title" data-i18n="land_m01_title">Conceptos y contexto NEV</h3>
-            <p class="mcard-desc" data-i18n="land_m01_desc">Qué es un vehículo de nueva energía, las cinco rutas tecnológicas y por qué México se electrifica por la puerta del híbrido.</p>
-            <div class="mcard-foot">
-              <span class="cite-chip">[F1·s36]</span>
-              <a class="mcard-link" href="wiki/index.html#f01" data-i18n="land_learn_cta">Ver el artículo</a>
-            </div>
-          </article>
+            <span class="area-card-cta" data-i18n="area_view_cta">Ver área →</span>
+          </a>
 
-          <article class="mcard reveal">
-            <div class="mcard-top">
-              <span class="mcard-num">02</span>
-              <span class="mcard-tag" data-i18n="land_module_word">Módulo</span>
+          <!-- 2. IoT -->
+          <a class="area-card area-card--sky reveal" href="iot.html">
+            <div>
+              <div class="area-card-head">
+                <div class="area-icon-wrap"><img src="web/vendor/didaktikos/assets/svg/areas/area-iot.svg" alt=""></div>
+                <div class="area-badges">
+                  <span class="area-badge" data-i18n="area_iot_badge">Conectividad &amp; sensores</span>
+                  <span class="area-status" data-i18n="area_status_soon">En construcción</span>
+                </div>
+              </div>
+              <h3 class="area-card-title" data-i18n="area_iot_title">IoT · Internet de las Cosas</h3>
+              <p class="area-card-desc" data-i18n="area_iot_desc">Sistemas embebidos, adquisición de señales, instrumentación electrónica y telemetría conectada en tiempo real.</p>
             </div>
-            <h3 class="mcard-title" data-i18n="land_m02_title">Fundamentos de electricidad y electrónica</h3>
-            <p class="mcard-desc" data-i18n="land_m02_desc">IGBT, diodos, conversiones CA/CC y CC/CC, protecciones e instrumentos: el vocabulario del taller de alta tensión.</p>
-            <div class="mcard-foot">
-              <span class="cite-chip">[F2·n19]</span>
-              <a class="mcard-link" href="wiki/index.html#f02" data-i18n="land_learn_cta">Ver el artículo</a>
-            </div>
-          </article>
+            <span class="area-card-cta" data-i18n="area_view_cta">Ver área →</span>
+          </a>
 
-          <article class="mcard reveal">
-            <div class="mcard-top">
-              <span class="mcard-num">03</span>
-              <span class="mcard-tag" data-i18n="land_module_word">Módulo</span>
+          <!-- 3. Robótica Móvil (DESTACADA CENTRAL) -->
+          <a class="area-card area-card--coral area-card--featured reveal" href="robotica-movil.html">
+            <div>
+              <div class="area-card-head">
+                <div class="area-icon-wrap"><img src="web/vendor/didaktikos/assets/svg/areas/area-robotica-movil.svg" alt=""></div>
+                <div class="area-badges">
+                  <span class="area-badge area-badge--new" data-i18n="area_robotica_badge">¡Nuevo módulo!</span>
+                  <span class="area-status area-status--dev" data-i18n="area_status_active_sim">Nuevo · Simulador activo</span>
+                </div>
+              </div>
+              <h3 class="area-card-title" data-i18n="area_robotica_title">Robótica Móvil</h3>
+              <p class="area-card-desc" data-i18n="area_robotica_desc">Locomoción bioinspirada, Redes Neuronales Celulares (CNN) en microcontrolador y marchas tolerantes a fallas en robots hexápodos.</p>
             </div>
-            <h3 class="mcard-title" data-i18n="land_m03_title">Modelos NEV</h3>
-            <p class="mcard-desc" data-i18n="land_m03_desc">Segmentos, precios de entrada y químicas: cómo se lee un catálogo y por qué el mercado no se explica solo por técnica.</p>
-            <div class="mcard-foot">
-              <span class="cite-chip">[F3·s06]</span>
-              <a class="mcard-link" href="wiki/index.html#f03" data-i18n="land_learn_cta">Ver el artículo</a>
-            </div>
-          </article>
+            <span class="area-card-cta" data-i18n="area_view_cta">Ver área →</span>
+          </a>
 
-          <article class="mcard reveal">
-            <div class="mcard-top">
-              <span class="mcard-num">04</span>
-              <span class="mcard-tag" data-i18n="land_module_word">Módulo</span>
+          <!-- 4. Electromovilidad -->
+          <a class="area-card area-card--aquamarine reveal" href="electromovilidad.html">
+            <div>
+              <div class="area-card-head">
+                <div class="area-icon-wrap"><img src="web/vendor/didaktikos/assets/svg/areas/area-electromovilidad.svg" alt=""></div>
+                <div class="area-badges">
+                  <span class="area-badge" data-i18n="area_ev_badge">Pionero · EV &amp; HEV</span>
+                  <span class="area-status area-status--live" data-i18n="area_status_live">Disponible</span>
+                </div>
+              </div>
+              <h3 class="area-card-title" data-i18n="area_ev_title">Electromovilidad</h3>
+              <p class="area-card-desc" data-i18n="area_ev_desc">Arquitecturas BEV/HEV, diseño electrotérmico de baterías, BMS, bus CAN, diagnóstico OBD-II/UDS y seguridad en alta tensión.</p>
             </div>
-            <h3 class="mcard-title" data-i18n="land_m04_title">Vehículo completo</h3>
-            <p class="mcard-desc" data-i18n="land_m04_desc">La cadena de energía, los seis bloques del BEV y los tres tipos de conexión entre componentes.</p>
-            <div class="mcard-foot">
-              <span class="cite-chip">[F30·s17]</span>
-              <a class="mcard-link" href="wiki/index.html#f04" data-i18n="land_learn_cta">Ver el artículo</a>
-            </div>
-          </article>
+            <span class="area-card-cta" data-i18n="area_view_cta">Ver área →</span>
+          </a>
 
-          <article class="mcard reveal">
-            <div class="mcard-top">
-              <span class="mcard-num">05</span>
-              <span class="mcard-tag" data-i18n="land_module_word">Módulo</span>
+          <!-- 5. Emprendimiento -->
+          <a class="area-card area-card--purple reveal" href="emprendimiento.html">
+            <div>
+              <div class="area-card-head">
+                <div class="area-icon-wrap"><img src="web/vendor/didaktikos/assets/svg/areas/area-emprendimiento.svg" alt=""></div>
+                <div class="area-badges">
+                  <span class="area-badge" data-i18n="area_emp_badge">Innovación &amp; negocios</span>
+                  <span class="area-status" data-i18n="area_status_soon">En construcción</span>
+                </div>
+              </div>
+              <h3 class="area-card-title" data-i18n="area_emp_title">Emprendimiento</h3>
+              <p class="area-card-desc" data-i18n="area_emp_desc">Validación de prototipos tecnológicos, propiedad intelectual, modelos de negocio de base ingenieril y transferencia al mercado.</p>
             </div>
-            <h3 class="mcard-title" data-i18n="land_m05_title">Batería de potencia</h3>
-            <p class="mcard-desc" data-i18n="land_m05_desc">Capacidad frente a energía, C-rate, estructura celda-módulo-pack y seguridad de la celda al sistema.</p>
-            <div class="mcard-foot">
-              <span class="cite-chip">[F31·s18]</span>
-              <a class="mcard-link" href="wiki/index.html#f05" data-i18n="land_learn_cta">Ver el artículo</a>
-            </div>
-          </article>
+            <span class="area-card-cta" data-i18n="area_view_cta">Ver área →</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
-          <article class="mcard reveal">
-            <div class="mcard-top">
-              <span class="mcard-num">06</span>
-              <span class="mcard-tag" data-i18n="land_module_word">Módulo</span>
+    <!-- ===================================== SPOTLIGHT ROBÓTICA MÓVIL / CNN -->
+    <section class="section section--tight">
+      <div class="home-container">
+        <div class="spotlight-band reveal">
+          <div>
+            <span class="section-badge" data-i18n="home_spot_badge">Nuevo módulo integrado · Robótica Móvil</span>
+            <h2 class="section-title" data-i18n="home_spot_title">Simulador CNN — Andares del Hexápodo Tolerante a Fallas</h2>
+            <p class="section-desc" data-i18n="home_spot_lead">
+              Experimenta en el navegador con la Red Neuronal Celular (CNN) de 6 patas verificada contra el firmware Master.c (PIC18F2550), inyecta fallas en extremidades y reconfigura los 72 pesos sinápticos.
+            </p>
+            <ul class="spotlight-list">
+              <li data-i18n="home_spot_li1">Dinámica diferencial canónica de 2 estados por pata con acoplamiento sináptico fuente→destino y criterio signado de fase AIRE/PISO.</li>
+              <li data-i18n="home_spot_li2">Presets de Marcha Normal, Una Falla (R3) y Dos Fallas (L1 y R2), más edición libre sobre lienzo e importación/exportación JSON y PNG.</li>
+              <li data-i18n="home_spot_li3">Optimización determinista (semilla 42) mediante Algoritmo Genético (160 individuos, 350 generaciones) y Descenso por Gradiente.</li>
+            </ul>
+            <div class="spotlight-actions">
+              <a class="site-btn site-btn--coral" href="login.html?next=hexapodo/dist/index.html" data-i18n="home_spot_cta_sim">Abrir simulador del hexápodo →</a>
+              <a class="site-btn site-btn--aqua-outline" href="robotica-movil.html" data-i18n="home_spot_cta_area">Explorar área Robótica Móvil</a>
             </div>
-            <h3 class="mcard-title" data-i18n="land_m06_title">BMS — gestión de batería</h3>
-            <p class="mcard-desc" data-i18n="land_m06_desc">Diez funciones, medición de tensión por celda, estimación de SOC y los tres relojes del BMS.</p>
-            <div class="mcard-foot">
-              <span class="cite-chip">[F35·s06]</span>
-              <a class="mcard-link" href="wiki/index.html#f06" data-i18n="land_learn_cta">Ver el artículo</a>
-            </div>
-          </article>
+          </div>
+          <div class="spotlight-media">
+            <img src="hexapodo/media/hexapodo-isometrico.jpg" alt="Hexápodo tolerante a fallas con pata resaltada y ondas CNN">
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <article class="mcard reveal">
-            <div class="mcard-top">
-              <span class="mcard-num">07</span>
-              <span class="mcard-tag" data-i18n="land_module_word">Módulo</span>
-            </div>
-            <h3 class="mcard-title" data-i18n="land_m07_title">Alta tensión y operación segura</h3>
-            <p class="mcard-desc" data-i18n="land_m07_desc">Plataformas de 400 V y 800 V, HVIL, aislamiento, PPE y los siete pasos del corte seguro.</p>
-            <div class="mcard-foot">
-              <span class="cite-chip">[F38·s10]</span>
-              <a class="mcard-link" href="wiki/index.html#f07" data-i18n="land_learn_cta">Ver el artículo</a>
-            </div>
+    <!-- ===================================== CÓMO APRENDES EN DIDAKTIKOS -->
+    <section class="section">
+      <div class="home-container">
+        <div class="section-head reveal">
+          <span class="section-badge" data-i18n="home_how_badge">Metodología Didaktikos</span>
+          <h2 class="section-title" data-i18n="home_how_title">Cómo aprendes en Didaktikos</h2>
+        </div>
+        <div class="steps-flow">
+          <article class="step-card reveal">
+            <span class="step-num">01</span>
+            <h3 data-i18n="home_how_s1_t">Aprende con evidencia</h3>
+            <p data-i18n="home_how_s1_d">Artículos técnicos interactivos con animaciones y cada cifra respaldada por su fuente auditable [F#·s##].</p>
           </article>
-
-          <article class="mcard reveal">
-            <div class="mcard-top">
-              <span class="mcard-num">08</span>
-              <span class="mcard-tag" data-i18n="land_module_word">Módulo</span>
-            </div>
-            <h3 class="mcard-title" data-i18n="land_m08_title">Balanceo de celdas</h3>
-            <p class="mcard-desc" data-i18n="land_m08_desc">La regla de las S, balanceo pasivo contra activo y el diagnóstico que se resuelve en diez minutos.</p>
-            <div class="mcard-foot">
-              <span class="cite-chip">[F40·s01]</span>
-              <a class="mcard-link" href="wiki/index.html#f08" data-i18n="land_learn_cta">Ver el artículo</a>
-            </div>
+          <article class="step-card reveal">
+            <span class="step-num">02</span>
+            <h3 data-i18n="home_how_s2_t">Simula sin riesgo</h3>
+            <p data-i18n="home_how_s2_d">Doce simuladores deterministas en el navegador: cableado HV, packs de baterías, redes CAN, diagnóstico OBD-II y CNN hexápoda.</p>
           </article>
-
-          <article class="mcard reveal">
-            <div class="mcard-top">
-              <span class="mcard-num">09</span>
-              <span class="mcard-tag" data-i18n="land_module_word">Módulo</span>
-            </div>
-            <h3 class="mcard-title" data-i18n="land_m09_title">Vehículos de baja velocidad</h3>
-            <p class="mcard-desc" data-i18n="land_m09_desc">LSEV: el segmento chino, la lección de Zhidou y el hueco normativo que México todavía no llena.</p>
-            <div class="mcard-foot">
-              <span class="cite-chip">[F39·s07]</span>
-              <a class="mcard-link" href="wiki/index.html#f09" data-i18n="land_learn_cta">Ver el artículo</a>
-            </div>
+          <article class="step-card reveal">
+            <span class="step-num">03</span>
+            <h3 data-i18n="home_how_s3_t">Evalúate al instante</h3>
+            <p data-i18n="home_how_s3_d">Banco calificado 100 % en servidor con reactivos interactivos, hotspots visuales y retroalimentación constructiva.</p>
           </article>
-
-          <article class="mcard reveal">
-            <div class="mcard-top">
-              <span class="mcard-num">10</span>
-              <span class="mcard-tag" data-i18n="land_module_word">Módulo</span>
-            </div>
-            <h3 class="mcard-title" data-i18n="land_m10_title">Mercado, política y formación</h3>
-            <p class="mcard-desc" data-i18n="land_m10_desc">Los instrumentos chinos y mexicanos, el vacío energético de la norma y las cuatro brechas curriculares.</p>
-            <div class="mcard-foot">
-              <span class="cite-chip">[F19·p08]</span>
-              <a class="mcard-link" href="wiki/index.html#f10" data-i18n="land_learn_cta">Ver el artículo</a>
-            </div>
+          <article class="step-card reveal">
+            <span class="step-num">04</span>
+            <h3 data-i18n="home_how_s4_t">Crea y emprende</h3>
+            <p data-i18n="home_how_s4_d">Integra diseño 3D, electrónica IoT, control móvil y visión de negocio en proyectos tecnológicos propios.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================= WIKI -->
-    <section class="section section--tight" id="wiki">
-      <div class="section-inner">
-        <div class="wiki-teaser">
-          <div class="panel wiki-teaser-main reveal">
-            <span class="section-badge" data-i18n="land_wiki_badge">Wiki del curso</span>
-            <h2 class="panel-title" style="font-size:clamp(1.5rem,3vw,2.1rem);" data-i18n="land_wiki_title">Doce artículos, cada cifra con su fuente</h2>
-            <p class="panel-sub" data-i18n="land_wiki_desc">
-              El conocimiento del seminario convertido en artículos navegables: diez temas, glosario y tabla de cifras clave. Cada dato lleva su cita [F#·s##] para poder auditarlo.
+    <!-- =================== DOCENTES E INSTITUCIONES + ELECTROMOVILIDAD -->
+    <section class="section section--tight">
+      <div class="home-container split-cards">
+        <article class="info-panel reveal">
+          <div>
+            <span class="section-badge" data-i18n="home_teach_badge">Ecosistema académico</span>
+            <h3 data-i18n="home_teach_title">Para docentes, estudiantes e instituciones</h3>
+            <p data-i18n="home_teach_desc">
+              Auto-registro docente multiuniversidad, creación de grupos con código QR local sin CDNs, seguimiento de intentos y aislamiento estricto de datos por institución.
             </p>
-            <ul class="wiki-topic-list">
-              <li data-i18n="land_m01_title">Conceptos y contexto NEV</li>
-              <li data-i18n="land_m02_title">Fundamentos de electricidad y electrónica</li>
-              <li data-i18n="land_m03_title">Modelos NEV</li>
-              <li data-i18n="land_m04_title">Vehículo completo</li>
-              <li data-i18n="land_m05_title">Batería de potencia</li>
-              <li data-i18n="land_m06_title">BMS — gestión de batería</li>
-              <li data-i18n="land_m07_title">Alta tensión y operación segura</li>
-              <li data-i18n="land_m08_title">Balanceo de celdas</li>
-              <li data-i18n="land_m09_title">Vehículos de baja velocidad</li>
-              <li data-i18n="land_m10_title">Mercado, política y formación</li>
-              <li data-i18n="wiki_a11_title">Glosario esencial</li>
-              <li data-i18n="wiki_a12_title">Cifras clave</li>
-            </ul>
-            <a class="site-btn site-btn--play site-btn--sm" href="wiki/index.html" data-i18n="land_wiki_cta">Abrir el wiki</a>
           </div>
+          <div class="spotlight-actions">
+            <a class="site-btn site-btn--coral site-btn--sm" href="profesor/registro.html" data-i18n="home_teach_cta_prof">Soy profesor · Registrarme</a>
+            <a class="site-btn site-btn--aqua-outline site-btn--sm" href="unirse.html" data-i18n="home_teach_cta_join">Tengo código o invitación</a>
+          </div>
+        </article>
 
-          <div class="wiki-side">
-            <a class="wiki-side-card reveal" href="wiki/index.html#f11">
-              <span class="wiki-side-icon" aria-hidden="true">🔤</span>
-              <div>
-                <h3 data-i18n="land_wiki_glossary">Glosario esencial</h3>
-                <p data-i18n="land_wiki_glossary_desc">De NEV a HVIL, los términos que aparecen en todo el curso.</p>
-              </div>
-            </a>
-            <a class="wiki-side-card reveal" href="wiki/index.html#f12">
-              <span class="wiki-side-icon" aria-hidden="true">📊</span>
-              <div>
-                <h3 data-i18n="land_wiki_figures">Cifras clave</h3>
-                <p data-i18n="land_wiki_figures_desc">La tabla de consulta rápida del Anexo A, con su fuente.</p>
-              </div>
-            </a>
-            <a class="wiki-side-card reveal" href="wiki/index.html">
-              <span class="wiki-side-icon" aria-hidden="true">📚</span>
-              <div>
-                <h3 data-i18n="wiki_index">Índice</h3>
-                <p data-i18n="land_wiki_index">Ver los doce artículos</p>
-              </div>
-            </a>
-            <div class="panel reveal" style="padding:16px;">
-              <p class="panel-sub" style="margin:0;" data-i18n="wiki_cite_legend">Cada cifra lleva su cita: [F#·s##] diapositiva, [F#·n##] notas del orador, [F#·p##] página.</p>
+        <article class="info-panel reveal">
+          <div>
+            <span class="section-badge" data-i18n="home_ev_highlight_badge">Área completa disponible</span>
+            <h3 data-i18n="home_ev_highlight_title">Electromovilidad y Vehículos de Nueva Energía</h3>
+            <p data-i18n="home_ev_highlight_desc">
+              Recorre los 10 módulos del seminario, 29 artículos del wiki con 22 animaciones interactivas, sistema experto AMEF de 114 fallas y 11 simuladores automotrices.
+            </p>
+          </div>
+          <div class="spotlight-actions">
+            <a class="site-btn site-btn--play site-btn--sm" href="electromovilidad.html" data-i18n="home_ev_highlight_cta">Ir a Electromovilidad →</a>
+            <a class="site-btn site-btn--aqua-outline site-btn--sm" href="wiki/index.html" data-i18n="land_wiki_cta">Abrir el wiki</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================== NOSOTROS -->
+    <section class="section" id="nosotros">
+      <div class="home-container">
+        <div class="about-card reveal">
+          <div class="about-avatar">
+            <img src="web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg" alt="Isotipo Didaktikos">
+          </div>
+          <div>
+            <span class="section-badge" data-i18n="home_about_badge">Autoría e identidad</span>
+            <h2 class="section-title" data-i18n="home_about_title">Acerca de Didaktikos®</h2>
+            <p data-i18n="home_about_lead">
+              Didaktikos® es una plataforma educativa e investigativa concebida, diseñada y desarrollada de forma independiente por Tomás Emmanuel Higareda Pliego.
+            </p>
+            <p data-i18n="home_about_body">
+              Integra ingeniería aplicada, simulación física determinista y diseño instruccional gamificado para acercar tecnologías críticas —electromovilidad, robótica móvil tolerante a fallas, sistemas embebidos IoT, diseño 3D y emprendimiento tecnológico— a estudiantes y docentes en español, inglés y chino.
+            </p>
+            <div class="about-meta">
+              <span class="about-pill" data-i18n="home_about_pill_author">Autor único: Tomás Emmanuel Higareda Pliego</span>
+              <span class="about-pill" data-i18n="home_about_pill_brand">Marca mixta registrada: DIDAKTIKOS®</span>
+              <span class="about-pill" data-i18n="home_about_pill_lic">Licencia plataforma: GPL v3 + HEUL v1.0 (Hexápodo CNN: DRL-1.0)</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== REGISTRO DE INTERÉS (F5) -->
+    <section class="section section--tight" id="novedades">
+      <div class="home-container">
+        <div class="interest-box reveal">
+          <span class="section-badge" data-i18n="interest_badge">Registro de novedades</span>
+          <h2 class="panel-title" data-i18n="interest_title">Quiero enterarme de nuevos módulos</h2>
+          <p class="panel-sub" data-i18n="interest_desc">Déjanos tu correo para avisarte cuando publiquemos nuevas prácticas y temarios en cada área tecnológica.</p>
+          <form class="interest-form" data-interest-form>
+            <input type="email" name="email" class="interest-input" required maxlength="190" placeholder="tu.correo@ejemplo.mx" data-i18n-placeholder="interest_email_ph" aria-label="Correo electrónico">
+            <select name="areaSlug" class="interest-select" aria-label="Área de interés">
+              <option value="robotica-movil" data-i18n="area_robotica_title">Robótica Móvil</option>
+              <option value="iot" data-i18n="area_iot_title">IoT · Internet de las Cosas</option>
+              <option value="diseno-3d" data-i18n="area_3d_title">Diseño 3D</option>
+              <option value="emprendimiento" data-i18n="area_emp_title">Emprendimiento</option>
+              <option value="electromovilidad" data-i18n="area_ev_title">Electromovilidad</option>
+            </select>
+            <button type="submit" class="site-btn site-btn--coral" data-i18n="interest_submit">Quiero enterarme</button>
+            <label class="interest-consent">
+              <input type="checkbox" name="consent" required>
+              <span data-i18n="interest_consent_label">Acepto recibir avisos académicos sobre lanzamientos de módulos en Didaktikos.</span>
+            </label>
+            <div class="interest-status" data-interest-status role="status" aria-live="polite"></div>
+          </form>
         </div>
       </div>
     </section>
 
     <!-- ============================================================== CTA -->
     <section class="section section--tight">
-      <div class="section-inner">
+      <div class="home-container">
         <div class="cta-band reveal">
           <div>
-            <h2 data-i18n="land_cta_title">¿Listo para conectar el vehículo?</h2>
-            <p data-i18n="land_cta_desc">Entra con la cuenta de demostración y recorre las ocho demos. La sesión se guarda en este navegador y se revoca al cerrar sesión.</p>
+            <h2 data-i18n="home_cta_title">¿Listo para experimentar en los simuladores?</h2>
+            <p data-i18n="home_cta_desc">Inicia sesión o usa la cuenta de demostración para recorrer los 12 simuladores interactivos del ecosistema Didaktikos.</p>
           </div>
-          <a class="site-btn" href="login.html?next=hub.html" data-i18n="land_cta_btn">Entrar al hub de demos</a>
+          <a class="site-btn" href="login.html?next=hub.html" data-i18n="home_cta_btn">Entrar al hub de simuladores</a>
         </div>
       </div>
     </section>
@@ -319,19 +386,29 @@
 
   <!-- ============================================================ FOOTER -->
   <footer class="site-footer">
-    <div class="site-footer-inner">
+    <div class="site-footer-inner site-footer-inner--4col">
       <div>
-        <img src="web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-golden.svg" alt="Didaktikos Super Creativos" style="height:44px;margin-bottom:12px;">
-        <p data-i18n="foot_place">Instituto Tecnológico de Zacatepec · Seminario de Electromovilidad</p>
+        <img src="web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-golden.svg" alt="Didaktikos Super Creativos" class="footer-logo-img">
+        <p data-i18n="home_about_pill_brand">Marca mixta registrada: DIDAKTIKOS®</p>
         <p data-i18n="foot_rights">Material didáctico de uso académico.</p>
       </div>
       <div>
-        <h3 data-i18n="nav_course">Curso</h3>
+        <h3 data-i18n="foot_col_areas">Áreas</h3>
         <ul>
-          <li><a href="#curso" data-i18n="land_learn_title">Qué aprenderás</a></li>
-          <li><a href="wiki/index.html" data-i18n="nav_wiki">Wiki</a></li>
-          <li><a href="wiki/index.html#f12" data-i18n="land_wiki_figures">Cifras clave</a></li>
+          <li><a href="diseno-3d.html" data-i18n="area_3d_title">Diseño 3D</a></li>
+          <li><a href="iot.html" data-i18n="area_iot_title">IoT · Internet de las Cosas</a></li>
+          <li><a href="robotica-movil.html" data-i18n="area_robotica_title">Robótica Móvil</a></li>
+          <li><a href="electromovilidad.html" data-i18n="area_ev_title">Electromovilidad</a></li>
+          <li><a href="emprendimiento.html" data-i18n="area_emp_title">Emprendimiento</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot_col_platform">Plataforma</h3>
+        <ul>
           <li><a href="login.html?next=hub.html" data-i18n="nav_hub">Hub de demos</a></li>
+          <li><a href="wiki/index.html" data-i18n="nav_wiki">Wiki</a></li>
+          <li><a href="login.html?next=eval/index.html" data-i18n="nav_eval">Evaluación</a></li>
+          <li><a href="profesor/registro.html" data-i18n="home_teach_cta_prof">Soy profesor · Registrarme</a></li>
         </ul>
       </div>
       <div>
@@ -339,15 +416,17 @@
         <ul>
           <li><span data-i18n="foot_author">Autor</span>: <strong data-i18n="foot_author_name">Tomás Emmanuel Higareda Pliego</strong></li>
           <li><span data-i18n="foot_license">Licencia</span>: <a href="LICENSE.md" data-i18n="foot_license_name">GPL v3 + HEUL v1.0</a></li>
+          <li><a href="hexapodo/LICENSE.md">Hexápodo CNN: DRL-1.0</a></li>
         </ul>
       </div>
     </div>
     <div class="site-footer-bottom">
-      <span>© <span id="site_year">2026</span> Didaktikos · <span data-i18n="site_brand_sub">Electromovilidad</span></span>
+      <span>© <span id="site_year">2026</span> Didaktikos® · <span data-i18n="foot_author_name">Tomás Emmanuel Higareda Pliego</span></span>
       <span data-i18n="cite_confidence">Confianza de la cita: A = explícito en la fuente · B = inferencia directa · C = interpretación o cálculo.</span>
     </div>
   </footer>
 
+  <script src="site/js/api.js"></script>
   <script src="web/js/i18n.js"></script>
   <script src="site/js/site-i18n.js"></script>
   <script src="web/js/theme.js"></script>

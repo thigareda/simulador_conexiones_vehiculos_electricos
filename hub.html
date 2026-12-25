@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <title>Hub de demos · Didaktikos Electromovilidad</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-fonts.css">
   <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-tokens.css">
   <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-components.css">
   <link rel="stylesheet" href="site/css/site.css">
@@ -17,6 +15,7 @@
   <script src="site/js/session.js"></script>
   <!-- Puerta de acceso CSP-safe: invoca DidakSession.requireSession -->
   <script src="site/js/session-gate.js" data-login-path="login.html"></script>
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-csp-overrides.css">
 </head>
 <body class="site">
   <a class="skip-link" href="#demos">Saltar a las demos</a>
@@ -27,7 +26,7 @@
         <img src="web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-coral.svg" alt="Didaktikos Super Creativos">
         <span class="site-brand-text">
           <span class="site-brand-title">DIDAKTIKOS</span>
-          <span class="site-brand-sub" data-i18n="site_brand_sub">Electromovilidad</span>
+          <span class="site-brand-sub" data-i18n="site_brand_tagline">Super Creativos</span>
         </span>
       </a>
 
@@ -40,11 +39,11 @@
 
       <div class="site-theme" role="group" aria-label="Tema Didaktikos">
         <div class="ddk-theme-dots">
-          <button class="ddk-dot-btn" data-ddk-theme="sky" title="Novato (Sky)" data-i18n-title="theme_novato" aria-pressed="true" style="background:#7CDBD5;"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="golden" title="Principiante (Golden)" data-i18n-title="theme_principiante" aria-pressed="false" style="background:#F9BE02;"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="coral" title="Intermedio (Coral)" data-i18n-title="theme_intermedio" aria-pressed="false" style="background:#F53240;"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" data-i18n-title="theme_avanzado" aria-pressed="false" style="background:#02C8A7;"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="purple" title="Experto (Purple)" data-i18n-title="theme_experto" aria-pressed="false" style="background:#914499;"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--sky" data-ddk-theme="sky" title="Novato (Sky)" data-i18n-title="theme_novato" aria-pressed="true"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--golden" data-ddk-theme="golden" title="Principiante (Golden)" data-i18n-title="theme_principiante" aria-pressed="false"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--coral" data-ddk-theme="coral" title="Intermedio (Coral)" data-i18n-title="theme_intermedio" aria-pressed="false"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--aquamarine" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" data-i18n-title="theme_avanzado" aria-pressed="false"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--purple" data-ddk-theme="purple" title="Experto (Purple)" data-i18n-title="theme_experto" aria-pressed="false"></button>
         </div>
         <button class="ddk-mode-btn" id="ddk_mode_toggle" aria-pressed="true" data-i18n="mode_dark">🌙 Oscuro</button>
       </div>
@@ -68,18 +67,36 @@
       <div>
         <span class="hero-badge" data-i18n="hub_badge">Sesión activa</span>
         <h1 data-i18n="hub_title">Hub de demos</h1>
-        <p data-i18n="hub_desc">Ocho simuladores y dos documentos. Todo funciona sin conexión; el motor de simulación es el mismo de siempre.</p>
+        <p data-i18n="hub_desc_12">Doce simuladores interactivos y dos documentos de referencia. Todo funciona también sin conexión.</p>
       </div>
       <div class="welcome-pill">
         <span data-i18n="hub_welcome">Hola,</span>
         <strong data-session-user></strong>
       </div>
     </div>
-    <p style="margin:14px 0 0;font-size:.82rem;color:var(--ddk-text-secondary);" data-i18n="hub_session_note">La sesión se guarda en este navegador. Cerrar sesión la revoca de inmediato.</p>
+    <p class="ddk-inl-8a7d3b" data-i18n="hub_session_note">La sesión se guarda en este navegador. Cerrar sesión la revoca de inmediato.</p>
     <div id="ddk_live_hud" hidden></div>
   </div>
 
   <div class="hub-groups" id="demos">
+    <section aria-labelledby="group_robotica">
+      <div class="hub-group-head">
+        <h2 id="group_robotica" data-i18n="hub_group_robotica">Robótica móvil y control bioinspirado</h2>
+        <span data-i18n="hub_group_robotica_desc">Redes Neuronales Celulares (CNN), generación de patrones de marcha y tolerancia a fallas en extremidades.</span>
+      </div>
+      <div class="demo-grid">
+        <div class="module-card">
+          <img src="hexapodo/media/hexapodo-isometrico.jpg" alt="Hexápodo CNN tolerante a fallas" class="card-img-preview">
+          <span class="card-tag" data-i18n="tag_robotica">Robótica Móvil · CNN</span>
+          <h3 class="card-title" data-i18n="demo_hexapodo">Simulador CNN — Andares del Hexápodo</h3>
+          <p class="card-desc" data-i18n="demo_hexapodo_desc">Simula las 6 patas (L1..R3) del firmware PIC18F2550, inyecta fallas mecánicas y optimiza los 72 pesos sinápticos con Algoritmo Genético o Gradiente.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="hexapodo/dist/index.html" data-i18n="hub_open">Abrir demo ➔</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section aria-labelledby="group_bev">
       <div class="hub-group-head">
         <h2 id="group_bev" data-i18n="hub_group_bev">Tracción BEV</h2>
@@ -293,7 +310,7 @@
   </div>
 
   <footer class="site-footer">
-    <div class="site-footer-bottom" style="margin-top:0;border-top:none;padding-top:0;">
+    <div class="site-footer-bottom ddk-inl-cc60e7">
       <span>© <span id="site_year">2026</span> Didaktikos · <span data-i18n="site_brand_sub">Electromovilidad</span></span>
       <span data-i18n="foot_rights">Material didáctico de uso académico.</span>
     </div>

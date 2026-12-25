@@ -1,7 +1,7 @@
 ---
 titulo: "Conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.22"
-fecha: "2026-12-20"
+version: "2.26"
+fecha: "2026-12-25"
 sede: "Instituto Tecnológico de Zacatepec (ITZ) · Seminario en Instituto Tecnológico de Puebla (ITP)"
 alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN, ingeniería inversa de CANTest, simulador web SimuCANBus, proyecto de software, arquitectura MariaDB, despliegue productivo endurecido (SO, Nginx, API, evaluación 100 % servidor), eje de tracción integrado, gestión del vehículo y electrónica de potencia (VCU, energía, PDU, alta tensión, carga y CC/CC), manual de diagramas del AITO M7, traducción editorial de los cuatro libros chinos con figuras generadas, biblioteca de skills, biblioteca documental, sistema de grafos, corpus visual de las diapositivas (1 042 imágenes) y bloque de diagnóstico y fallas (F80–F88), arquitecturas híbridas, chasis X-by-Wire, industria mexicana, normativa y manual AITO M7 traducido y banco de preguntas con imágenes asociadas"
 fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105, F106]
@@ -2426,7 +2426,7 @@ en el grafo), y sería la primera vez que el simulador se alimenta de un vehícu
 | `libros de electromovilidad/` | 194 | 49,1 MB | carpeta editorial: muestra de `CHINO 3` (texto, recortes, **figuras generadas en español**, tabla VNE, inventarios e informes) y el **prompt de Antigravity** |
 | `SKILL/` | 26 | 0,07 MB | **biblioteca de 9 skills** (`SKILL.md` + scripts + ejemplos) e instalador dual DeepSeek/Antigravity (§35.6) |
 | `Prompts/` | 9 | 1,3 MB | prompts de trabajo: base de datos, SimuCANBus, diapositivas didácticas, E-Prix, landing, renombrado v1/v2, traducción de libros y pistas de carreras |
-| `Imagenes caracterizadas/` | 908 JPG | 130,6 MB | imágenes extraídas y nombradas `sNN_slug`, listas para las láminas |
+| `Imagenes caracterizadas/` | 908 imgs | 10 carpetas + 18 estilos | `188` fotos base en color original sobre `#FFFFFF` (`isnet-general-use`, `206` diagramas omitidos) + `720` estilizadas en `18` subcarpetas Didaktikos curadas en `F32_bateria/` (§50) |
 | `Imagenes diapositivas chinas/` | 1 042 | 365,5 MB | **corpus v3** de imágenes de los 40 decks 00–39, una carpeta por deck, con catálogo, índice y caracterización visual (§34.5) |
 | `Fotografías del curso/` | 67 | 14,1 MB | fotos de campo del taller y los equipos |
 | `Manual_NEV/` | 16 | 35,2 MB | **Manual esencial de VNE · Tomo 1** (DOCX + PDF), su `build_manual.py`, el corpus de nuevos decks y el inventario de figuras |
@@ -3886,3 +3886,85 @@ Se auditaron y consolidaron los **30 archivos** de `Prompts/` (`28` `.md` + `2` 
 | `Prompts servidor/` | `README_BEV_V2_SERVIDOR.md` + `MANIFIESTO_BEV_V2.sha256` + maqueta `.jpeg` | `docs/bev_v2/` + `web/img/bev_v2/` | `[IMPLEMENTADO]` |
 | `Prompts servidor/` | `README_ESCANER_SERVIDOR.md` + `MANIFIESTO_ESCANER.sha256` | `escaner/` + `BDD Design/11_escaner_obd.sql` | `[IMPLEMENTADO]` |
 | `Prompts servidor/` | `README_DESPLIEGUE.md` + `MANIFIESTO_OFUSCACION.sha256` + `ofuscacion/*` | `tools/ofuscacion/` + `didaktikos-despliegue-y-ofuscacion` | `[IMPLEMENTADO]` |
+---
+
+## 50 · Procesamiento de imágenes Didaktikos, traducción de `Notas del curso/` y biblioteca de skills en 3 capas (25-12-2026)
+
+Se consolidó la evidencia operativa de las sesiones de procesamiento visual, traducción de documentación de taller y estandarización de skills, alineando la versión del documento narrativo (`v2.24`) con el grafo hermano `G14` (`v2.24`).
+
+### 50.1 Pipeline de imágenes caracterizadas y catálogo visual Didaktikos (`Imagenes caracterizadas/`, `908` archivos vigentes)
+
+- **Orden estricto validado (Fase 0 → Fase 1 → Auditoría → Fase 2):** Tras comprobar que estilizar antes de remover el fondo deteriora contornos (`FS-027`), se estableció el flujo secuencial obligatorio: limpieza completa de destino (`Fase 0`), remoción de fondo a blanco sólido `#FFFFFF` preservando colores y detalles originales (`Fase 1`), inspección visual mediante 4 hojas de contacto y aplicación opcional de estilos (`Fase 2`).
+- **Resultados verificados de Fase 1 (`188` fotografías base):** De `394` archivos candidatos (`.jpg`, `.png`, `.webp`) en 10 carpetas temáticas (`F01_conceptos_basicos`–`F40_balanceo`), se excluyeron `206` diagramas/esquemas/texto y se procesaron las `188` fotografías reales (`176` segmentadas con `rembg` modelo `isnet-general-use`, `3` recortes PNG con canal alfa directo, `2` re-segmentadas con `u2netp` en `F37_estructura/s16_19` y `s32_31`, `1` rescatada con el subagente `image-generator` en `F37_estructura/s05_12`, y `6` fotografías de encuadre completo/estudio blanco restauradas sin erosión; `0` corruptas y `0` errores, `FS-026`).
+- **Catálogo de estilos con tokens de `Estilos-globales/tokens/design-tokens.json` (`F32_bateria/`):** Sobre las `40` fotografías base de `F32_bateria/` se generaron inicialmente `25` subcarpetas de estilos (`1 000` salidas con matrices comparativas `5×5`, aplicando la paleta oficial `--ddk-*` y corrigiendo la máscara externa conectada al borde en `07_Moody_Dark` y `18_Claroscuro` para eliminar micro-puntos en reflejos blancos, `FS-027`). Tras curaduría del usuario permanecen en disco **`18` estilos seleccionados** (`01_Blanco_y_negro`, `02_Sepia_Vintage`, `03_Alto_contraste`, `04_Baja_saturacion`, `05_HDR`, `06_Cinematic`, `07_Moody_Dark`, `08_Light_and_Airy`, `14_Comic_Cartoon`, `16_Pop_Art`, `18_Claroscuro`, `19_Soft_focus_Glow`, `20_Editorial_Fashion`, `21_Duotono`, `22_Golden_hour_Sunset`, `23_Blue_hour`, `24_Infrarrojo`, `25_Minimalista`; `18 × 40 = 720` imágenes), sumando **`908` imágenes vigentes** en `Imagenes caracterizadas/` (`188` base + `720` estilizadas).
+- **Traducción editable en `Notas del curso/`:** Los `4` documentos `.docx` y `1` presentación `.pptx` de las carpetas `1`–`3` (banco de trabajo con ranura aislante, base modular móvil, memoria técnica de patente, diagrama de principios y conexión motor-controlador) quedaron renombrados y traducidos al español técnico conservando planos y PDF de patente originales.
+
+### 50.2 Inventario consolidado de Skills en 3 capas (`17` skills del ecosistema + `8` utilidades globales)
+
+| Capa | Ubicación | Skills activas | Propósito |
+|---|---|---|---|
+| **1 · Proyecto raíz (corpus y gobernanza)** | `SKILL/` → `.agents/skills/` y `.dsh/skills/` (vía `SKILL\install.ps1`) | `10`: `conocimiento-acumulado-didaktikos` *(nueva)*, `diapositivas-didacticas`, `escaneos-bitonal-doble-pagina`, `figuras-tecnicas-es`, `generate-image`, `glosario-electromovilidad`, `imagenes-diapositivas`, `tablas-estilo-vne`, `traduccion-libros-electromovilidad`, `verificacion-visual-corpus` | Traducción editorial de libros chinos, curaduría de diapositivas/imágenes, glosario LATAM y mantenimiento obligatorio de los 4 archivos núcleo de `Conocimiento acumulado` |
+| **2 · Plataforma web (`Simulador/`)** | `Simulador/.agents/skills/` | `4`: `didaktikos-arquitectura-y-desarrollo`, `didaktikos-bdd-y-migraciones`, `didaktikos-despliegue-y-ofuscacion`, `didaktikos-i18n-y-qa` | Desarrollo CSP-safe/offline, migraciones MariaDB aditivas, despliegue/ofuscación en Linux y paridad trilingüe `es`/`en`/`zh` |
+| **3 · Globales Didaktikos (máquina)** | `~/.gemini/config/skills/` | `3` de Didaktikos: `didaktikos-wiki-animaciones`, `didaktikos-wiki-curacion`, `procesamiento-imagenes-didaktikos` *(actualizada con `FS-026`/`FS-027`)* | Animaciones `:::anim`, curación de artículos `f01–f29` y procesamiento por lotes con paleta Didaktikos |
+
+> **Estado de `Prompts/`:** Carpeta en `0` archivos tras la absorción completa de los `30` prompts en §49 y la cristalización de sus procedimientos recurrentes en las 3 capas de skills.
+
+## 51 · Portal multiárea Didaktikos: análisis de propuesta y prompt de implementación (25-12-2026)
+
+Didaktikos deja de ser un sitio solo de electromovilidad: se planea un **portal multiárea** con 5 rutas (Diseño 3D, IoT, **Robótica Móvil** como nuevo módulo, Electromovilidad y Emprendimiento). Esta sección registra el análisis previo y el prompt resultante; **aún no hay código implementado** (estado `[PLANEADO]`).
+
+### 51.1 Propuesta analizada (`Didaktikos Tech UI`, Gemini Style Library)
+
+- **Adoptable (estructura):** estética dark-tech, retícula de 12 columnas `max-width 1200px`, nav `Inicio · Áreas · Simuladores · Wiki · Nosotros`, 5 iconos de área con aro luminoso, "Tarjeta de Área" con badge (`¡Nuevo módulo!` en Robótica Móvil, `Pionero · EV & HEV` en Electromovilidad), botones píldora/outline y mini panel de vista previa.
+- **No adoptable (identidad):** paleta `#0B192C/#0F223F/#00D2FF/#FF6B00/#10B981`, fuentes Inter/Outfit, logo "D de circuito" y subtítulo "EDUCACIÓN TECNOLÓGICA". Se traducen a `--ddk-*`: canvas `#1A132B`, superficies `#281D42/#362759`, acento aquamarine/sky, **CTA coral `#F53240`**, éxito `#22C55E`, Bruno Ace/Fredoka/Nunito y logos oficiales coral/golden con `SUPER CREATIVOS`.
+- **Asignación de acentos por área:** Diseño 3D golden · IoT sky · Robótica Móvil coral · Electromovilidad aquamarine · Emprendimiento purple (coherente con `subject_areas.accent_color_hex` de `03_inserts_catalogos.sql` para robótica y electromovilidad).
+
+### 51.2 Auditoría de la landing en producción (`https://www.didaktikos.com.mx/`, 25-12-2026)
+
+| Hallazgo | Evidencia | Registro |
+|---|---|---|
+| Fuentes de marca bloqueadas; se renderiza con fuentes del sistema | `fonts.googleapis.com` en `index`, `hub`, `login`, `unirse`, `wiki/index`, `eval/index` vs CSP `style-src 'self'`/`font-src 'self'` | `FS-028` |
+| Los 5 puntos de tema se ven blancos | `23` atributos `style="…"` en `index/hub/login` bloqueados por CSP | `FS-029` |
+| Patrón de robots no aparece (`404`) | `url("../web/…")` en `site/css/site.css` resuelve a `/site/web/…` | `FS-030` |
+
+### 51.3 Base de datos reutilizable
+
+`subject_areas` (`02_ddl_schema_didaktikos_mariadb.sql`) ya contiene `electromovilidad`, `robotica`, `arduino`, `diseno`, `electronica` y `programacion`. Faltan `iot` y `emprendimiento`. La migración propuesta `13_migracion_areas_landing.sql` es **opcional**, aditiva e idempotente: columnas `landing_status/landing_page/landing_order`, filas nuevas, tabla `area_interest_signups` y bandera `landing_multiarea`.
+
+### 51.4 Prompt generado
+
+`Prompts/landing_multiarea/PROMPT_landing_multiarea_didaktikos.md` + `referencias/` (`7` capturas: sprite de la propuesta, guidelines y landing actual). Fases: 1 corrección CSP/fuentes/rutas → 2 arquitectura (`index.html` portal, `electromovilidad.html` = landing actual, 4 páginas de área) → 3 diseño del portal → 4 plantilla de área → 5 registro de interés (opcional) → 6 verificación → 7 despliegue → cierre de 4 archivos. Temarios de áreas sin corpus quedan `[PENDIENTE-USUARIO]` (regla de no invención).
+
+## 52 · Portal multiárea Didaktikos® v3.0 implementado, remediación CSP e integración del Simulador CNN de Hexápodo (25-12-2026)
+
+Se ejecutó de extremo a extremo `Prompts/landing_multiarea/PROMPT_landing_multiarea_didaktikos.md` tras confirmar decisiones con el autor único (**Tomás Emmanuel Higareda Pliego**): preservación estricta de la marca mixta registrada **DIDAKTIKOS®** (`Super Creativos`) y sus 5 paletas `--ddk-*`, aplicación de la estética electrónica al área de **IoT**, traslado e integración del simulador doctoral `fault_tolerant_hexpod` en `Simulador/hexapodo/`, temarios en construcción para Diseño 3D/IoT/Emprendimiento, migración `13` + API `/api/v1/areas*` y sección de autoría única.
+
+### 52.1 Remediación CSP verificada (`FS-028..FS-032` resueltas)
+
+- **Autoalojamiento tipográfico (`FS-028`):** descargados `12` archivos `.woff2` (`Bruno Ace` 400, `Fredoka` 600/700, `Nunito` 500/700/800 en subconjuntos `latin` y `latin-ext`) junto con sus `3` licencias `SIL OFL 1.1` en `web/vendor/didaktikos/fonts/`, servidos mediante `web/vendor/didaktikos/css/didaktikos-fonts.css` (`font-display: swap`) y pila CJK del sistema para chino (`Noto Sans SC`, `PingFang SC`, `Microsoft YaHei`). Eliminados el 100 % de enlaces a `fonts.googleapis.com` y `fonts.gstatic.com`.
+- **Cero estilos ni handlers inline (`FS-029`):** extraídas `116` reglas utilitarias y los `5` selectores `.ddk-dot-btn--sky/--golden/--coral/--aquamarine/--purple` hacia `web/vendor/didaktikos/css/didaktikos-csp-overrides.css`, y reemplazado el `onclick="event.stopPropagation();"` de `web/index.html` por delegación `[data-stop-prop]` en `web/js/app.js`. Resultado: `0` `style="…"` y `0` `on*=` en las `24` páginas auditadas.
+- **Rutas CSS y guardas permanentes (`FS-030`):** corregidas las 2 rutas `url("../../web/vendor/didaktikos/assets/svg/patrones/patron-robots-espacial.svg")` en `site/css/site.css` y añadidas guardas automáticas en `tools/verify-site.mjs` que verifican `0` Google Fonts, `0` `style=`, `0` `<script>` inline, `0` `on*=` y `100 %` de `url()` CSS resolubles en disco.
+
+### 52.2 Arquitectura de páginas públicas e internacionalización (`es` / `en` / `zh`)
+
+| Ruta pública | Estado | Contenido verificable |
+|---|---|---|
+| `index.html` | `disponible` | Portal multiárea (`site/css/home.css`): órbita con mascota robot + 5 iconos SVG (`web/vendor/didaktikos/assets/svg/areas/area-*.svg`), HUD (`5` áreas · `12` simuladores · `29` artículos · `257` reactivos · `3` idiomas), rejilla de 5 áreas, spotlight del Hexápodo CNN, flujo de 4 pasos, bloque docente QR, sección **Acerca de Didaktikos®** (autor único **Tomás Emmanuel Higareda Pliego**), formulario de interés y footer de 4 columnas |
+| `electromovilidad.html` | `disponible` | Landing completa del seminario de Electromovilidad trasladada íntegra con breadcrumb `Inicio › Electromovilidad` y enlaces `#curso` actualizados (`wiki/index.html`) |
+| `robotica-movil.html` | `en_desarrollo` | Área destacada con acento coral, acceso directo a `hexapodo/dist/index.html`, ilustraciones de red CNN y nota de temario guiado en construcción |
+| `iot.html` | `proximamente` | Estética electrónica de pistas/nodos sobre tokens `--ddk-sky`/`--ddk-aquamarine` (`NODOS & SENSORES`, `CONECTIVIDAD & BUSES`, `PANELES & ACTUACIÓN`) y temario en construcción |
+| `diseno-3d.html`, `emprendimiento.html` | `proximamente` | Plantilla multiárea con acentos `--ddk-golden` y `--ddk-purple`, chips cruzados a las demás áreas y registro de interés |
+| `sitemap.xml`, `robots.txt`, `site/media/og/didaktikos-og.png` | `disponible` | Mapa XML de 7 URLs públicas e imagen Open Graph `1200×630` generada con logos oficiales |
+
+- **Conteos i18n verificados (`node tools/verify-site.mjs` → `0` problemas):** `site-i18n.js` subió de `359` a **`477` claves** en `es`/`en`/`zh`; `tour-i18n.js` subió de `220` a **`237` claves** (`214` referencias de `tour-defs.js` verificadas); `hexapodo/src/i18n.js` añade **`58` claves** `es`/`en`/`zh`; `514` claves distintas auditadas en **`24` páginas HTML**.
+
+### 52.3 Integración del Simulador CNN — Andares del Hexápodo (`Simulador/hexapodo/`, Licencia `DRL-1.0`)
+
+- **Traslado y ordenamiento:** copiado desde `fault_tolerant_hexpod` hacia `Simulador/hexapodo/` con estructura limpia (`LICENSE.md` `DRL-1.0` íntegra, `package.json`, `src/`, `tests/`, `tools/build-bundle.mjs`, `media/` con 3 imágenes optimizadas a `120–261 KB` vía `PIL.Image`, y `dist/`).
+- **Adaptación CSP + `file://` + Didaktikos:** eliminado `style=` inline en matriz `T` (`6×12 = 72` celdas coloreadas por clases `.mx-pos-1..4` / `.mx-neg-1..4` / `.mx-zero`) y estado (`#hdrStatus.is-paused`), resuelta colisión de identificador `yieldUI_GD` al concatenar módulos en bundle IIFE (`FS-032`), integrada puerta de sesión `session-gate.js`, tracker `DidakSimTracker` (`hexapodo_cnn`), Tour Spotlight de 6 pasos (`tour-defs.js`), tarjeta en `hub.html` (**12 simuladores** totales) y entrada en `tools/ofuscacion/ofuscacion.config.mjs` (`33` scripts de núcleo).
+- **Invariantes físicas y numéricas verificadas (`14/14` pruebas `node:test`):** ecuaciones diferenciales de 2 estados por pata verificadas contra `Master.c` (`PIC18F2550`), acoplamiento fuente→destino `syn_k = Σ_i (T[i][2k]·y1_i + T[i][2k+1]·y2_i)`, criterio signado `y1_i > 0.2`, semilla determinista `mulberry32(42)` y líneas base exactas: GA marcha normal `MSE = 0.0409`, una falla (`R3`) `0.0327`, dos fallas (`L1,R2`) `0.0727` y GD `0.3636`.
+
+### 52.4 Base de datos y API (`BDD Design/13_migracion_areas_landing.sql`, `api/lib/areas-routes.mjs`)
+
+- **Migración `13` (`113` tablas únicas en MariaDB):** añade columnas `landing_status`, `landing_page` y `landing_order` a `subject_areas`, inserta `iot` y `emprendimiento`, crea `area_interest_signups` (`UNIQUE (subject_area_id, email)`, `ip_hash CHAR(64)`, `consent_at`), amplía `sim_catalog.category_group` con `mobile_robotics` para `hexapodo_cnn` y registra `feature_flags.landing_multiarea`.
+- **Rutas API (`42` grupos de rutas totales):** `GET /api/v1/areas` (con degradación segura al catálogo estático si la migración `13` aún no se aplica en el servidor) y `POST /api/v1/areas/interest` (protegida con `verifyCsrfAndOrigin`, consentimiento obligatorio, `RateLimiter` por `ip_hash` y respuesta genérica anti-enumeración).

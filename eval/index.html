@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <title>Evaluación de conceptos · Didaktikos Electromovilidad</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-fonts.css">
   <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-tokens.css">
   <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-components.css">
   <link rel="stylesheet" href="../site/css/site.css">
@@ -17,6 +15,7 @@
   <script src="../site/js/session.js"></script>
   <!-- Puerta de acceso CSP-safe: invoca DidakSession.requireSession -->
   <script src="../site/js/session-gate.js" data-login-path="../login.html"></script>
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-csp-overrides.css">
 </head>
 <body class="site eval-page">
   <a class="skip-link" href="#eval_app">Saltar a la evaluación</a>
@@ -40,11 +39,11 @@
 
       <div class="site-theme" role="group" aria-label="Tema Didaktikos">
         <div class="ddk-theme-dots">
-          <button class="ddk-dot-btn" data-ddk-theme="sky" title="Novato (Sky)" data-i18n-title="theme_novato" aria-pressed="true" style="background:#7CDBD5;"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="golden" title="Principiante (Golden)" data-i18n-title="theme_principiante" aria-pressed="false" style="background:#F9BE02;"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="coral" title="Intermedio (Coral)" data-i18n-title="theme_intermedio" aria-pressed="false" style="background:#F53240;"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" data-i18n-title="theme_avanzado" aria-pressed="false" style="background:#02C8A7;"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="purple" title="Experto (Purple)" data-i18n-title="theme_experto" aria-pressed="false" style="background:#914499;"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--sky" data-ddk-theme="sky" title="Novato (Sky)" data-i18n-title="theme_novato" aria-pressed="true"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--golden" data-ddk-theme="golden" title="Principiante (Golden)" data-i18n-title="theme_principiante" aria-pressed="false"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--coral" data-ddk-theme="coral" title="Intermedio (Coral)" data-i18n-title="theme_intermedio" aria-pressed="false"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--aquamarine" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" data-i18n-title="theme_avanzado" aria-pressed="false"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--purple" data-ddk-theme="purple" title="Experto (Purple)" data-i18n-title="theme_experto" aria-pressed="false"></button>
         </div>
         <button class="ddk-mode-btn" id="ddk_mode_toggle" aria-pressed="true" data-i18n="mode_dark">🌙 Oscuro</button>
       </div>
@@ -73,7 +72,7 @@
   </main>
 
   <footer class="site-footer eval-footer">
-    <div class="site-footer-bottom" style="margin-top:0;border-top:none;padding-top:0;">
+    <div class="site-footer-bottom ddk-inl-cc60e7">
       <span>© <span id="site_year">2026</span> Didaktikos · <span data-i18n="site_brand_sub">Electromovilidad</span></span>
       <span data-i18n="foot_rights">Material didáctico de uso académico.</span>
     </div>

@@ -1,12 +1,12 @@
 ---
 id: G14
 titulo: "Grafo de conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.23"
+version: "2.26"
 tipo: grafo
 cluster: integrador
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90]
-n_nodos: 523
-n_aristas: 736
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105, F106]
+n_nodos: 535
+n_aristas: 755
 actualizado: 2026-12-25
 documento_hermano: "Conocimiento_acumulado.md"
 ---
@@ -741,7 +741,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | INS-MANUAL-M7-TRADUCIDO | Manual AITO M7 traducido | Instrumento | 279 PDF en 5 secciones renombrados; árbol ES con un .md por PDF | [F103] |
 | DAT-M7-BUSES-6 | Seis buses CAN y dos LIN del M7 | Dato | BD, CH, EV1, EV2, INFO, T-BOX/ADS + 2 LIN | [F103] |
 
-### 1.24 Clúster R · Plataforma Didaktikos v2.6–v2.9 y Gobernanza de 4 Archivos
+### 1.25 Clúster R2 · Plataforma Didaktikos v2.6–v2.9 y Gobernanza de 4 Archivos
 
 | ID | Etiqueta | Tipo | Definición breve | Evidencia |
 |---|---|---|---|---|
@@ -757,8 +757,31 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | MOD-TOUR-SPOTLIGHT | Tour interactivo Spotlight trilingüe | Tecnología | Guía SVG 60 FPS (`[data-tour-launch]`, 220 claves `es`/`en`/`zh`) persistida en `extra_ui_settings_json` | [§49] |
 | PROC-OFUSCACION-CLIENTE | Pipeline de ofuscación cliente CSP-safe | Proceso | Publicación en `/var/www/didaktikos-prod` preservando `/var/www/simulador` claro, SPDX y 0 `eval()` | [§48] |
 | DOC-LOGICA-NEGOCIO | Lógica de negocio canónica (`logica.md`) | Instrumento | Archivo núcleo 4/4 con RBAC, flujos docentes/QR, simuladores, evaluación, wiki y reglas operativas | [§49] |
-| DOC-FALLAS-SOLUCIONES | Bitácora técnica `fallas_y_soluciones.md` | Instrumento | Archivo núcleo 3/4 con incidencias reales (`FS-001..FS-025`) de BD, CSP, Vite, ofuscación, i18n y Windows | [§49] |
+| DOC-FALLAS-SOLUCIONES | Bitácora técnica `fallas_y_soluciones.md` | Instrumento | Archivo núcleo 3/4 con incidencias reales (`FS-001..FS-027`) de BD, CSP, Vite, ofuscación, i18n y Windows | [§49] |
 | REG-GOBERNANZA-4ARCHIVOS | Regla obligatoria de 4 archivos tras cada prompt | Política | Norma en `Simulador/GEMINI.md`: cada prompt actualiza y sincroniza los 4 archivos de `Conocimiento acumulado` | [§49] |
+
+
+### 1.26 Clúster S · Pipeline de imágenes Didaktikos y biblioteca de skills en 3 capas (v2.24)
+
+| ID | Etiqueta | Tipo | Definición breve | Evidencia |
+|---|---|---|---|---|
+| PROC-FONDO-BLANCO-ISNET | Pipeline secuencial fondo `#FFFFFF` (`isnet-general-use`) | Proceso | Limpieza Fase 0 → segmentación Fase 1 (`188` fotos, `206` diagramas omitidos) → auditoría en 4 hojas de contacto + 9 rescates selectivos | [F42·§50] |
+| INS-IMAGENES-CARACTERIZADAS | Biblioteca `Imagenes caracterizadas/` (`908` imágenes) | Instrumento | `188` fotos base a color sobre `#FFFFFF` en 10 decks + `720` estilizadas en `18` subcarpetas Didaktikos curadas en `F32_bateria/` | [F42·§50] |
+| INS-CATALOGO-ESTILOS-DDK | Catálogo de estilos visuales Didaktikos (`design-tokens.json`) | Instrumento | `25` estilos generados → `18` conservados sobre `F32_bateria/` usando exclusivamente tokens `--ddk-*` y máscara externa en fondos oscuros | [F42·§50] |
+| INS-SKILLS-3CAPAS | Biblioteca de skills en 3 capas (`17` del ecosistema) | Instrumento | `10` skills raíz (`SKILL/` → `.agents`/`.dsh`), `4` plataforma (`Simulador/.agents/skills/`) y `3` globales Didaktikos (`~/.gemini/config/skills/`) | [F42·§50] |
+| PROC-GOBERNANZA-SKILL | Skill `conocimiento-acumulado-didaktikos` | Proceso | Runbook verificable de actualización de 4 archivos núcleo, recálculo de `G14`, paridad SHA-256, UTF-8 sin BOM y auditoría de skills | [F42·§50] |
+
+### 1.27 Clúster T · Portal multiárea Didaktikos® v3.0 y Hexápodo CNN (v2.26, implementado)
+
+| ID | Etiqueta | Tipo | Definición breve | Evidencia |
+|---|---|---|---|---|
+| MOD-PORTAL-MULTIAREA | Portal multiárea Didaktikos (`index.html`) | Módulo | `[IMPLEMENTADO]` Portal con 5 áreas (`index.html`, `electromovilidad.html`, `robotica-movil.html`, `iot.html`, `diseno-3d.html`, `emprendimiento.html`), marca registrada DIDAKTIKOS® y tokens `--ddk-*` | [F42·§52] |
+| MOD-AREA-ROBOTICA-MOVIL | Área Robótica Móvil (nuevo módulo) | Módulo | `[IMPLEMENTADO]` Página `robotica-movil.html` destacada con acento coral, simulador `hexapodo_cnn` activo y temario guiado en construcción | [F42·§52] |
+| INS-PROPUESTA-TECH-UI | Propuesta de estilo `Didaktikos Tech UI` (Gemini) | Instrumento | Sprite con retícula 12 col, tarjetas glow, 5 iconos de área; paleta navy/cian/naranja y logo de circuito **no adoptados** | [F42·§51] |
+| RIE-CSP-FUENTES-ESTILOS | Defectos CSP de la landing en producción | Riesgo | Resuelto (`FS-028..FS-032`): 12 `.woff2` autoalojados, `0` `style=`/`on*=`, `url()` CSS válidas y guardas en `verify-site.mjs` | [F42·§52] |
+| MIG-13-AREAS-LANDING | Migración `13_migracion_areas_landing.sql` + `/api/v1/areas*` | Instrumento | `[IMPLEMENTADO]` Extiende `subject_areas`, añade `iot`/`emprendimiento`, `area_interest_signups` (tabla 113), `sim_catalog.hexapodo_cnn` y `areas-routes.mjs` | [F42·§52] |
+| MOD-HEXAPODO-CNN | Simulador CNN — Andares del Hexápodo (`Simulador/hexapodo/`) | Módulo | Simulador IIFE CSP-safe/`file://` de 6 patas (`PIC18F2550`, `Master.c`), 72 pesos `T`, GA/GD determinista (`seed=42`, `14/14` tests) bajo licencia `DRL-1.0` | [F42·§52] |
+| MOD-AREA-IOT-ELEC | Página `iot.html` con diseño electrónico Didaktikos | Módulo | Interfaz electrónica de pistas/nodos sobre `--ddk-sky`/`--ddk-aquamarine` con paridad `es`/`en`/`zh` | [F42·§52] |
 
 ## 2 · Catálogo de aristas
 
@@ -1642,9 +1665,39 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-R13 | MOD-TOUR-SPOTLIGHT | GUIA | PRY-DIDAKTIKOS | A | [§49] | Delegación `[data-tour-launch]` y `tour-i18n.js` |
 | E14-R14 | PROC-OFUSCACION-CLIENTE | PROTEGE | PRY-DIDAKTIKOS | A | [§48] | Publica `/var/www/didaktikos-prod` CSP-safe |
 | E14-R15 | DOC-LOGICA-NEGOCIO | DOCUMENTA | PRY-DIDAKTIKOS | A | [§49] | Reglas de negocio, RBAC, API y simuladores |
-| E14-R16 | DOC-FALLAS-SOLUCIONES | DOCUMENTA | PROC-OFUSCACION-CLIENTE | A | [§48] | Incidencias `FS-001..FS-025` y soluciones |
+| E14-R16 | DOC-FALLAS-SOLUCIONES | DOCUMENTA | PROC-OFUSCACION-CLIENTE | A | [§48] | Incidencias `FS-001..FS-027` y soluciones |
 | E14-R17 | REG-GOBERNANZA-4ARCHIVOS | GOBIERNA | DOC-LOGICA-NEGOCIO | A | [§49] | Actualización obligatoria tras cada prompt |
 | E14-R18 | REG-GOBERNANZA-4ARCHIVOS | GOBIERNA | DOC-FALLAS-SOLUCIONES | A | [§49] | Sincronización doble de los 4 archivos núcleo |
+
+
+### 2.27 Clúster S · Pipeline de imágenes Didaktikos y biblioteca de skills en 3 capas
+
+| ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
+|---|---|---|---|---|---|---|
+| E14-SK01 | PROC-FONDO-BLANCO-ISNET | PRODUCE | INS-IMAGENES-CARACTERIZADAS | A | [F42·§50] | 188 fotos base sobre `#FFFFFF` sin errores (`FS-026`) |
+| E14-SK02 | PROC-FONDO-BLANCO-ISNET | REQUIERE | INS-CORPUS-IMAGENES | A | [F42·§50] | Filtra 188 fotografías y omite 206 diagramas |
+| E14-SK03 | INS-CATALOGO-ESTILOS-DDK | PARTE_DE | INS-IMAGENES-CARACTERIZADAS | A | [F42·§50] | 18 subcarpetas curadas × 40 fotos = 720 salidas en `F32_bateria/` |
+| E14-SK04 | INS-CATALOGO-ESTILOS-DDK | DEPENDE_DE | PROC-FONDO-BLANCO-ISNET | A | [F42·§50] | Regla `FS-027`: nunca estilizar antes de remover fondo |
+| E14-SK05 | INS-SKILLS-3CAPAS | HABILITA | PRY-DIDAKTIKOS | A | [F42·§50] | 10 raíz + 4 Simulador + 3 globales Didaktikos |
+| E14-SK06 | PROC-GOBERNANZA-SKILL | PARTE_DE | INS-SKILLS-3CAPAS | A | [F42·§50] | Skill `SKILL/conocimiento-acumulado-didaktikos/` |
+| E14-SK07 | PROC-GOBERNANZA-SKILL | REGULA | REG-GOBERNANZA-4ARCHIVOS | A | [F42·§50] | Automatiza paridad SHA-256, recálculo `G14` y auditoría |
+| E14-SK08 | PROC-GOBERNANZA-SKILL | USA | DOC-FALLAS-SOLUCIONES | A | [F42·§50] | Registra incidencias `FS-001..FS-027` sin mezclar con AMEF JSON |
+
+### 2.28 Clúster T · Portal multiárea Didaktikos
+
+| ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
+|---|---|---|---|---|---|---|
+| E14-LM01 | MOD-PORTAL-MULTIAREA | PARTE_DE | PRY-DIDAKTIKOS | A | [F42·§51] | Sustituye la landing de un solo tema |
+| E14-LM02 | MOD-AREA-ROBOTICA-MOVIL | PARTE_DE | MOD-PORTAL-MULTIAREA | A | [F42·§51] | Área destacada con badge `¡Nuevo módulo!` |
+| E14-LM03 | INS-PROPUESTA-TECH-UI | EVIDENCIA | MOD-PORTAL-MULTIAREA | B | [F42·§51] | Aporta estructura; colores y logo traducidos a `--ddk-*` |
+| E14-LM04 | RIE-CSP-FUENTES-ESTILOS | LIMITA | MOD-PORTAL-MULTIAREA | A | [F42·§51] | Fase 1 obligatoria antes del rediseño |
+| E14-LM05 | DOC-FALLAS-SOLUCIONES | EVIDENCIA | RIE-CSP-FUENTES-ESTILOS | A | [F42·§51] | Registrado como `FS-028..FS-030` |
+| E14-LM06 | MIG-13-AREAS-LANDING | HABILITA | MOD-PORTAL-MULTIAREA | A | [F42·§52] | Catálogo `/api/v1/areas` y registro `/api/v1/areas/interest` |
+| E14-LM07 | MIG-13-AREAS-LANDING | DEPENDE_DE | INS-BDD-MARIADB-112 | A | [F42·§51] | Aditiva sobre `subject_areas` existente |
+| E14-LM08 | DOC-LOGICA-NEGOCIO | REGULA | MOD-PORTAL-MULTIAREA | A | [F42·§52] | `logica.md` §8.5: portal multiárea, autor único y marca registrada |
+| E14-LM09 | MOD-HEXAPODO-CNN | PARTE_DE | MOD-AREA-ROBOTICA-MOVIL | A | [F42·§52] | Bundle IIFE `hexapodo/dist/index.html` + 14/14 tests regresión |
+| E14-LM10 | MOD-HEXAPODO-CNN | PARTE_DE | PRY-DIDAKTIKOS | A | [F42·§52] | Integrado en `hub.html` (12 simuladores) y Tour Spotlight |
+| E14-LM11 | MOD-AREA-IOT-ELEC | PARTE_DE | MOD-PORTAL-MULTIAREA | A | [F42·§52] | Diseño electrónico adaptado a tokens `--ddk-*` |
 
 ## 3 · Vistas Mermaid
 
@@ -2047,6 +2100,21 @@ flowchart LR
   FS --> OBF
 ```
 
+### 3.11 Portal multiárea Didaktikos (Clúster T)
+
+```mermaid
+flowchart LR
+  PROP["INS-PROPUESTA-TECH-UI"] --> PORT["MOD-PORTAL-MULTIAREA"]
+  HEX["MOD-HEXAPODO-CNN (14/14 tests · DRL-1.0)"] --> ROB["MOD-AREA-ROBOTICA-MOVIL"]
+  ROB --> PORT
+  IOT["MOD-AREA-IOT-ELEC"] --> PORT
+  RIE["RIE-CSP-FUENTES-ESTILOS (FS-028..030)"] -.-> PORT
+  MIG["MIG-13-AREAS-LANDING (opcional)"] -.-> PORT
+  MIG --> BDD["INS-BDD-MARIADB-112"]
+  LOG["DOC-LOGICA-NEGOCIO"] --> PORT
+  PORT --> DID["PRY-DIDAKTIKOS"]
+```
+
 ## 4 · Cadenas de inferencia
 
 Estas rutas no las muestra ningún nodo aislado; son el valor del grafo.
@@ -2153,7 +2221,8 @@ vacíos que el material chino no explicita.
 | Clúster P | G14 (nuevo) | **Evaluación**: banco de reactivos, polaridad, imágenes y validación |
 | Clúster Q | G14 (nuevo) | **Diagnóstico**: base de fallas, AMEF, árboles y reglas del sistema experto |
 | Clúster R | G14 (nuevo) | **Plataforma v2.6–v2.9 y Gobernanza**: MariaDB 112 tablas, Eval v2, Profesor QR, Escáner/Osciloscopio, BEV v2, Wiki v3, Tour, Ofuscación y 4 archivos núcleo |
-| Clúster P | G14 (nuevo) | **Evaluación**: banco de 145 reactivos, polaridad, imágenes, dinámicas y validación |
+| Clúster S | G14 (nuevo) | **Imágenes Didaktikos y Skills en 3 capas**: pipeline `isnet-general-use`, `908` imágenes (`188` base + `18` estilos en `F32_bateria/`), `17` skills y `conocimiento-acumulado-didaktikos` |
+| Clúster T | G14 (nuevo) | **Portal multiárea v3.0 y Hexápodo CNN**: 5 áreas públicas, `hexapodo/` (`14/14` tests, `DRL-1.0`), `iot.html` electrónico, remediación CSP `FS-028..FS-032` y migración `13` (§51–§52) |
 
 **Nodos que G14 redefine con más detalle:** `CMP-BMS`, `CMP-PDU`, `CMP-OBC`, `CMP-DCDC`, `CMP-VCU`, `CON-SOC`, `CON-CRATE`, `MAT-LFP`, `MAT-NCM`, `TEC-BLADE`, `CON-FUGA-TERMICA`. En caso de conflicto, **prevalece la fuente citada más específica** (F30/F31 para el vehículo y la batería; F35/F36 para el BMS y su versión didáctica).
 
@@ -2221,7 +2290,7 @@ vacíos que el material chino no explicita.
 
 ### 7.3 Cómo citarlo
 
-> «Grafo de conocimiento acumulado del Seminario de Electromovilidad ITZ 2026 (G14), v2.8, 04-12-2026», con la cita de la fuente original que corresponda.
+> «Grafo de conocimiento acumulado del Seminario de Electromovilidad ITZ 2026 (G14), v2.26, 25-12-2026», con la cita de la fuente original que corresponda.
 
 ---
 
@@ -2232,7 +2301,7 @@ vacíos que el material chino no explicita.
 - Especialidades: [`Analisis_NEV/grafos/11_especialidades.md`](../Analisis_NEV/grafos/11_especialidades.md)
 - Normatividad: [`Analisis_NEV/grafos/12_normatividad.md`](../Analisis_NEV/grafos/12_normatividad.md)
 - Propuesta ISIC: [`Analisis_NEV/grafos/13_embebidos.md`](../Analisis_NEV/grafos/13_embebidos.md)
-- Documento narrativo hermano: [`Conocimiento_acumulado.md`](Conocimiento_acumulado.md) — §21 plataforma, §22 licenciamiento, §23 mapas, §47–§49
+- Documento narrativo hermano: [`Conocimiento_acumulado.md`](Conocimiento_acumulado.md) — §21 plataforma, §22 licenciamiento, §23 mapas, §47–§52
 - Lógica de negocio canónica: [`logica.md`](logica.md)
 - Bitácora técnica de fallas y soluciones: [`fallas_y_soluciones.md`](fallas_y_soluciones.md)
 - Datos y verificación: [`Analisis_NEV/03_datos.md`](../Analisis_NEV/03_datos.md)

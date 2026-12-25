@@ -1,5 +1,21 @@
 # CHANGELOG · Didaktikos Electromovilidad
 
+## v3.0.0 — 25 de diciembre de 2026 · Portal Multiárea Didaktikos®, Remediación CSP Integral e Integración del Simulador CNN de Hexápodo
+
+### Portal Multiárea y Páginas de Área (`index.html`, `electromovilidad.html`, `robotica-movil.html`, `iot.html`, `diseno-3d.html`, `emprendimiento.html`, `site/css/home.css`)
+- Transformado `index.html` en el **portal multiárea de Didaktikos®** con 5 rutas tecnológicas (`Diseño 3D`, `IoT · Internet de las Cosas`, `Robótica Móvil` destacada como nuevo módulo, `Electromovilidad` y `Emprendimiento`), preservando la marca mixta registrada (`logo-didaktikos-coral.svg`, `logo-didaktikos-golden.svg`, `isotipo-cohete-d.svg`, subtítulo `Super Creativos`), las 5 paletas `--ddk-*`, modo claro/oscuro, menú móvil accesible, sección de autoría única (**Tomás Emmanuel Higareda Pliego**) y paridad trilingüe `es`/`en`/`zh` (`477` claves en `site-i18n.js`).
+- Trasladada íntegra la landing del seminario de Electromovilidad a `electromovilidad.html` con breadcrumb y navegación multiárea; diseñada `iot.html` con estética electrónica de nodos/pistas sobre tokens `--ddk-sky`/`--ddk-aquamarine`; añadido `sitemap.xml` e imagen Open Graph `site/media/og/didaktikos-og.png`.
+
+### Robótica Móvil — Simulador CNN de Hexápodo Tolerante a Fallas (`hexapodo/`, `hub.html`, `site/js/tour-defs.js`)
+- Trasladado y ordenado `fault_tolerant_hexpod` en `Simulador/hexapodo/` (`src/`, `tests/`, `tools/build-bundle.mjs`, `media/`, `dist/`), preservando intacta su `LICENSE.md` (`DRL-1.0`) y sus **14/14 pruebas de regresión** contra el firmware `Master.c` (`PIC18F2550`, semilla `42`, MSE GA `0.0409 / 0.0327 / 0.0727`, GD `0.3636`).
+- Empaquetado como bundle IIFE CSP-safe y `file://` (`hexapodo/dist/index.html` + `hexapodo.bundle.js`), con puerta de sesión `session-gate.js`, telemetría `DidakSimTracker` (`hexapodo_cnn`), diccionario trilingüe (`58` claves `es`/`en`/`zh`), Tour Spotlight de 6 pasos (`237` claves totales en `tour-i18n.js`), tarjeta en `hub.html` (12 simuladores totales) e inclusión en `tools/ofuscacion/ofuscacion.config.mjs`.
+
+### Remediación CSP en Producción (`FS-028..FS-031`) y Migración MariaDB 13 (`BDD Design/13_migracion_areas_landing.sql`, `api/lib/areas-routes.mjs`)
+- Autoalojados `12` archivos `.woff2` (`Bruno Ace`, `Fredoka`, `Nunito`, latin + latin-ext + licencias SIL OFL 1.1) en `web/vendor/didaktikos/fonts/` + `didaktikos-fonts.css`; eliminados el 100 % de enlaces a Google Fonts (`FS-028`), el 100 % de atributos `style="..."` y handlers `onclick=` en las `24` páginas HTML (`didaktikos-csp-overrides.css`, `FS-029`), corregidas las rutas `url()` del patrón de robots en `site/css/site.css` (`FS-030`) y habilitado fallback de sesión demo ante HTTP `404/405/501` en servidores estáticos locales (`FS-031`), con nuevas guardas permanentes en `tools/verify-site.mjs`.
+- Creada migración aditiva e idempotente `BDD Design/13_migracion_areas_landing.sql` (`subject_areas` + columnas `landing_*` + `iot` + `emprendimiento`, tabla `area_interest_signups`, `sim_catalog.hexapodo_cnn` y bandera `feature_flags.landing_multiarea`) junto con los endpoints `GET /api/v1/areas` y `POST /api/v1/areas/interest` (`api/lib/areas-routes.mjs`).
+
+---
+
 ## v2.9.0 — 21 de diciembre de 2026 · Nueva Interfaz Panorámica 16:9 BEV v2 y Tour Interactivo Trilingüe
 
 ### Simulador de Cableado BEV v2 (`web/js/data.js`, `web/js/simulator.js`, `web/css/bev_wiring_v2.css`, `web/img/bev_v2/`)

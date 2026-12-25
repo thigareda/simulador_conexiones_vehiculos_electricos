@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <title>Panel del Profesor · Didaktikos Electromovilidad</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-fonts.css">
   <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-tokens.css">
   <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-components.css">
   <link rel="stylesheet" href="../site/css/site.css">
@@ -16,6 +14,7 @@
   <script src="../site/js/api.js"></script>
   <script src="../site/js/session.js"></script>
   <script src="../site/js/session-gate.js" data-login-path="../login.html"></script>
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-csp-overrides.css">
 </head>
 <body class="site">
   <header class="site-topbar">
@@ -63,14 +62,14 @@
       <!-- Pestaña 1: Grupos e Invitaciones QR -->
       <section class="prof-panel" id="tab_groups">
         <div class="prof-grid-2">
-          <form id="prof_create_group_form" style="display:grid;gap:10px;align-content:start;">
+          <form class="ddk-inl-0fdffb" id="prof_create_group_form">
             <h2 data-i18n="prof_new_group_title">Crear nuevo grupo</h2>
             <input class="field-input" type="text" id="pg_name" required placeholder="Nombre (Ej. Electromovilidad 8A)">
             <input class="field-input" type="text" id="pg_code" placeholder="Código (Ej. ITZ-EV-2026)">
             <input class="field-input" type="text" id="pg_schedule" placeholder="Horario (Ej. Lun-Mie 10:00)">
             <input class="field-input" type="number" id="pg_max" value="40" min="1" max="500">
             <button type="submit" class="site-btn site-btn--play" data-i18n="prof_create_group_btn">Crear grupo</button>
-            <div id="pg_status" style="font-size:0.82rem;font-weight:700;"></div>
+            <div class="ddk-inl-597047" id="pg_status"></div>
           </form>
 
           <div>
@@ -95,9 +94,9 @@
 
       <!-- Pestaña 2: Administración de Alumnos -->
       <section class="prof-panel" id="tab_students" hidden>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center;">
-          <input class="field-input" type="search" id="ps_search" placeholder="Buscar por nombre, correo o matrícula..." style="max-width:300px;">
-          <select class="field-input" id="ps_filter_group" style="max-width:240px;"></select>
+        <div class="ddk-inl-60c48a">
+          <input class="field-input ddk-inl-588683" type="search" id="ps_search" placeholder="Buscar por nombre, correo o matrícula...">
+          <select class="field-input ddk-inl-8cea5c" id="ps_filter_group"></select>
           <button type="button" class="site-btn site-btn--ghost site-btn--sm" id="ps_refresh">Actualizar</button>
         </div>
         <div class="prof-table-wrap">
@@ -119,11 +118,11 @@
 
       <!-- Pestaña 3: Evaluaciones y Calificaciones -->
       <section class="prof-panel" id="tab_evals" hidden>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center;">
-          <select class="field-input" id="pe_group_select" style="max-width:260px;"></select>
+        <div class="ddk-inl-60c48a">
+          <select class="field-input ddk-inl-71b5af" id="pe_group_select"></select>
           <a class="site-btn site-btn--play site-btn--sm" id="pe_download_csv" href="#">⬇ Descargar boleta CSV</a>
         </div>
-        <div id="pe_exam_config" style="margin-bottom:14px;"></div>
+        <div class="ddk-inl-a82d70" id="pe_exam_config"></div>
         <div class="prof-table-wrap">
           <table class="prof-table">
             <thead>
@@ -147,8 +146,8 @@
   <!-- Modal QR / Invitaciones -->
   <div class="prof-modal" id="prof_qr_modal" hidden>
     <div class="prof-modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h2 id="pq_title" style="margin:0;">Invitar alumnos</h2>
+      <div class="ddk-inl-40eee6">
+        <h2 class="ddk-inl-1da9fa" id="pq_title">Invitar alumnos</h2>
         <button type="button" class="site-btn site-btn--ghost site-btn--sm" id="pq_close">✕</button>
       </div>
       <div id="pq_body"></div>
@@ -158,8 +157,8 @@
   <!-- Modal Detalle / Reasignación -->
   <div class="prof-modal" id="prof_detail_modal" hidden>
     <div class="prof-modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h2 id="pd_title" style="margin:0;">Detalle</h2>
+      <div class="ddk-inl-40eee6">
+        <h2 class="ddk-inl-1da9fa" id="pd_title">Detalle</h2>
         <button type="button" class="site-btn site-btn--ghost site-btn--sm" id="pd_close">✕</button>
       </div>
       <div id="pd_body"></div>

@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>E-Prix Didaktikos · Simulador de Carreras y Baterías de Tracción</title>
   <meta name="description" content="Módulo didáctico de simulación de carreras eléctricas: la química importa, el C-rate calienta, el SOC se administra y el freno regenerativo tiene límites.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../vendor/didaktikos/css/didaktikos-fonts.css">
   <link rel="stylesheet" href="eprix.css">
   <link rel="stylesheet" href="../vendor/didaktikos/css/didaktikos-tokens.css">
   <link rel="stylesheet" href="../vendor/didaktikos/css/didaktikos-components.css">
@@ -20,8 +18,9 @@
   <script src="../js/sim-tracker.js"></script>
   <!-- Puerta de acceso CSP-safe: invoca DidakSession.requireSession -->
   <script src="../../site/js/session-gate.js" data-login-path="../../login.html"></script>
+  <link rel="stylesheet" href="../vendor/didaktikos/css/didaktikos-csp-overrides.css">
 </head>
-<body style="margin: 0;">
+<body class="ddk-inl-ff227d">
 
   <!-- Contenedor Raíz del Módulo E-Prix -->
   <main id="eprix_app_root"></main>

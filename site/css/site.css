@@ -32,7 +32,7 @@ body.site {
   min-height: 100vh;
   font-family: var(--ddk-font-body);
   background-color: var(--ddk-bg-canvas);
-  background-image: url("../web/vendor/didaktikos/assets/svg/patrones/patron-robots-espacial.svg");
+  background-image: url("../../web/vendor/didaktikos/assets/svg/patrones/patron-robots-espacial.svg");
   background-size: 280px 280px;
   background-attachment: fixed;
   color: var(--ddk-text-primary);
@@ -1125,7 +1125,7 @@ html[lang="zh-CN"] .auth-title { font-size: clamp(1.5rem, 2.8vw, 1.85rem); }
     radial-gradient(48% 40% at 12% 18%, rgba(124, 219, 213, 0.18), transparent 72%),
     radial-gradient(42% 38% at 88% 78%, rgba(245, 50, 64, 0.16), transparent 72%),
     radial-gradient(60% 50% at 50% 110%, rgba(145, 68, 153, 0.22), transparent 75%),
-    url("../web/vendor/didaktikos/assets/svg/patrones/patron-robots-espacial.svg");
+    url("../../web/vendor/didaktikos/assets/svg/patrones/patron-robots-espacial.svg");
 }
 
 .auth-main {

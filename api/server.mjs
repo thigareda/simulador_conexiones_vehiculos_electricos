@@ -25,6 +25,7 @@ import {
 import { handleTeacherRoutes } from "./lib/teacher-routes.mjs";
 import { handlePilotoRoutes } from "./lib/piloto-routes.mjs";
 import { handleDiagRoutes } from "./lib/diag-routes.mjs";
+import { handleAreasRoutes } from "./lib/areas-routes.mjs";
 import { verifyGoogleIdToken } from "./lib/google-oauth.mjs";
 import {
   hashPassword,
@@ -69,6 +70,7 @@ const loginAccountLimiter = new RateLimiter(10, 60_000);
 const registerLimiter = new RateLimiter(8, 60_000);
 const simRunLimiter = new RateLimiter(20, 60_000);
 const evalAttemptLimiter = new RateLimiter(10, 300_000);
+const interestLimiter = new RateLimiter(6, 600_000);
 const apiLimiter = new RateLimiter(120, 60_000);
 
 // Carga segura del banco v2 al iniciar (degrada a v1 si falla)
@@ -2304,6 +2306,18 @@ const server = http.createServer(async (req, res) => {
       writeAuditLog, verifyCsrfAndOrigin, getClientIp, hasRole,
     });
     if (handledDiag) return;
+
+    // -------------------------------------------------------------------------
+    // 7D. PORTAL MULTIÁREA Y REGISTRO DE INTERÉS (/api/v1/areas*)
+    // -------------------------------------------------------------------------
+    const handledAreas = await handleAreasRoutes({
+      req, res, method, path, db,
+      COOKIE_NAME, ALLOWED_ORIGINS,
+      interestLimiter,
+      sendJson, readJsonBody, authenticateRequest,
+      verifyCsrfAndOrigin, getClientIp, sha256Hex,
+    });
+    if (handledAreas !== false) return;
 
     // -------------------------------------------------------------------------
     // 8. MÓDULO PROFESOR MULTI-UNIVERSIDAD E INVITACIONES QR (B.2)

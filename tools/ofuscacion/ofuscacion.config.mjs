@@ -88,7 +88,10 @@ export const OBFUSCATE_ALLOWLIST = [
 
   // Frente 6 · Wiki (solo lógica de lector/motor; wiki-data.js queda en texto plano)
   "wiki/wiki.js",
-  "wiki/animaciones/wiki-anim.js"
+  "wiki/animaciones/wiki-anim.js",
+
+  // Frente 7 · Robótica Móvil — Simulador CNN Andares del Hexápodo (IIFE bundle)
+  "hexapodo/dist/assets/hexapodo.bundle.js"
 ];
 
 /**

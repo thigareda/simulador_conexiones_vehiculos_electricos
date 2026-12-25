@@ -1,7 +1,7 @@
 # Lógica de Negocio Canónica · Plataforma Didaktikos
 
 > **Archivo núcleo 4 de 4** del `Conocimiento acumulado` de Didaktikos (junto con [`Conocimiento_acumulado.md`](Conocimiento_acumulado.md), [`Conocimiento_acumulado_grafos.md`](Conocimiento_acumulado_grafos.md) y [`fallas_y_soluciones.md`](fallas_y_soluciones.md)).
-> **Versión:** 1.0 · **Actualizado:** 25-12-2026 · **Licencia:** `GPL-3.0-only AND LicenseRef-HEUL-1.0`.
+> **Versión:** 1.3 · **Actualizado:** 25-12-2026 · **Licencia:** `GPL-3.0-only AND LicenseRef-HEUL-1.0`.
 > **Regla de gobernanza:** Cada ejecución de prompt o cambio funcional en Didaktikos **debe** actualizar este archivo cuando cambien roles, flujos, API, reglas físicas/didácticas, evaluaciones, simuladores, wiki o despliegue, y sincronizarlo en `Conocimiento acumulado/` y `Simulador/Conocimiento acumulado/`.
 
 ---
@@ -11,13 +11,13 @@
 1. **Producción (`https://didaktikos.com.mx`):**
    - **Servidor web:** Nginx con HTTP/2, TLS y CSP estricta: `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none';`.
    - **Separación fuente clara vs publicación ofuscada:** código claro en `/var/www/simulador` (consumido por `didaktikos-api.service` y herramientas de verificación); publicación cliente ofuscada servida por Nginx desde `/var/www/didaktikos-prod` (build aislado en `/opt/didaktikos-obf/`).
-   - **Backend:** Node.js 22+ (`api/server.mjs` + `api/lib/*.mjs`, `node:http` puro sin Express/Fastify/ORM), escuchando en `127.0.0.1:4000`, `40` grupos de rutas bajo `/api/v1/*`.
-   - **Base de datos:** MariaDB 12.3.4 (`simulador`, contenedor `simulador_vehiculos_nuevas_energias`, `127.0.0.1:3306`, motor `InnoDB`, `utf8mb4_unicode_ci`, `112` tablas únicas en `BDD Design/02..12`).
+   - **Backend:** Node.js 22+ (`api/server.mjs` + `api/lib/*.mjs`, `node:http` puro sin Express/Fastify/ORM), escuchando en `127.0.0.1:4000`, `42` grupos de rutas bajo `/api/v1/*`.
+   - **Base de datos:** MariaDB 12.3.4 (`simulador`, contenedor `simulador_vehiculos_nuevas_energias`, `127.0.0.1:3306`, motor `InnoDB`, `utf8mb4_unicode_ci`, `113` tablas únicas en `BDD Design/02..13`).
 2. **Modo Offline (`file://`):**
    - Todos los simuladores (`web/`, `web/eprix/`, `SimuCANBus/dist/`, `SimuCANConnect/`, `escaner/dist/`) y el Wiki (`wiki/index.html` vía `wiki-data.js`) funcionan sin servidor HTTP ni `fetch()` obligatorio, usando `localStorage` como respaldo de preferencias (`simulador_lang`, tema, modo oscuro, estado del Tour).
 3. **Acceso público vs protegido:**
-   - **Públicas:** `index.html`, `login.html`, `wiki/index.html`, `unirse.html`, `profesor/registro.html`.
-   - **Protegidas por sesión (`site/js/session-gate.js` o plugin Vite equivalente):** `hub.html`, `web/`, `web/eprix/`, `eval/`, `profesor/index.html`, `SimuCANBus/dist/`, `SimuCANConnect/`, `escaner/dist/`, `site/diag/`.
+   - **Públicas:** `index.html` (portal multiárea), `electromovilidad.html`, `robotica-movil.html`, `iot.html`, `diseno-3d.html`, `emprendimiento.html`, `login.html`, `wiki/index.html`, `unirse.html`, `profesor/registro.html`.
+   - **Protegidas por sesión (`site/js/session-gate.js` o plugin Vite equivalente):** `hub.html`, `web/`, `web/eprix/`, `eval/`, `profesor/index.html`, `SimuCANBus/dist/`, `SimuCANConnect/`, `escaner/dist/`, `hexapodo/dist/`, `site/diag/`.
    - **Bloqueadas por Nginx (`HTTP 403`):** `/api/`, `/eval/data/`, `/Conocimiento acumulado/`, `/SimuCANBus/src/`, `/escaner/src/`.
 
 ---
@@ -83,6 +83,7 @@ Todos los simuladores registran ejecuciones mediante `DidakSimTracker` (`POST /a
 | **E-Prix Didaktikos (`eprix`)** | `web/eprix/` (Vanilla IIFE `window.initEPrix`) | `4` plataformas × `4` químicas (`LFP`, `NCM`, `NiMH`, `Plomo`; LTO opcional marcado confianza C sin cita F31), `4` circuitos SVG (`circuits.generated.js`). Paso fijo `dt = 1/120 s`, PRNG `mulberry32` (`?seed=`), `15/15` tests (`AC-01..AC-15`), `spread ≤ 35 %`, plomo siempre el más lento, regen libre `<0.70` SOC / limitada `0.70–0.80` / cancelada `>0.80` y nunca detiene el coche sola. |
 | **SimuCANBus** | `SimuCANBus/dist/` (React 19 + TS 5.8 + Vite 6 IIFE) | Red CAN automotriz centrada en `VCU` (matriz `VCU→MCU`), arbitraje determinista por ID, terminación nominal `60 Ω` (`2×120 Ω`), tramas de error y flujo de laboratorio tipo `CANTest`. |
 | **SimuCANConnect** | `SimuCANConnect/` (Vanilla) | Práctica de interconexión física y lógica de nodos CAN con verificación de paridad i18n. |
+| **Simulador CNN — Andares del Hexápodo (`hexapodo_cnn`)** | `hexapodo/dist/` (Vanilla ESM→IIFE) | Área **Robótica Móvil** (Licencia `DRL-1.0`). Dinámica CNN de 6 patas (`L1..R3`, 2 estados/pata) verificada contra firmware `Master.c` (`PIC18F2550`): acoplamiento fuente→destino `syn_k = Σ_i (T[i][2k]·y1_i + T[i][2k+1]·y2_i)` y criterio signado `y1_i > umbral` (`0.2`). `72` pesos `T` (`6×12`), presets `normal` / `una_falla` (`R3`) / `dos_fallas` (`L1,R2`), optimización determinista `mulberry32(42)` con GA (`160×350`, `14/14` tests) y GD (`40` iter.). |
 | **Escáner OBD-II/UDS + Osciloscopio 4CH + Analizador CAN** | `escaner/dist/` (React 19 + TS 5.8 + Vite 6 IIFE) | Estado único `SimState` compartido entre las 3 vistas. Tabla de acoplamiento determinista falla→≥2 PIDs→DTC→MIL (prohibido `Math.random()`). **Regla crítica DTC:** desactivar falla física NO borra el DTC; `Clear DTC` sin reparar deja código permanente (modo `0A`) y reaparece. **Modo Examen opaco (`exam_4`/`exam_10`):** jamás expone falla/DTC en DOM, `localStorage` ni consola. Osciloscopio 4CH: `10` prácticas + inyección de fallas en ondas (terminación abierta `120 Ω` → sobreimpulso/*ringing*). Persistencia en `11_escaner_obd.sql` y `/api/v1/diag/*`. |
 
 ---
@@ -105,15 +106,16 @@ Todos los simuladores registran ejecuciones mediante `DidakSimTracker` (`POST /a
 
 ## 8 · Tour Interactivo, Preferencias, Gamificación y Planes
 
-1. **Tour Spotlight (`site/js/tour-engine.js`):** guiado paso a paso por simulador con botón visible `[data-tour-launch]` (delegación única de eventos), recorte SVG a 60 FPS sin `style="..."` inline y `220` claves `es`/`en`/`zh` en `site/js/tour-i18n.js`. Persistencia sin DDL destructivo en `user_preferences.extra_ui_settings_json` (`PATCH /api/v1/user/preferences`) y `localStorage` en offline. Nunca se auto-inicia en Modo Examen.
+1. **Tour Spotlight (`site/js/tour-engine.js`):** guiado paso a paso por simulador con botón visible `[data-tour-launch]` (delegación única de eventos), recorte SVG a 60 FPS sin `style="..."` inline y `237` claves `es`/`en`/`zh` en `site/js/tour-i18n.js` (`13` recorridos incluyendo `hexapodo_cnn`). Persistencia sin DDL destructivo en `user_preferences.extra_ui_settings_json` (`PATCH /api/v1/user/preferences`) y `localStorage` en offline. Nunca se auto-inicia en Modo Examen.
 2. **Internacionalización (`es` / `en` / `zh`):** clave única `localStorage.simulador_lang`, evento `sim:langchange` y paridad estricta verificada por `node tools/verify-site.mjs` en `web/js/i18n.js`, `site/js/site-i18n.js`, `site/js/tour-i18n.js`, `escaner/src/i18n.ts` y `SimuCANBus/src/i18n/translations.ts`.
-3. **Identidad visual:** `5` paletas `--ddk-*` (Sky, Golden, Coral, Aquamarine, Purple) + modo claro/oscuro definidos en `Estilos-globales/tokens/design-tokens.json`.
+3. **Identidad visual y activos gráficos:** `5` paletas `--ddk-*` (Sky, Golden, Coral, Aquamarine, Purple) + modo claro/oscuro definidos en `Estilos-globales/tokens/design-tokens.json`; el procesamiento por lotes de fotografías (`Imagenes caracterizadas/`, `188` base `#FFFFFF` + `18` estilos curados en `F32_bateria/`) ejecuta siempre fondo blanco primero y utiliza exclusivamente estos tokens.
 4. **Gamificación y planes comerciales/académicos:** rangos, XP, logros, retos cronometrados y *leaderboards* (`gamification_*`, `achievements`, `timed_challenges`); planes individuales, por curso e institucionales por universidad con asientos (`subscription_plans`, `plan_module_entitlements`, `subscriptions`, `institutional_license_seats`, `payments`, `invoices`).
 
+5. **Portal multiárea (`[IMPLEMENTADO]`, v3.0, §52):** `index.html` opera como portal de 5 áreas con marca mixta registrada **DIDAKTIKOS®** (`Super Creativos`, autor único **Tomás Emmanuel Higareda Pliego**) y estados `disponible` (Electromovilidad → `electromovilidad.html`), `en_desarrollo` (Robótica Móvil → `robotica-movil.html`, destacada con `hexapodo/dist/index.html` activo) y `proximamente` (`diseno-3d.html`, `iot.html` con diseño electrónico de pistas/nodos, `emprendimiento.html`, con temarios en construcción sin invención). Respaldado por `13_migracion_areas_landing.sql` (`subject_areas.landing_*`, `area_interest_signups`, `sim_catalog.hexapodo_cnn`, `feature_flags.landing_multiarea`) y `api/lib/areas-routes.mjs` (`GET /api/v1/areas`, `POST /api/v1/areas/interest` con CSRF/Origin, consentimiento, `RateLimiter` por `ip_hash` y respuesta genérica). Fuentes `.woff2` autoalojadas (`didaktikos-fonts.css`) y `0` estilos/handlers inline (`FS-028..FS-032`).
 ---
 
 ## 9 · Reglas de Evidencia, Licenciamiento y Gobernanza
 
 1. **Jerarquía de verdad y confianza:** cada dato técnico del curso declara confianza **A** (explícito en fuente `[F#·s/n/p#]`), **B** (cálculo/inferencia reproducible) o **C** (parámetro de diseño o dato externo declarado). Cero invención de citas o umbrales OEM universales.
-2. **Licenciamiento:** todo archivo fuente/SQL nuevo incluye `SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0`. Sin logotipos ni marcas registradas de terceros sin aviso de no afiliación.
-3. **Regla de cierre de prompt:** ningún prompt ejecutado en Didaktikos se considera terminado hasta actualizar y sincronizar los **4 archivos** de `Conocimiento acumulado` (`Conocimiento_acumulado.md`, `Conocimiento_acumulado_grafos.md`, `fallas_y_soluciones.md`, `logica.md`) y pasar `node tools/verify-site.mjs` en `0` problemas.
+2. **Licenciamiento y marca registrada:** la plataforma general usa `SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0`; el módulo `Simulador/hexapodo/` conserva además su licencia específica de uso restringido `DRL-1.0` (`hexapodo/LICENSE.md`). **DIDAKTIKOS®** es marca mixta registrada titularidad exclusiva de **Tomás Emmanuel Higareda Pliego**.
+3. **Regla de cierre de prompt y skills:** ningún prompt ejecutado en Didaktikos se considera terminado hasta actualizar y sincronizar byte a byte los **4 archivos** de `Conocimiento acumulado` (`Conocimiento_acumulado.md`, `Conocimiento_acumulado_grafos.md`, `fallas_y_soluciones.md`, `logica.md`), auditar las 3 capas de skills (`SKILL/`, `Simulador/.agents/skills/`, `~/.gemini/config/skills/`) aplicando la skill `conocimiento-acumulado-didaktikos`, y pasar `node tools/verify-site.mjs` en `0` problemas.

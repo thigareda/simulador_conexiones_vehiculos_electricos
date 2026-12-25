@@ -1,0 +1,89 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0 -->
+<div class="hex-wrap">
+  <section class="hex-subbar" id="hex_toolbar_bar">
+    <div class="hex-hdr-title">
+      <h1 data-i18n="hex_title">Simulador CNN — Andares del hexápodo</h1>
+      <div class="sub" data-i18n="hex_subtitle">Diseño y verificación de patrones de marcha tolerantes a fallas · Red Neuronal Celular (PIC18F2550)</div>
+    </div>
+    <div class="hex-toolbar">
+      <button type="button" data-preset="normal" class="preset-btn" data-i18n="hex_preset_normal">Marcha Normal</button>
+      <button type="button" data-preset="una_falla" class="preset-btn" data-i18n="hex_preset_one">Una Falla (R3)</button>
+      <button type="button" data-preset="dos_fallas" class="preset-btn" data-i18n="hex_preset_two">Dos Fallas (L1 y R2)</button>
+      <button type="button" id="btnCargar" data-i18n="hex_btn_load">Cargar Preset</button>
+      <button type="button" id="btnImport" data-i18n="hex_btn_import">Importar JSON</button>
+      <button type="button" id="btnExport" data-i18n="hex_btn_export">Exportar JSON</button>
+      <button type="button" id="btnPng" data-i18n="hex_btn_png">Guardar Gráfica PNG</button>
+      <input type="file" id="fileInput" accept=".json,application/json" class="hex-file-hidden">
+    </div>
+    <div class="hex-status" id="hdrStatus"><span class="dot" id="statusDot"></span><span id="statusText" data-i18n="hex_status_active">Simulación Activa (10 ms/paso)</span></div>
+  </section>
+
+  <div class="hex-cols">
+    <div>
+      <div class="hex-panel" id="hex_panel_eq">
+        <h2 data-i18n="hex_eq_title">Ecuaciones Canónicas CNN</h2>
+        <div class="eq">
+          <b>d</b>x<sub>1,i</sub>/<b>d</b>t = <span class="n">syn<sub>i</sub></span> − x<sub>1,i</sub> + y<sub>1,i</sub>·(1+μ) + i<sub>1</sub> − y<sub>2,i</sub>·s<br>
+          <b>d</b>x<sub>2,i</sub>/<b>d</b>t = −x<sub>2,i</sub> + y<sub>2,i</sub>·(1+μ) + i<sub>2</sub> + y<sub>1,i</sub>·s<br>
+          y<sub>1,i</sub> = ½·(|x<sub>1,i</sub>+1| − |x<sub>1,i</sub>−1|)<br>
+          y<sub>2,i</sub> = ½·(|x<sub>2,i</sub>+1| − |x<sub>2,i</sub>−1|)<br>
+          <span class="n">syn<sub>k</sub></span> = <span class="k">Σ</span><sub>i=0..5</sub> ( T[i][2k]·y<sub>1,i</sub> + T[i][2k+1]·y<sub>2,i</sub> )<br>
+          duty<sub>prox,i</sub> = 87 + dir<sub>i</sub>·20·y<sub>1,i</sub> &nbsp;(dir = +1 R, −1 L)<br>
+          duty<sub>dist,i</sub> = 87 − 20·y<sub>2,i</sub><br>
+          <b data-i18n="hex_eq_criterion">Criterio AIRE:</b> y<sub>1,i</sub> &gt; <span data-i18n="hex_eq_threshold_lbl">Umbral (0.2)</span>
+        </div>
+      </div>
+
+      <div class="hex-panel" id="hex_panel_params">
+        <h2 data-i18n="hex_params_title">Parámetros del Firmware</h2>
+        <div id="sliders"></div>
+      </div>
+
+      <div class="hex-panel" id="hex_panel_ctrl">
+        <h2 data-i18n="hex_ctrl_title">Controles de Simulación</h2>
+        <div class="ctrl-grid">
+          <button type="button" id="btnPlay" data-i18n="hex_btn_play">▶ Reproducir</button>
+          <button type="button" id="btnPause" data-i18n="hex_btn_pause">❚❚ Pausa</button>
+          <button type="button" id="btnStep" data-i18n="hex_btn_step">▶❘ Paso a paso</button>
+          <button type="button" id="btnReset" data-i18n="hex_btn_reset">↺ Reiniciar</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="chkInvert"> <span data-i18n="hex_chk_invert">Invertir colores (negro = piso)</span></label>
+      </div>
+    </div>
+
+    <div>
+      <div class="hex-panel hex-panel--tight">
+        <h2 data-i18n="hex_editor_title">Editor de Patrón de Marcha y Ondas de Activación CNN (y₁(t) por Pata)</h2>
+        <div class="legend">
+          <span class="sw"><span class="box sw-box--pattern"></span> <span data-i18n="hex_leg_pattern">Patrón Editado (Negro: AIRE / Blanco: PISO)</span></span>
+          <span class="sw"><span class="box sw-box--wave"></span> <span data-i18n="hex_leg_wave">Onda CNN y₁(t) (Embers)</span></span>
+          <span class="sw"><span class="box sw-box--thresh"></span> <span data-i18n="hex_leg_thresh">Umbral (+0.2)</span></span>
+          <span class="sw"><span class="box sw-box--err"></span> <span data-i18n="hex_leg_err">Discrepancia / Error (POSY)</span></span>
+        </div>
+      </div>
+      <canvas id="main"></canvas>
+    </div>
+
+    <div>
+      <div class="hex-panel" id="hex_panel_opt">
+        <h2><span data-i18n="hex_opt_title">Optimización de Pesos</span> <span class="tag" data-i18n="hex_opt_tag">(Algoritmos CNN)</span></h2>
+        <div class="tabs">
+          <button type="button" id="tabGA" class="active" data-i18n="hex_tab_ga">Algoritmo Genético</button>
+          <button type="button" id="tabGD" data-i18n="hex_tab_gd">Descenso por Gradiente</button>
+        </div>
+        <button type="button" id="btnOpt" class="btn-primary" data-i18n="hex_btn_opt">⚡ Optimizar Pesos</button>
+        <div class="hex-metrics-wrap">
+          <div class="metric"><span class="l" data-i18n="hex_m_iter">Generación / Iteración</span><span class="v" id="mIter">— / —</span></div>
+          <div class="metric"><span class="l" data-i18n="hex_m_mse">Error MSE</span><span class="v" id="mMse">—</span></div>
+          <div class="metric"><span class="l" data-i18n="hex_m_match">Coincidencia (Match)</span><span class="v" id="mMatch">—</span></div>
+        </div>
+        <canvas id="conv"></canvas>
+      </div>
+
+      <div class="hex-panel" id="hex_panel_mx">
+        <h2><span data-i18n="hex_mx_title">Matriz de Pesos Sinápticos T</span> <span class="tag" data-i18n="hex_mx_tag">(6×12 = 72 pesos)</span></h2>
+        <div class="mx" id="matrix"></div>
+      </div>
+    </div>
+  </div>
+</div>

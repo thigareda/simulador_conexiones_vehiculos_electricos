@@ -255,6 +255,25 @@
     tour_diag_tree_reset_body: "Regresa a la pregunta raíz del sistema actual para explorar otra rama de diagnóstico.",
     tour_diag_tree_stage_title: "Paso guiado actual",
     tour_diag_tree_stage_body: "Responde cada verificación observable para llegar a la causa raíz probable y su ficha de solución AMEF.",
+
+    // Simulador CNN — Andares del Hexápodo Tolerante a Fallas
+    tour_name_hexapodo_cnn: "Hexápodo CNN Tolerante a Fallas",
+    tour_g_hex_ctrl: "Marchas y lienzo",
+    tour_g_hex_cnn: "Dinámica CNN",
+    tour_g_hex_opt: "Optimización y matriz T",
+    tour_hex_presets_title: "Presets de marcha y fallas",
+    tour_hex_presets_body: "Alterna entre Marcha Normal, Una Falla (R3) y Dos Fallas (L1 y R2), o importa/exporta configuraciones JSON y gráficas PNG.",
+    tour_hex_eq_title: "Ecuaciones canónicas CNN (PIC18F2550)",
+    tour_hex_eq_body: "Muestra el modelo diferencial de 2 estados por pata y el acoplamiento sináptico fuente→destino verificado contra el firmware Master.c.",
+    tour_hex_params_title: "Parámetros del firmware",
+    tour_hex_params_body: "Ajusta ganancia μ, acoplamiento s, sesgos i1/i2, paso Euler h, umbral Aire/Piso, horizonte N y semilla determinista.",
+    tour_hex_canvas_title: "Editor de patrón de marcha y ondas y₁(t)",
+    tour_hex_canvas_body: "Pinta con el ratón los intervalos de AIRE/PISO en cada pata (L1..R3) o pulsa Falla para inmovilizar una extremidad y ver la discrepancia.",
+    tour_hex_canvas_tip: "Doble clic sobre el carril de una pata conmuta su estado de falla continua.",
+    tour_hex_opt_title: "Algoritmo Genético y Descenso por Gradiente",
+    tour_hex_opt_body: "Ejecuta el optimizador para recalcular los 72 pesos de T y adaptar la marcha a las patas sanas minimizando el error MSE.",
+    tour_hex_matrix_title: "Matriz sináptica T (6×12 = 72 pesos)",
+    tour_hex_matrix_body: "Inspecciona o edita manualmente cada peso excitatorio (rojo) o inhibitorio (azul) entre las seis neuronas centrales de patrón.",
   };
 
   var en = {
@@ -501,6 +520,25 @@
     tour_diag_tree_reset_body: "Returns to the root question of the active subsystem to explore a different diagnostic branch.",
     tour_diag_tree_stage_title: "Current guided step",
     tour_diag_tree_stage_body: "Answer each observable check to narrow down the probable root cause and its FMEA solution sheet.",
+
+    // CNN Simulator — Fault-Tolerant Hexapod Gaits
+    tour_name_hexapodo_cnn: "Fault-Tolerant CNN Hexapod",
+    tour_g_hex_ctrl: "Gaits & canvas",
+    tour_g_hex_cnn: "CNN dynamics",
+    tour_g_hex_opt: "Optimization & T matrix",
+    tour_hex_presets_title: "Gait & fault presets",
+    tour_hex_presets_body: "Switch between Normal Gait, Single Fault (R3), and Dual Fault (L1 & R2), or import/export JSON setups and PNG plots.",
+    tour_hex_eq_title: "Canonical CNN equations (PIC18F2550)",
+    tour_hex_eq_body: "Displays the two-state differential model per leg and source-to-target synaptic coupling verified against the Master.c firmware.",
+    tour_hex_params_title: "Firmware parameters",
+    tour_hex_params_body: "Tune gain μ, cross-coupling s, biases i1/i2, Euler step h, Swing/Stance threshold, horizon N, and deterministic seed.",
+    tour_hex_canvas_title: "Gait pattern editor & y₁(t) waves",
+    tour_hex_canvas_body: "Click and drag to paint SWING/STANCE intervals on each leg (L1..R3) or click Fault to lock a limb and inspect pattern mismatch.",
+    tour_hex_canvas_tip: "Double-clicking a leg lane toggles continuous limb immobilization.",
+    tour_hex_opt_title: "Genetic Algorithm & Gradient Descent",
+    tour_hex_opt_body: "Run the optimizer to synthesize all 72 weights of T and adapt locomotion across healthy legs while minimizing MSE.",
+    tour_hex_matrix_title: "Synaptic weight matrix T (6×12 = 72 weights)",
+    tour_hex_matrix_body: "Inspect or edit excitatory (red) and inhibitory (blue) weights coupling the six Central Pattern Generator neurons.",
   };
 
   var zh = {
@@ -747,6 +785,25 @@
     tour_diag_tree_reset_body: "返回当前子系统的起始问题，以便尝试其他诊断分支。",
     tour_diag_tree_stage_title: "当前引导步骤",
     tour_diag_tree_stage_body: "根据现场可观察现象逐步作答，定位可能的根本原因与 AMEF 解决方案。",
+
+    // CNN 仿真器 — 容错六足机器人步态
+    tour_name_hexapodo_cnn: "CNN 容错六足机器人",
+    tour_g_hex_ctrl: "步态与画布",
+    tour_g_hex_cnn: "CNN 动力学",
+    tour_g_hex_opt: "优化与权重矩阵 T",
+    tour_hex_presets_title: "步态与故障预设",
+    tour_hex_presets_body: "在正常步态、单腿故障 (R3) 与双腿故障 (L1、R2) 之间切换，或导入/导出 JSON 配置与 PNG 曲线。",
+    tour_hex_eq_title: "CNN 标准动力学方程 (PIC18F2550)",
+    tour_hex_eq_body: "展示与 Master.c 固件严格对齐的双状态微分方程及源到目标突触耦合模型。",
+    tour_hex_params_title: "固件参数调节",
+    tour_hex_params_body: "调节状态增益 μ、交叉耦合 s、偏置 i1/i2、欧拉步长 h、摆动/支撑阈值、步数 N 与确定性随机种子。",
+    tour_hex_canvas_title: "步态模式编辑器与 y₁(t) 激活波",
+    tour_hex_canvas_body: "按住鼠标绘制各腿 (L1..R3) 的摆动/支撑区间，或点击“故障”锁定单腿以观察相位误差。",
+    tour_hex_canvas_tip: "双击任意腿通道可快速切换持续锁定故障状态。",
+    tour_hex_opt_title: "遗传算法与梯度下降",
+    tour_hex_opt_body: "启动优化器重新求解 72 个突触权重 T，使剩余健康腿自适应重构步态并最小化均方误差 MSE。",
+    tour_hex_matrix_title: "突触权重矩阵 T (6×12 = 72 个权重)",
+    tour_hex_matrix_body: "查看或手动微调六个中枢模式发生器神经元之间的兴奋性（红）与抑制性（蓝）突触权重。",
   };
 
   var pack = { es: es, en: en, zh: zh };

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="coral" data-mode="dark" data-doc-title="rob_doc_title" data-site-root="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Robótica Móvil en Didaktikos®: Simulador CNN de andares de hexápodo tolerante a fallas (PIC18F2550, 72 pesos, Algoritmo Genético y Gradiente).">
+  <meta name="theme-color" content="#1A132B">
+  <link rel="canonical" href="https://www.didaktikos.com.mx/robotica-movil.html">
+  <title>Robótica Móvil · Simulador CNN de Hexápodo · Didaktikos</title>
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-fonts.css">
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-tokens.css">
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-components.css">
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-csp-overrides.css">
+  <link rel="stylesheet" href="site/css/site.css">
+  <link rel="stylesheet" href="site/css/home.css">
+  <link rel="icon" type="image/svg+xml" href="web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
+</head>
+<body class="site">
+  <a class="skip-link" href="#contenido" data-i18n="skip_content">Saltar al contenido</a>
+
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="site-brand" href="index.html" aria-label="Didaktikos Super Creativos">
+        <img src="web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-coral.svg" alt="Didaktikos Super Creativos">
+        <span class="site-brand-text">
+          <span class="site-brand-title">DIDAKTIKOS</span>
+          <span class="site-brand-sub" data-i18n="site_brand_tagline">Super Creativos</span>
+        </span>
+      </a>
+
+      <button type="button" class="site-menu-toggle" data-mobile-menu-btn aria-expanded="false" aria-controls="area_site_nav" data-i18n-aria-label="nav_menu_toggle" aria-label="Abrir o cerrar menú de navegación">☰</button>
+
+      <nav class="site-nav site-nav--clean" id="area_site_nav" aria-label="Navegación principal">
+        <a href="index.html" data-nav="home" data-i18n="nav_home">Inicio</a>
+        <a href="index.html#areas" data-nav="areas" data-i18n="nav_areas">Áreas</a>
+        <a href="login.html?next=hub.html" data-i18n="nav_simulators">Simuladores</a>
+        <a href="wiki/index.html" data-nav="wiki" data-i18n="nav_wiki">Wiki</a>
+        <a href="index.html#nosotros" data-i18n="nav_about">Nosotros</a>
+        <a href="login.html" class="site-btn site-btn--coral site-btn--sm" data-session-guest data-i18n="nav_login">Entrar</a>
+        <a href="hub.html" data-session-member data-i18n="nav_hub" hidden>Hub de demos</a>
+      </nav>
+
+      <div class="site-theme" role="group" aria-label="Tema Didaktikos">
+        <div class="ddk-theme-dots">
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--sky" data-ddk-theme="sky" title="Novato (Sky)" data-i18n-title="theme_novato" aria-pressed="false"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--golden" data-ddk-theme="golden" title="Principiante (Golden)" data-i18n-title="theme_principiante" aria-pressed="false"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--coral" data-ddk-theme="coral" title="Intermedio (Coral)" data-i18n-title="theme_intermedio" aria-pressed="true"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--aquamarine" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" data-i18n-title="theme_avanzado" aria-pressed="false"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--purple" data-ddk-theme="purple" title="Experto (Purple)" data-i18n-title="theme_experto" aria-pressed="false"></button>
+        </div>
+        <button type="button" class="ddk-mode-btn" id="ddk_mode_toggle" aria-pressed="true" data-i18n="mode_dark">🌙 Oscuro</button>
+      </div>
+
+      <div class="site-lang" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" data-lang="es" title="Español" aria-pressed="true">ES</button>
+        <button type="button" class="lang-btn" data-lang="en" title="English" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh" title="中文 (普通话)" aria-pressed="false">中文</button>
+      </div>
+
+      <div class="session-chip" data-session-member hidden>
+        <span class="session-initials" data-session-initials aria-hidden="true"></span>
+        <span class="session-name" data-session-user></span>
+        <button type="button" class="session-logout" data-session-logout="" data-i18n="nav_logout">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <nav class="area-breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html" data-i18n="breadcrumb_home">Inicio</a>
+      <span aria-hidden="true">›</span>
+      <span data-i18n="area_robotica_title">Robótica Móvil</span>
+    </nav>
+
+    <section class="home-hero">
+      <div class="home-hero-grid">
+        <div class="home-hero-copy">
+          <span class="hero-badge" data-i18n="area_robotica_badge">¡Nuevo módulo!</span>
+          <h1 class="hero-title" data-i18n="area_robotica_title">Robótica Móvil</h1>
+          <p class="hero-lead" data-i18n="rob_hero_lead">Explora locomoción bioinspirada y control tolerante a fallas mediante Redes Neuronales Celulares (CNN). El simulador interactivo del hexápodo ya está disponible mientras el temario guiado continúa en construcción.</p>
+          <div class="hero-actions">
+            <a class="site-btn site-btn--coral" href="login.html?next=hexapodo/dist/index.html" data-i18n="home_spot_cta_sim">Abrir simulador del hexápodo →</a>
+            <a class="site-btn site-btn--aqua-outline" href="#interes" data-i18n="interest_submit">Quiero enterarme</a>
+          </div>
+        </div>
+        <div class="home-hero-visual">
+          <div class="spotlight-media"><img src="hexapodo/media/hexapodo-cnn-red.jpg" alt="Red Neuronal Celular acoplada a las 6 patas del hexápodo"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="home-container">
+        <div class="spotlight-band reveal">
+          <div>
+            <span class="section-badge" data-i18n="area_status_active_sim">Nuevo · Simulador activo</span>
+            <h2 class="section-title" data-i18n="home_spot_title">Simulador CNN — Andares del Hexápodo Tolerante a Fallas</h2>
+            <ul class="spotlight-list">
+              <li data-i18n="home_spot_li1">Dinámica diferencial canónica de 2 estados por pata con acoplamiento sináptico fuente→destino y criterio signado de fase AIRE/PISO.</li>
+              <li data-i18n="home_spot_li2">Presets de Marcha Normal, Una Falla (R3) y Dos Fallas (L1 y R2), más edición libre sobre lienzo e importación/exportación JSON y PNG.</li>
+              <li data-i18n="home_spot_li3">Optimización determinista (semilla 42) mediante Algoritmo Genético (160 individuos, 350 generaciones) y Descenso por Gradiente.</li>
+            </ul>
+            <a class="site-btn site-btn--coral" href="login.html?next=hexapodo/dist/index.html" data-i18n="home_spot_cta_sim">Abrir simulador del hexápodo →</a>
+          </div>
+          <div class="spotlight-media">
+            <img src="hexapodo/media/hexapodo-captura-cnn.jpg" alt="Interfaz del simulador CNN con ondas de activación por pata y matriz T">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [PENDIENTE-USUARIO]: Temario curricular detallado de robotica-movil -->
+    <section class="section section--tight">
+      <div class="home-container">
+        <div class="info-panel reveal">
+          <div>
+            <span class="section-badge" data-i18n="area_status_active_sim">Nuevo · Simulador activo</span>
+            <h2 class="section-title" data-i18n="area_curriculum_title">Qué aprenderás en esta área</h2>
+            <p data-i18n="rob_curriculum_note">Temario curricular guiado en construcción · Simulador CNN de laboratorio ya operativo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="home-container">
+        <div class="info-panel reveal">
+          <div>
+            <h2 class="panel-title" data-i18n="area_connections_title">Cómo se conecta con las demás áreas</h2>
+            <div class="area-chips-row">
+          <a class="area-chip-link" href="diseno-3d.html"><img src="web/vendor/didaktikos/assets/svg/areas/area-diseno-3d.svg" alt=""><span data-i18n="area_3d_title">diseno-3d</span></a>
+          <a class="area-chip-link" href="iot.html"><img src="web/vendor/didaktikos/assets/svg/areas/area-iot.svg" alt=""><span data-i18n="area_iot_title">iot</span></a>
+          <a class="area-chip-link" href="electromovilidad.html"><img src="web/vendor/didaktikos/assets/svg/areas/area-electromovilidad.svg" alt=""><span data-i18n="area_ev_title">electromovilidad</span></a>
+          <a class="area-chip-link" href="emprendimiento.html"><img src="web/vendor/didaktikos/assets/svg/areas/area-emprendimiento.svg" alt=""><span data-i18n="area_emp_title">emprendimiento</span></a>
+            </div>
+          </div>
+          <div>
+            <a class="site-btn site-btn--aqua-outline site-btn--sm" href="index.html#areas" data-i18n="area_back_portal">⬅ Volver a todas las áreas</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="interes">
+      <div class="home-container">
+        <div class="interest-box reveal">
+          <span class="section-badge" data-i18n="interest_badge">Registro de novedades</span>
+          <h2 class="panel-title" data-i18n="interest_title">Quiero enterarme de nuevos módulos</h2>
+          <p class="panel-sub" data-i18n="interest_desc">Déjanos tu correo para avisarte cuando publiquemos nuevas prácticas y temarios en cada área tecnológica.</p>
+          <form class="interest-form" data-interest-form data-area-slug="robotica-movil">
+            <input type="email" name="email" class="interest-input" required maxlength="190" placeholder="tu.correo@ejemplo.mx" data-i18n-placeholder="interest_email_ph" aria-label="Correo electrónico">
+            <input type="hidden" name="areaSlug" value="robotica-movil">
+            <button type="submit" class="site-btn site-btn--coral" data-i18n="interest_submit">Quiero enterarme</button>
+            <label class="interest-consent">
+              <input type="checkbox" name="consent" required>
+              <span data-i18n="interest_consent_label">Acepto recibir avisos académicos sobre lanzamientos de módulos en Didaktikos.</span>
+            </label>
+            <div class="interest-status" data-interest-status role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner site-footer-inner--4col">
+      <div>
+        <img src="web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-golden.svg" alt="Didaktikos Super Creativos" class="footer-logo-img">
+        <p data-i18n="home_about_pill_brand">Marca mixta registrada: DIDAKTIKOS®</p>
+        <p data-i18n="foot_rights">Material didáctico de uso académico.</p>
+      </div>
+      <div>
+        <h3 data-i18n="foot_col_areas">Áreas</h3>
+        <ul>
+          <li><a href="diseno-3d.html" data-i18n="area_3d_title">Diseño 3D</a></li>
+          <li><a href="iot.html" data-i18n="area_iot_title">IoT · Internet de las Cosas</a></li>
+          <li><a href="robotica-movil.html" data-i18n="area_robotica_title">Robótica Móvil</a></li>
+          <li><a href="electromovilidad.html" data-i18n="area_ev_title">Electromovilidad</a></li>
+          <li><a href="emprendimiento.html" data-i18n="area_emp_title">Emprendimiento</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot_col_platform">Plataforma</h3>
+        <ul>
+          <li><a href="login.html?next=hub.html" data-i18n="nav_hub">Hub de demos</a></li>
+          <li><a href="wiki/index.html" data-i18n="nav_wiki">Wiki</a></li>
+          <li><a href="login.html?next=eval/index.html" data-i18n="nav_eval">Evaluación</a></li>
+          <li><a href="profesor/registro.html" data-i18n="home_teach_cta_prof">Soy profesor · Registrarme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot_credits">Créditos y licencia</h3>
+        <ul>
+          <li><span data-i18n="foot_author">Autor</span>: <strong data-i18n="foot_author_name">Tomás Emmanuel Higareda Pliego</strong></li>
+          <li><span data-i18n="foot_license">Licencia</span>: <a href="LICENSE.md" data-i18n="foot_license_name">GPL v3 + HEUL v1.0</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer-bottom">
+      <span>© <span id="site_year">2026</span> Didaktikos® · <span data-i18n="foot_author_name">Tomás Emmanuel Higareda Pliego</span></span>
+      <span data-i18n="cite_confidence">Confianza de la cita: A = explícito en la fuente · B = inferencia directa · C = interpretación o cálculo.</span>
+    </div>
+  </footer>
+
+  <script src="site/js/api.js"></script>
+  <script src="web/js/i18n.js"></script>
+  <script src="site/js/site-i18n.js"></script>
+  <script src="web/js/theme.js"></script>
+  <script src="site/js/session.js"></script>
+  <script src="site/js/site.js"></script>
+</body>
+</html>

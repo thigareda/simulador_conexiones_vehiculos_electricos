@@ -204,7 +204,7 @@
       password: pass,
       next: nextPath || readNextParam() || ""
     }).then(function (res) {
-      if (res.offline) {
+      if (res.offline || (isLocalDevOrigin() && (res.status === 404 || res.status === 405 || res.status === 501))) {
         if (isLocalDevOrigin()) {
           return login(user, pass);
         }

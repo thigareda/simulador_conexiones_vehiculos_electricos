@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <title>Entrar · Didaktikos Electromovilidad</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-fonts.css">
   <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-tokens.css">
   <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-components.css">
   <link rel="stylesheet" href="site/css/site.css">
   <link rel="icon" type="image/svg+xml" href="web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
   <script src="site/js/api.js"></script>
   <script src="site/js/session.js"></script>
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-csp-overrides.css">
 </head>
 <body class="site auth-page">
   <a class="skip-link" href="#acceso">Saltar al formulario</a>
@@ -24,11 +23,11 @@
         <img src="web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-coral.svg" alt="Didaktikos Super Creativos">
         <span class="site-brand-text">
           <span class="site-brand-title">DIDAKTIKOS</span>
-          <span class="site-brand-sub" data-i18n="site_brand_sub">Electromovilidad</span>
+          <span class="site-brand-sub" data-i18n="site_brand_tagline">Super Creativos</span>
         </span>
       </a>
 
-      <nav class="site-nav" style="margin-left:auto;">
+      <nav class="site-nav ddk-inl-690f05">
         <a href="index.html" data-i18n="nav_back_site">Sitio principal</a>
         <a href="wiki/index.html" data-i18n="nav_wiki">Wiki</a>
       </nav>
@@ -49,7 +48,7 @@
         <button type="button" class="auth-tab" id="tab_signup" role="tab" aria-selected="false" aria-controls="panel_signup" data-i18n="auth_tab_signup">Crear cuenta</button>
       </div>
 
-      <p id="login_next_info" style="margin:0 0 14px;font-size:.78rem;color:var(--ddk-text-secondary);" hidden data-i18n="login_next_notice">Al entrar irás a la ruta solicitada.</p>
+      <p class="ddk-inl-530f22" id="login_next_info" hidden data-i18n="login_next_notice">Al entrar irás a la ruta solicitada.</p>
 
       <div id="panel_signin" role="tabpanel" aria-labelledby="tab_signin">
         <h1 class="auth-title" data-i18n="login_title">Entrar a los simuladores</h1>
@@ -112,7 +111,7 @@
         </svg>
         <span data-i18n="login_google">Continuar con Google</span>
       </button>
-      <div id="login_google_slot" style="margin-top:10px;"></div>
+      <div class="ddk-inl-d8a81e" id="login_google_slot"></div>
 
       <div class="auth-hint">
         <strong data-i18n="login_hint_title">Credenciales de demostración</strong>
@@ -124,14 +123,14 @@
         <p data-i18n="login_security_body">La validación de credenciales se realiza en el navegador y la sesión se guarda localmente. No es seguridad real y no protege los recursos frente a quien tenga acceso al equipo.</p>
       </details>
 
-      <p style="margin:18px 0 0;font-size:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <a href="index.html" style="color:var(--ddk-text-secondary);" data-i18n="login_back">Volver al sitio</a>
-        <a href="profesor/registro.html" style="color:var(--ddk-sky);font-weight:700;" data-i18n="login_teacher_register">¿Eres docente? Regístrate aquí</a>
+      <p class="ddk-inl-ddffeb">
+        <a class="ddk-inl-66d8b5" href="index.html" data-i18n="login_back">Volver al sitio</a>
+        <a class="ddk-inl-49036f" href="profesor/registro.html" data-i18n="login_teacher_register">¿Eres docente? Regístrate aquí</a>
       </p>
     </div>
 
     <div class="auth-side" aria-hidden="true">
-      <div style="text-align:center;">
+      <div class="ddk-inl-dac4fe">
         <img src="web/vendor/didaktikos/assets/svg/simbolos/mascota-robot-coral.svg" alt="">
         <p class="auth-side-note" data-i18n="hub_session_note">La sesión se guarda en este navegador. Cerrar sesión la revoca de inmediato.</p>
       </div>

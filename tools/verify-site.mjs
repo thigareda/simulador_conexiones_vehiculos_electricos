@@ -82,6 +82,30 @@ context.I18N.register = (packs) => {
 vm.runInContext(read("site/js/tour-i18n.js"), context, { filename: "tour-i18n.js" });
 context.I18N.register = prevRegister;
 
+let hexPacks = null;
+const prevRegHex = context.I18N.register;
+context.I18N.register = (packs) => {
+  hexPacks = packs;
+  originalRegister(packs);
+};
+const hexI18nSrc = read("hexapodo/src/i18n.js")
+  .replace(/^export\s+/gm, "");
+vm.runInContext(`${hexI18nSrc}\nregisterHexI18n();`, context, { filename: "hexapodo-i18n.js" });
+context.I18N.register = prevRegHex;
+
+if (!hexPacks) {
+  fail("hexapodo/src/i18n.js no registró ningún paquete");
+} else {
+  const hSets = Object.fromEntries(["es", "en", "zh"].map((l) => [l, Object.keys(hexPacks[l] || {}).sort()]));
+  const hRef = hSets.es.join("|");
+  for (const lang of ["en", "zh"]) {
+    if (hSets[lang].join("|") !== hRef) {
+      fail(`hexapodo-i18n ${lang}: paridad es/en/zh rota`);
+    }
+  }
+  ok(`hexapodo-i18n: ${hSets.es.length} claves en es/en/zh`);
+}
+
 if (!tourPacks) {
   fail("site/js/tour-i18n.js no registró ningún paquete");
 } else {
@@ -139,6 +163,11 @@ if (!sitePacks) {
 
 const HTML_PAGES = [
   "index.html",
+  "electromovilidad.html",
+  "robotica-movil.html",
+  "iot.html",
+  "diseno-3d.html",
+  "emprendimiento.html",
   "login.html",
   "hub.html",
   "unirse.html",
@@ -155,11 +184,12 @@ const HTML_PAGES = [
   "site/diag/arbol.html",
   "SimuCANBus/dist/index.html",
   "SimuCANConnect/index.html",
-  "escaner/dist/index.html"
+  "escaner/dist/index.html",
+  "hexapodo/dist/index.html"
 ];
 
 const usedKeys = new Map();
-const attrRegex = /\b(data-i18n|data-i18n-html|data-i18n-title|data-doc-title)="([^"]+)"/g;
+const attrRegex = /\b(data-i18n|data-i18n-html|data-i18n-title|data-i18n-placeholder|data-i18n-aria-label|data-doc-title)="([^"]+)"/g;
 
 for (const page of HTML_PAGES) {
   const html = read(page);
@@ -248,7 +278,8 @@ const GATED = [
   ["site/diag/index.html", "session-gate.js"],
   ["SimuCANConnect/index.html", "session-gate.js"],
   ["SimuCANBus/dist/index.html", "session"],
-  ["escaner/dist/index.html", "session-gate.js"]
+  ["escaner/dist/index.html", "session-gate.js"],
+  ["hexapodo/dist/index.html", "session-gate.js"]
 ];
 
 for (const [page, needle] of GATED) {
@@ -290,11 +321,51 @@ function checkTsI18nParity(relPath, label) {
 checkTsI18nParity("escaner/src/i18n.ts", "escaner/i18n.ts");
 checkTsI18nParity("SimuCANBus/src/i18n/translations.ts", "SimuCANBus/translations.ts");
 
-for (const page of ["index.html", "login.html", "wiki/index.html"]) {
+for (const page of ["index.html", "electromovilidad.html", "robotica-movil.html", "iot.html", "diseno-3d.html", "emprendimiento.html", "login.html", "wiki/index.html"]) {
   const html = read(page);
-  if (html.includes("requireSession")) fail(`${page}: página pública no debe exigir sesión`);
+  if (html.includes("requireSession") || html.includes("session-gate.js")) fail(`${page}: página pública no debe exigir sesión`);
 }
-ok("Landing, login y wiki son públicas");
+ok("Portal, páginas de área, login y wiki son públicas");
+
+/* ------------------------------------------- 4c. guardas CSP (FS-028..FS-030) */
+
+for (const page of HTML_PAGES) {
+  const html = read(page);
+  if (/fonts\.g(?:oogleapis|static)\.com/i.test(html)) {
+    fail(`${page}: dependencia externa Google Fonts prohibida por CSP (FS-028)`);
+  }
+  if (/\sstyle="[^"]*"/i.test(html)) {
+    fail(`${page}: atributo inline style="..." prohibido por CSP (FS-029)`);
+  }
+  if (/<script(?![^>]*\bsrc=)[^>]*>/i.test(html)) {
+    fail(`${page}: <script> inline prohibido por CSP`);
+  }
+  if (/\bon(?:click|change|input|submit|error|load)=/i.test(html)) {
+    fail(`${page}: handler inline on*= prohibido por CSP`);
+  }
+}
+
+for (const cssRel of [
+  "site/css/site.css",
+  "site/css/home.css",
+  "web/vendor/didaktikos/css/didaktikos-fonts.css",
+  "web/vendor/didaktikos/css/didaktikos-components.css",
+  "hexapodo/dist/assets/hexapodo.css"
+]) {
+  const cssAbs = path.join(root, cssRel);
+  const cssDir = path.dirname(cssAbs);
+  const cssTxt = fs.readFileSync(cssAbs, "utf8");
+  for (const m of cssTxt.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) {
+    const u = m[1].trim();
+    if (!u || /^(?:data:|https?:|#)/i.test(u)) continue;
+    const cleanU = u.split("?")[0].split("#")[0];
+    const resolvedU = path.resolve(cssDir, cleanU);
+    if (!fs.existsSync(resolvedU)) {
+      fail(`${cssRel}: url("${u}") no resuelve a un archivo real (FS-030)`);
+    }
+  }
+}
+ok("Guardas CSP verificadas (0 Google Fonts, 0 style=, 0 scripts inline, 100 % url() CSS válidas)");
 
 /* ------------------------------------------------------- 5. wiki */
 

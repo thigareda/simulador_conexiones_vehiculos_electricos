@@ -4,9 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Didaktikos — Simulador de Conexiones de Vehículos Eléctricos e Híbridos</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/didaktikos/css/didaktikos-fonts.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/autonomy.css">
   <link rel="stylesheet" href="css/battery_lab.css">
@@ -23,6 +21,7 @@
   <script src="js/sim-tracker.js"></script>
   <!-- Puerta de acceso CSP-safe: invoca DidakSession.requireSession -->
   <script src="../site/js/session-gate.js" data-login-path="../login.html"></script>
+  <link rel="stylesheet" href="vendor/didaktikos/css/didaktikos-csp-overrides.css">
 </head>
 <body>
 
@@ -47,15 +46,15 @@
       <a class="nav-btn nav-btn--link" id="nav_can" href="../SimuCANConnect/index.html" data-i18n="nav_can">🔌 Red CAN EV</a>
       <a class="nav-btn nav-btn--link" href="../hub.html" data-i18n="nav_hub">Hub de demos</a>
       <a class="nav-btn nav-btn--link" href="../wiki/index.html" data-i18n="nav_wiki">Wiki</a>
-      <button class="nav-btn" id="nav_back" style="display: none;" data-i18n="nav_back">⬅ Volver</button>
+      <button class="nav-btn ddk-inl-f2892a" id="nav_back" data-i18n="nav_back">⬅ Volver</button>
       <button type="button" class="ddk-tour-launch-btn ddk-tour-launch-btn--accent" id="btn_ddk_tour" hidden data-i18n-title="tour_launch_title" title="Abrir guía interactiva de este simulador">🎓 <span data-i18n="tour_launch_label">Tour</span></button>
       <div class="ddk-theme-controls" role="group" aria-label="Temas y modo Didaktikos">
         <div class="ddk-theme-dots">
-          <button class="ddk-dot-btn" data-ddk-theme="sky" title="Novato (Sky)" data-i18n-title="theme_novato" style="background:#7CDBD5;" aria-pressed="true"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="golden" title="Principiante (Golden)" data-i18n-title="theme_principiante" style="background:#F9BE02;" aria-pressed="false"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="coral" title="Intermedio (Coral)" data-i18n-title="theme_intermedio" style="background:#F53240;" aria-pressed="false"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" data-i18n-title="theme_avanzado" style="background:#02C8A7;" aria-pressed="false"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="purple" title="Experto (Purple)" data-i18n-title="theme_experto" style="background:#914499;" aria-pressed="false"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--sky" data-ddk-theme="sky" title="Novato (Sky)" data-i18n-title="theme_novato" aria-pressed="true"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--golden" data-ddk-theme="golden" title="Principiante (Golden)" data-i18n-title="theme_principiante" aria-pressed="false"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--coral" data-ddk-theme="coral" title="Intermedio (Coral)" data-i18n-title="theme_intermedio" aria-pressed="false"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--aquamarine" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" data-i18n-title="theme_avanzado" aria-pressed="false"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--purple" data-ddk-theme="purple" title="Experto (Purple)" data-i18n-title="theme_experto" aria-pressed="false"></button>
         </div>
         <button class="ddk-mode-btn" id="ddk_mode_toggle" aria-pressed="true" title="Cambiar modo claro/oscuro">🌙 Oscuro</button>
       </div>
@@ -148,11 +147,11 @@
           <p class="card-desc" data-i18n="card_eprix_desc">
             Simulador de carreras eléctricas top-down: 4 vehículos compiten 4 vueltas donde la química de la batería, el C-rate y el freno regenerativo deciden la victoria.
           </p>
-          <div style="display: flex; gap: 0.5rem; margin-top: 1rem; align-items: stretch;">
-            <div class="card-btn" data-i18n="card_eprix_btn" style="flex: 1; text-align: center; margin-top: 0;">
+          <div class="ddk-inl-5fd38e">
+            <div class="card-btn ddk-inl-98dcff" data-i18n="card_eprix_btn">
               Iniciar E-Prix ➔
             </div>
-            <a href="eprix/eprix.html" class="action-btn" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center; padding: 0 0.85rem; border-radius: var(--radius-sm); font-size: 0.9rem;" title="Abrir en pantalla completa independiente" onclick="event.stopPropagation();">
+            <a href="eprix/eprix.html" class="action-btn ddk-inl-82c775" data-stop-prop title="Abrir en pantalla completa independiente">
               ↗
             </a>
           </div>
@@ -186,7 +185,7 @@
       <div class="modules-grid">
         <!-- Submódulo Práctica de Cableado -->
         <div class="module-card" id="card_bev_wiring">
-          <img src="img/traction_battery.png" alt="Cableado de componentes" class="card-img-preview" style="object-fit: contain; background: #152033; padding: 10px;">
+          <img src="img/traction_battery.png" alt="Cableado de componentes" class="card-img-preview ddk-inl-6bf2ad">
           <span class="card-tag" data-i18n="bev_wiring_tag">Simulación Práctica</span>
           <h2 class="card-title" data-i18n="bev_wiring_title">Simulador de Cableado Físico</h2>
           <p class="card-desc" data-i18n="bev_wiring_desc">
@@ -199,7 +198,7 @@
 
         <!-- Submódulo Principio de Funcionamiento -->
         <div class="module-card" id="card_bev_principles">
-          <img src="img/motor_controller.png" alt="Principio de funcionamiento" class="card-img-preview" style="object-fit: contain; background: #152033; padding: 10px;">
+          <img src="img/motor_controller.png" alt="Principio de funcionamiento" class="card-img-preview ddk-inl-6bf2ad">
           <span class="card-tag" data-i18n="bev_principles_tag">Principio de Operación</span>
           <h2 class="card-title" data-i18n="bev_principles_title">Diagrama de Flujo y Principios</h2>
           <p class="card-desc" data-i18n="bev_principles_desc">
@@ -237,7 +236,7 @@
         </div>
       </div>
 
-      <div style="text-align: center; margin-bottom: 3rem;">
+      <div class="ddk-inl-2f936d">
         <button class="action-btn" id="btn_bev_back_home" data-i18n="btn_back_home">⬅ Volver al Menú Principal</button>
       </div>
     </section>
@@ -252,7 +251,7 @@
         </p>
       </div>
 
-      <div class="modules-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+      <div class="modules-grid ddk-inl-850b08">
         <!-- Híbrido Serie -->
         <div class="module-card" id="card_hev_series">
           <span class="card-tag" data-i18n="hev_series_tag">Arquitectura 1</span>
@@ -290,7 +289,7 @@
         </div>
       </div>
 
-      <div style="text-align: center; margin-bottom: 3rem;">
+      <div class="ddk-inl-2f936d">
         <button class="action-btn" id="btn_hev_back_home" data-i18n="btn_back_home">⬅ Volver al Menú Principal</button>
       </div>
     </section>
@@ -353,14 +352,14 @@
               <div class="sidebar-title">
                 <span data-i18n="sim_sidebar_desc">📋 Descripción Técnica</span>
               </div>
-              <p id="sim_module_desc" style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;"></p>
+              <p class="ddk-inl-40af76" id="sim_module_desc"></p>
             </div>
 
             <div class="sidebar-section">
               <div class="sidebar-title">
                 <span data-i18n="sim_sidebar_help">💡 Instrucciones Rápidas</span>
               </div>
-              <ul style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.45; padding-left: 1.1rem;">
+              <ul class="ddk-inl-b72f67">
                 <li data-i18n="sim_help_1">Selecciona el tipo de cable en la lista superior.</li>
                 <li data-i18n="sim_help_2">Haz clic sobre el primer terminal (resaltará en amarillo).</li>
                 <li data-i18n="sim_help_3">Haz clic en el terminal de destino para trazar la línea.</li>
@@ -373,8 +372,8 @@
 
         <!-- Barra inferior de estado y resultados -->
         <div class="status-bar status-ready" id="sim_status_bar">
-          <div style="font-size: 1.2rem;">📢</div>
-          <div style="flex: 1;">
+          <div class="ddk-inl-199b90">📢</div>
+          <div class="ddk-inl-ee3d55">
             <div id="sim_status_text" data-i18n="sim_status_initial">Sistema listo. Selecciona dos terminales para conectar.</div>
             <div id="validation_report"></div>
           </div>
@@ -388,7 +387,7 @@
       <div class="notes-layout">
         <div class="notes-header">
           <div class="notes-header-info">
-            <span class="hero-badge" style="margin-bottom: 0.5rem;" data-i18n="notes_badge">Referencia Técnica Canónica</span>
+            <span class="hero-badge ddk-inl-1c09f0" data-i18n="notes_badge">Referencia Técnica Canónica</span>
             <h1 class="notes-main-title" data-i18n="notes_title">Anotaciones de Aprendizaje y Mantenimiento</h1>
             <p class="notes-main-subtitle" data-i18n="notes_subtitle">Arquitectura eléctrica y lógica de funcionamiento BEV &amp; HEV del simulador autónomo.</p>
           </div>
@@ -398,7 +397,7 @@
           </div>
         </div>
 
-        <div id="notes_lang_notice" class="notes-lang-notice" style="display: none;"></div>
+        <div id="notes_lang_notice" class="notes-lang-notice ddk-inl-f2892a"></div>
 
         <div class="notes-body">
           <aside class="notes-toc-sidebar" aria-label="Tabla de contenidos">
@@ -663,7 +662,7 @@
                 <div class="hud-battery-pill" id="hud_battery_pill">
                   <div class="hud-bat-icon">
                     <div class="hud-bat-body">
-                      <div class="hud-bat-fill" id="hud_bat_fill" style="width: 100%;"></div>
+                      <div class="hud-bat-fill ddk-inl-69d66e" id="hud_bat_fill"></div>
                     </div>
                     <div class="hud-bat-tip"></div>
                   </div>
@@ -672,7 +671,7 @@
                     <span id="hud_bat_kwh">60.0 kWh</span>
                   </div>
                 </div>
-                <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                <div class="ddk-inl-813c19">
                   <div class="hud-pill"><span data-i18n="auto_hud_cycle">Ciclo:</span> <strong id="hud_cycle">WLTC</strong></div>
                   <div class="hud-pill"><span data-i18n="auto_hud_slope">Pendiente:</span> <strong id="hud_slope">0.0%</strong></div>
                   <div class="hud-pill"><span data-i18n="auto_hud_time">Tiempo:</span> <strong id="hud_time">0m 0s</strong></div>
@@ -707,7 +706,7 @@
               <div class="tele-card">
                 <span class="tele-label" data-i18n="auto_tele_soc">Batería (SOC)</span>
                 <div><span class="tele-value" id="tele_soc">100.0</span><span class="tele-unit">%</span></div>
-                <div class="tele-bar-bg"><div class="tele-bar-fill tele-bar-soc" id="bar_soc" style="width:100%;"></div></div>
+                <div class="tele-bar-bg"><div class="tele-bar-fill tele-bar-soc ddk-inl-cad980" id="bar_soc"></div></div>
               </div>
               <div class="tele-card">
                 <span class="tele-label" data-i18n="auto_tele_energy">Energía Rest.</span>
@@ -715,9 +714,9 @@
               </div>
               <div class="tele-card full">
                 <span class="tele-label" data-i18n="auto_tele_est">Autonomía Est. / Consumo Medio</span>
-                <div style="display:flex; justify-content:space-between; align-items:baseline;">
-                  <strong id="tele_est_range" style="color:var(--accent-cyan); font-size:1.1rem;">--</strong>
-                  <span id="tele_avg_cons" style="font-size:0.85rem; color:var(--text-muted);">--</span>
+                <div class="ddk-inl-5317d2">
+                  <strong class="ddk-inl-8d0428" id="tele_est_range">--</strong>
+                  <span class="ddk-inl-50cc21" id="tele_avg_cons">--</span>
                 </div>
               </div>
               <div class="tele-card full">
@@ -786,9 +785,9 @@
             <div class="auto-panel-title" data-i18n="auto_cycle_title">📈 Ciclo de Conducción</div>
             <div class="cycle-selector-row" id="auto_cycle_selector"></div>
 
-            <div class="auto-panel-title" style="margin-top:0.4rem;">
+            <div class="auto-panel-title ddk-inl-09e8c5">
               <span data-i18n="auto_route_title">🛣 Editor de Ruta (Pendientes)</span>
-              <button type="button" class="action-btn btn-primary" id="btn_add_segment" style="padding:0.35rem 0.7rem; font-size:0.78rem;" data-i18n="auto_btn_add_seg">+ Añadir Tramo</button>
+              <button type="button" class="action-btn btn-primary ddk-inl-68297f" id="btn_add_segment" data-i18n="auto_btn_add_seg">+ Añadir Tramo</button>
             </div>
             <div class="route-timeline-list" id="auto_route_list"></div>
           </div>
@@ -802,7 +801,7 @@
         <!-- Cabecera del Laboratorio -->
         <div class="battery-header">
           <div class="battery-header-info">
-            <span class="hero-badge" style="margin-bottom: 0.35rem;" data-i18n="card_battery_tag">Diseño &amp; Pruebas</span>
+            <span class="hero-badge ddk-inl-bf2dd4" data-i18n="card_battery_tag">Diseño &amp; Pruebas</span>
             <h2 data-i18n="bat_title">🧪 Laboratorio de Diseño y Pruebas de Baterías</h2>
             <p data-i18n="bat_subtitle">Dimensionamiento Ns/Np, modelo electrotérmico dinámico, cargas auxiliares, inyección de fallas y telemetría BMS en tiempo real.</p>
           </div>
@@ -915,7 +914,7 @@
               </div>
 
               <!-- SOC Inicial (%) y Tamb (°C) -->
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+              <div class="ddk-inl-7bbffe">
                 <div class="input-field-group">
                   <div class="input-field-header">
                     <span>SOC Inicial (%)</span>
@@ -936,7 +935,7 @@
             </div>
 
             <!-- Columna Derecha: HUD de Métricas en Vivo y Pack SVG -->
-            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div class="ddk-inl-5921cf">
               <!-- Semáforo de Viabilidad -->
               <div class="feasibility-banner">
                 <div class="check-item" id="check_pcont">
@@ -998,10 +997,10 @@
               </div>
 
               <!-- Visualizador SVG Interactivo del Pack -->
-              <div class="battery-card" style="padding: 1rem;">
-                <div class="battery-card-header" style="margin-bottom: 0.5rem;">
+              <div class="battery-card ddk-inl-ef7142">
+                <div class="battery-card-header ddk-inl-1c09f0">
                   <span class="battery-card-title">🔋 Arquitectura Física del Pack (SVG Interactivo)</span>
-                  <span style="font-size: 0.75rem; color: var(--text-dim);">Haz clic sobre una celda para ver sus detalles</span>
+                  <span class="ddk-inl-56d6a4">Haz clic sobre una celda para ver sus detalles</span>
                 </div>
                 <div class="battery-svg-wrapper" id="pack_svg_container">
                   <!-- Renderizado dinámico vía battery_ui.js -->
@@ -1020,7 +1019,7 @@
             </div>
 
             <!-- Parámetros Vehiculares y Resumen de Consumo -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; background: rgba(0,0,0,0.25); padding: 1rem; border-radius: var(--radius-sm);">
+            <div class="ddk-inl-4737c1">
               <div class="input-field-group">
                 <div class="input-field-header">
                   <span>Velocidad de Crucero (km/h)</span>
@@ -1058,8 +1057,8 @@
               </div>
               <div class="metric-hud-box">
                 <span class="metric-hud-label">Autonomía Resultante</span>
-                <span class="metric-hud-value" id="aux_range_km" style="color: var(--accent-cyan);">353 km</span>
-                <span style="font-size: 0.72rem; color: #e63946;" id="aux_range_drop">-12.0%</span>
+                <span class="metric-hud-value ddk-inl-764400" id="aux_range_km">353 km</span>
+                <span class="ddk-inl-34ee90" id="aux_range_drop">-12.0%</span>
               </div>
             </div>
 
@@ -1074,15 +1073,15 @@
         <div class="battery-tab-pane" id="tab_pane_simulation">
           <div class="battery-card">
             <!-- Barra de Controles de Corrida -->
-            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.8rem;">
-              <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+            <div class="ddk-inl-a37a3b">
+              <div class="ddk-inl-46406a">
                 <button class="btn-neon-action" id="sim_btn_play">▶ Iniciar</button>
                 <button class="btn-outline-action" id="sim_btn_step">⏭ Paso (1s)</button>
                 <button class="btn-outline-action" id="sim_btn_reset">↺ Reiniciar</button>
                 
-                <div style="display: inline-flex; align-items: center; gap: 0.4rem; margin-left: 0.5rem;">
-                  <span style="font-size: 0.8rem; color: var(--text-muted);">Perfil:</span>
-                  <select id="sim_profile_select" class="select-input" style="width: auto;">
+                <div class="ddk-inl-d9465e">
+                  <span class="ddk-inl-d3695c">Perfil:</span>
+                  <select id="sim_profile_select" class="select-input ddk-inl-0a8ca1">
                     <option value="cc">Descarga Corriente Constante (CC)</option>
                     <option value="cp">Descarga Potencia Constante (CP)</option>
                     <option value="cccv">Carga CC-CV</option>
@@ -1093,10 +1092,10 @@
               </div>
 
               <!-- Velocidad y Régimen C-Rate -->
-              <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
-                <div style="display: flex; align-items: center; gap: 0.4rem;">
-                  <span style="font-size: 0.8rem; color: var(--text-muted);">C-Rate:</span>
-                  <input type="range" id="sim_crate_range" class="range-input" min="0.1" max="5.0" step="0.1" value="1.0" style="width: 80px;">
+              <div class="ddk-inl-0aa86d">
+                <div class="ddk-inl-bc95c6">
+                  <span class="ddk-inl-d3695c">C-Rate:</span>
+                  <input type="range" id="sim_crate_range" class="range-input ddk-inl-1b3b30" min="0.1" max="5.0" step="0.1" value="1.0">
                   <span class="input-field-val" id="sim_crate_val">1.0</span>C
                 </div>
                 <div class="speed-toggle-group">
@@ -1142,25 +1141,25 @@
             <!-- Gráficas Chart.js Cuádruples -->
             <div class="charts-grid-container">
               <div class="chart-card-box">
-                <span class="battery-card-title" style="font-size: 0.9rem;">📉 Tensión Terminal V(t) [V]</span>
+                <span class="battery-card-title ddk-inl-27895a">📉 Tensión Terminal V(t) [V]</span>
                 <div class="chart-canvas-wrapper">
                   <canvas id="chart_voltage"></canvas>
                 </div>
               </div>
               <div class="chart-card-box">
-                <span class="battery-card-title" style="font-size: 0.9rem;">⚡ Corriente I(t) [A]</span>
+                <span class="battery-card-title ddk-inl-27895a">⚡ Corriente I(t) [A]</span>
                 <div class="chart-canvas-wrapper">
                   <canvas id="chart_current"></canvas>
                 </div>
               </div>
               <div class="chart-card-box">
-                <span class="battery-card-title" style="font-size: 0.9rem;">🌡️ Temperatura T(t) [°C]</span>
+                <span class="battery-card-title ddk-inl-27895a">🌡️ Temperatura T(t) [°C]</span>
                 <div class="chart-canvas-wrapper">
                   <canvas id="chart_temp"></canvas>
                 </div>
               </div>
               <div class="chart-card-box">
-                <span class="battery-card-title" style="font-size: 0.9rem;">🔋 Estado de Carga SOC(t) [%]</span>
+                <span class="battery-card-title ddk-inl-27895a">🔋 Estado de Carga SOC(t) [%]</span>
                 <div class="chart-canvas-wrapper">
                   <canvas id="chart_soc"></canvas>
                 </div>
@@ -1171,21 +1170,21 @@
 
         <!-- Pestaña 4: Inyección de Fallas & BMS -->
         <div class="battery-tab-pane" id="tab_pane_faults">
-          <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <div class="ddk-inl-5921cf">
             <!-- Interruptor Didáctico de Fuga Térmica -->
-            <div class="battery-card" style="border-color: rgba(230, 57, 70, 0.4); background: rgba(230, 57, 70, 0.04);">
-              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+            <div class="battery-card ddk-inl-2ab5d5">
+              <div class="ddk-inl-b700d7">
                 <div>
-                  <h3 style="color: #e63946; font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem;">
+                  <h3 class="ddk-inl-7f2c38">
                     ⚠️ Modo Didáctico de Fuga Térmica (Thermal Runaway)
                   </h3>
-                  <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem;">
+                  <p class="ddk-inl-7c8f1f">
                     Al activar este modo pedagógico se anula la desconexión protectora del BMS para ilustrar el sobrecalentamiento exotérmico (>1 K/s) y la propagación térmica incontrolada.
                   </p>
                 </div>
                 <label class="aux-toggle-switch">
                   <input type="checkbox" id="bypass_runaway_toggle">
-                  <span class="toggle-slider" style="background-color: rgba(230, 57, 70, 0.3);"></span>
+                  <span class="toggle-slider ddk-inl-6dedb0"></span>
                 </label>
               </div>
             </div>
@@ -1193,7 +1192,7 @@
             <!-- Pantalla overlay de fuga térmica animada -->
             <div class="runaway-alert-overlay" id="runaway_alert_screen">
               <span class="runaway-badge">🔥 ALERTA CRÍTICA: FUGA TÉRMICA ACTIVA (dT/dt &gt; 1 K/s)</span>
-              <p style="color: #fff; font-size: 0.88rem; text-align: center; max-width: 500px;">
+              <p class="ddk-inl-8a34d8">
                 La celda ha entrado en descomposición exotérmica. En condiciones reales, los contactores se abrirían de inmediato y se activaría la refrigeración de emergencia.
               </p>
             </div>
@@ -1212,10 +1211,10 @@
             <!-- Terminal Consola del BMS -->
             <div class="bms-console-card">
               <div class="bms-console-header">
-                <span style="font-size: 0.9rem; font-weight: 700; color: #00f5d4; display: flex; align-items: center; gap: 0.4rem;">
+                <span class="ddk-inl-ce678d">
                   🖥️ Registro de Eventos y Decisiones del BMS (§9.2)
                 </span>
-                <button class="btn-outline-action" id="btn_clear_bms_logs" style="padding: 0.25rem 0.6rem; font-size: 0.75rem;">Limpiar Log</button>
+                <button class="btn-outline-action ddk-inl-c5942b" id="btn_clear_bms_logs">Limpiar Log</button>
               </div>
               <div class="bms-log-terminal" id="bms_log_terminal">
                 <!-- Log feed en tiempo real -->
@@ -1229,7 +1228,7 @@
           <div class="battery-card">
             <div class="battery-card-header">
               <span class="battery-card-title">📊 Comparador de Configuraciones de Pack</span>
-              <div style="display: flex; gap: 0.6rem; align-items: center;">
+              <div class="ddk-inl-9804e6">
                 <button class="btn-neon-action" id="btn_save_design_comparison">+ Guardar Diseño Actual</button>
                 <button class="btn-outline-action" id="btn_export_csv">📥 Exportar CSV</button>
               </div>
@@ -1257,9 +1256,9 @@
             </div>
 
             <!-- Guía de Selección y Recomendación Inteligente (§10) -->
-            <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;">
-              <h4 style="color: var(--accent-cyan); font-size: 0.95rem;">🧠 Matriz de Decisión Recomendada (§10)</h4>
-              <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; padding-left: 1.2rem;">
+            <div class="ddk-inl-15a233">
+              <h4 class="ddk-inl-8b1b6c">🧠 Matriz de Decisión Recomendada (§10)</h4>
+              <ul class="ddk-inl-765ae0">
                 <li><strong>Prioridad Autonomía / Densidad Gravimétrica:</strong> <em>NCM / NCA</em> (hasta 250 Wh/kg y 700 Wh/L).</li>
                 <li><strong>Prioridad Costo y Máximo Ciclo de Vida:</strong> <em>LFP (LiFePO₄)</em> (2000–6000 ciclos, 81 $/kWh, alta estabilidad térmica).</li>
                 <li><strong>Prioridad Carga Ultrarrápida / Temperatura Extrema (-30 °C):</strong> <em>LTO (Titanato de Litio)</em> (hasta 10C carga, &gt;15,000 ciclos).</li>
@@ -1273,7 +1272,7 @@
     </section>
 
     <!-- Vista 8: E-Prix Didaktikos (Módulo de Carreras y Baterías de Tracción) -->
-    <section class="app-view" id="view_eprix" style="padding: 0; max-width: 100%;">
+    <section class="app-view ddk-inl-45ad3e" id="view_eprix">
       <div class="ddk-tour-inline-bar">
         <button type="button" class="ddk-tour-launch-btn ddk-tour-launch-btn--accent" data-tour-launch="eprix" data-i18n-title="tour_launch_title" title="Abrir guía interactiva de este simulador">
           🎓 <span data-i18n="tour_launch_label">Tour</span>
@@ -1290,7 +1289,7 @@
       <button class="modal-close-btn" id="auto_modal_close">&times;</button>
       <div class="modal-header">
         <div>
-          <span style="font-size: 0.75rem; color: var(--accent-cyan); text-transform: uppercase; font-weight: 700;" data-i18n="auto_res_badge">Resultados de Simulación</span>
+          <span class="ddk-inl-b347f9" data-i18n="auto_res_badge">Resultados de Simulación</span>
           <h3 class="modal-title" data-i18n="auto_res_title">Resumen de Autonomía y Consumo</h3>
         </div>
       </div>
@@ -1322,7 +1321,7 @@
       <div class="modal-header">
         <img src="" alt="" class="modal-img" id="modal_img">
         <div>
-          <span style="font-size: 0.75rem; color: var(--accent-cyan); text-transform: uppercase; font-weight: 700;" data-i18n="modal_badge">Ficha Técnica</span>
+          <span class="ddk-inl-b347f9" data-i18n="modal_badge">Ficha Técnica</span>
           <h3 class="modal-title" id="modal_title">Nombre del Componente</h3>
         </div>
       </div>
@@ -1339,7 +1338,7 @@
       <button class="modal-close-btn" id="battery_tutorial_close">&times;</button>
       <div class="modal-header">
         <div>
-          <span style="font-size: 0.75rem; color: var(--accent-cyan); text-transform: uppercase; font-weight: 700;">Manual de Operación</span>
+          <span class="ddk-inl-b347f9">Manual de Operación</span>
           <h3 class="modal-title">📖 Guía de Uso del Simulador de Baterías</h3>
         </div>
       </div>
@@ -1382,7 +1381,7 @@
               <span class="tutorial-step-badge">Validación Automática</span>
             </div>
             <p class="tutorial-step-desc">
-              Un indicador visual con 3 puntos (<span style="color:#2ec4b6;">● Verde = Cumple</span>, <span style="color:#e63946;">● Rojo = No Cumple</span>) evalúa si tu pack soporta la <strong>Potencia Continua</strong>, <strong>Potencia Pico</strong> y la <strong>Energía Requerida</strong> basándose en las densidades de potencia ($W/kg$) y $C\text{-rate}$ límite del fabricante.
+              Un indicador visual con 3 puntos (<span class="ddk-inl-0428ea">● Verde = Cumple</span>, <span class="ddk-inl-e45211">● Rojo = No Cumple</span>) evalúa si tu pack soporta la <strong>Potencia Continua</strong>, <strong>Potencia Pico</strong> y la <strong>Energía Requerida</strong> basándose en las densidades de potencia ($W/kg$) y $C\text{-rate}$ límite del fabricante.
             </p>
           </div>
 
@@ -1428,7 +1427,7 @@
         </div>
 
         <!-- Panel 2: Las 5 Pestañas -->
-        <div class="tut-pane" id="tut_pane_panes" style="display: none;">
+        <div class="tut-pane ddk-inl-f2892a" id="tut_pane_panes">
           <div class="tutorial-step-card">
             <div class="tutorial-step-header">
               <span class="tutorial-step-title">📐 Pestaña 1: Diseño & Dimensionamiento</span>
@@ -1481,7 +1480,7 @@
         </div>
 
         <!-- Panel 3: Ejemplo Práctico -->
-        <div class="tut-pane" id="tut_pane_example" style="display: none;">
+        <div class="tut-pane ddk-inl-f2892a" id="tut_pane_example">
           <div class="tutorial-callout">
             <strong>🎯 Misión Didáctica:</strong> Dimensionarás un pack de <strong>40 kWh a 400 V</strong> para un BEV urbano, probarás el impacto térmico de descargarlo a alta potencia y observarás cómo responde el BMS ante una celda defectuosa.
           </div>
@@ -1539,11 +1538,11 @@
             </p>
           </div>
 
-          <div class="tutorial-step-card" style="text-align: center; background: rgba(0, 245, 212, 0.05); border-color: rgba(0, 245, 212, 0.4);">
-            <p style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 0.75rem;">
+          <div class="tutorial-step-card ddk-inl-bbdae3">
+            <p class="ddk-inl-5c7f7b">
               ¿Listo para empezar la práctica? Haz clic en el botón para cargar este ejemplo automáticamente:
             </p>
-            <button class="btn-neon-action" id="btn_apply_tutorial_example" style="font-size: 0.95rem; padding: 0.65rem 1.4rem;">
+            <button class="btn-neon-action ddk-inl-d6245d" id="btn_apply_tutorial_example">
               ⚡ Cargar Ejemplo BEV Urbano y Abrir Simulador
             </button>
           </div>

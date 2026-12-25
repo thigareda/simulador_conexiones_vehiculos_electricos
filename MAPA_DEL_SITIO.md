@@ -4,15 +4,31 @@
 
 ```text
 Simulador/
-├── index.html                        # Landing page pública de Didaktikos (Inicio)
-├── login.html                        # Acceso / Registro (híbrido API + offline)
-├── hub.html                          # Hub de demos unificado (catálogo con tarjetas .module-card)
+├── index.html                        # Portal multiárea público de Didaktikos® (5 áreas + Nosotros + Novedades)
+├── electromovilidad.html             # Página pública del área Electromovilidad (10 módulos + Wiki + Demos)
+├── robotica-movil.html               # Página pública del área Robótica Móvil (destacada + Hexápodo CNN)
+├── iot.html                          # Página pública del área IoT · Internet de las Cosas (diseño electrónico)
+├── diseno-3d.html                    # Página pública del área Diseño 3D (CAD y prototipado)
+├── emprendimiento.html               # Página pública del área Emprendimiento (innovación tecnológica)
+├── login.html                        # Acceso / Registro (híbrido API + respaldo local en dev/offline)
+├── hub.html                          # Hub de demos unificado (12 simuladores + 2 documentos)
 ├── iniciar_simulador.bat             # Lanzador local file:// hacia web/index.html
 ├── robots.txt                        # Directivas para buscadores
+├── sitemap.xml                       # Mapa XML de las 7 rutas públicas indexables
 │
-├── site/                             # Recursos globales del portal (Landing, Login, Hub)
+├── hexapodo/                         # Simulador CNN — Andares del Hexápodo Tolerante a Fallas (DRL-1.0)
+│   ├── LICENSE.md                    # Licencia Didaktikos de Uso Restringido v1.0 (DRL-1.0)
+│   ├── package.json                  # Scripts build (IIFE CSP-safe) y test (14 pruebas node:test)
+│   ├── media/                        # Ilustraciones optimizadas (isométrico, red CNN, captura)
+│   ├── src/                          # Motor CNN Master.c (PIC18F2550), GA/GD, matriz T 6×12 e i18n es/en/zh
+│   ├── tests/                        # 14 pruebas de regresión numérica determinista (semilla 42)
+│   ├── tools/build-bundle.mjs        # Empaquetador IIFE CSP-safe y file://
+│   └── dist/                         # Salida pública protegida por sesión (index.html + assets/)
+│
+├── site/                             # Recursos globales del portal (Landing, Áreas, Login, Hub)
 │   ├── css/
-│   │   └── site.css                  # Estilos del portal, tarjetas .module-card y HUD
+│   │   ├── site.css                  # Estilos del portal, tarjetas .module-card y HUD
+│   │   └── home.css                  # Estilos del portal multiárea, órbita hero, tarjetas de área e IoT electrónico
 │   └── js/
 │       ├── api.js                    # Cliente API híbrido (/api/v1/* + respaldo offline)
 │       ├── session.js                # Gestión de sesión (didaktikos.session)

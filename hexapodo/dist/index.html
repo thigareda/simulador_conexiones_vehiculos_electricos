@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="coral" data-mode="dark" data-doc-title="hex_doc_title" data-site-root="../../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Didaktikos · Simulador CNN — Andares del Hexápodo Tolerante a Fallas</title>
+  <link rel="stylesheet" href="../../web/vendor/didaktikos/css/didaktikos-fonts.css">
+  <link rel="stylesheet" href="../../web/vendor/didaktikos/css/didaktikos-tokens.css">
+  <link rel="stylesheet" href="../../web/vendor/didaktikos/css/didaktikos-components.css">
+  <link rel="stylesheet" href="../../web/vendor/didaktikos/css/didaktikos-csp-overrides.css">
+  <link rel="stylesheet" href="../../site/css/site.css">
+  <link rel="stylesheet" href="../../site/css/tour.css">
+  <link rel="stylesheet" href="./assets/hexapodo.css">
+  <link rel="icon" type="image/svg+xml" href="../../web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
+  <script src="../../site/js/api.js"></script>
+  <script src="../../site/js/session.js"></script>
+  <script src="../../site/js/session-gate.js" data-login-path="../../login.html"></script>
+</head>
+<body class="site hex-page">
+  <a class="skip-link" href="#main" data-i18n="skip_content">Saltar al contenido</a>
+
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="site-brand" href="../../index.html" aria-label="Didaktikos">
+        <img src="../../web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-coral.svg" alt="Didaktikos Super Creativos">
+        <span class="site-brand-text">
+          <span class="site-brand-title">DIDAKTIKOS</span>
+          <span class="site-brand-sub" data-i18n="area_robotica_short">Robótica Móvil</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación del simulador">
+        <a href="../../robotica-movil.html" data-i18n="hex_back_area">⬅ Robótica Móvil</a>
+        <a href="../../hub.html" data-i18n="hex_back_hub">Hub de demos</a>
+        <button type="button" class="ddk-tour-launch-btn ddk-tour-launch-btn--accent" data-tour-launch="hexapodo_cnn" data-i18n-title="tour_launch_title" title="Abrir guía interactiva">🎓 <span data-i18n="tour_launch_label">Tour</span></button>
+      </nav>
+
+      <div class="site-theme" role="group" aria-label="Tema Didaktikos">
+        <div class="ddk-theme-dots">
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--sky" data-ddk-theme="sky" title="Novato (Sky)" data-i18n-title="theme_novato" aria-pressed="false"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--golden" data-ddk-theme="golden" title="Principiante (Golden)" data-i18n-title="theme_principiante" aria-pressed="false"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--coral" data-ddk-theme="coral" title="Intermedio (Coral)" data-i18n-title="theme_intermedio" aria-pressed="true"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--aquamarine" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" data-i18n-title="theme_avanzado" aria-pressed="false"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--purple" data-ddk-theme="purple" title="Experto (Purple)" data-i18n-title="theme_experto" aria-pressed="false"></button>
+        </div>
+        <button type="button" class="ddk-mode-btn" id="ddk_mode_toggle" aria-pressed="true" data-i18n="mode_dark">🌙 Oscuro</button>
+      </div>
+
+      <div class="site-lang" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" data-lang="es" title="Español" aria-pressed="true">ES</button>
+        <button type="button" class="lang-btn" data-lang="en" title="English" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh" title="中文 (普通话)" aria-pressed="false">中文</button>
+      </div>
+
+      <div class="session-chip">
+        <span class="session-initials" data-session-initials aria-hidden="true"></span>
+        <span class="session-name" data-session-user></span>
+        <button type="button" class="session-logout" data-session-logout="../../login.html" data-i18n="nav_logout">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+<div class="hex-wrap">
+  <section class="hex-subbar" id="hex_toolbar_bar">
+    <div class="hex-hdr-title">
+      <h1 data-i18n="hex_title">Simulador CNN — Andares del hexápodo</h1>
+      <div class="sub" data-i18n="hex_subtitle">Diseño y verificación de patrones de marcha tolerantes a fallas · Red Neuronal Celular (PIC18F2550)</div>
+    </div>
+    <div class="hex-toolbar">
+      <button type="button" data-preset="normal" class="preset-btn" data-i18n="hex_preset_normal">Marcha Normal</button>
+      <button type="button" data-preset="una_falla" class="preset-btn" data-i18n="hex_preset_one">Una Falla (R3)</button>
+      <button type="button" data-preset="dos_fallas" class="preset-btn" data-i18n="hex_preset_two">Dos Fallas (L1 y R2)</button>
+      <button type="button" id="btnCargar" data-i18n="hex_btn_load">Cargar Preset</button>
+      <button type="button" id="btnImport" data-i18n="hex_btn_import">Importar JSON</button>
+      <button type="button" id="btnExport" data-i18n="hex_btn_export">Exportar JSON</button>
+      <button type="button" id="btnPng" data-i18n="hex_btn_png">Guardar Gráfica PNG</button>
+      <input type="file" id="fileInput" accept=".json,application/json" class="hex-file-hidden">
+    </div>
+    <div class="hex-status" id="hdrStatus"><span class="dot" id="statusDot"></span><span id="statusText" data-i18n="hex_status_active">Simulación Activa (10 ms/paso)</span></div>
+  </section>
+
+  <div class="hex-cols">
+    <div>
+      <div class="hex-panel" id="hex_panel_eq">
+        <h2 data-i18n="hex_eq_title">Ecuaciones Canónicas CNN</h2>
+        <div class="eq">
+          <b>d</b>x<sub>1,i</sub>/<b>d</b>t = <span class="n">syn<sub>i</sub></span> − x<sub>1,i</sub> + y<sub>1,i</sub>·(1+μ) + i<sub>1</sub> − y<sub>2,i</sub>·s<br>
+          <b>d</b>x<sub>2,i</sub>/<b>d</b>t = −x<sub>2,i</sub> + y<sub>2,i</sub>·(1+μ) + i<sub>2</sub> + y<sub>1,i</sub>·s<br>
+          y<sub>1,i</sub> = ½·(|x<sub>1,i</sub>+1| − |x<sub>1,i</sub>−1|)<br>
+          y<sub>2,i</sub> = ½·(|x<sub>2,i</sub>+1| − |x<sub>2,i</sub>−1|)<br>
+          <span class="n">syn<sub>k</sub></span> = <span class="k">Σ</span><sub>i=0..5</sub> ( T[i][2k]·y<sub>1,i</sub> + T[i][2k+1]·y<sub>2,i</sub> )<br>
+          duty<sub>prox,i</sub> = 87 + dir<sub>i</sub>·20·y<sub>1,i</sub> &nbsp;(dir = +1 R, −1 L)<br>
+          duty<sub>dist,i</sub> = 87 − 20·y<sub>2,i</sub><br>
+          <b data-i18n="hex_eq_criterion">Criterio AIRE:</b> y<sub>1,i</sub> &gt; <span data-i18n="hex_eq_threshold_lbl">Umbral (0.2)</span>
+        </div>
+      </div>
+
+      <div class="hex-panel" id="hex_panel_params">
+        <h2 data-i18n="hex_params_title">Parámetros del Firmware</h2>
+        <div id="sliders"></div>
+      </div>
+
+      <div class="hex-panel" id="hex_panel_ctrl">
+        <h2 data-i18n="hex_ctrl_title">Controles de Simulación</h2>
+        <div class="ctrl-grid">
+          <button type="button" id="btnPlay" data-i18n="hex_btn_play">▶ Reproducir</button>
+          <button type="button" id="btnPause" data-i18n="hex_btn_pause">❚❚ Pausa</button>
+          <button type="button" id="btnStep" data-i18n="hex_btn_step">▶❘ Paso a paso</button>
+          <button type="button" id="btnReset" data-i18n="hex_btn_reset">↺ Reiniciar</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="chkInvert"> <span data-i18n="hex_chk_invert">Invertir colores (negro = piso)</span></label>
+      </div>
+    </div>
+
+    <div>
+      <div class="hex-panel hex-panel--tight">
+        <h2 data-i18n="hex_editor_title">Editor de Patrón de Marcha y Ondas de Activación CNN (y₁(t) por Pata)</h2>
+        <div class="legend">
+          <span class="sw"><span class="box sw-box--pattern"></span> <span data-i18n="hex_leg_pattern">Patrón Editado (Negro: AIRE / Blanco: PISO)</span></span>
+          <span class="sw"><span class="box sw-box--wave"></span> <span data-i18n="hex_leg_wave">Onda CNN y₁(t) (Embers)</span></span>
+          <span class="sw"><span class="box sw-box--thresh"></span> <span data-i18n="hex_leg_thresh">Umbral (+0.2)</span></span>
+          <span class="sw"><span class="box sw-box--err"></span> <span data-i18n="hex_leg_err">Discrepancia / Error (POSY)</span></span>
+        </div>
+      </div>
+      <canvas id="main"></canvas>
+    </div>
+
+    <div>
+      <div class="hex-panel" id="hex_panel_opt">
+        <h2><span data-i18n="hex_opt_title">Optimización de Pesos</span> <span class="tag" data-i18n="hex_opt_tag">(Algoritmos CNN)</span></h2>
+        <div class="tabs">
+          <button type="button" id="tabGA" class="active" data-i18n="hex_tab_ga">Algoritmo Genético</button>
+          <button type="button" id="tabGD" data-i18n="hex_tab_gd">Descenso por Gradiente</button>
+        </div>
+        <button type="button" id="btnOpt" class="btn-primary" data-i18n="hex_btn_opt">⚡ Optimizar Pesos</button>
+        <div class="hex-metrics-wrap">
+          <div class="metric"><span class="l" data-i18n="hex_m_iter">Generación / Iteración</span><span class="v" id="mIter">— / —</span></div>
+          <div class="metric"><span class="l" data-i18n="hex_m_mse">Error MSE</span><span class="v" id="mMse">—</span></div>
+          <div class="metric"><span class="l" data-i18n="hex_m_match">Coincidencia (Match)</span><span class="v" id="mMatch">—</span></div>
+        </div>
+        <canvas id="conv"></canvas>
+      </div>
+
+      <div class="hex-panel" id="hex_panel_mx">
+        <h2><span data-i18n="hex_mx_title">Matriz de Pesos Sinápticos T</span> <span class="tag" data-i18n="hex_mx_tag">(6×12 = 72 pesos)</span></h2>
+        <div class="mx" id="matrix"></div>
+      </div>
+    </div>
+  </div>
+</div>
+  </main>
+
+  <footer class="hex-footer">
+    <span>© <span id="site_year">2026</span> Didaktikos® · <span data-i18n="area_robotica_short">Robótica Móvil</span></span>
+    <span data-i18n="hex_footer_license">Autor: Tomás Emmanuel Higareda Pliego · Simulador CNN bajo Licencia DRL-1.0</span>
+  </footer>
+
+  <script src="../../web/js/i18n.js"></script>
+  <script src="../../site/js/site-i18n.js"></script>
+  <script src="../../site/js/tour-i18n.js"></script>
+  <script src="../../site/js/tour-engine.js"></script>
+  <script src="../../site/js/tour-defs.js"></script>
+  <script src="../../web/js/theme.js"></script>
+  <script src="../../web/js/sim-tracker.js"></script>
+  <script src="../../site/js/site.js"></script>
+  <script src="./assets/hexapodo.bundle.js"></script>
+</body>
+</html>

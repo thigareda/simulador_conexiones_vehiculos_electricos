@@ -29,8 +29,8 @@
 
   /* Tipografía y Estilo Sticker */
   --ddk-font-display: 'Bruno Ace', 'Orbitron', sans-serif;
-  --ddk-font-sticker: 'Fredoka', 'Nunito', sans-serif;
-  --ddk-font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+  --ddk-font-sticker: 'Fredoka', 'Nunito', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --ddk-font-body: 'Nunito', system-ui, -apple-system, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --ddk-text-primary: #1A132B;
   --ddk-text-secondary: #475569;
   --ddk-sticker-stroke: #914499;

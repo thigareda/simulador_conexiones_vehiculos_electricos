@@ -4,9 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Didaktikos — SimuCANConnect (Simulador de Red CAN Bus EV)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-fonts.css">
   <link rel="stylesheet" href="../web/css/style.css">
   <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-tokens.css">
   <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-components.css">
@@ -17,6 +15,7 @@
   <script src="../site/js/api.js"></script>
   <script src="../site/js/session.js"></script>
   <script src="../site/js/session-gate.js" data-login-path="../login.html"></script>
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-csp-overrides.css">
 </head>
 <body class="sc-page">
 
@@ -47,11 +46,11 @@
 
       <div class="ddk-theme-controls" role="group" aria-label="Temas y modo Didaktikos">
         <div class="ddk-theme-dots">
-          <button class="ddk-dot-btn" data-ddk-theme="sky" title="Novato (Sky)" style="background:#7CDBD5;" aria-pressed="false"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="golden" title="Principiante (Golden)" style="background:#F9BE02;" aria-pressed="false"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="coral" title="Intermedio (Coral)" style="background:#F53240;" aria-pressed="false"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" style="background:#02C8A7;" aria-pressed="false"></button>
-          <button class="ddk-dot-btn" data-ddk-theme="purple" title="Experto (Purple)" style="background:#914499;" aria-pressed="true"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--sky" data-ddk-theme="sky" title="Novato (Sky)" aria-pressed="false"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--golden" data-ddk-theme="golden" title="Principiante (Golden)" aria-pressed="false"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--coral" data-ddk-theme="coral" title="Intermedio (Coral)" aria-pressed="false"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--aquamarine" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" aria-pressed="false"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--purple" data-ddk-theme="purple" title="Experto (Purple)" aria-pressed="true"></button>
         </div>
         <button class="ddk-mode-btn" id="ddk_mode_toggle" aria-pressed="true" title="Cambiar modo claro/oscuro">🌙 Oscuro</button>
       </div>
@@ -72,7 +71,7 @@
       <div class="sc-kpi-card">
         <div class="sc-kpi-head">🧩 ECUs Activos</div>
         <div class="sc-kpi-value"><span id="sc_kpi_active">19 / 23</span><span class="sc-kpi-sub" id="sc_kpi_active_pct">83%</span></div>
-        <div class="ddk-progress-track"><div class="ddk-progress-fill" id="sc_kpi_active_bar" style="width:83%; background:var(--ddk-aquamarine);"></div></div>
+        <div class="ddk-progress-track"><div class="ddk-progress-fill ddk-inl-b843e3" id="sc_kpi_active_bar"></div></div>
       </div>
 
       <div class="sc-kpi-card">
@@ -88,7 +87,7 @@
       <div class="sc-kpi-card">
         <div class="sc-kpi-head">⏱️ Carga de Bus (Bus Load)</div>
         <div class="sc-kpi-value" id="sc_kpi_load">0.0 %</div>
-        <div class="ddk-progress-track"><div class="ddk-progress-fill" id="sc_kpi_load_bar" style="width:0%; background:var(--ddk-sky);"></div></div>
+        <div class="ddk-progress-track"><div class="ddk-progress-fill ddk-inl-4e2b19" id="sc_kpi_load_bar"></div></div>
       </div>
 
       <div class="sc-kpi-card">
@@ -174,8 +173,8 @@
                   </svg>
                 </div>
                 <div class="sc-pedals">
-                  <div class="sc-pedal-bar"><small>W</small><div class="sc-pedal-track"><div id="sc_bar_throttle" style="height:0%;background:var(--ddk-aquamarine);"></div></div></div>
-                  <div class="sc-pedal-bar"><small>S</small><div class="sc-pedal-track"><div id="sc_bar_brake" style="height:0%;background:var(--ddk-coral);"></div></div></div>
+                  <div class="sc-pedal-bar"><small>W</small><div class="sc-pedal-track"><div class="ddk-inl-3c6319" id="sc_bar_throttle"></div></div></div>
+                  <div class="sc-pedal-bar"><small>S</small><div class="sc-pedal-track"><div class="ddk-inl-f328e1" id="sc_bar_brake"></div></div></div>
                 </div>
               </div>
             </div>
@@ -202,7 +201,7 @@
               <span>📊 Dataset Conducción CAN</span>
               <span id="sc_rec_timer">00:00 / 01:00</span>
             </div>
-            <div class="ddk-progress-track"><div class="ddk-progress-fill" id="sc_rec_progress" style="width:0%;background:var(--ddk-coral);"></div></div>
+            <div class="ddk-progress-track"><div class="ddk-progress-fill ddk-inl-ce6d48" id="sc_rec_progress"></div></div>
             <div class="sc-dataset-actions">
               <select id="sc_rec_duration" class="sc-select" aria-label="Duración de grabación">
                 <option value="60">1 min</option>
@@ -227,8 +226,8 @@
               <div class="sc-cgw-func">🔒 Isolator</div>
             </div>
             <div class="sc-cgw-actions">
-              <button type="button" class="ddk-btn-pill ddk-btn-pill--golden" id="sc_btn_uds_ping" style="padding:5px 10px;font-size:0.72rem;">🩺 Ping UDS 0x7DF</button>
-              <button type="button" class="ddk-btn-pill ddk-btn-pill--purple" id="sc_btn_toggle_cgw" style="padding:5px 10px;font-size:0.72rem;">🔀 Toggle CGW</button>
+              <button type="button" class="ddk-btn-pill ddk-btn-pill--golden ddk-inl-39613f" id="sc_btn_uds_ping">🩺 Ping UDS 0x7DF</button>
+              <button type="button" class="ddk-btn-pill ddk-btn-pill--purple ddk-inl-39613f" id="sc_btn_toggle_cgw">🔀 Toggle CGW</button>
             </div>
           </div>
         </div>
@@ -256,11 +255,11 @@
         </div>
 
         <div class="sc-config-drawer" id="sc_config_drawer" hidden>
-          <label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;">
+          <label class="ddk-inl-68f00e">
             <span>Aislamiento/Ruteo CGW</span>
             <input type="checkbox" id="sc_chk_cgw_routing" checked>
           </label>
-          <label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;">
+          <label class="ddk-inl-68f00e">
             <span>Velocidad Simulación</span>
             <select id="sc_sel_speed" class="sc-select">
               <option value="0.5">0.5x</option>
@@ -283,24 +282,24 @@
           <div class="sc-level-step is-unlocked">🏆<br>Avanz.<br>Lv.4</div>
           <div class="sc-level-step">👑<br>Experto<br>Lv.5</div>
         </div>
-        <div style="display:flex;justify-content:space-between;font-size:0.74rem;font-weight:800;">
+        <div class="ddk-inl-2f8b70">
           <span>Progreso general del curso</span>
           <span id="sc_learning_pct">82%</span>
         </div>
         <div class="ddk-progress-track">
-          <div class="ddk-progress-fill" id="sc_learning_bar" style="width:82%;"></div>
+          <div class="ddk-progress-fill ddk-inl-b5bd7b" id="sc_learning_bar"></div>
         </div>
       </div>
 
       <div class="sc-panel-card">
         <div class="sc-panel-title">🔗 Topología de Red (Multi-Dominio)</div>
         <div class="sc-mini-topo">
-          <div class="sc-mini-node" style="background:var(--ddk-coral);color:#fff;">PT-CAN<br>(500k–1M)</div>
-          <div class="sc-mini-node" style="background:var(--ddk-sky);grid-row:span 2;padding:14px 10px;">CGW</div>
-          <div class="sc-mini-node" style="background:var(--ddk-purple);color:#fff;">ADAS<br>(0.5–2M)</div>
-          <div class="sc-mini-node" style="background:var(--ddk-sky);">CH-CAN<br>(250–500k)</div>
-          <div class="sc-mini-node" style="background:var(--ddk-aquamarine);">BD-CAN<br>(125–500k)</div>
-          <div class="sc-mini-node" style="background:var(--ddk-golden);grid-column:span 3;">DIAG-CAN (500k · OBD-II / UDS)</div>
+          <div class="sc-mini-node ddk-inl-03e789">PT-CAN<br>(500k–1M)</div>
+          <div class="sc-mini-node ddk-inl-9c8f9c">CGW</div>
+          <div class="sc-mini-node ddk-inl-c37eaa">ADAS<br>(0.5–2M)</div>
+          <div class="sc-mini-node ddk-inl-1c323d">CH-CAN<br>(250–500k)</div>
+          <div class="sc-mini-node ddk-inl-702cc1">BD-CAN<br>(125–500k)</div>
+          <div class="sc-mini-node ddk-inl-535b53">DIAG-CAN (500k · OBD-II / UDS)</div>
         </div>
       </div>
 
@@ -334,11 +333,11 @@
       <div class="sc-panel-card" id="autosar">
         <div class="sc-panel-title">🧱 Capas de Comunicación AUTOSAR</div>
         <div class="sc-autosar-stack" id="sc_autosar_stack">
-          <div class="sc-autosar-layer" data-layer="COM" style="background:#5B4B9E;">COM (Communication)</div>
-          <div class="sc-autosar-layer" data-layer="PduR" style="background:#2A76B8;">PduR (PDU Routing · CGW)</div>
-          <div class="sc-autosar-layer" data-layer="CanIf" style="background:#0B93A3;">CanIf (CAN Interface)</div>
-          <div class="sc-autosar-layer" data-layer="CanDrv" style="background:#159C68;">CanDrv (CAN Driver)</div>
-          <div class="sc-autosar-layer" data-layer="CAN_HW" style="background:#C98A1A;">CAN HW (Controller)</div>
+          <div class="sc-autosar-layer ddk-inl-095bc2" data-layer="COM">COM (Communication)</div>
+          <div class="sc-autosar-layer ddk-inl-d8548a" data-layer="PduR">PduR (PDU Routing · CGW)</div>
+          <div class="sc-autosar-layer ddk-inl-5e7597" data-layer="CanIf">CanIf (CAN Interface)</div>
+          <div class="sc-autosar-layer ddk-inl-8d6b87" data-layer="CanDrv">CanDrv (CAN Driver)</div>
+          <div class="sc-autosar-layer ddk-inl-c843ab" data-layer="CAN_HW">CAN HW (Controller)</div>
         </div>
       </div>
     </section>

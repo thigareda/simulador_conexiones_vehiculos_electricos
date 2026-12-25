@@ -1,0 +1,11 @@
+{
+  "name": "fault_tolerant_hexpod",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Didaktikos · Simulador CNN — Andares del Hexápodo Tolerante a Fallas (CSP-safe + file:// IIFE)",
+  "scripts": {
+    "build": "node ./tools/build-bundle.mjs",
+    "test": "node --test ./tests/cnn.test.js ./tests/gait.test.js ./tests/io.test.js ./tests/optimizers.test.js"
+  }
+}

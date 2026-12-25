@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <title>Robótica: Diseño CAD (Adaptado al Estilo Gamificado)</title>
+  <circle cx="60" cy="60" r="52" fill="#CAF6EE" stroke="#02C8A7" stroke-width="8"/>
+  <rect x="32" y="48" width="56" height="36" rx="6" fill="#F9BE02" stroke="#1A132B" stroke-width="4"/>
+  <path d="M40 48 L46 28 L52 48 Z" fill="#F53240" stroke="#1A132B" stroke-width="3"/>
+  <rect x="58" y="26" width="12" height="22" rx="2" fill="#914499" stroke="#1A132B" stroke-width="3"/>
+  <rect x="44" y="62" width="32" height="10" rx="3" fill="#FFFFFF" stroke="#1A132B" stroke-width="2.5"/>
+</svg>

@@ -459,6 +459,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  document.querySelectorAll("[data-stop-prop]").forEach((el) => {
+    el.addEventListener("click", (e) => e.stopPropagation());
+  });
+
   // Selector de idioma (ES / EN / 中文 Mandarín)
   document.querySelectorAll(".lang-btn").forEach(btn => {
     btn.addEventListener("click", () => {

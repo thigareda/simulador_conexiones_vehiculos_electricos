@@ -157,4 +157,17 @@
       { id: "tree_stage", target: "#tree_stage", groupKey: "tour_g_diag_tree", titleKey: "tour_diag_tree_stage_title", bodyKey: "tour_diag_tree_stage_body", interactive: true },
     ],
   });
+
+  T.register("hexapodo_cnn", {
+    version: 1,
+    titleKey: "tour_name_hexapodo_cnn",
+    steps: [
+      { id: "presets", target: "#hex_toolbar_bar", groupKey: "tour_g_hex_ctrl", titleKey: "tour_hex_presets_title", bodyKey: "tour_hex_presets_body", placement: "bottom", interactive: true },
+      { id: "eq", target: "#hex_panel_eq", groupKey: "tour_g_hex_cnn", titleKey: "tour_hex_eq_title", bodyKey: "tour_hex_eq_body" },
+      { id: "params", target: "#hex_panel_params", groupKey: "tour_g_hex_cnn", titleKey: "tour_hex_params_title", bodyKey: "tour_hex_params_body", interactive: true },
+      { id: "canvas", target: "#main", groupKey: "tour_g_hex_ctrl", titleKey: "tour_hex_canvas_title", bodyKey: "tour_hex_canvas_body", tipKey: "tour_hex_canvas_tip", interactive: true, padding: 6 },
+      { id: "opt", target: "#hex_panel_opt", groupKey: "tour_g_hex_opt", titleKey: "tour_hex_opt_title", bodyKey: "tour_hex_opt_body", interactive: true },
+      { id: "matrix", target: "#hex_panel_mx", groupKey: "tour_g_hex_opt", titleKey: "tour_hex_matrix_title", bodyKey: "tour_hex_matrix_body", interactive: true },
+    ],
+  });
 })(window);
