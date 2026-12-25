@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <title>Robótica: Arduino (Adaptado al Estilo Gamificado)</title>
+  <circle cx="60" cy="60" r="52" fill="#CAF6EE" stroke="#02C8A7" stroke-width="8"/>
+  <rect x="30" y="36" width="60" height="48" rx="8" fill="#02C8A7" stroke="#1A132B" stroke-width="4"/>
+  <rect x="24" y="46" width="12" height="14" rx="2" fill="#94A3B8" stroke="#1A132B" stroke-width="2.5"/>
+  <rect x="24" y="64" width="12" height="10" rx="2" fill="#1A132B"/>
+  <rect x="52" y="52" width="22" height="16" rx="3" fill="#1A132B"/>
+  <circle cx="78" cy="44" r="4" fill="#F9BE02"/>
+  <circle cx="44" cy="44" r="3" fill="#F53240"/>
+  <line x1="42" y1="76" x2="78" y2="76" stroke="#FFFFFF" stroke-width="3.5" stroke-dasharray="5 4"/>
+</svg>

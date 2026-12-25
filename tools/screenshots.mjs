@@ -89,6 +89,9 @@ try {
 
   await cdp.viewport(1440, 1000);
   await cdp.go(BASE + "index.html", 1600);
+  // Recorre la página para que carguen las imágenes lazy antes de la captura de página completa
+  await cdp.evaluate("(async () => { const h = document.body.scrollHeight; for (let y = 0; y <= h; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 80)); } window.scrollTo(0, 0); })()");
+  await sleep(900);
   await cdp.evaluate("window.scrollTo(0,0)");
   await cdp.shot("01-landing-desktop");
 
@@ -106,6 +109,9 @@ try {
 
   await cdp.viewport(390, 844);
   await cdp.go(BASE + "index.html", 1200);
+  await cdp.evaluate("(async () => { const h = document.body.scrollHeight; for (let y = 0; y <= h; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 80)); } window.scrollTo(0, 0); })()");
+  await sleep(900);
+  await cdp.evaluate("window.scrollTo(0,0)");
   await cdp.shot("02-landing-mobile");
 
   await cdp.viewport(1440, 1000);

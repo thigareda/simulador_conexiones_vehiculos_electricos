@@ -122,142 +122,187 @@
     <!-- ============================================================== HUD -->
     <div class="hud-strip-wrap">
       <div class="site-hud reveal" role="list">
-        <div class="hud-stat" role="listitem"><b>5</b><span data-i18n="home_hud_areas">Áreas</span></div>
-        <div class="hud-stat" role="listitem"><b>12</b><span data-i18n="home_hud_sims">Simuladores</span></div>
-        <div class="hud-stat" role="listitem"><b>29</b><span data-i18n="home_hud_wiki">Artículos wiki</span></div>
-        <div class="hud-stat" role="listitem"><b>257</b><span data-i18n="home_hud_items">Reactivos</span></div>
-        <div class="hud-stat" role="listitem"><b>3</b><span data-i18n="home_hud_langs">Idiomas</span></div>
+        <div class="hud-stat" role="listitem"><b data-stat="areas">5</b><span data-i18n="home_hud_areas">Áreas</span></div>
+        <div class="hud-stat" role="listitem"><b data-stat="sims">12</b><span data-i18n="home_hud_sims">Simuladores</span></div>
+        <div class="hud-stat" role="listitem"><b data-stat="wiki">29</b><span data-i18n="home_hud_wiki">Artículos wiki</span></div>
+        <div class="hud-stat" role="listitem"><b data-stat="items">257</b><span data-i18n="home_hud_items">Reactivos</span></div>
+        <div class="hud-stat" role="listitem"><b data-stat="langs">3</b><span data-i18n="home_hud_langs">Idiomas</span></div>
       </div>
     </div>
 
-    <!-- ===================================== ÁREAS DE APRENDIZAJE (5 RUTAS) -->
-    <section class="section" id="areas">
+    <!-- ========================================= RUTAS DE APRENDIZAJE -->
+    <section class="section section--tight routes-band" id="areas" aria-labelledby="routes_title">
       <div class="home-container">
         <div class="section-head reveal">
           <span class="section-badge" data-i18n="home_areas_badge">Rutas tecnológicas</span>
-          <h2 class="section-title" data-i18n="home_areas_title">Elige tu ruta de aprendizaje</h2>
+          <h2 class="section-title" id="routes_title" data-i18n="home_areas_title">Elige tu ruta de aprendizaje</h2>
           <p class="section-desc" data-i18n="home_areas_desc">
             Cinco áreas interconectadas desde el diseño CAD y la electrónica IoT hasta la robótica móvil tolerante a fallas, la electromovilidad y la innovación.
           </p>
         </div>
+      </div>
+    </section>
 
-        <div class="areas-grid">
-          <!-- 1. Diseño 3D -->
-          <a class="area-card area-card--golden reveal" href="diseno-3d.html">
-            <div>
-              <div class="area-card-head">
-                <div class="area-icon-wrap"><img src="web/vendor/didaktikos/assets/svg/areas/area-diseno-3d.svg" alt=""></div>
-                <div class="area-badges">
-                  <span class="area-badge" data-i18n="area_3d_badge">CAD &amp; prototipado</span>
-                  <span class="area-status" data-i18n="area_status_soon">En construcción</span>
-                </div>
-              </div>
-              <h3 class="area-card-title" data-i18n="area_3d_title">Diseño 3D</h3>
-              <p class="area-card-desc" data-i18n="area_3d_desc">Modelado paramétrico, ensambles mecánicos e impresión 3D orientada a prototipos funcionales y mecanismos robóticos.</p>
-            </div>
-            <span class="area-card-cta" data-i18n="area_view_cta">Ver área →</span>
-          </a>
+    <div class="routes-dock">
+      <div class="home-container">
+        <nav class="routes-bar" aria-label="Rutas de aprendizaje" data-i18n-aria-label="home_route_aria">
+          <a class="route-chip route-chip--golden" href="#aprender-diseno-3d" data-i18n="home_route_d3d">Diseño 3D</a>
+          <a class="route-chip route-chip--sky" href="#aprender-iot" data-i18n="home_route_iot">IoT</a>
+          <a class="route-chip route-chip--coral" href="#aprender-robotica-movil" data-i18n="home_route_rob">Robótica Móvil</a>
+          <a class="route-chip route-chip--aquamarine" href="#aprender-electromovilidad" data-i18n="home_route_ev">Electromovilidad</a>
+          <a class="route-chip route-chip--purple" href="#emprender" data-i18n="home_route_emp">Emprender</a>
+        </nav>
+      </div>
+    </div>
 
-          <!-- 2. IoT -->
-          <a class="area-card area-card--sky reveal" href="iot.html">
-            <div>
-              <div class="area-card-head">
-                <div class="area-icon-wrap"><img src="web/vendor/didaktikos/assets/svg/areas/area-iot.svg" alt=""></div>
-                <div class="area-badges">
-                  <span class="area-badge" data-i18n="area_iot_badge">Conectividad &amp; sensores</span>
-                  <span class="area-status" data-i18n="area_status_soon">En construcción</span>
-                </div>
-              </div>
-              <h3 class="area-card-title" data-i18n="area_iot_title">IoT · Internet de las Cosas</h3>
-              <p class="area-card-desc" data-i18n="area_iot_desc">Sistemas embebidos, adquisición de señales, instrumentación electrónica y telemetría conectada en tiempo real.</p>
+    <!-- ===================================== 01 · APRENDER DISEÑO 3D -->
+    <section class="section home-area home-area--golden" id="aprender-diseno-3d" aria-labelledby="h_aprender_d3d">
+      <div class="home-container">
+        <div class="home-area-inner reveal">
+          <div class="home-area-copy">
+            <span class="section-badge" data-i18n="home_learn_d3d_eyebrow">01 · Aprender</span>
+            <h2 class="section-title" id="h_aprender_d3d" data-i18n="home_learn_d3d_title">Aprender Diseño 3D</h2>
+            <p class="home-area-lead" data-i18n="area_3d_desc">Modelado paramétrico, ensambles mecánicos e impresión 3D orientada a prototipos funcionales y mecanismos robóticos.</p>
+            <p class="home-area-note" data-i18n="home_learn_note">Temario en construcción</p>
+            <div class="home-area-actions">
+              <a class="site-btn site-btn--coral" href="diseno-3d.html" data-i18n="area_view_cta">Ver área →</a>
+              <a class="site-btn site-btn--aqua-outline" href="#novedades" data-i18n="interest_submit">Quiero enterarme</a>
             </div>
-            <span class="area-card-cta" data-i18n="area_view_cta">Ver área →</span>
-          </a>
-
-          <!-- 3. Robótica Móvil (DESTACADA CENTRAL) -->
-          <a class="area-card area-card--coral area-card--featured reveal" href="robotica-movil.html">
-            <div>
-              <div class="area-card-head">
-                <div class="area-icon-wrap"><img src="web/vendor/didaktikos/assets/svg/areas/area-robotica-movil.svg" alt=""></div>
-                <div class="area-badges">
-                  <span class="area-badge area-badge--new" data-i18n="area_robotica_badge">¡Nuevo módulo!</span>
-                  <span class="area-status area-status--dev" data-i18n="area_status_active_sim">Nuevo · Simulador activo</span>
-                </div>
-              </div>
-              <h3 class="area-card-title" data-i18n="area_robotica_title">Robótica Móvil</h3>
-              <p class="area-card-desc" data-i18n="area_robotica_desc">Locomoción bioinspirada, Redes Neuronales Celulares (CNN) en microcontrolador y marchas tolerantes a fallas en robots hexápodos.</p>
-            </div>
-            <span class="area-card-cta" data-i18n="area_view_cta">Ver área →</span>
-          </a>
-
-          <!-- 4. Electromovilidad -->
-          <a class="area-card area-card--aquamarine reveal" href="electromovilidad.html">
-            <div>
-              <div class="area-card-head">
-                <div class="area-icon-wrap"><img src="web/vendor/didaktikos/assets/svg/areas/area-electromovilidad.svg" alt=""></div>
-                <div class="area-badges">
-                  <span class="area-badge" data-i18n="area_ev_badge">Pionero · EV &amp; HEV</span>
-                  <span class="area-status area-status--live" data-i18n="area_status_live">Disponible</span>
-                </div>
-              </div>
-              <h3 class="area-card-title" data-i18n="area_ev_title">Electromovilidad</h3>
-              <p class="area-card-desc" data-i18n="area_ev_desc">Arquitecturas BEV/HEV, diseño electrotérmico de baterías, BMS, bus CAN, diagnóstico OBD-II/UDS y seguridad en alta tensión.</p>
-            </div>
-            <span class="area-card-cta" data-i18n="area_view_cta">Ver área →</span>
-          </a>
-
-          <!-- 5. Emprendimiento -->
-          <a class="area-card area-card--purple reveal" href="emprendimiento.html">
-            <div>
-              <div class="area-card-head">
-                <div class="area-icon-wrap"><img src="web/vendor/didaktikos/assets/svg/areas/area-emprendimiento.svg" alt=""></div>
-                <div class="area-badges">
-                  <span class="area-badge" data-i18n="area_emp_badge">Innovación &amp; negocios</span>
-                  <span class="area-status" data-i18n="area_status_soon">En construcción</span>
-                </div>
-              </div>
-              <h3 class="area-card-title" data-i18n="area_emp_title">Emprendimiento</h3>
-              <p class="area-card-desc" data-i18n="area_emp_desc">Validación de prototipos tecnológicos, propiedad intelectual, modelos de negocio de base ingenieril y transferencia al mercado.</p>
-            </div>
-            <span class="area-card-cta" data-i18n="area_view_cta">Ver área →</span>
-          </a>
+          </div>
+          <div class="home-area-visual">
+            <span class="area-status" data-i18n="area_status_soon">En construcción</span>
+            <span class="home-area-art">
+              <img src="web/vendor/didaktikos/assets/svg/areas/area-diseno-3d.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
+            </span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================================== SPOTLIGHT ROBÓTICA MÓVIL / CNN -->
-    <section class="section section--tight">
+    <!-- ============================================ 02 · APRENDER IOT -->
+    <section class="section home-area home-area--sky home-area--flip" id="aprender-iot" aria-labelledby="h_aprender_iot">
       <div class="home-container">
-        <div class="spotlight-band reveal">
-          <div>
-            <span class="section-badge" data-i18n="home_spot_badge">Nuevo módulo integrado · Robótica Móvil</span>
-            <h2 class="section-title" data-i18n="home_spot_title">Simulador CNN — Andares del Hexápodo Tolerante a Fallas</h2>
-            <p class="section-desc" data-i18n="home_spot_lead">
-              Experimenta en el navegador con la Red Neuronal Celular (CNN) de 6 patas verificada contra el firmware Master.c (PIC18F2550), inyecta fallas en extremidades y reconfigura los 72 pesos sinápticos.
-            </p>
-            <ul class="spotlight-list">
+        <div class="home-area-inner reveal">
+          <div class="home-area-copy">
+            <span class="section-badge" data-i18n="home_learn_iot_eyebrow">02 · Aprender</span>
+            <h2 class="section-title" id="h_aprender_iot" data-i18n="home_learn_iot_title">Aprender IoT</h2>
+            <p class="home-area-lead" data-i18n="area_iot_desc">Sistemas embebidos, adquisición de señales, instrumentación electrónica y telemetría conectada en tiempo real.</p>
+            <ul class="home-area-points">
+              <li><strong data-i18n="iot_node1_t">NODOS &amp; SENSORES</strong><span data-i18n="iot_node1_d">Acondicionamiento electrónico, conversión A/D y muestreo determinista en borde.</span></li>
+              <li><strong data-i18n="iot_node2_t">CONECTIVIDAD &amp; BUSES</strong><span data-i18n="iot_node2_d">Enlaces serie, tramas ligeras de telemetría e integración con redes de control.</span></li>
+              <li><strong data-i18n="iot_node3_t">PANELES &amp; ACTUACIÓN</strong><span data-i18n="iot_node3_d">Visualización de variables físicas, umbrales de alerta y mando remoto seguro.</span></li>
+            </ul>
+            <p class="home-area-note" data-i18n="home_learn_note">Temario en construcción</p>
+            <div class="home-area-actions">
+              <a class="site-btn site-btn--coral" href="iot.html" data-i18n="area_view_cta">Ver área →</a>
+              <a class="site-btn site-btn--aqua-outline" href="#novedades" data-i18n="interest_submit">Quiero enterarme</a>
+            </div>
+          </div>
+          <div class="home-area-visual">
+            <span class="area-status" data-i18n="area_status_soon">En construcción</span>
+            <span class="home-area-art">
+              <img src="web/vendor/didaktikos/assets/svg/areas/area-iot.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================== 03 · APRENDER ROBÓTICA MÓVIL -->
+    <section class="section home-area home-area--coral home-area--featured" id="aprender-robotica-movil" aria-labelledby="h_aprender_rob">
+      <div class="home-container">
+        <div class="home-area-inner reveal">
+          <div class="home-area-copy">
+            <span class="section-badge" data-i18n="home_learn_rob_eyebrow">03 · Aprender</span>
+            <h2 class="section-title" id="h_aprender_rob" data-i18n="home_learn_rob_title">Aprender Robótica Móvil</h2>
+            <p class="home-area-lead" data-i18n="area_robotica_desc">Locomoción bioinspirada, Redes Neuronales Celulares (CNN) en microcontrolador y marchas tolerantes a fallas en robots hexápodos.</p>
+            <ul class="home-area-facts">
+              <li data-i18n="home_learn_rob_k1">6 patas · 72 pesos</li>
+              <li data-i18n="home_learn_rob_k2">Firmware PIC18F2550</li>
+              <li data-i18n="home_learn_rob_k3">14/14 pruebas</li>
+              <li data-i18n="home_learn_rob_k4">Semilla 42 · GA/GD</li>
+            </ul>
+            <ul class="home-area-list">
               <li data-i18n="home_spot_li1">Dinámica diferencial canónica de 2 estados por pata con acoplamiento sináptico fuente→destino y criterio signado de fase AIRE/PISO.</li>
               <li data-i18n="home_spot_li2">Presets de Marcha Normal, Una Falla (R3) y Dos Fallas (L1 y R2), más edición libre sobre lienzo e importación/exportación JSON y PNG.</li>
               <li data-i18n="home_spot_li3">Optimización determinista (semilla 42) mediante Algoritmo Genético (160 individuos, 350 generaciones) y Descenso por Gradiente.</li>
             </ul>
-            <div class="spotlight-actions">
+            <div class="home-area-actions">
               <a class="site-btn site-btn--coral" href="login.html?next=hexapodo/dist/index.html" data-i18n="home_spot_cta_sim">Abrir simulador del hexápodo →</a>
               <a class="site-btn site-btn--aqua-outline" href="robotica-movil.html" data-i18n="home_spot_cta_area">Explorar área Robótica Móvil</a>
             </div>
           </div>
-          <div class="spotlight-media">
-            <img src="hexapodo/media/hexapodo-isometrico.jpg" alt="Hexápodo tolerante a fallas con pata resaltada y ondas CNN">
+          <div class="home-area-visual">
+            <span class="area-status area-status--dev" data-i18n="area_status_active_sim">Nuevo · Simulador activo</span>
+            <figure class="home-area-media">
+              <img src="hexapodo/media/hexapodo-isometrico.jpg" alt="Hexápodo de 6 patas con una pata resaltada y ondas de la red neuronal celular" width="1200" height="675" loading="lazy" decoding="async">
+              <figcaption data-i18n="home_learn_rob_license">Hexápodo CNN · Licencia DRL-1.0</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================== 04 · APRENDER ELECTROMOVILIDAD -->
+    <section class="section home-area home-area--aquamarine home-area--flip" id="aprender-electromovilidad" aria-labelledby="h_aprender_ev">
+      <div class="home-container">
+        <div class="home-area-inner reveal">
+          <div class="home-area-copy">
+            <span class="section-badge" data-i18n="home_learn_ev_eyebrow">04 · Aprender</span>
+            <h2 class="section-title" id="h_aprender_ev" data-i18n="home_learn_ev_title">Aprender Electromovilidad</h2>
+            <p class="home-area-lead" data-i18n="area_ev_desc">Arquitecturas BEV/HEV, diseño electrotérmico de baterías, BMS, bus CAN, diagnóstico OBD-II/UDS y seguridad en alta tensión.</p>
+            <ul class="home-area-facts">
+              <li data-i18n="home_learn_ev_k1">10 módulos</li>
+              <li data-i18n="home_learn_ev_k2">29 artículos wiki</li>
+              <li data-i18n="home_learn_ev_k3">11 simuladores</li>
+              <li data-i18n="home_learn_ev_k4">114 fallas AMEF</li>
+            </ul>
+            <div class="home-area-actions">
+              <a class="site-btn site-btn--coral" href="electromovilidad.html" data-i18n="home_ev_highlight_cta">Ir a Electromovilidad →</a>
+              <a class="site-btn site-btn--aqua-outline" href="wiki/index.html" data-i18n="land_wiki_cta">Abrir el wiki</a>
+              <a class="site-btn site-btn--aqua-outline" href="login.html?next=hub.html" data-i18n="home_hero_cta_secondary">Ver simuladores →</a>
+            </div>
+          </div>
+          <div class="home-area-visual">
+            <span class="area-status area-status--live" data-i18n="area_status_live">Disponible</span>
+            <span class="home-area-art">
+              <img src="web/vendor/didaktikos/assets/svg/areas/area-electromovilidad.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ 05 · EMPRENDER -->
+    <section class="section home-area home-area--purple" id="emprender" aria-labelledby="h_aprender_emp">
+      <div class="home-container">
+        <div class="home-area-inner reveal">
+          <div class="home-area-copy">
+            <span class="section-badge" data-i18n="home_learn_emp_eyebrow">05 · Emprender</span>
+            <h2 class="section-title" id="h_aprender_emp" data-i18n="home_learn_emp_title">Emprender</h2>
+            <p class="home-area-lead" data-i18n="area_emp_desc">Validación de prototipos tecnológicos, propiedad intelectual, modelos de negocio de base ingenieril y transferencia al mercado.</p>
+            <p class="home-area-note" data-i18n="home_learn_note">Temario en construcción</p>
+            <div class="home-area-actions">
+              <a class="site-btn site-btn--coral" href="emprendimiento.html" data-i18n="area_view_cta">Ver área →</a>
+              <a class="site-btn site-btn--aqua-outline" href="#novedades" data-i18n="interest_submit">Quiero enterarme</a>
+            </div>
+          </div>
+          <div class="home-area-visual">
+            <span class="area-status" data-i18n="area_status_soon">En construcción</span>
+            <span class="home-area-art">
+              <img src="web/vendor/didaktikos/assets/svg/areas/area-emprendimiento.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
+            </span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================== CÓMO APRENDES EN DIDAKTIKOS -->
-    <section class="section">
+    <section class="section" id="metodo" aria-labelledby="metodo_title">
       <div class="home-container">
         <div class="section-head reveal">
           <span class="section-badge" data-i18n="home_how_badge">Metodología Didaktikos</span>
-          <h2 class="section-title" data-i18n="home_how_title">Cómo aprendes en Didaktikos</h2>
+          <h2 class="section-title" id="metodo_title" data-i18n="home_how_title">Cómo aprendes en Didaktikos</h2>
         </div>
         <div class="steps-flow">
           <article class="step-card reveal">
@@ -284,13 +329,13 @@
       </div>
     </section>
 
-    <!-- =================== DOCENTES E INSTITUCIONES + ELECTROMOVILIDAD -->
-    <section class="section section--tight">
-      <div class="home-container split-cards">
+    <!-- ======================================= DOCENTES E INSTITUCIONES -->
+    <section class="section section--tight" id="docentes" aria-labelledby="docentes_title">
+      <div class="home-container">
         <article class="info-panel reveal">
           <div>
             <span class="section-badge" data-i18n="home_teach_badge">Ecosistema académico</span>
-            <h3 data-i18n="home_teach_title">Para docentes, estudiantes e instituciones</h3>
+            <h3 id="docentes_title" data-i18n="home_teach_title">Para docentes, estudiantes e instituciones</h3>
             <p data-i18n="home_teach_desc">
               Auto-registro docente multiuniversidad, creación de grupos con código QR local sin CDNs, seguimiento de intentos y aislamiento estricto de datos por institución.
             </p>
@@ -298,20 +343,6 @@
           <div class="spotlight-actions">
             <a class="site-btn site-btn--coral site-btn--sm" href="profesor/registro.html" data-i18n="home_teach_cta_prof">Soy profesor · Registrarme</a>
             <a class="site-btn site-btn--aqua-outline site-btn--sm" href="unirse.html" data-i18n="home_teach_cta_join">Tengo código o invitación</a>
-          </div>
-        </article>
-
-        <article class="info-panel reveal">
-          <div>
-            <span class="section-badge" data-i18n="home_ev_highlight_badge">Área completa disponible</span>
-            <h3 data-i18n="home_ev_highlight_title">Electromovilidad y Vehículos de Nueva Energía</h3>
-            <p data-i18n="home_ev_highlight_desc">
-              Recorre los 10 módulos del seminario, 29 artículos del wiki con 22 animaciones interactivas, sistema experto AMEF de 114 fallas y 11 simuladores automotrices.
-            </p>
-          </div>
-          <div class="spotlight-actions">
-            <a class="site-btn site-btn--play site-btn--sm" href="electromovilidad.html" data-i18n="home_ev_highlight_cta">Ir a Electromovilidad →</a>
-            <a class="site-btn site-btn--aqua-outline site-btn--sm" href="wiki/index.html" data-i18n="land_wiki_cta">Abrir el wiki</a>
           </div>
         </article>
       </div>

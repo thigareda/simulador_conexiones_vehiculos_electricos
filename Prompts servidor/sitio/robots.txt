@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /.git/
+Disallow: /login.html
+Disallow: /hub.html
+Disallow: /eval/
+Disallow: /web/
+Disallow: /hexapodo/
+Disallow: /profesor/index.html
+Sitemap: https://www.didaktikos.com.mx/sitemap.xml

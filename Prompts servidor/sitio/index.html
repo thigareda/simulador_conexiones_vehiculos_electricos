@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="sky" data-mode="dark" data-doc-title="home_doc_title" data-site-root="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Didaktikos®: plataforma tecnológica para aprender Diseño 3D, IoT, Robótica Móvil, Electromovilidad y Emprendimiento con simuladores interactivos, wiki citado y evaluaciones.">
+  <meta name="theme-color" content="#1A132B">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Didaktikos · Diseño 3D, IoT, Robótica Móvil, Electromovilidad y Emprendimiento">
+  <meta property="og:description" content="Teoría con fuentes auditables, 12 simuladores deterministas en el navegador y evaluaciones con retroalimentación inmediata.">
+  <meta property="og:image" content="site/media/og/didaktikos-og.png">
+  <link rel="canonical" href="https://www.didaktikos.com.mx/">
+  <title>Didaktikos · Aprende diseño 3D, IoT, robótica móvil, electromovilidad y emprendimiento</title>
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-fonts.css">
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-tokens.css">
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-components.css">
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-csp-overrides.css">
+  <link rel="stylesheet" href="site/css/site.css">
+  <link rel="stylesheet" href="site/css/home.css">
+  <link rel="icon" type="image/svg+xml" href="web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
+</head>
+<body class="site">
+  <a class="skip-link" href="#contenido" data-i18n="skip_content">Saltar al contenido</a>
+
+  <!-- ============================================================ TOPBAR -->
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="site-brand" href="index.html" aria-label="Didaktikos Super Creativos">
+        <img src="web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-coral.svg" alt="Didaktikos Super Creativos">
+        <span class="site-brand-text">
+          <span class="site-brand-title">DIDAKTIKOS</span>
+          <span class="site-brand-sub" data-i18n="site_brand_tagline">Super Creativos</span>
+        </span>
+      </a>
+
+      <button type="button" class="site-menu-toggle" data-mobile-menu-btn aria-expanded="false" aria-controls="main_site_nav" data-i18n-aria-label="nav_menu_toggle" aria-label="Abrir o cerrar menú de navegación">☰</button>
+
+      <nav class="site-nav site-nav--clean" id="main_site_nav" aria-label="Navegación principal">
+        <a href="#inicio" data-nav="home" data-i18n="nav_home">Inicio</a>
+        <a href="#areas" data-nav="areas" data-i18n="nav_areas">Áreas</a>
+        <a href="login.html?next=hub.html" data-i18n="nav_simulators">Simuladores</a>
+        <a href="wiki/index.html" data-nav="wiki" data-i18n="nav_wiki">Wiki</a>
+        <a href="#nosotros" data-i18n="nav_about">Nosotros</a>
+        <a href="login.html" class="site-btn site-btn--coral site-btn--sm" data-session-guest data-i18n="nav_login">Entrar</a>
+        <a href="hub.html" data-session-member data-i18n="nav_hub" hidden>Hub de demos</a>
+      </nav>
+
+      <div class="site-theme" role="group" aria-label="Tema Didaktikos">
+        <div class="ddk-theme-dots">
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--sky" data-ddk-theme="sky" title="Novato (Sky)" data-i18n-title="theme_novato" aria-pressed="true"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--golden" data-ddk-theme="golden" title="Principiante (Golden)" data-i18n-title="theme_principiante" aria-pressed="false"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--coral" data-ddk-theme="coral" title="Intermedio (Coral)" data-i18n-title="theme_intermedio" aria-pressed="false"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--aquamarine" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" data-i18n-title="theme_avanzado" aria-pressed="false"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--purple" data-ddk-theme="purple" title="Experto (Purple)" data-i18n-title="theme_experto" aria-pressed="false"></button>
+        </div>
+        <button type="button" class="ddk-mode-btn" id="ddk_mode_toggle" aria-pressed="true" data-i18n="mode_dark">🌙 Oscuro</button>
+      </div>
+
+      <div class="site-lang" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" data-lang="es" title="Español" aria-pressed="true">ES</button>
+        <button type="button" class="lang-btn" data-lang="en" title="English" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh" title="中文 (普通话)" aria-pressed="false">中文</button>
+      </div>
+
+      <div class="session-chip" data-session-member hidden>
+        <span class="session-initials" data-session-initials aria-hidden="true"></span>
+        <span class="session-name" data-session-user></span>
+        <button type="button" class="session-logout" data-session-logout="" data-i18n="nav_logout">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ============================================================= HERO -->
+    <section class="home-hero" id="inicio">
+      <div class="home-hero-grid">
+        <div class="home-hero-copy">
+          <span class="hero-badge" data-i18n="home_hero_badge">Plataforma de Aprendizaje Tecnológico · Didaktikos®</span>
+          <h1 class="hero-title" data-i18n="home_hero_title">Aprende tecnología creando, simulando y emprendiendo</h1>
+          <p class="hero-lead" data-i18n="home_hero_lead">
+            Diseño 3D, IoT, robótica móvil, electromovilidad y emprendimiento en un solo ecosistema: teoría con fuentes auditables, simuladores interactivos y evaluaciones con retroalimentación inmediata.
+          </p>
+          <div class="hero-actions">
+            <a class="site-btn site-btn--coral" href="#areas" data-i18n="home_hero_cta_primary">Explorar áreas</a>
+            <a class="site-btn site-btn--aqua-outline" href="login.html?next=hub.html" data-i18n="home_hero_cta_secondary">Ver simuladores →</a>
+          </div>
+          <p class="hero-note" data-i18n="land_hero_note">Acceso de demostración: usuario didaktiko · contraseña demo</p>
+        </div>
+
+        <div class="home-hero-visual" aria-hidden="true">
+          <div class="home-orbit">
+            <div class="home-orbit-ring"></div>
+            <img class="home-orbit-mascot" src="web/vendor/didaktikos/assets/svg/simbolos/mascota-robot-golden.svg" alt="">
+            <a class="home-orbit-node home-orbit-node--1" href="diseno-3d.html" tabindex="-1"><img src="web/vendor/didaktikos/assets/svg/areas/area-diseno-3d.svg" alt=""></a>
+            <a class="home-orbit-node home-orbit-node--2" href="iot.html" tabindex="-1"><img src="web/vendor/didaktikos/assets/svg/areas/area-iot.svg" alt=""></a>
+            <a class="home-orbit-node home-orbit-node--3" href="robotica-movil.html" tabindex="-1"><img src="web/vendor/didaktikos/assets/svg/areas/area-robotica-movil.svg" alt=""></a>
+            <a class="home-orbit-node home-orbit-node--4" href="electromovilidad.html" tabindex="-1"><img src="web/vendor/didaktikos/assets/svg/areas/area-electromovilidad.svg" alt=""></a>
+            <a class="home-orbit-node home-orbit-node--5" href="emprendimiento.html" tabindex="-1"><img src="web/vendor/didaktikos/assets/svg/areas/area-emprendimiento.svg" alt=""></a>
+          </div>
+
+          <div class="home-preview-card">
+            <svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="312" height="88" rx="12" fill="#1A132B" stroke="#02C8A7" stroke-opacity="0.45"/>
+              <path d="M22 36h26l6-12 9 22 9-18 6 8h34" stroke="#F53240" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="112" cy="36" r="4" fill="#F9BE02"/>
+              <rect x="136" y="18" width="52" height="22" rx="11" fill="#02C8A7" fill-opacity="0.25" stroke="#02C8A7" stroke-width="1.6"/>
+              <circle cx="176" cy="29" r="7" fill="#02C8A7"/>
+              <line x1="204" y1="29" x2="296" y2="29" stroke="#7CDBD5" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+              <line x1="204" y1="29" x2="264" y2="29" stroke="#F9BE02" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="264" cy="29" r="6" fill="#F9BE02"/>
+              <rect x="22" y="64" width="56" height="8" rx="4" fill="#02C8A7"/>
+              <rect x="88" y="64" width="56" height="8" rx="4" fill="#F53240"/>
+              <rect x="154" y="64" width="56" height="8" rx="4" fill="#7CDBD5"/>
+              <rect x="220" y="64" width="76" height="8" rx="4" fill="#914499"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== HUD -->
+    <div class="hud-strip-wrap">
+      <div class="site-hud reveal" role="list">
+        <div class="hud-stat" role="listitem"><b data-stat="areas">5</b><span data-i18n="home_hud_areas">Áreas</span></div>
+        <div class="hud-stat" role="listitem"><b data-stat="sims">12</b><span data-i18n="home_hud_sims">Simuladores</span></div>
+        <div class="hud-stat" role="listitem"><b data-stat="wiki">29</b><span data-i18n="home_hud_wiki">Artículos wiki</span></div>
+        <div class="hud-stat" role="listitem"><b data-stat="items">257</b><span data-i18n="home_hud_items">Reactivos</span></div>
+        <div class="hud-stat" role="listitem"><b data-stat="langs">3</b><span data-i18n="home_hud_langs">Idiomas</span></div>
+      </div>
+    </div>
+
+    <!-- ========================================= RUTAS DE APRENDIZAJE -->
+    <section class="section section--tight routes-band" id="areas" aria-labelledby="routes_title">
+      <div class="home-container">
+        <div class="section-head reveal">
+          <span class="section-badge" data-i18n="home_areas_badge">Rutas tecnológicas</span>
+          <h2 class="section-title" id="routes_title" data-i18n="home_areas_title">Elige tu ruta de aprendizaje</h2>
+          <p class="section-desc" data-i18n="home_areas_desc">
+            Cinco áreas interconectadas desde el diseño CAD y la electrónica IoT hasta la robótica móvil tolerante a fallas, la electromovilidad y la innovación.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="routes-dock">
+      <div class="home-container">
+        <nav class="routes-bar" aria-label="Rutas de aprendizaje" data-i18n-aria-label="home_route_aria">
+          <a class="route-chip route-chip--golden" href="#aprender-diseno-3d" data-i18n="home_route_d3d">Diseño 3D</a>
+          <a class="route-chip route-chip--sky" href="#aprender-iot" data-i18n="home_route_iot">IoT</a>
+          <a class="route-chip route-chip--coral" href="#aprender-robotica-movil" data-i18n="home_route_rob">Robótica Móvil</a>
+          <a class="route-chip route-chip--aquamarine" href="#aprender-electromovilidad" data-i18n="home_route_ev">Electromovilidad</a>
+          <a class="route-chip route-chip--purple" href="#emprender" data-i18n="home_route_emp">Emprender</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- ===================================== 01 · APRENDER DISEÑO 3D -->
+    <section class="section home-area home-area--golden" id="aprender-diseno-3d" aria-labelledby="h_aprender_d3d">
+      <div class="home-container">
+        <div class="home-area-inner reveal">
+          <div class="home-area-copy">
+            <span class="section-badge" data-i18n="home_learn_d3d_eyebrow">01 · Aprender</span>
+            <h2 class="section-title" id="h_aprender_d3d" data-i18n="home_learn_d3d_title">Aprender Diseño 3D</h2>
+            <p class="home-area-lead" data-i18n="area_3d_desc">Modelado paramétrico, ensambles mecánicos e impresión 3D orientada a prototipos funcionales y mecanismos robóticos.</p>
+            <p class="home-area-note" data-i18n="home_learn_note">Temario en construcción</p>
+            <div class="home-area-actions">
+              <a class="site-btn site-btn--coral" href="diseno-3d.html" data-i18n="area_view_cta">Ver área →</a>
+              <a class="site-btn site-btn--aqua-outline" href="#novedades" data-i18n="interest_submit">Quiero enterarme</a>
+            </div>
+          </div>
+          <div class="home-area-visual">
+            <span class="area-status" data-i18n="area_status_soon">En construcción</span>
+            <span class="home-area-art">
+              <img src="web/vendor/didaktikos/assets/svg/areas/area-diseno-3d.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ 02 · APRENDER IOT -->
+    <section class="section home-area home-area--sky home-area--flip" id="aprender-iot" aria-labelledby="h_aprender_iot">
+      <div class="home-container">
+        <div class="home-area-inner reveal">
+          <div class="home-area-copy">
+            <span class="section-badge" data-i18n="home_learn_iot_eyebrow">02 · Aprender</span>
+            <h2 class="section-title" id="h_aprender_iot" data-i18n="home_learn_iot_title">Aprender IoT</h2>
+            <p class="home-area-lead" data-i18n="area_iot_desc">Sistemas embebidos, adquisición de señales, instrumentación electrónica y telemetría conectada en tiempo real.</p>
+            <ul class="home-area-points">
+              <li><strong data-i18n="iot_node1_t">NODOS &amp; SENSORES</strong><span data-i18n="iot_node1_d">Acondicionamiento electrónico, conversión A/D y muestreo determinista en borde.</span></li>
+              <li><strong data-i18n="iot_node2_t">CONECTIVIDAD &amp; BUSES</strong><span data-i18n="iot_node2_d">Enlaces serie, tramas ligeras de telemetría e integración con redes de control.</span></li>
+              <li><strong data-i18n="iot_node3_t">PANELES &amp; ACTUACIÓN</strong><span data-i18n="iot_node3_d">Visualización de variables físicas, umbrales de alerta y mando remoto seguro.</span></li>
+            </ul>
+            <p class="home-area-note" data-i18n="home_learn_note">Temario en construcción</p>
+            <div class="home-area-actions">
+              <a class="site-btn site-btn--coral" href="iot.html" data-i18n="area_view_cta">Ver área →</a>
+              <a class="site-btn site-btn--aqua-outline" href="#novedades" data-i18n="interest_submit">Quiero enterarme</a>
+            </div>
+          </div>
+          <div class="home-area-visual">
+            <span class="area-status" data-i18n="area_status_soon">En construcción</span>
+            <span class="home-area-art">
+              <img src="web/vendor/didaktikos/assets/svg/areas/area-iot.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================== 03 · APRENDER ROBÓTICA MÓVIL -->
+    <section class="section home-area home-area--coral home-area--featured" id="aprender-robotica-movil" aria-labelledby="h_aprender_rob">
+      <div class="home-container">
+        <div class="home-area-inner reveal">
+          <div class="home-area-copy">
+            <span class="section-badge" data-i18n="home_learn_rob_eyebrow">03 · Aprender</span>
+            <h2 class="section-title" id="h_aprender_rob" data-i18n="home_learn_rob_title">Aprender Robótica Móvil</h2>
+            <p class="home-area-lead" data-i18n="area_robotica_desc">Locomoción bioinspirada, Redes Neuronales Celulares (CNN) en microcontrolador y marchas tolerantes a fallas en robots hexápodos.</p>
+            <ul class="home-area-facts">
+              <li data-i18n="home_learn_rob_k1">6 patas · 72 pesos</li>
+              <li data-i18n="home_learn_rob_k2">Firmware PIC18F2550</li>
+              <li data-i18n="home_learn_rob_k3">14/14 pruebas</li>
+              <li data-i18n="home_learn_rob_k4">Semilla 42 · GA/GD</li>
+            </ul>
+            <ul class="home-area-list">
+              <li data-i18n="home_spot_li1">Dinámica diferencial canónica de 2 estados por pata con acoplamiento sináptico fuente→destino y criterio signado de fase AIRE/PISO.</li>
+              <li data-i18n="home_spot_li2">Presets de Marcha Normal, Una Falla (R3) y Dos Fallas (L1 y R2), más edición libre sobre lienzo e importación/exportación JSON y PNG.</li>
+              <li data-i18n="home_spot_li3">Optimización determinista (semilla 42) mediante Algoritmo Genético (160 individuos, 350 generaciones) y Descenso por Gradiente.</li>
+            </ul>
+            <div class="home-area-actions">
+              <a class="site-btn site-btn--coral" href="login.html?next=hexapodo/dist/index.html" data-i18n="home_spot_cta_sim">Abrir simulador del hexápodo →</a>
+              <a class="site-btn site-btn--aqua-outline" href="robotica-movil.html" data-i18n="home_spot_cta_area">Explorar área Robótica Móvil</a>
+            </div>
+          </div>
+          <div class="home-area-visual">
+            <span class="area-status area-status--dev" data-i18n="area_status_active_sim">Nuevo · Simulador activo</span>
+            <figure class="home-area-media">
+              <img src="hexapodo/media/hexapodo-isometrico.jpg" alt="Hexápodo de 6 patas con una pata resaltada y ondas de la red neuronal celular" width="1200" height="675" loading="lazy" decoding="async">
+              <figcaption data-i18n="home_learn_rob_license">Hexápodo CNN · Licencia DRL-1.0</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================== 04 · APRENDER ELECTROMOVILIDAD -->
+    <section class="section home-area home-area--aquamarine home-area--flip" id="aprender-electromovilidad" aria-labelledby="h_aprender_ev">
+      <div class="home-container">
+        <div class="home-area-inner reveal">
+          <div class="home-area-copy">
+            <span class="section-badge" data-i18n="home_learn_ev_eyebrow">04 · Aprender</span>
+            <h2 class="section-title" id="h_aprender_ev" data-i18n="home_learn_ev_title">Aprender Electromovilidad</h2>
+            <p class="home-area-lead" data-i18n="area_ev_desc">Arquitecturas BEV/HEV, diseño electrotérmico de baterías, BMS, bus CAN, diagnóstico OBD-II/UDS y seguridad en alta tensión.</p>
+            <ul class="home-area-facts">
+              <li data-i18n="home_learn_ev_k1">10 módulos</li>
+              <li data-i18n="home_learn_ev_k2">29 artículos wiki</li>
+              <li data-i18n="home_learn_ev_k3">11 simuladores</li>
+              <li data-i18n="home_learn_ev_k4">114 fallas AMEF</li>
+            </ul>
+            <div class="home-area-actions">
+              <a class="site-btn site-btn--coral" href="electromovilidad.html" data-i18n="home_ev_highlight_cta">Ir a Electromovilidad →</a>
+              <a class="site-btn site-btn--aqua-outline" href="wiki/index.html" data-i18n="land_wiki_cta">Abrir el wiki</a>
+              <a class="site-btn site-btn--aqua-outline" href="login.html?next=hub.html" data-i18n="home_hero_cta_secondary">Ver simuladores →</a>
+            </div>
+          </div>
+          <div class="home-area-visual">
+            <span class="area-status area-status--live" data-i18n="area_status_live">Disponible</span>
+            <span class="home-area-art">
+              <img src="web/vendor/didaktikos/assets/svg/areas/area-electromovilidad.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ 05 · EMPRENDER -->
+    <section class="section home-area home-area--purple" id="emprender" aria-labelledby="h_aprender_emp">
+      <div class="home-container">
+        <div class="home-area-inner reveal">
+          <div class="home-area-copy">
+            <span class="section-badge" data-i18n="home_learn_emp_eyebrow">05 · Emprender</span>
+            <h2 class="section-title" id="h_aprender_emp" data-i18n="home_learn_emp_title">Emprender</h2>
+            <p class="home-area-lead" data-i18n="area_emp_desc">Validación de prototipos tecnológicos, propiedad intelectual, modelos de negocio de base ingenieril y transferencia al mercado.</p>
+            <p class="home-area-note" data-i18n="home_learn_note">Temario en construcción</p>
+            <div class="home-area-actions">
+              <a class="site-btn site-btn--coral" href="emprendimiento.html" data-i18n="area_view_cta">Ver área →</a>
+              <a class="site-btn site-btn--aqua-outline" href="#novedades" data-i18n="interest_submit">Quiero enterarme</a>
+            </div>
+          </div>
+          <div class="home-area-visual">
+            <span class="area-status" data-i18n="area_status_soon">En construcción</span>
+            <span class="home-area-art">
+              <img src="web/vendor/didaktikos/assets/svg/areas/area-emprendimiento.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================== CÓMO APRENDES EN DIDAKTIKOS -->
+    <section class="section" id="metodo" aria-labelledby="metodo_title">
+      <div class="home-container">
+        <div class="section-head reveal">
+          <span class="section-badge" data-i18n="home_how_badge">Metodología Didaktikos</span>
+          <h2 class="section-title" id="metodo_title" data-i18n="home_how_title">Cómo aprendes en Didaktikos</h2>
+        </div>
+        <div class="steps-flow">
+          <article class="step-card reveal">
+            <span class="step-num">01</span>
+            <h3 data-i18n="home_how_s1_t">Aprende con evidencia</h3>
+            <p data-i18n="home_how_s1_d">Artículos técnicos interactivos con animaciones y cada cifra respaldada por su fuente auditable [F#·s##].</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-num">02</span>
+            <h3 data-i18n="home_how_s2_t">Simula sin riesgo</h3>
+            <p data-i18n="home_how_s2_d">Doce simuladores deterministas en el navegador: cableado HV, packs de baterías, redes CAN, diagnóstico OBD-II y CNN hexápoda.</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-num">03</span>
+            <h3 data-i18n="home_how_s3_t">Evalúate al instante</h3>
+            <p data-i18n="home_how_s3_d">Banco calificado 100 % en servidor con reactivos interactivos, hotspots visuales y retroalimentación constructiva.</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-num">04</span>
+            <h3 data-i18n="home_how_s4_t">Crea y emprende</h3>
+            <p data-i18n="home_how_s4_d">Integra diseño 3D, electrónica IoT, control móvil y visión de negocio en proyectos tecnológicos propios.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================= DOCENTES E INSTITUCIONES -->
+    <section class="section section--tight" id="docentes" aria-labelledby="docentes_title">
+      <div class="home-container">
+        <article class="info-panel reveal">
+          <div>
+            <span class="section-badge" data-i18n="home_teach_badge">Ecosistema académico</span>
+            <h3 id="docentes_title" data-i18n="home_teach_title">Para docentes, estudiantes e instituciones</h3>
+            <p data-i18n="home_teach_desc">
+              Auto-registro docente multiuniversidad, creación de grupos con código QR local sin CDNs, seguimiento de intentos y aislamiento estricto de datos por institución.
+            </p>
+          </div>
+          <div class="spotlight-actions">
+            <a class="site-btn site-btn--coral site-btn--sm" href="profesor/registro.html" data-i18n="home_teach_cta_prof">Soy profesor · Registrarme</a>
+            <a class="site-btn site-btn--aqua-outline site-btn--sm" href="unirse.html" data-i18n="home_teach_cta_join">Tengo código o invitación</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================== NOSOTROS -->
+    <section class="section" id="nosotros">
+      <div class="home-container">
+        <div class="about-card reveal">
+          <div class="about-avatar">
+            <img src="web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg" alt="Isotipo Didaktikos">
+          </div>
+          <div>
+            <span class="section-badge" data-i18n="home_about_badge">Autoría e identidad</span>
+            <h2 class="section-title" data-i18n="home_about_title">Acerca de Didaktikos®</h2>
+            <p data-i18n="home_about_lead">
+              Didaktikos® es una plataforma educativa e investigativa concebida, diseñada y desarrollada de forma independiente por Tomás Emmanuel Higareda Pliego.
+            </p>
+            <p data-i18n="home_about_body">
+              Integra ingeniería aplicada, simulación física determinista y diseño instruccional gamificado para acercar tecnologías críticas —electromovilidad, robótica móvil tolerante a fallas, sistemas embebidos IoT, diseño 3D y emprendimiento tecnológico— a estudiantes y docentes en español, inglés y chino.
+            </p>
+            <div class="about-meta">
+              <span class="about-pill" data-i18n="home_about_pill_author">Autor único: Tomás Emmanuel Higareda Pliego</span>
+              <span class="about-pill" data-i18n="home_about_pill_brand">Marca mixta registrada: DIDAKTIKOS®</span>
+              <span class="about-pill" data-i18n="home_about_pill_lic">Licencia plataforma: GPL v3 + HEUL v1.0 (Hexápodo CNN: DRL-1.0)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== REGISTRO DE INTERÉS (F5) -->
+    <section class="section section--tight" id="novedades">
+      <div class="home-container">
+        <div class="interest-box reveal">
+          <span class="section-badge" data-i18n="interest_badge">Registro de novedades</span>
+          <h2 class="panel-title" data-i18n="interest_title">Quiero enterarme de nuevos módulos</h2>
+          <p class="panel-sub" data-i18n="interest_desc">Déjanos tu correo para avisarte cuando publiquemos nuevas prácticas y temarios en cada área tecnológica.</p>
+          <form class="interest-form" data-interest-form>
+            <input type="email" name="email" class="interest-input" required maxlength="190" placeholder="tu.correo@ejemplo.mx" data-i18n-placeholder="interest_email_ph" aria-label="Correo electrónico">
+            <select name="areaSlug" class="interest-select" aria-label="Área de interés">
+              <option value="robotica-movil" data-i18n="area_robotica_title">Robótica Móvil</option>
+              <option value="iot" data-i18n="area_iot_title">IoT · Internet de las Cosas</option>
+              <option value="diseno-3d" data-i18n="area_3d_title">Diseño 3D</option>
+              <option value="emprendimiento" data-i18n="area_emp_title">Emprendimiento</option>
+              <option value="electromovilidad" data-i18n="area_ev_title">Electromovilidad</option>
+            </select>
+            <button type="submit" class="site-btn site-btn--coral" data-i18n="interest_submit">Quiero enterarme</button>
+            <label class="interest-consent">
+              <input type="checkbox" name="consent" required>
+              <span data-i18n="interest_consent_label">Acepto recibir avisos académicos sobre lanzamientos de módulos en Didaktikos.</span>
+            </label>
+            <div class="interest-status" data-interest-status role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== CTA -->
+    <section class="section section--tight">
+      <div class="home-container">
+        <div class="cta-band reveal">
+          <div>
+            <h2 data-i18n="home_cta_title">¿Listo para experimentar en los simuladores?</h2>
+            <p data-i18n="home_cta_desc">Inicia sesión o usa la cuenta de demostración para recorrer los 12 simuladores interactivos del ecosistema Didaktikos.</p>
+          </div>
+          <a class="site-btn" href="login.html?next=hub.html" data-i18n="home_cta_btn">Entrar al hub de simuladores</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================ FOOTER -->
+  <footer class="site-footer">
+    <div class="site-footer-inner site-footer-inner--4col">
+      <div>
+        <img src="web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-golden.svg" alt="Didaktikos Super Creativos" class="footer-logo-img">
+        <p data-i18n="home_about_pill_brand">Marca mixta registrada: DIDAKTIKOS®</p>
+        <p data-i18n="foot_rights">Material didáctico de uso académico.</p>
+      </div>
+      <div>
+        <h3 data-i18n="foot_col_areas">Áreas</h3>
+        <ul>
+          <li><a href="diseno-3d.html" data-i18n="area_3d_title">Diseño 3D</a></li>
+          <li><a href="iot.html" data-i18n="area_iot_title">IoT · Internet de las Cosas</a></li>
+          <li><a href="robotica-movil.html" data-i18n="area_robotica_title">Robótica Móvil</a></li>
+          <li><a href="electromovilidad.html" data-i18n="area_ev_title">Electromovilidad</a></li>
+          <li><a href="emprendimiento.html" data-i18n="area_emp_title">Emprendimiento</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot_col_platform">Plataforma</h3>
+        <ul>
+          <li><a href="login.html?next=hub.html" data-i18n="nav_hub">Hub de demos</a></li>
+          <li><a href="wiki/index.html" data-i18n="nav_wiki">Wiki</a></li>
+          <li><a href="login.html?next=eval/index.html" data-i18n="nav_eval">Evaluación</a></li>
+          <li><a href="profesor/registro.html" data-i18n="home_teach_cta_prof">Soy profesor · Registrarme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot_credits">Créditos y licencia</h3>
+        <ul>
+          <li><span data-i18n="foot_author">Autor</span>: <strong data-i18n="foot_author_name">Tomás Emmanuel Higareda Pliego</strong></li>
+          <li><span data-i18n="foot_license">Licencia</span>: <a href="LICENSE.md" data-i18n="foot_license_name">GPL v3 + HEUL v1.0</a></li>
+          <li><a href="hexapodo/LICENSE.md">Hexápodo CNN: DRL-1.0</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer-bottom">
+      <span>© <span id="site_year">2026</span> Didaktikos® · <span data-i18n="foot_author_name">Tomás Emmanuel Higareda Pliego</span></span>
+      <span data-i18n="cite_confidence">Confianza de la cita: A = explícito en la fuente · B = inferencia directa · C = interpretación o cálculo.</span>
+    </div>
+  </footer>
+
+  <script src="site/js/api.js"></script>
+  <script src="web/js/i18n.js"></script>
+  <script src="site/js/site-i18n.js"></script>
+  <script src="web/js/theme.js"></script>
+  <script src="site/js/session.js"></script>
+  <script src="site/js/site.js"></script>
+</body>
+</html>

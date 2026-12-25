@@ -1,5 +1,17 @@
 # CHANGELOG · Didaktikos Electromovilidad
 
+## v3.1.0 — 25 de diciembre de 2026 · Landing multiárea por rutas «Aprender …»
+
+### Landing (`index.html`, `site/css/home.css`, `site/js/site-i18n.js`)
+- La rejilla de 5 tarjetas y el spotlight del hexápodo se sustituyen por **cinco secciones** (`#aprender-diseno-3d`, `#aprender-iot`, `#aprender-robotica-movil`, `#aprender-electromovilidad`, `#emprender`) más una barra sticky de rutas (`#areas`), conservando hero, HUD, metodología, docentes, nosotros, novedades, CTA y footer.
+- La barra de rutas marca el chip de la sección visible con `is-active` y `aria-current` (scroll-spy con `IntersectionObserver` en `site/js/site.js`).
+- Contenido verificado: Robótica Móvil usa el hexápodo real (`6` patas, `72` pesos, `PIC18F2550`, `14/14` pruebas, semilla `42`, GA `160×350`, MSE `0.0409/0.0327/0.0727`, GD `0.3636`, licencia `DRL-1.0`); Electromovilidad muestra `10` módulos, `29` artículos, `11` simuladores y `114` fallas AMEF; Diseño 3D, IoT y Emprender declaran «Temario en construcción» sin inventar contenido.
+- El HUD lleva `data-stat` y una **guarda nueva en `tools/verify-site.mjs`** que compara los conteos `5/12/29/257/3` con `index.html`, `hub.html`, `wiki/articles`, `banco_preguntas.json` y los idiomas.
+- i18n `es`/`en`/`zh`: `26` claves nuevas (`477 → 503`); `534` claves distintas en `24` páginas; `verify-site` en `0` problemas.
+- `tools/browser-test.mjs`: comprobaciones de landing y hub actualizadas a la v2 (5 secciones, 5 chips, HUD con `data-stat`, títulos EN/ZH, tarjetas `.module-card`, primer grupo zh) y wiki a `29` artículos.
+- `tools/screenshots.mjs`: pre-carga de imágenes lazy (recorre la página antes de la captura de página completa) para que la evidencia incluya el hexápodo.
+- Capturas: `docs/capturas/landing-v2/` (escritorio, EN, ZH, claro, móvil).
+
 ## v3.0.0 — 25 de diciembre de 2026 · Portal Multiárea Didaktikos®, Remediación CSP Integral e Integración del Simulador CNN de Hexápodo
 
 ### Portal Multiárea y Páginas de Área (`index.html`, `electromovilidad.html`, `robotica-movil.html`, `iot.html`, `diseno-3d.html`, `emprendimiento.html`, `site/css/home.css`)

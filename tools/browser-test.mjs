@@ -146,9 +146,15 @@ try {
     await cdp.evaluate("location.pathname"));
   check("landing: hero traducido",
     (await cdp.evaluate("(document.querySelector('.hero-title')||{}).textContent||''")).length > 12);
-  check("landing: 10 tarjetas",
-    (await cdp.evaluate("document.querySelectorAll('.mcard').length")) >= 10,
-    await cdp.evaluate("document.querySelectorAll('.mcard').length"));
+  check("landing: 5 secciones Aprender…",
+    (await cdp.evaluate("document.querySelectorAll('.home-area').length")) === 5,
+    await cdp.evaluate("document.querySelectorAll('.home-area').length"));
+  check("landing: 5 chips de rutas",
+    (await cdp.evaluate("document.querySelectorAll('.route-chip').length")) === 5,
+    await cdp.evaluate("document.querySelectorAll('.route-chip').length"));
+  check("landing: HUD con data-stat",
+    (await cdp.evaluate("document.querySelectorAll('.hud-stat b[data-stat]').length")) === 5,
+    await cdp.evaluate("document.querySelectorAll('.hud-stat b[data-stat]').length"));
   check("landing: HUD 5 celdas",
     (await cdp.evaluate("document.querySelectorAll('.hud-stat').length")) === 5);
   check("landing: sin usuario (Entrar visible)",
@@ -167,7 +173,7 @@ try {
   await cdp.evaluate("window.I18N.setLang('en')");
   await sleep(250);
   const heroEn = await cdp.evaluate("(document.querySelector('.hero-title')||{}).textContent||''");
-  check("landing EN: título", /Electromobility is learned/i.test(heroEn), heroEn);
+  check("landing EN: título", /Learn technology by building, simulating, and innovating/i.test(heroEn), heroEn);
   check("landing EN: html lang", (await cdp.evaluate("document.documentElement.lang")) === "en");
   check("landing EN: botón activo",
     (await cdp.evaluate("document.querySelector('.lang-btn[data-lang=\"en\"]').classList.contains('active')")));
@@ -175,7 +181,7 @@ try {
   await cdp.evaluate("window.I18N.setLang('zh')");
   await sleep(250);
   const heroZh = await cdp.evaluate("(document.querySelector('.hero-title')||{}).textContent||''");
-  check("landing ZH: título", /在仿真中学会电动出行/.test(heroZh), heroZh);
+  check("landing ZH: título", /在创造、仿真与创新中掌握工程技术/.test(heroZh), heroZh);
   check("landing ZH: html lang", (await cdp.evaluate("document.documentElement.lang")) === "zh-CN");
   check("landing ZH: persistencia",
     (await cdp.evaluate("localStorage.getItem('simulador_lang')")) === "zh");
@@ -217,8 +223,8 @@ try {
   check("login: redirige al hub", /hub\.html$/.test(await cdp.evaluate("location.pathname")),
     await cdp.evaluate("location.pathname"));
   check("hub: tarjetas de demo",
-    (await cdp.evaluate("document.querySelectorAll('.demo-card').length")) >= 8,
-    await cdp.evaluate("document.querySelectorAll('.demo-card').length"));
+    (await cdp.evaluate("document.querySelectorAll('.module-card').length")) >= 12,
+    await cdp.evaluate("document.querySelectorAll('.module-card').length"));
   check("hub: usuario visible",
     /Didaktiko|didaktiko/i.test(await cdp.evaluate("(document.querySelector('[data-session-user]')||{}).textContent||''")));
   check("hub: sesión en localStorage",
@@ -235,7 +241,7 @@ try {
     /演示中心/.test(await cdp.evaluate("document.querySelector('.hub-hero h1').textContent")),
     await cdp.evaluate("document.querySelector('.hub-hero h1').textContent"));
   check("hub ZH: grupo traducido",
-    /纯电牵引/.test(await cdp.evaluate("document.querySelector('.hub-group-head h2').textContent")));
+    /移动机器人/.test(await cdp.evaluate("document.querySelector('.hub-group-head h2').textContent")));
   await cdp.navigate(BASE + "wiki/index.html#f01");
   await sleep(350);
   check("persistencia ZH en wiki",
@@ -442,8 +448,8 @@ try {
   /* 7 · WIKI PÚBLICA */
   await cdp.navigate(BASE + "wiki/index.html#f05");
   await sleep(400);
-  check("wiki: 12 artículos en el índice",
-    (await cdp.evaluate("document.querySelectorAll('.wiki-nav-num').length")) === 12);
+  check("wiki: 29 artículos en el índice",
+    (await cdp.evaluate("document.querySelectorAll('.wiki-nav-num').length")) === 29);
   check("wiki: artículo renderizado",
     (await cdp.evaluate("document.querySelectorAll('#wiki_content h2').length")) >= 3,
     await cdp.evaluate("document.querySelectorAll('#wiki_content h2').length"));

@@ -434,6 +434,59 @@ for (const id of Object.keys(EXPECTED)) {
 }
 ok("Wiki: 29 artículos, imágenes y animaciones verificadas");
 
+/* ------------------------------------------ 5b. landing por rutas v2 */
+
+const landing = read("index.html");
+
+const LANDING_SECTIONS = [
+  ["aprender-diseno-3d", "home_learn_d3d_title"],
+  ["aprender-iot", "home_learn_iot_title"],
+  ["aprender-robotica-movil", "home_learn_rob_title"],
+  ["aprender-electromovilidad", "home_learn_ev_title"],
+  ["emprender", "home_learn_emp_title"]
+];
+for (const [anchor, titleKey] of LANDING_SECTIONS) {
+  if (!landing.includes(`id="${anchor}"`)) fail(`index.html: falta la sección #${anchor}`);
+  if (!landing.includes(`href="#${anchor}"`)) fail(`index.html: falta el chip que apunta a #${anchor}`);
+  if (!landing.includes(`data-i18n="${titleKey}"`)) fail(`index.html: falta el título ${titleKey}`);
+}
+if (landing.includes('class="areas-grid"')) {
+  fail("index.html: la rejilla v1 de tarjetas debe estar reemplazada por las secciones «Aprender…»");
+}
+if (landing.includes("spotlight-band")) {
+  fail("index.html: el spotlight v1 debe estar absorbido en la sección de Robótica Móvil");
+}
+
+const ids = [...landing.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+const repeatedIds = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+if (repeatedIds.length) fail(`index.html: id duplicados: ${repeatedIds.join(", ")}`);
+
+const landingStat = (name) => {
+  const m = landing.match(new RegExp(`data-stat="${name}"[^>]*>\\s*([0-9]+)\\s*<`));
+  return m ? Number(m[1]) : NaN;
+};
+const hubHtml = read("hub.html");
+const simHrefs = [...hubHtml.matchAll(/class="card-btn" href="([^"]+)"/g)].map((m) => m[1]);
+const simCount = simHrefs.filter(
+  (href) => !/(^|\/)(eval|profesor|wiki)\//.test(href) && !href.includes("view=notes")
+).length;
+const wikiCount = fs.readdirSync(path.join(root, "wiki", "articles")).filter((f) => f.endsWith(".md")).length;
+const bank = JSON.parse(read("Conocimiento acumulado/banco_preguntas.json"));
+const areaCount = LANDING_SECTIONS.filter(([anchor]) => landing.includes(`id="${anchor}"`)).length;
+const expectedStats = {
+  areas: areaCount,
+  sims: simCount,
+  wiki: wikiCount,
+  items: Number(bank.total_reactivos),
+  langs: 3
+};
+for (const [name, expected] of Object.entries(expectedStats)) {
+  const actual = landingStat(name);
+  if (!Number.isFinite(actual)) fail(`index.html: falta data-stat="${name}"`);
+  else if (actual !== expected) fail(`index.html: HUD ${name}=${actual}, se esperaba ${expected}`);
+}
+ok(`Landing v2: 5 rutas · ${expectedStats.sims} simuladores · ${expectedStats.wiki} artículos · ${expectedStats.items} reactivos; HUD coherente`);
+
 /* --------------------------------------------------------- resultado */
 
 for (const note of notes) console.log(`  ok  ${note}`);

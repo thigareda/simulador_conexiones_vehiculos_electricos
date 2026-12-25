@@ -244,6 +244,43 @@
     targets.forEach(function (el) { spy.observe(el); });
   }
 
+  /* Scroll-spy de las rutas «Aprender …» de la landing */
+  function bindRouteSpy() {
+    var chips = Array.prototype.slice.call(document.querySelectorAll(".route-chip[href^='#']"));
+    if (!chips.length) return;
+    var targets = chips
+      .map(function (chip) {
+        var id = (chip.getAttribute("href") || "").slice(1);
+        return id ? document.getElementById(id) : null;
+      })
+      .filter(Boolean);
+    if (!targets.length) return;
+
+    var setActive = function (id) {
+      chips.forEach(function (chip) {
+        var on = chip.getAttribute("href") === "#" + id;
+        chip.classList.toggle("is-active", on);
+        if (on) chip.setAttribute("aria-current", "true");
+        else chip.removeAttribute("aria-current");
+      });
+    };
+
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var id = (chip.getAttribute("href") || "").slice(1);
+        if (id) setActive(id);
+      });
+    });
+
+    if (!("IntersectionObserver" in window)) return;
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    }, { rootMargin: "-30% 0px -60% 0px", threshold: 0 });
+    targets.forEach(function (el) { spy.observe(el); });
+  }
+
   function onReady() {
     if (window.I18N && typeof window.I18N.applyTranslations === "function") {
       window.I18N.applyTranslations();
@@ -257,6 +294,7 @@
     bindInterestForms();
     bindCopyButtons();
     bindTocSpy();
+    bindRouteSpy();
     if (window.DidakSession) {
       window.DidakSession.applySessionUI();
     }

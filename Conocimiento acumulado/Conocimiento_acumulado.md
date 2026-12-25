@@ -1,6 +1,6 @@
 ---
 titulo: "Conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.26"
+version: "2.28"
 fecha: "2026-12-25"
 sede: "Instituto Tecnológico de Zacatepec (ITZ) · Seminario en Instituto Tecnológico de Puebla (ITP)"
 alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN, ingeniería inversa de CANTest, simulador web SimuCANBus, proyecto de software, arquitectura MariaDB, despliegue productivo endurecido (SO, Nginx, API, evaluación 100 % servidor), eje de tracción integrado, gestión del vehículo y electrónica de potencia (VCU, energía, PDU, alta tensión, carga y CC/CC), manual de diagramas del AITO M7, traducción editorial de los cuatro libros chinos con figuras generadas, biblioteca de skills, biblioteca documental, sistema de grafos, corpus visual de las diapositivas (1 042 imágenes) y bloque de diagnóstico y fallas (F80–F88), arquitecturas híbridas, chasis X-by-Wire, industria mexicana, normativa y manual AITO M7 traducido y banco de preguntas con imágenes asociadas"
@@ -3968,3 +3968,33 @@ Se ejecutó de extremo a extremo `Prompts/landing_multiarea/PROMPT_landing_multi
 
 - **Migración `13` (`113` tablas únicas en MariaDB):** añade columnas `landing_status`, `landing_page` y `landing_order` a `subject_areas`, inserta `iot` y `emprendimiento`, crea `area_interest_signups` (`UNIQUE (subject_area_id, email)`, `ip_hash CHAR(64)`, `consent_at`), amplía `sim_catalog.category_group` con `mobile_robotics` para `hexapodo_cnn` y registra `feature_flags.landing_multiarea`.
 - **Rutas API (`42` grupos de rutas totales):** `GET /api/v1/areas` (con degradación segura al catálogo estático si la migración `13` aún no se aplica en el servidor) y `POST /api/v1/areas/interest` (protegida con `verifyCsrfAndOrigin`, consentimiento obligatorio, `RateLimiter` por `ip_hash` y respuesta genérica anti-enumeración).
+
+### 52.5 Prompt v2.0 de la landing por rutas «Aprender …» (25-12-2026)
+
+Tras el v3.0.0, el autor pidió que la portada deje de ser un catálogo de tarjetas y se ordene en **cinco secciones**:
+**Aprender Diseño 3D**, **Aprender IoT**, **Aprender Robótica Móvil**, **Aprender Electromovilidad** y **Emprender**
+(esta última sin el prefijo «Aprender»). Se generó `Prompts/landing_multiarea/PROMPT_landing_multiarea_didaktikos_v2.md`
+(2.0, 25-12-2026), que **sustituye como guía de ejecución** a la v1.0 (`PROMPT_landing_multiarea_didaktikos.md`), ya ejecutada.
+
+Qué aporta frente a v1.0:
+- parte del estado implementado (v3.0.0) y prohíbe rehacer la migración `13`, las fuentes, el hexápodo y las páginas de área;
+- absorbe el *spotlight* del hexápodo en la sección de Robótica Móvil y la tarjeta de Electromovilidad en la suya;
+- usa los datos verificados del hexápodo (`14/14` pruebas, `PIC18F2550`, `72` pesos, GA `160×350`, semilla `42`, MSE `0.0409/0.0327/0.0727`, GD `0.3636`, licencia `DRL-1.0`);
+- hace verificables los conteos del HUD (`5/12/29/257/3`) con una guarda nueva en `verify-site.mjs`;
+- fija los estados de área según la migración `13` (`robotica` en desarrollo con simulador activo);
+- añade presupuesto de rendimiento, accesibilidad y cierre de los 4 archivos.
+
+La propuesta de Gemini sigue registrada en §51.1; su URL compartida no es legible por HTTP y la evidencia son las
+capturas `Prompts/landing_multiarea/referencias/01..03`. **Estado:** `[IMPLEMENTADO]` (25-12-2026).
+
+Implementación verificada:
+- `index.html` sustituyó la rejilla `.area-card` y el *spotlight* por la barra sticky de rutas (`#areas`) y cinco secciones (`#aprender-diseno-3d`, `#aprender-iot`, `#aprender-robotica-movil`, `#aprender-electromovilidad`, `#emprender`); el HUD lleva `data-stat` y las tarjetas de docentes/EV se absorbieron en sus secciones.
+- `site/css/home.css` añadió `.route-chip` y `.home-area*` (alternancia `.home-area--flip`, acentos por área, responsive y `prefers-reduced-motion`); `site/js/site.js` incorporó el scroll-spy de rutas (`is-active`/`aria-current` sobre `.route-chip`).
+- `site/js/site-i18n.js`: `26` claves nuevas (`home_route_*`, `home_learn_*`); `477 → 503` claves y `534` claves usadas en `24` páginas.
+- `tools/verify-site.mjs`: guarda nueva que exige 5 anclas/títulos, ausencia de la rejilla/spotlight v1, `id` únicos y los conteos del HUD (`5/12/29/257/3`) contra `hub.html`, `wiki/articles` y `banco_preguntas.json`; salida `0` problemas.
+- `tools/browser-test.mjs`: checks de landing y hub actualizados (5 secciones, 5 chips, `data-stat`, títulos EN/ZH, `.module-card`, primer grupo zh) y wiki a `29` artículos; quedan pendientes los checks de eval v1 (`FS-033`).
+- Capturas en `docs/capturas/landing-v2/` (escritorio, EN, ZH, claro y móvil).
+
+Verificación final: `node tools/verify-site.mjs` → `0` problemas; la landing renderiza las 24 páginas sin errores y la imagen del hexápodo carga al hacer *scroll*.
+
+El paquete de servidor para esta entrega quedó en `Simulador/Prompts servidor/`: `sitio/` (112 archivos de v3.0.0 + landing v2), `ofuscacion/`, `capturas/landing-v2/`, `MANIFIESTO_LANDING_V2.sha256` y `PROMPT_migracion_activacion_servidor.md` (migración 13, bandera `landing_multiarea`, reinicio de API, publicación ofuscada y rollback).

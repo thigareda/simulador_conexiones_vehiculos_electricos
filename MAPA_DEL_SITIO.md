@@ -4,7 +4,7 @@
 
 ```text
 Simulador/
-├── index.html                        # Portal multiárea público de Didaktikos® (5 áreas + Nosotros + Novedades)
+├── index.html                        # Portal multiárea público: 5 secciones «Aprender…» + rutas sticky + HUD verificable
 ├── electromovilidad.html             # Página pública del área Electromovilidad (10 módulos + Wiki + Demos)
 ├── robotica-movil.html               # Página pública del área Robótica Móvil (destacada + Hexápodo CNN)
 ├── iot.html                          # Página pública del área IoT · Internet de las Cosas (diseño electrónico)
@@ -28,7 +28,7 @@ Simulador/
 ├── site/                             # Recursos globales del portal (Landing, Áreas, Login, Hub)
 │   ├── css/
 │   │   ├── site.css                  # Estilos del portal, tarjetas .module-card y HUD
-│   │   └── home.css                  # Estilos del portal multiárea, órbita hero, tarjetas de área e IoT electrónico
+│   │   └── home.css                  # Estilos del portal: órbita hero, secciones «Aprender…», chips de rutas e IoT
 │   └── js/
 │       ├── api.js                    # Cliente API híbrido (/api/v1/* + respaldo offline)
 │       ├── session.js                # Gestión de sesión (didaktikos.session)
@@ -36,7 +36,7 @@ Simulador/
 │       ├── login.js                  # Lógica de formulario login/registro
 │       ├── hub-dashboard.js          # HUD en vivo y dashboard dinámico en hub.html
 │       ├── site.js                   # Interacciones globales de navegación y tema
-│       └── site-i18n.js              # Traducciones del portal (es / en / zh)
+│       └── site-i18n.js              # Traducciones del portal (es / en / zh; 503 claves)
 │
 ├── web/                              # Motor principal de simuladores EV & HEV
 │   ├── index.html                    # Runner de vistas (?view=simulator, batteryLab, autonomy, notes, eprix)
@@ -107,5 +107,6 @@ Simulador/
 ├── BDD Design/                       # Diseño SQL, migraciones y trazabilidad MariaDB
 ├── tests/                            # Pruebas automatizadas (battery_validation.test.mjs)
 ├── tools/                            # Scripts de verificación y capturas (verify-site.mjs, etc.)
+├── Prompts servidor/                 # Paquete autocontenido de migración/despliegue v3.1.0 (sitio/, ofuscacion/, prompt, manifiesto)
 └── docs/                             # Documentación técnica y capturas de referencia
 ```

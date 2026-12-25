@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="sky" data-mode="dark" data-doc-title="hub_doc_title" data-site-root="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Hub de demos · Didaktikos Electromovilidad</title>
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-fonts.css">
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-tokens.css">
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-components.css">
+  <link rel="stylesheet" href="site/css/site.css">
+  <link rel="stylesheet" href="site/css/tour.css">
+  <link rel="icon" type="image/svg+xml" href="web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
+  <script src="site/js/api.js"></script>
+  <script src="site/js/session.js"></script>
+  <!-- Puerta de acceso CSP-safe: invoca DidakSession.requireSession -->
+  <script src="site/js/session-gate.js" data-login-path="login.html"></script>
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-csp-overrides.css">
+</head>
+<body class="site">
+  <a class="skip-link" href="#demos">Saltar a las demos</a>
+
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="site-brand" href="index.html">
+        <img src="web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-coral.svg" alt="Didaktikos Super Creativos">
+        <span class="site-brand-text">
+          <span class="site-brand-title">DIDAKTIKOS</span>
+          <span class="site-brand-sub" data-i18n="site_brand_tagline">Super Creativos</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="index.html" data-i18n="nav_home">Inicio</a>
+        <a href="hub.html" data-nav="hub" class="is-active" aria-current="page" data-i18n="nav_hub">Hub de demos</a>
+        <a href="eval/piloto.html" data-i18n="nav_piloto">Piloto</a>
+        <a href="wiki/index.html" data-i18n="nav_wiki">Wiki</a>
+      </nav>
+
+      <div class="site-theme" role="group" aria-label="Tema Didaktikos">
+        <div class="ddk-theme-dots">
+          <button class="ddk-dot-btn ddk-dot-btn--sky" data-ddk-theme="sky" title="Novato (Sky)" data-i18n-title="theme_novato" aria-pressed="true"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--golden" data-ddk-theme="golden" title="Principiante (Golden)" data-i18n-title="theme_principiante" aria-pressed="false"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--coral" data-ddk-theme="coral" title="Intermedio (Coral)" data-i18n-title="theme_intermedio" aria-pressed="false"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--aquamarine" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" data-i18n-title="theme_avanzado" aria-pressed="false"></button>
+          <button class="ddk-dot-btn ddk-dot-btn--purple" data-ddk-theme="purple" title="Experto (Purple)" data-i18n-title="theme_experto" aria-pressed="false"></button>
+        </div>
+        <button class="ddk-mode-btn" id="ddk_mode_toggle" aria-pressed="true" data-i18n="mode_dark">🌙 Oscuro</button>
+      </div>
+
+      <div class="site-lang" role="group" aria-label="Language selector">
+        <button class="lang-btn active" data-lang="es" title="Español" aria-pressed="true">ES</button>
+        <button class="lang-btn" data-lang="en" title="English" aria-pressed="false">EN</button>
+        <button class="lang-btn" data-lang="zh" title="中文 (普通话)" aria-pressed="false">中文</button>
+      </div>
+
+      <div class="session-chip">
+        <span class="session-initials" data-session-initials aria-hidden="true"></span>
+        <span class="session-name" data-session-user></span>
+        <button type="button" class="session-logout" data-session-logout="login.html" data-i18n="nav_logout">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="hub-hero">
+    <div class="hub-hero-row">
+      <div>
+        <span class="hero-badge" data-i18n="hub_badge">Sesión activa</span>
+        <h1 data-i18n="hub_title">Hub de demos</h1>
+        <p data-i18n="hub_desc_12">Doce simuladores interactivos y dos documentos de referencia. Todo funciona también sin conexión.</p>
+      </div>
+      <div class="welcome-pill">
+        <span data-i18n="hub_welcome">Hola,</span>
+        <strong data-session-user></strong>
+      </div>
+    </div>
+    <p class="ddk-inl-8a7d3b" data-i18n="hub_session_note">La sesión se guarda en este navegador. Cerrar sesión la revoca de inmediato.</p>
+    <div id="ddk_live_hud" hidden></div>
+  </div>
+
+  <div class="hub-groups" id="demos">
+    <section aria-labelledby="group_robotica">
+      <div class="hub-group-head">
+        <h2 id="group_robotica" data-i18n="hub_group_robotica">Robótica móvil y control bioinspirado</h2>
+        <span data-i18n="hub_group_robotica_desc">Redes Neuronales Celulares (CNN), generación de patrones de marcha y tolerancia a fallas en extremidades.</span>
+      </div>
+      <div class="demo-grid">
+        <div class="module-card">
+          <img src="hexapodo/media/hexapodo-isometrico.jpg" alt="Hexápodo CNN tolerante a fallas" class="card-img-preview">
+          <span class="card-tag" data-i18n="tag_robotica">Robótica Móvil · CNN</span>
+          <h3 class="card-title" data-i18n="demo_hexapodo">Simulador CNN — Andares del Hexápodo</h3>
+          <p class="card-desc" data-i18n="demo_hexapodo_desc">Simula las 6 patas (L1..R3) del firmware PIC18F2550, inyecta fallas mecánicas y optimiza los 72 pesos sinápticos con Algoritmo Genético o Gradiente.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="hexapodo/dist/index.html" data-i18n="hub_open">Abrir demo ➔</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="group_bev">
+      <div class="hub-group-head">
+        <h2 id="group_bev" data-i18n="hub_group_bev">Tracción BEV</h2>
+        <span data-i18n="hub_group_bev_desc">Cableado, principios de operación y autonomía.</span>
+      </div>
+      <div class="demo-grid">
+        <div class="module-card">
+          <img src="web/img/bg_electric_car.jpg" alt="Cableado físico BEV" class="card-img-preview">
+          <span class="card-tag" data-i18n="tag_bev">100% Eléctrico (BEV)</span>
+          <h3 class="card-title" data-i18n="demo_bev_wiring">Cableado físico BEV</h3>
+          <p class="card-desc" data-i18n="demo_bev_wiring_desc">Conecta batería, PDU, MCU, motor, OBC y DC-DC terminal a terminal y valida el circuito.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="web/index.html?view=simulator&amp;module=bevWiring" data-i18n="hub_open">Abrir demo ➔</a>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">🧭</div>
+          <span class="card-tag" data-i18n="tag_bev">100% Eléctrico (BEV)</span>
+          <h3 class="card-title" data-i18n="demo_bev_principles">Principios de operación</h3>
+          <p class="card-desc" data-i18n="demo_bev_principles_desc">Diagrama de flujo de energía, señales VCU/BMS y enlaces mecánicos hacia las ruedas.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="web/index.html?view=simulator&amp;module=bevPrinciples" data-i18n="hub_open">Abrir demo ➔</a>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">🛣️</div>
+          <span class="card-tag" data-i18n="tag_bev">100% Eléctrico (BEV)</span>
+          <h3 class="card-title" data-i18n="demo_autonomy">Autonomía</h3>
+          <p class="card-desc" data-i18n="demo_autonomy_desc">Calcula la autonomía con las cuatro resistencias, eficiencias en cascada y ventana útil de batería.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="web/index.html?view=autonomy" data-i18n="hub_open">Abrir demo ➔</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="group_hev">
+      <div class="hub-group-head">
+        <h2 id="group_hev" data-i18n="hub_group_hev">Híbridos</h2>
+        <span data-i18n="hub_group_hev_desc">Serie, paralelo y combinado con divisor planetario.</span>
+      </div>
+      <div class="demo-grid">
+        <div class="module-card">
+          <img src="web/img/bg_hybrid_car.jpg" alt="Híbrido en serie" class="card-img-preview">
+          <span class="card-tag" data-i18n="tag_hev">Híbridos (HEV)</span>
+          <h3 class="card-title" data-i18n="demo_hev_series">Híbrido en serie</h3>
+          <p class="card-desc" data-i18n="demo_hev_series_desc">El motor térmico solo genera; el eléctrico mueve las ruedas.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="web/index.html?view=simulator&amp;module=hybridSeries" data-i18n="hub_open">Abrir demo ➔</a>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">🔀</div>
+          <span class="card-tag" data-i18n="tag_hev">Híbridos (HEV)</span>
+          <h3 class="card-title" data-i18n="demo_hev_parallel">Híbrido en paralelo</h3>
+          <p class="card-desc" data-i18n="demo_hev_parallel_desc">Térmico y eléctrico pueden entregar par a las ruedas a través de la transmisión.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="web/index.html?view=simulator&amp;module=hybridParallel" data-i18n="hub_open">Abrir demo ➔</a>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">⚙️</div>
+          <span class="card-tag" data-i18n="tag_hev">Híbridos (HEV)</span>
+          <h3 class="card-title" data-i18n="demo_hev_combined">Híbrido combinado</h3>
+          <p class="card-desc" data-i18n="demo_hev_combined_desc">Serie-paralelo con divisor planetario: tracción mecánica y generación simultáneas.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="web/index.html?view=simulator&amp;module=hybridCombined" data-i18n="hub_open">Abrir demo ➔</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="group_bat">
+      <div class="hub-group-head">
+        <h2 id="group_bat" data-i18n="hub_group_bat">Baterías y competición</h2>
+        <span data-i18n="hub_group_bat_desc">Diseño de packs, BMS y la carrera E-Prix.</span>
+      </div>
+      <div class="demo-grid">
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">🧪</div>
+          <span class="card-tag" data-i18n="tag_battery">Diseño &amp; Pruebas</span>
+          <h3 class="card-title" data-i18n="demo_battery_lab">Battery Design Lab</h3>
+          <p class="card-desc" data-i18n="demo_battery_lab_desc">Dimensiona Ns/Np, simula el modelo electrotérmico, inyecta fallas y lee la telemetría del BMS.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="web/index.html?view=batteryLab" data-i18n="hub_open">Abrir demo ➔</a>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">🏎️</div>
+          <span class="card-tag" data-i18n="tag_eprix">Competición &amp; Electroquímica</span>
+          <h3 class="card-title" data-i18n="demo_eprix">E-Prix Didaktikos</h3>
+          <p class="card-desc" data-i18n="demo_eprix_desc">Cuatro plataformas, cuatro químicas y cuatro vueltas: gana quien administra la energía.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="web/index.html?view=eprix" data-i18n="hub_open">Abrir demo ➔</a>
+            <a class="card-btn-ext" href="web/eprix/eprix.html" title="Abrir en pantalla completa independiente">↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="group_can">
+      <div class="hub-group-head">
+        <h2 id="group_can" data-i18n="hub_group_can">Bus CAN y telemetría</h2>
+        <span data-i18n="hub_group_can_desc">Análisis de tramas, DBC/J1939, diagnóstico SJA1000 y Web Serial API.</span>
+      </div>
+      <div class="demo-grid">
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">📡</div>
+          <span class="card-tag" data-i18n="tag_can">Bus CAN &amp; Telemetría</span>
+          <h3 class="card-title" data-i18n="demo_simucanbus">SimuCANBus (CANTest Web)</h3>
+          <p class="card-desc" data-i18n="demo_simucanbus_desc">Analizador y simulador CAN con Web Serial API (SLCAN/Waveshare/ZLG), decodificador DBC/J1939, carga de bus y diagnóstico de errores SJA1000.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="SimuCANBus/dist/index.html" data-i18n="hub_open">Abrir demo ➔</a>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">🔌</div>
+          <span class="card-tag" data-i18n="tag_can">Bus CAN &amp; AUTOSAR</span>
+          <h3 class="card-title" data-i18n="demo_simucanconnect">SimuCANConnect (Red CAN EV)</h3>
+          <p class="card-desc" data-i18n="demo_simucanconnect_desc">Simulador interactivo multi-dominio (PT-CAN, CH-CAN, BD-CAN, ADAS-CAN, DIAG-CAN) con Central Gateway AUTOSAR, tráfico en vivo y UDS.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="SimuCANConnect/index.html" data-i18n="hub_open">Abrir demo ➔</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="group_diag">
+      <div class="hub-group-head">
+        <h2 id="group_diag" data-i18n="hub_group_diag">Diagnóstico OBD-II / UDS</h2>
+        <span data-i18n="hub_group_diag_desc">Escáner virtual, lectura y borrado de DTC, datos en vivo y modo examen.</span>
+      </div>
+      <div class="demo-grid">
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">🧰</div>
+          <span class="card-tag" data-i18n="tag_diag">Diagnóstico &amp; UDS</span>
+          <h3 class="card-title" data-i18n="demo_escaner">Escáner de diagnóstico OBD-II</h3>
+          <p class="card-desc" data-i18n="demo_escaner_desc">38 códigos DTC (genéricos, ejemplo y corpus NEV), 20 PIDs en vivo, cuadro congelado, pruebas activas y evaluación por semilla.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="escaner/dist/index.html" data-i18n="hub_open">Abrir demo ➔</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="group_eval">
+      <div class="hub-group-head">
+        <h2 id="group_eval" data-i18n="hub_group_eval">Evaluación</h2>
+        <span data-i18n="hub_group_eval_desc">Comprueba lo aprendido con un examen nuevo en cada intento.</span>
+      </div>
+      <div class="demo-grid demo-grid--eval">
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">🎯</div>
+          <span class="card-tag" data-i18n="tag_eval">Autoevaluación</span>
+          <h3 class="card-title" data-i18n="demo_eval">Evaluación de conceptos</h3>
+          <p class="card-desc" data-i18n="demo_eval_desc">10 preguntas aleatorias, 2:45 y retroalimentación al cierre. Banco de 60 conceptos y 60 preguntas más plantillas dinámicas.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="eval/index.html" data-i18n="hub_open_eval">Comenzar evaluación ➔</a>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">🧪</div>
+          <span class="card-tag" data-i18n="tag_piloto">Piloto</span>
+          <h3 class="card-title" data-i18n="demo_piloto">Piloto psicométrico</h3>
+          <p class="card-desc" data-i18n="demo_piloto_desc">Formas fijas de 59–60 reactivos para medir dificultad, discriminación y tiempos del banco. Es anónimo y no cuenta para calificación.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="eval/piloto.html" data-i18n="hub_open_piloto">Participar en el piloto ➔</a>
+          </div>
+        </div>
+        <div class="module-card" id="hub_profesor_card" data-role-staff hidden>
+          <div class="card-icon-banner" aria-hidden="true">🎓</div>
+          <span class="card-tag" data-i18n="tag_profesor">Gestión Docente</span>
+          <h3 class="card-title" data-i18n="demo_profesor">Sección Profesor</h3>
+          <p class="card-desc" data-i18n="demo_profesor_desc">Administra grupos, genera códigos QR de invitación, gestiona alumnos y descarga boletas de evaluación.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="profesor/index.html" data-i18n="hub_open_profesor">Abrir panel docente ➔</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="group_docs">
+      <div class="hub-group-head">
+        <h2 id="group_docs" data-i18n="hub_group_docs">Documentación</h2>
+        <span data-i18n="hub_group_docs_desc">Anotaciones técnicas y wiki del curso.</span>
+      </div>
+      <div class="demo-grid">
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">📘</div>
+          <span class="card-tag" data-i18n="tag_docs">Documentación</span>
+          <h3 class="card-title" data-i18n="demo_notes">Anotaciones de aprendizaje</h3>
+          <p class="card-desc" data-i18n="demo_notes_desc">La referencia técnica canónica del motor de simulación y su topología.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="web/index.html?view=notes" data-i18n="hub_open_doc">Abrir documento ➔</a>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="card-icon-banner" aria-hidden="true">📚</div>
+          <span class="card-tag" data-i18n="tag_docs">Documentación</span>
+          <h3 class="card-title" data-i18n="demo_wiki">Wiki del curso</h3>
+          <p class="card-desc" data-i18n="demo_wiki_desc">Los diez temas del seminario con sus cifras citadas.</p>
+          <div class="card-actions">
+            <a class="card-btn" href="wiki/index.html" data-i18n="hub_open_doc">Abrir documento ➔</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ddk_dynamic_dashboard" class="ddk-dynamic-dashboard" hidden></section>
+    <section id="ddk_tour_profile_panel" class="ddk-tour-profile-card" aria-label="Recorridos guiados"></section>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-bottom ddk-inl-cc60e7">
+      <span>© <span id="site_year">2026</span> Didaktikos · <span data-i18n="site_brand_sub">Electromovilidad</span></span>
+      <span data-i18n="foot_rights">Material didáctico de uso académico.</span>
+    </div>
+  </footer>
+
+  <script src="web/js/i18n.js"></script>
+  <script src="site/js/site-i18n.js"></script>
+  <script src="site/js/tour-i18n.js"></script>
+  <script src="site/js/tour-engine.js"></script>
+  <script src="site/js/tour-defs.js"></script>
+  <script src="web/js/theme.js"></script>
+  <script src="site/js/site.js"></script>
+  <script src="site/js/hub-dashboard.js"></script>
+</body>
+</html>
