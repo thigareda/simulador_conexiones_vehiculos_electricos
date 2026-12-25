@@ -1,0 +1,38 @@
+---
+name: didaktikos-despliegue-y-ofuscacion
+description: >-
+  Ejecuta despliegue controlado en Nginx/Linux y ofuscación CSP-safe del JS de
+  cliente de Didaktikos preservando la fuente clara (/var/www/simulador),
+  publicación atómica (/var/www/didaktikos-prod), cabeceras SPDX, exclusiones
+  obligatorias, filtrado /src/ en Vite 6 y pruebas smoke-obfuscated.mjs. Usar al
+  publicar versiones, configurar Nginx u ofuscar el cliente de Didaktikos.
+---
+
+# Despliegue Seguro y Ofuscación de Cliente en Didaktikos
+
+## 1 · Topología Real de Producción
+- **Fuente clara (nunca sobrescribir in-place):** `/var/www/simulador` (consumida por `didaktikos-api.service` en `127.0.0.1:4000` y por `tools/verify-site.mjs`).
+- **Build aislado:** `/opt/didaktikos-obf/` (fuera de la raíz pública).
+- **Publicación cliente ofuscada:** `/var/www/didaktikos-prod` (servida por Nginx con CSP estricta).
+- **Herramientas locales preservadas:** `tools/ofuscacion/` (`ofuscacion.config.mjs`, `obfuscate-client.mjs`, `smoke-obfuscated.mjs`).
+
+## 2 · Qué Ofuscar y Qué EXCLUIR Siempre
+- **Ofuscar:** los `32` scripts núcleo de `OBFUSCATE_ALLOWLIST` (`web/js/`, `web/eprix/eprix.bundle.js`, `site/js/`, `eval/eval.js`, `eval/piloto.js`, `profesor/*.js`, `wiki/wiki.js`, `wiki/animaciones/wiki-anim.js`, etc.; `22` animaciones wiki opcionales con `--include-wiki-anims`) y solo `/src/` en `SimuCANBus/` y `escaner/` mediante `didaktikosSrcObfuscatorPlugin` (`enforce: 'post'`, excluyendo `node_modules`).
+- **EXCLUIR SIEMPRE:**
+  - `api/` (backend Node).
+  - `eval/data/bank.js`, `eval/data/dynamic.js`, `eval/config.js` (cargados en `node:vm` y bloqueados `403` por Nginx).
+  - Datos/i18n/Markdown: `i18n.js`, `site-i18n.js`, `tour-i18n.js`, `wiki-data.js`, `notes_data.js`, `circuits.generated.js`, `data.js`, `battery_data.js`.
+  - Terceros y utilidades: `web/js/vendor/chart.umd.js`, `site/js/vendor/qrcode-svg.js`.
+
+## 3 · Configuración Segura (`ofuscacion.config.mjs`)
+- **Activos:** `compact: true`, `simplify: true`, `stringArray: true`, `stringArrayThreshold: 0.75`, `stringArrayEncoding: ['none']`.
+- **Prohibidos (`false`):** `controlFlowFlattening`, `deadCodeInjection`, `selfDefending`, `debugProtection`, `renameGlobals`, `renameProperties`, `transformObjectKeys`.
+- **SPDX obligatorio:** re-agregar `/*! SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0 | Didaktikos */` en cada archivo y en `generateBundle` de Vite.
+
+## 4 · Verificación y Rollback
+1. En fuente clara: `node tools/verify-site.mjs`, `node tests/battery_validation.test.mjs`, `node --test web/eprix/tests/*.test.mjs`.
+2. En staging/producción ofuscada: `node tools/ofuscacion/smoke-obfuscated.mjs --dir /var/www/didaktikos-prod` (`4/4 OK`, `0` `eval()`/`new Function()`).
+3. En bundles Vite (`simucanbus.bundle.js`, `escaner.bundle.js`): validar rotaciones de `stringArray` (`.push(...shift())`) y cabecera SPDX, no `grep "_0x"` (esbuild renombra identificadores cortos, `FS-012`).
+4. En Nginx: validar `nginx -t`, repetir `Content-Security-Policy` en bloques `location` con `add_header`, verificar `HTTP 200` en bundles/medios y `HTTP 403` en `/api/`, `/eval/data/`, `/SimuCANBus/src/` y `/escaner/src/`.
+5. **Rollback:** restaurar respaldo de Nginx o apuntar `root` de vuelta al snapshot previo y recargar Nginx.
+6. **Cierre obligatorio (Regla de 4 archivos):** registrar incidencias/resultados en `Conocimiento_acumulado.md`, `Conocimiento_acumulado_grafos.md`, `fallas_y_soluciones.md` y `logica.md` y sincronizar ambas carpetas `Conocimiento acumulado/`.

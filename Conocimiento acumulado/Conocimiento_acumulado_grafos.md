@@ -1,13 +1,13 @@
 ---
 id: G14
 titulo: "Grafo de conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.20"
+version: "2.23"
 tipo: grafo
 cluster: integrador
 fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90]
-n_nodos: 509
-n_aristas: 718
-actualizado: 2026-12-20
+n_nodos: 523
+n_aristas: 736
+actualizado: 2026-12-25
 documento_hermano: "Conocimiento_acumulado.md"
 ---
 
@@ -740,6 +740,25 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | DAT-NORMA-44510 | Norma GB/T 44510-2024 | Dato | certificado para ejercer la reparación de vehículos de nueva energía | [F93·s07] |
 | INS-MANUAL-M7-TRADUCIDO | Manual AITO M7 traducido | Instrumento | 279 PDF en 5 secciones renombrados; árbol ES con un .md por PDF | [F103] |
 | DAT-M7-BUSES-6 | Seis buses CAN y dos LIN del M7 | Dato | BD, CH, EV1, EV2, INFO, T-BOX/ADS + 2 LIN | [F103] |
+
+### 1.24 Clúster R · Plataforma Didaktikos v2.6–v2.9 y Gobernanza de 4 Archivos
+
+| ID | Etiqueta | Tipo | Definición breve | Evidencia |
+|---|---|---|---|---|
+| INS-BDD-MARIADB-112 | Esquema MariaDB Didaktikos (112 tablas) | Instrumento | Base `simulador` (`BDD Design/02..12`) en MariaDB 12.3.4 con RBAC, cursos, eval, piloto, AMEF, OBD y planes | [§49] |
+| MOD-EVAL-V2-SERVIDOR | Motor de evaluación v2/v3 en servidor | Tecnología | Calificación 100 % server-side bajo bandera `eval_banco_v2` con 257 reactivos en 5 formatos y 30 s | [§49] |
+| MOD-PROFESOR-QR | Panel Profesor multi-universidad e invitaciones QR | Tecnología | Auto-registro docente, grupos, alta/baja de alumnos y códigos QR locales (`qrcode-svg.js`) en `unirse.html` | [§49] |
+| MOD-PILOTO-PSI | Piloto psicométrico (5 formas A–E) | Instrumento | Aplicación controlada (`eval/piloto.html`, `09_piloto_psicometrico.sql`) para medir dificultad y discriminación | [§49] |
+| MOD-SISTEMA-DIAG-AMEF | Sistema experto de diagnóstico AMEF | Tecnología | 114 fallas en `10_diagnostico.sql`, API `/api/v1/diag/*`, fichas y árbol de decisión (`site/diag/`) | [§49] |
+| MOD-ESCANER-OBD | Escáner virtual OBD-II / UDS | Tecnología | Módulo React 19 + Vite 6 IIFE (`escaner/dist/`) con acoplamiento determinista falla→PIDs→DTC y Modo Examen opaco | [§49] |
+| MOD-OSCILOSCOPIO-4CH | Osciloscopio automotriz virtual 4CH | Tecnología | 10 prácticas e inyección de fallas en formas de onda (incluye reflexión 120 Ω) compartiendo `SimState` | [§49] |
+| MOD-BEV-WIRING-V2 | Interfaz panorámica Cableado BEV v2 | Tecnología | Escena 16:9 (`1920×1080`) con 16 sprites isométricos RGBA, 39 bornes, 22 conexiones y silueta X-Ray | [§49] |
+| MOD-WIKI-V3 | Wiki Didaktikos v3 (29 artículos + 22 animaciones) | Instrumento | Artículos `f01–f29`, 90 imágenes curadas, 22 módulos `:::anim` CSP-safe y migración `12_migracion_wiki_v3.sql` | [§47] |
+| MOD-TOUR-SPOTLIGHT | Tour interactivo Spotlight trilingüe | Tecnología | Guía SVG 60 FPS (`[data-tour-launch]`, 220 claves `es`/`en`/`zh`) persistida en `extra_ui_settings_json` | [§49] |
+| PROC-OFUSCACION-CLIENTE | Pipeline de ofuscación cliente CSP-safe | Proceso | Publicación en `/var/www/didaktikos-prod` preservando `/var/www/simulador` claro, SPDX y 0 `eval()` | [§48] |
+| DOC-LOGICA-NEGOCIO | Lógica de negocio canónica (`logica.md`) | Instrumento | Archivo núcleo 4/4 con RBAC, flujos docentes/QR, simuladores, evaluación, wiki y reglas operativas | [§49] |
+| DOC-FALLAS-SOLUCIONES | Bitácora técnica `fallas_y_soluciones.md` | Instrumento | Archivo núcleo 3/4 con incidencias reales (`FS-001..FS-025`) de BD, CSP, Vite, ofuscación, i18n y Windows | [§49] |
+| REG-GOBERNANZA-4ARCHIVOS | Regla obligatoria de 4 archivos tras cada prompt | Política | Norma en `Simulador/GEMINI.md`: cada prompt actualiza y sincroniza los 4 archivos de `Conocimiento acumulado` | [§49] |
 
 ## 2 · Catálogo de aristas
 
@@ -1604,6 +1623,29 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-V02 | PROC-ETIQUETADO-CORPUS | REQUIERE | INS-CORPUS-IMAGENES | A | [F42·§34.6] | etiqueta sobre el corpus |
 | E14-V03 | DAT-CORPUS-ETIQUETAS | PARTE_DE | INS-CORPUS-IMAGENES | A | [F42·§34.6] | etiquetas por imagen |
 
+### 2.26 Clúster R · Plataforma Didaktikos v2.6–v2.9 y Gobernanza
+
+| ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
+|---|---|---|---|---|---|---|
+| E14-R01 | INS-BDD-MARIADB-112 | SOPORTA | PRY-DIDAKTIKOS | A | [§49] | Persistencia unificada de 112 tablas |
+| E14-R02 | MOD-EVAL-V2-SERVIDOR | USA | INS-BDD-MARIADB-112 | A | [§49] | Banco v2/v3 y calificación server-side |
+| E14-R03 | MOD-PROFESOR-QR | USA | INS-BDD-MARIADB-112 | A | [§49] | Grupos, universidades e invitaciones QR |
+| E14-R04 | MOD-PROFESOR-QR | GESTIONA | MOD-EVAL-V2-SERVIDOR | A | [§49] | Consulta de intentos y calificación docente |
+| E14-R05 | MOD-PILOTO-PSI | VALIDA | MOD-EVAL-V2-SERVIDOR | A | [§49] | 5 formas balanceadas A–E |
+| E14-R06 | MOD-SISTEMA-DIAG-AMEF | USA | INS-BDD-MARIADB-112 | A | [§49] | 12 tablas + 2 vistas AMEF (114 fallas) |
+| E14-R07 | MOD-ESCANER-OBD | INTEGRA | MOD-SISTEMA-DIAG-AMEF | A | [§49] | Acoplamiento determinista falla→PIDs→DTC |
+| E14-R08 | MOD-OSCILOSCOPIO-4CH | INTEGRA | MOD-ESCANER-OBD | A | [§49] | Comparte `SimState` y Modo Examen opaco |
+| E14-R09 | MOD-OSCILOSCOPIO-4CH | MIDE | TEC-CAN | A | [§49] | Terminación 60 Ω y reflexión abierta 120 Ω |
+| E14-R10 | MOD-BEV-WIRING-V2 | PARTE_DE | PRY-DIDAKTIKOS | A | [§49] | Escena panorámica 16:9 con 16 sprites RGBA |
+| E14-R11 | MOD-WIKI-V3 | PARTE_DE | PRY-DIDAKTIKOS | A | [§47] | 29 artículos, 90 imágenes y 22 animaciones |
+| E14-R12 | MOD-WIKI-V3 | USA | INS-BDD-MARIADB-112 | A | [§47] | Migración `12_migracion_wiki_v3.sql` (v3.1.0) |
+| E14-R13 | MOD-TOUR-SPOTLIGHT | GUIA | PRY-DIDAKTIKOS | A | [§49] | Delegación `[data-tour-launch]` y `tour-i18n.js` |
+| E14-R14 | PROC-OFUSCACION-CLIENTE | PROTEGE | PRY-DIDAKTIKOS | A | [§48] | Publica `/var/www/didaktikos-prod` CSP-safe |
+| E14-R15 | DOC-LOGICA-NEGOCIO | DOCUMENTA | PRY-DIDAKTIKOS | A | [§49] | Reglas de negocio, RBAC, API y simuladores |
+| E14-R16 | DOC-FALLAS-SOLUCIONES | DOCUMENTA | PROC-OFUSCACION-CLIENTE | A | [§48] | Incidencias `FS-001..FS-025` y soluciones |
+| E14-R17 | REG-GOBERNANZA-4ARCHIVOS | GOBIERNA | DOC-LOGICA-NEGOCIO | A | [§49] | Actualización obligatoria tras cada prompt |
+| E14-R18 | REG-GOBERNANZA-4ARCHIVOS | GOBIERNA | DOC-FALLAS-SOLUCIONES | A | [§49] | Sincronización doble de los 4 archivos núcleo |
+
 ## 3 · Vistas Mermaid
 
 ### 3.1 Mapa de clústeres
@@ -1984,6 +2026,27 @@ flowchart TD
 apoya en una figura del corpus y en una cita, y el conjunto se valida por script. Los equipos de taller
 cierran el inventario material: sin medidor de aislamiento, escáner de batería y ecualizador, la mitad de
 los procedimientos del curso no se pueden ejecutar.
+### 3.10 Arquitectura Didaktikos v2.9 y Gobernanza de 4 Archivos (Clúster R)
+
+```mermaid
+flowchart LR
+  BDD["INS-BDD-MARIADB-112 (112 tablas)"] --> DID["PRY-DIDAKTIKOS"]
+  EVAL["MOD-EVAL-V2-SERVIDOR (257 ítems)"] --> BDD
+  PROF["MOD-PROFESOR-QR (Multi-universidad)"] --> EVAL
+  PIL["MOD-PILOTO-PSI (Formas A–E)"] --> EVAL
+  AMEF["MOD-SISTEMA-DIAG-AMEF (114 fallas)"] --> BDD
+  OBD["MOD-ESCANER-OBD (OBD-II / UDS)"] --> AMEF
+  OSC["MOD-OSCILOSCOPIO-4CH (10 prácticas)"] --> OBD
+  BEV2["MOD-BEV-WIRING-V2 (16:9 RGBA)"] --> DID
+  WIKI["MOD-WIKI-V3 (29 art. · 22 anim.)"] --> BDD
+  TOUR["MOD-TOUR-SPOTLIGHT (es/en/zh)"] --> DID
+  OBF["PROC-OFUSCACION-CLIENTE (/didaktikos-prod)"] --> DID
+  GOB["REG-GOBERNANZA-4ARCHIVOS"] --> LOG["DOC-LOGICA-NEGOCIO (logica.md)"]
+  GOB --> FS["DOC-FALLAS-SOLUCIONES (fallas_y_soluciones.md)"]
+  LOG --> DID
+  FS --> OBF
+```
+
 ## 4 · Cadenas de inferencia
 
 Estas rutas no las muestra ningún nodo aislado; son el valor del grafo.
@@ -2089,6 +2152,7 @@ vacíos que el material chino no explicita.
 | Clúster O | G14 (nuevo) | **Gestión del vehículo y electrónica de potencia**: VCU, energía, PDU, AT, OBC, carga rápida y CC/CC (F72–F78) |
 | Clúster P | G14 (nuevo) | **Evaluación**: banco de reactivos, polaridad, imágenes y validación |
 | Clúster Q | G14 (nuevo) | **Diagnóstico**: base de fallas, AMEF, árboles y reglas del sistema experto |
+| Clúster R | G14 (nuevo) | **Plataforma v2.6–v2.9 y Gobernanza**: MariaDB 112 tablas, Eval v2, Profesor QR, Escáner/Osciloscopio, BEV v2, Wiki v3, Tour, Ofuscación y 4 archivos núcleo |
 | Clúster P | G14 (nuevo) | **Evaluación**: banco de 145 reactivos, polaridad, imágenes, dinámicas y validación |
 
 **Nodos que G14 redefine con más detalle:** `CMP-BMS`, `CMP-PDU`, `CMP-OBC`, `CMP-DCDC`, `CMP-VCU`, `CON-SOC`, `CON-CRATE`, `MAT-LFP`, `MAT-NCM`, `TEC-BLADE`, `CON-FUGA-TERMICA`. En caso de conflicto, **prevalece la fuente citada más específica** (F30/F31 para el vehículo y la batería; F35/F36 para el BMS y su versión didáctica).
@@ -2168,6 +2232,8 @@ vacíos que el material chino no explicita.
 - Especialidades: [`Analisis_NEV/grafos/11_especialidades.md`](../Analisis_NEV/grafos/11_especialidades.md)
 - Normatividad: [`Analisis_NEV/grafos/12_normatividad.md`](../Analisis_NEV/grafos/12_normatividad.md)
 - Propuesta ISIC: [`Analisis_NEV/grafos/13_embebidos.md`](../Analisis_NEV/grafos/13_embebidos.md)
-- Documento narrativo hermano: [`Conocimiento_acumulado.md`](Conocimiento_acumulado.md) — §21 plataforma, §22 licenciamiento, §23 mapas
+- Documento narrativo hermano: [`Conocimiento_acumulado.md`](Conocimiento_acumulado.md) — §21 plataforma, §22 licenciamiento, §23 mapas, §47–§49
+- Lógica de negocio canónica: [`logica.md`](logica.md)
+- Bitácora técnica de fallas y soluciones: [`fallas_y_soluciones.md`](fallas_y_soluciones.md)
 - Datos y verificación: [`Analisis_NEV/03_datos.md`](../Analisis_NEV/03_datos.md)
 - Calidad del corpus: [`Analisis_NEV/04_calidad.md`](../Analisis_NEV/04_calidad.md)

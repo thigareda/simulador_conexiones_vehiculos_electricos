@@ -1,0 +1,67 @@
+# Fallas y Soluciones Técnicas · Bitácora Operativa de Didaktikos
+
+> **Archivo núcleo 3 de 4** del `Conocimiento acumulado` de Didaktikos (junto con [`Conocimiento_acumulado.md`](Conocimiento_acumulado.md), [`Conocimiento_acumulado_grafos.md`](Conocimiento_acumulado_grafos.md) y [`logica.md`](logica.md)).
+> **Aclaración importante:** Este documento registra **fallas técnicas, de arquitectura, despliegue, build y entorno del proyecto Didaktikos** y sus soluciones verificadas. No sustituye a [`fallas_y_soluciones.json`](fallas_y_soluciones.json), que es el **catálogo AMEF de 114 fallas automotrices** usado por el sistema experto de diagnóstico (`site/diag/` y `escaner/`).
+> **Versión:** 1.0 · **Actualizado:** 25-12-2026 · **Regla:** Actualizar tras cada ejecución de prompt que descubra o resuelva incidencias y sincronizar en `Conocimiento acumulado/` y `Simulador/Conocimiento acumulado/`.
+
+---
+
+## 1 · Base de Datos y Migraciones (MariaDB)
+
+| ID | Módulo | Síntoma / Error exacto | Causa raíz | Solución verificada | Qué NO hacer |
+|---|---|---|---|---|---|
+| `FS-001` | MariaDB / Local | `Unexpected auth response packet: 0xfe` al conectar `MariaPool` a `127.0.0.1:3306` en Windows local | El puerto `3306` local corre MySQL `8.0.43` (`caching_sha2_password`), no el túnel SSH al contenedor MariaDB `12.3.4` (`simulador_vehiculos_nuevas_energias`) | Abrir túnel SSH hacia el servidor o ejecutar el SQL dentro del contenedor con `docker exec -i simulador_vehiculos_nuevas_energias mariadb ...` | Asumir que `127.0.0.1:3306` en Windows siempre es el servidor de producción |
+| `FS-002` | Wiki / MariaDB | En producción HTTPS (`didaktikos.com.mx/wiki/`) solo aparecen 12 artículos viejos aunque `wiki-data.js` ya tiene 29 | `wiki.js` prioriza `GET /api/v1/wiki/articles/:code` desde MariaDB sobre el payload offline `wiki-data.js` | Aplicar la migración aditiva e idempotente `BDD Design/12_migracion_wiki_v3.sql` (`sync-wiki-db.mjs --emit-sql` / `--apply`) tras respaldo `mariadb-dump` | Editar `wiki-data.js` a mano o borrar `wiki_article_versions` previas |
+| `FS-003` | Migraciones SQL | Riesgo de pérdida de datos o ruptura del banco v1 / usuarios en producción | Ejecutar DDL destructivo (`DROP TABLE`, `TRUNCATE`) sin respaldo ni bandera | Usar siempre migraciones aditivas e idempotentes (`CREATE TABLE IF NOT EXISTS`, `ON DUPLICATE KEY UPDATE`), respaldo `mariadb-dump --single-transaction` y `feature_flags` (ej. `eval_banco_v2`) | Aplicar cambios de esquema sin respaldo ni plan de rollback |
+| `FS-004` | API Node / SQL | Vulnerabilidad de inyección SQL o errores por comillas | Concatenar cadenas en consultas SQL | Usar exclusivamente consultas parametrizadas con `?` en `api/lib/mariadb-client.mjs` | Interpolar entradas de usuario en SQL |
+
+---
+
+## 2 · Frontend, CSP, Seguridad y Modo Offline (`file://`)
+
+| ID | Módulo | Síntoma / Error exacto | Causa raíz | Solución verificada | Qué NO hacer |
+|---|---|---|---|---|---|
+| `FS-005` | Nginx / HTML | Consola bloquea scripts o handlers (`Refused to execute inline script`) | Política CSP estricta `script-src 'self'` de Nginx | Mantener `0` bloques `<script>` inline y `0` atributos `onclick=`/`onerror=`/`style=` inline en todos los HTML; usar `addEventListener` desde JS externo (`site/js/session-gate.js`) | Introducir `<script>` inline, `eval()`, `new Function()` o CDNs (`cdn.tailwindcss.com`, Lottie, GSAP) |
+| `FS-006` | Offline `file://` | `CORS policy` bloquea `fetch()` al abrir HTML directo desde disco | Los navegadores restringen `fetch()` entre archivos `file://` | Empaquetar corpus en scripts clásicos (`wiki-data.js`, `notes_data.js`), usar bundles IIFE en Vite (`SimuCANBus`, `escaner`, `eprix.bundle.js`) y `localStorage` como fallback | Exigir `fetch()` de JSON en runtime para que funcione el modo offline |
+| `FS-007` | Nginx / Medios | `HTTP 404` o `403` en imágenes de evaluación (`/media/eval/`) o wiki (`/media/wiki/`) | Nginx bloquea `Conocimiento acumulado/` (`403`) y no sirve nuevas carpetas sin `location` dedicado; además `add_header` en un `location` hijo sobreescribe las cabeceras del bloque `server` | Publicar medios curados en `site/media/eval/` y `site/media/wiki/`, configurar alias en Nginx (`docs/nginx-eval-v2.conf.example`, `docs/nginx-wiki-media.conf.example`), repetir `Content-Security-Policy` con `img-src 'self' data:;` y validar con `nginx -t` | Exponer `Conocimiento acumulado/` directamente en Nginx u olvidar `CSP` dentro del bloque `location` |
+| `FS-008` | Eval v2 / Escáner | Posible trampa o filtración de respuestas en Modo Examen | Enviar claves de respuesta al navegador o guardar falla oculta en DOM/`localStorage`/consola | Mantener evaluación 100 % en servidor (`eval-bank-v2.mjs`); nunca enviar `perQuestion`/`scorePct` si `released === false`; mantener opaco el estado de examen en `escaner/` y no auto-lanzar Tour en `exam_4`/`exam_10` | Calificar exámenes en el cliente o imprimir DTC ocultos en consola |
+| `FS-009` | Tour / DOM | Riesgo XSS o reflows lentos en overlay Spotlight | Uso de `innerHTML` con textos dinámicos o `box-shadow: 9999px` / `width` animado | Construir DOM con `createElement` + `textContent`, usar recorte SVG + `transform: scaleX()` a 60 FPS y delegación única `[data-tour-launch]` | Inyectar HTML sin sanear o duplicar listeners por botón |
+
+---
+
+## 3 · Vite 6, Bundles IIFE y Ofuscación de Cliente
+
+*(Consolidado con [`LOG_ofuscacion_que_funciona_y_que_no.md`](LOG_ofuscacion_que_funciona_y_que_no.md) tras la auditoría y ejecución en servidor Linux del 25-12-2026).*
+
+| ID | Módulo | Síntoma / Error exacto | Causa raíz | Solución verificada | Qué NO hacer |
+|---|---|---|---|---|---|
+| `FS-010` | Ofuscación / Eval | Rompe motor de evaluación en servidor y `verify-site.mjs` | Ofuscar `eval/data/bank.js` y `dynamic.js` (leídos por `api/lib/eval-bank.mjs` en `node:vm`, bloqueados `403` en Nginx) o correr `verify-site.mjs` sobre `eval/eval.js` ofuscado (usa regex `t("clave")`) | Excluir `eval/data/*`, `eval/config.js` y `api/`; correr `verify-site.mjs` sobre `/var/www/simulador` claro y publicar ofuscado en `/var/www/didaktikos-prod` | Ofuscar en bloque `eval/**/*.js` o sobrescribir la fuente clara in-place |
+| `FS-011` | Vite 6 / Rollup 4 | `rollup-plugin-obfuscator` falla en `SimuCANBus/` y `escaner/` | Incompatibilidad con Rollup 4 integrado en Vite `6.3.5` | Usar plugin Rollup propio `didaktikosSrcObfuscatorPlugin` (`enforce: 'post'`) filtrando únicamente `/src/` (excluye `node_modules`) | Ofuscar el `.bundle.js` IIFE final completo (infla y ofusca ~190 KB+ de React 19 y `lucide-react` MIT) |
+| `FS-012` | Vite 6 / esbuild | `grep -c "_0x"` devuelve `0` sobre `simucanbus.bundle.js` o `escaner.bundle.js` ya ofuscados | Tras el hook `transform`, esbuild minifica y renombra identificadores `_0x...` a nombres cortos (`Fl`, `$n`, `bn`) | Verificar ofuscación en bundles Vite buscando rotaciones `stringArray` (`.push(...shift())`, `38` en SimuCANBus, `42` en Escáner) y cabecera SPDX en `generateBundle` | Asumir que la ofuscación falló solo por ausencia del patrón `_0x` |
+| `FS-013` | Ofuscación / Física | Degradación extrema de rendimiento (~20 s → >300 s) o ruptura de globales/CSP | Activar `controlFlowFlattening`, `deadCodeInjection`, `selfDefending`, `debugProtection` o `renameGlobals` | Mantener configuración conservadora en `ofuscacion.config.mjs`: `controlFlowFlattening: false`, `selfDefending: false`, `debugProtection: false`, `renameGlobals: false`, `renameProperties: false`, `transformObjectKeys: false`; validar con `vm.Script` + `0` `eval()`/`new Function()` | Activar transformaciones agresivas en simuladores de física o scripts clásicos con globales `window.*` |
+| `FS-014` | Ofuscación / Datos | Inflado 3–5× de tamaño y ruptura de `verify-site.mjs` (`wikiData.includes`) | Ofuscar diccionarios i18n, Markdown o tablas de datos (`i18n.js`, `site-i18n.js`, `tour-i18n.js`, `wiki-data.js`, `notes_data.js`, `circuits.generated.js` — 74 % de `eprix.bundle.js`, `data.js`, `battery_data.js`, `vendor/`) | Mantener lista `EXCLUDE_FROM_OBFUSCATION` explícita y ofuscar solo los `32` archivos núcleo (`OBFUSCATE_ALLOWLIST`) | Ofuscar archivos de datos, traducciones o `web/js/vendor/chart.umd.js` |
+| `FS-015` | Ofuscación / E-Prix | `smoke.eprix.test.mjs` falla al llamar `assemblePack()` sobre `eprix.bundle.js` | `eprix.bundle.js` es una IIFE cerrada que solo expone `global.initEPrix` | Probar `assemblePack` sobre la fuente (`node --test web/eprix/tests/*.test.mjs`) y probar `global.initEPrix` + SPDX + cero `eval()` en `smoke-obfuscated.mjs` | Intentar importar helpers internos desde una IIFE ya empaquetada |
+| `FS-016` | Ofuscación / Licencia | Desaparece la cabecera `SPDX-License-Identifier` | `javascript-obfuscator` elimina comentarios por defecto | Prepender automáticamente `/*! SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0 \| Didaktikos */` en `obfuscate-client.mjs` y `generateBundle` | Publicar bundles sin atribución SPDX (§22.4) |
+| `FS-017` | Despliegue / Rutas | Enlaces rotos entre módulos o ruta web equivocada (`/var/www/simulador` vs `/var/www/didaktikos`) | Publicar solo `dist-web/` rompe rutas relativas hermanas (`../site/`, `../wiki/`, `../eval/`, `../profesor/`, `../SimuCANConnect/`) y la ruta activa puede variar por entorno | Detectar siempre la raíz real desde `/etc/nginx/sites-enabled/` y publicar un staging espejo completo vía `rsync` | Publicar subcarpetas parciales o asumir rutas sin comprobar Nginx |
+
+---
+
+## 4 · Internacionalización (`i18n`), Simuladores y Física
+
+| ID | Módulo | Síntoma / Error exacto | Causa raíz | Solución verificada | Qué NO hacer |
+|---|---|---|---|---|---|
+| `FS-018` | i18n / QA | `verify-site.mjs` falla por claves desalineadas o textos fijos en español | Añadir texto en HTML/JS sin registrar la clave en los 3 idiomas (`es`, `en`, `zh`) | Sincronizar siempre `es === en === zh` en `web/js/i18n.js`, `site/js/site-i18n.js`, `site/js/tour-i18n.js`, `escaner/src/i18n.ts` y `SimuCANBus/src/i18n/translations.ts`, usando `localStorage.simulador_lang` y `sim:langchange` | Hardcodear cadenas de UI en un solo idioma |
+| `FS-019` | Física / E-Prix y Escáner | Resultados irreproducibles, datos aleatorios incoherentes o física dependiente de FPS | Usar `Math.random()`, `dt` variable del frame o `getPointAtLength()` por frame | Usar PRNG sembrado (`mulberry32`), paso fijo `dt = 1/120 s` con acumulador, LUT precalculada (`circuits.generated.js`) y tabla de acoplamiento determinista falla→PIDs→DTC | Simular física con delta real del frame o datos aleatorios sin acoplamiento |
+| `FS-020` | Rigor de corpus | Inconsistencias técnicas (ej. afirmar que F31 contiene LTO o que el freno regenerativo detiene el auto solo) | Suponer datos sin verificar `Conocimiento_acumulado.md` y `Conocimiento_acumulado_grafos.md` | Consultar la jerarquía de verdad, etiquetar parámetros externos como **Confianza C** sin cita falsa y recalcular conteos (`n_nodos`, `n_aristas`, tests) en cada entrega | Copiar cifras de informes anteriores o citar anclas `[F#·s##]` inexistentes |
+
+---
+
+## 5 · Entorno Windows, Codificación, Medios y Conocimiento Acumulado
+
+| ID | Módulo | Síntoma / Error exacto | Causa raíz | Solución verificada | Qué NO hacer |
+|---|---|---|---|---|---|
+| `FS-021` | Windows / PowerShell | Caracteres corruptos / mojibake (`Ã¡`, `Ã±`, `â€”`) o BOM UTF-8 | Tuberías PowerShell 5.1 (`Get-Content ... \| Set-Content ...`) usan ANSI/CP1252 por defecto; `node -e` con comillas dobles falla en PS 5.1 | Usar Python con `encoding="utf-8"` o Node `fs` (entrada vía stdin `@' ... '@ \| python -`); validar ausencia de BOM y mojibake | Unir o reescribir archivos multilingües (`es`/`zh`) con tuberías PowerShell |
+| `FS-022` | Windows / Node | `PSSecurityException` al correr `npm` o desaparición de binarios `.exe` de `esbuild` | ExecutionPolicy bloquea `npm.ps1`; Google Drive en `"Mi unidad"` puede bloquear/retirar `.exe` recién extraídos en `node_modules` | Usar `npm.cmd` en Windows local (o compilar en servidor Linux) y definir `ESBUILD_BINARY_PATH` fuera de Google Drive si se compila en Windows | Suponer disponibilidad de `pnpm` o `escaner/node_modules` en local |
+| `FS-023` | Medios / Imágenes | `cv2.imread` devuelve `None` o imágenes `.emf`/`.wmf` no cargan en navegador | OpenCV falla con rutas Windows con espacios/acentos; navegadores no renderizan `.emf`/`.wmf` | Leer/guardar siempre con `PIL.Image` (`quality=88..95, subsampling=0`, `Image.verify()`), filtrar `.emf`/`.wmf`/iconos/plantillas y deduplicar por `sha1` (`curate-wiki-images.py`) | Usar `cv2.imread`/`cv2.imwrite` en rutas de Google Drive o incrustar `.emf`/`.wmf` |
+| `FS-024` | Conocimiento acumulado | Divergencia silenciosa entre `Conocimiento acumulado/` (raíz) y `Simulador/Conocimiento acumulado/` | Editar solo una copia sin replicar cambios a la copia hermana | Reconciliar siempre ambas carpetas al cerrar cada tarea y comprobar igualdad de hash/tamaño en los 4 archivos núcleo | Dejar desfasada la copia dentro de `Simulador/Conocimiento acumulado/` |
+| `FS-025` | Hotspots / Visión | Coordenadas de `image_hotspot` imprecisas o leyendas incompletas en fotos de laboratorio | Modelos sin entrada visual no pueden medir cajas envolventes ni describir fotografías reales | Verificar coordenadas normalizadas `0–1` y pies de foto exclusivamente con un modelo con capacidad de visión | Estimar coordenadas de hotspots a ciegas sin inspeccionar la imagen |

@@ -3818,3 +3818,71 @@ texto, mismas notas, mismas imágenes) y se movieron a `_work/_papelera_20261207
 - **Auditoría de `OFUSCACION_PLAN.md`:** La ofuscación del JS de cliente en Didaktikos es **realizable**, pero el plan original contenía errores críticos que habrían roto la evaluación en servidor (`eval/data/*` leído en `node:vm`), `tools/verify-site.mjs` (regex sobre `eval/eval.js` y `wiki-data.js`), los bundles IIFE de Vite 6 (`SimuCANBus` y `escaner` embeben React 19 + `lucide-react`), `smoke.eprix.test.mjs` (`assemblePack` no es público fuera de la IIFE de `eprix.bundle.js`) y las cabeceras SPDX (§22.4).
 - **Bitácora técnica:** Ver [`LOG_ofuscacion_que_funciona_y_que_no.md`](LOG_ofuscacion_que_funciona_y_que_no.md) con matriz completa de prácticas seguras vs incompatibles (CSP `script-src 'self'`, `controlFlowFlattening: false`, `selfDefending: false`, `renameGlobals: false`, exclusión de datos/i18n/vendor/`api/`/`eval/data/`).
 - **Paquete autocontenido para servidor:** Empaquetado en `Simulador/Prompts servidor/` (`PROMPT_ofuscacion_servidor.md`, `ofuscacion/ofuscacion.config.mjs`, `obfuscate-client.mjs`, `smoke-obfuscated.mjs`, `refs/` y `MANIFIESTO_OFUSCACION.sha256`) con lista blanca explícita (`32` archivos núcleo + `22` animaciones wiki opcionales). El borrador local `Simulador/OFUSCACION_PLAN.md` fue retirado tras consolidar su información.
+---
+
+## 49 · Consolidación integral de prompts, plataforma Didaktikos v2.6–v2.9 y gobernanza de 4 archivos (25-12-2026)
+
+Se auditaron y consolidaron los **30 archivos** de `Prompts/` (`28` `.md` + `2` `.pdf`) y los **19 archivos raíz + 8 subcarpetas (`170` anexos)** de `Simulador/Prompts servidor/`. Todo el conocimiento operativo, arquitectónico, pedagógico y de negocio quedó cristalizado en los **4 archivos núcleo sincronizados** (`Conocimiento_acumulado.md`, `Conocimiento_acumulado_grafos.md`, `fallas_y_soluciones.md` y `logica.md`), en las reglas del repositorio (`Simulador/GEMINI.md` y `GEMINI.md`) y en las skills de desarrollo de Didaktikos.
+
+### 49.1 Módulos y capacidades consolidadas en Didaktikos (`v2.6–v2.9`)
+
+- **Base de datos relacional (`BDD Design/02..12`):** MariaDB `12.3.4` (`simulador`, `InnoDB`, `utf8mb4_unicode_ci`), **112 tablas únicas** cubriendo identidad/RBAC multi-universidad, cursos/wiki versionada, evaluaciones v1/v2, piloto psicométrico (`09_piloto_psicometrico.sql`), diagnóstico AMEF (`10_diagnostico.sql`, 12 tablas + 2 vistas), escáner OBD-II (`11_escaner_obd.sql`, 6 tablas), simulaciones, gamificación y planes/asientos institucionales.
+- **Evaluación v2/v3 y Panel Profesor (`eval/`, `profesor/`, `unirse.html`):** Calificación **100 % en servidor** (`api/lib/eval-bank-v2.mjs`, bandera `eval_banco_v2`), `257` reactivos en 5 tipos (`multiple_choice`, `negative_choice` ~30 %, `matching_columns`, `image_hotspot`, `scenario_branching`), temporizador `30 s`, auto-registro docente multi-universidad, grupos con enlaces y **códigos QR locales** (`qrcode-svg.js`) donde cada alumno fija su propia contraseña inicial.
+- **Piloto psicométrico y Sistema Experto AMEF (`eval/piloto.html`, `site/diag/`):** `5` formas balanceadas (`A–E`, `api/lib/piloto-routes.mjs`) y catálogo de `114` fallas AMEF (`fallas_y_soluciones.json`, `api/lib/diag-routes.mjs`) con árbol de decisión interactivo (`arbol.html`), fichas y editor con RBAC (`profesor_evaluador` / `admin_global`).
+- **Escáner OBD-II/UDS + Osciloscopio 4CH + Analizador CAN (`escaner/dist/`):** Stack React 19 + TS 5.8 + Vite 6 IIFE sobre un estado único `SimState` determinista (sin `Math.random()`), tabla de acoplamiento falla→PIDs→DTC→MIL, ciclo de vida DTC real (Clear DTC sin reparar deja código permanente modo `0A`), Modo Examen opaco (`exam_4`/`exam_10`) y 10 prácticas de osciloscopio 4CH (incluyendo reflexión/*ringing* en terminación abierta de `120 Ω`).
+- **Interfaz panorámica BEV v2 (`web/img/bev_v2/`, `web/css/bev_wiring_v2.css`):** Escena `16:9` (`1920×1080`) con `16` componentes isométricos RGBA sin fondo, `39` bornes, `22` conexiones eléctricas, coche translúcido X-Ray y modo guiado CSP-safe.
+- **Tour interactivo Spotlight y auditoría trilingüe (`site/js/tour-engine.js`, `verify-site.mjs`):** Botón visible `[data-tour-launch]` por simulador con delegación única, recorte SVG 60 FPS, `220` claves `es`/`en`/`zh` en `tour-i18n.js`, persistencia en `user_preferences.extra_ui_settings_json` (y `localStorage` offline), y paridad `es === en === zh` verificada en `18` rutas HTML (`359` claves `site-i18n.js`, `0` problemas).
+- **Ofuscación en producción Linux (`25-12-2026`):** Fuente clara intacta en `/var/www/simulador`, build aislado en `/opt/didaktikos-obf/`, publicación ofuscada activa en `/var/www/didaktikos-prod` (`32/32` scripts núcleo + bundles Vite `SimuCANBus`/`escaner` filtrados solo a `/src/` vía `didaktikosSrcObfuscatorPlugin` con banner SPDX y `0` `eval()`/`new Function()`). Scripts preservados en `Simulador/tools/ofuscacion/`.
+- **Gobernanza de 4 archivos núcleo:** Queda establecida como regla obligatoria (`Simulador/GEMINI.md`) que **toda ejecución de prompt** actualice y sincronice los 4 archivos de `Conocimiento acumulado/`: `Conocimiento_acumulado.md`, `Conocimiento_acumulado_grafos.md`, `fallas_y_soluciones.md` y `logica.md`.
+
+### 49.2 Matriz de trazabilidad de prompts absorbidos (`49` fuentes → `100 %` cubiertas)
+
+| Origen | Archivo | Destino principal | Estado |
+|---|---|---|---|
+| `Prompts/` | `Generador de base de datos.md` | `logica.md` §1–§3,§8 · `BDD Design/02..05` · `G14` | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_actualizacion_diapositivas_imagenes_banco_v1.md` | `Conocimiento_acumulado.md` §40–§45 · `fallas_y_soluciones.md` `FS-023` | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_actualizacion_imagenes_diapositivas_v1.md` | `Conocimiento_acumulado.md` §34 · `didaktikos-wiki-curacion` | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_actualizacion_wiki_y_animaciones_v3.md` | `Conocimiento_acumulado.md` §47 · `logica.md` §7 · `didaktikos-wiki-*` | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_actualizar_conocimiento_nuevas_diapositivas.md` | `Conocimiento_acumulado.md` §38–§40 · `fallas_y_soluciones.md` `FS-024` | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_actualizar_conocimiento_nuevas_diapositivas_v2.md` | `Conocimiento_acumulado.md` §41–§45 · `fallas_y_soluciones.md` `FS-024` | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_actualizar_conocimiento_nuevas_diapositivas_v3.md` | `Conocimiento_acumulado.md` §46 · `Anexo E` | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_antigravity_banco_v2.md` | `logica.md` §4 · `fallas_y_soluciones.md` `FS-007,FS-008` | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_antigravity_eval_v2_y_profesor.md` | `logica.md` §2–§4 · `BDD Design/08,09` · `G14` | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_banco_preguntas_v3.md` | `logica.md` §4 · `banco_preguntas.json` (`257` ítems) | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_canbus_sim_mejorado.md` | `logica.md` §5 · `SimuCANBus/` · `G14` Clúster M | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_despliegue_migracion_12_wiki_v3.md` | `logica.md` §7 · `fallas_y_soluciones.md` `FS-002` · `didaktikos-bdd-y-migraciones` | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_diapositivas_didacticas_mejorado.md` | `Conocimiento_acumulado.md` §15–§20 · `.agents/skills/` | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_EPrix_mejorado.md` | `logica.md` §5 · `fallas_y_soluciones.md` `FS-019,FS-020` · `web/eprix/` | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_fallas_y_soluciones_AMEF.md` | `logica.md` §6 · `fallas_y_soluciones.json` (`114` fallas) | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_landing_simulador_mejorado.md` | `logica.md` §1,§8 · `index.html`, `hub.html`, `site-i18n.js` | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_nueva_interfaz_cableado_bev_v2.md` | `logica.md` §5 · `web/img/bev_v2/`, `web/css/bev_wiring_v2.css` | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_renombrado_diapositivas_mejorado.md` | `Conocimiento_acumulado.md` Anexo E | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_renombrado_diapositivas_v2.md` | `Conocimiento_acumulado.md` Anexo E | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_renombrado_diapositivas_v3.md` | `Conocimiento_acumulado.md` Anexo E | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_restauracion_imagenes_v3.md` | `fallas_y_soluciones.md` `FS-023` · `.agents/skills/` | `[CONSOLIDADO]` |
+| `Prompts/` | `PROMPT_revision_vision_hotspots_fotos.md` | `fallas_y_soluciones.md` `FS-025` · `banco_preguntas.json` | `[CONSOLIDADO]` |
+| `Prompts/` | `Prompt_Simulador_LAUNCH_CRP919_Expert.pdf` | `logica.md` §5 · `escaner/` (superado por spec v1) | `[SUPERADO]` |
+| `Prompts/` | `PROMPT_Simulador_LAUNCH_CRP919_Expert_mejorado.md` | `logica.md` §5 · `fallas_y_soluciones.md` `FS-008,FS-019` · `escaner/` | `[IMPLEMENTADO]` |
+| `Prompts/` | `prompt_simulador_pista_carreras.pdf` | `logica.md` §5 · `web/eprix/` (equivalente PDF de E-Prix v2) | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_traduccion_libros_mejorado.md` | `.agents/skills/traduccion*` · `Conocimiento_acumulado.md` §33 | `[SUPERADO]` |
+| `Prompts/` | `PROMPT_traduccion_libros_v4.md` | `.agents/skills/traduccion*` · `Conocimiento_acumulado.md` §33 | `[CONSOLIDADO]` |
+| `Prompts/` | `PROMPT_uniformizar_didacticas_imagenes.md` | `.agents/skills/diapositivas*` · `Conocimiento_acumulado.md` §45 | `[CONSOLIDADO]` |
+| `Prompts/` | `PROMPT_verificar_wiki_y_animaciones_v3.md` | `Conocimiento_acumulado.md` §47 · `didaktikos-wiki-animaciones` | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_vision_gemini_antigravity.md` | `fallas_y_soluciones.md` `FS-025` | `[CONSOLIDADO]` |
+| `Prompts servidor/` | `PROMPT_actualizacion_banco_preguntas_v3.md` | `logica.md` §4 · `didaktikos-bdd-y-migraciones` | `[IMPLEMENTADO]` |
+| `Prompts servidor/` | `PROMPT_antigravity_piloto_y_sistema_experto.md` | `logica.md` §4,§6 · `BDD Design/09,10` · `api/lib/piloto-routes.mjs` | `[IMPLEMENTADO]` |
+| `Prompts servidor/` | `PROMPT_antigravity_sistema_experto_fallas.md` | `logica.md` §6 · `BDD Design/10` · `api/lib/diag-routes.mjs` | `[IMPLEMENTADO]` |
+| `Prompts servidor/` | `PROMPT_auditoria_global_i18n_3_idiomas.md` | `logica.md` §8 · `fallas_y_soluciones.md` `FS-018` · `didaktikos-i18n-y-qa` | `[IMPLEMENTADO]` |
+| `Prompts servidor/` | `PROMPT_boton_tour_simuladores_didaktikos.md` | `logica.md` §8 · `fallas_y_soluciones.md` `FS-009` | `[IMPLEMENTADO]` |
+| `Prompts servidor/` | `PROMPT_despliegue_migracion_12_wiki_v3.md` | `logica.md` §7 · `fallas_y_soluciones.md` `FS-002` | `[IMPLEMENTADO]` |
+| `Prompts servidor/` | `PROMPT_despliegue_migracion_eval_v2_profesor.md` | `logica.md` §3,§4 · `didaktikos-bdd-y-migraciones` | `[IMPLEMENTADO]` |
+| `Prompts servidor/` | `PROMPT_escaner_obd_servidor.md` | `logica.md` §5 · `escaner/` · `11_escaner_obd.sql` | `[SUPERADO]` |
+| `Prompts servidor/` | `PROMPT_escaner_obd_servidor_mejorado.md` | `logica.md` §5 · `escaner/` · `11_escaner_obd.sql` | `[IMPLEMENTADO]` |
+| `Prompts servidor/` | `PROMPT_escaner_obd_v1_especificacion.md` | `logica.md` §5 · `escaner/` | `[IMPLEMENTADO]` |
+| `Prompts servidor/` | `PROMPT_nueva_interfaz_cableado_bev_v2.md` | `logica.md` §5 · `web/img/bev_v2/` · `docs/bev_v2/bev_wiring_v2_spec.json` | `[IMPLEMENTADO]` |
+| `Prompts servidor/` | `PROMPT_ofuscacion_servidor.md` | `Conocimiento_acumulado.md` §48 · `fallas_y_soluciones.md` `FS-010..FS-017` · `tools/ofuscacion/` | `[IMPLEMENTADO]` |
+| `Prompts servidor/` | `PROMPT_osciloscopio_4ch_didaktikos.md` | `logica.md` §5 · `escaner/src/` | `[IMPLEMENTADO]` |
+| `Prompts servidor/` | `PROMPT_tour_interactivo_simuladores_didaktikos.md` | `logica.md` §8 · `site/js/tour-engine.js`, `tour-i18n.js` | `[IMPLEMENTADO]` |
+| `Prompts servidor/` | `README_BEV_V2_SERVIDOR.md` + `MANIFIESTO_BEV_V2.sha256` + maqueta `.jpeg` | `docs/bev_v2/` + `web/img/bev_v2/` | `[IMPLEMENTADO]` |
+| `Prompts servidor/` | `README_ESCANER_SERVIDOR.md` + `MANIFIESTO_ESCANER.sha256` | `escaner/` + `BDD Design/11_escaner_obd.sql` | `[IMPLEMENTADO]` |
+| `Prompts servidor/` | `README_DESPLIEGUE.md` + `MANIFIESTO_OFUSCACION.sha256` + `ofuscacion/*` | `tools/ofuscacion/` + `didaktikos-despliegue-y-ofuscacion` | `[IMPLEMENTADO]` |
