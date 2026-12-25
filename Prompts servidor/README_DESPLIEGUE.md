@@ -54,3 +54,17 @@ Paquete autocontenido para actualizar `bevWiring` al diseño panorámico 16:9 (`
 - `assets/bev_v2/fallbacks/`: 13 iconos originales de respaldo.
 - `assets/bev_v2/interfaz-bev-v2-maqueta.webp` y `hoja_contacto_sprites.png`: referencia visual y auditoría de recortes.
 - `tools/extract-bev-v2-sprites.py` y `MANIFIESTO_BEV_V2.sha256`: extractor reproducible y verificación SHA-256.
+
+
+---
+
+## Ofuscación Segura de Cliente (`v1.0 · 2026-12-25`)
+
+Paquete autocontenido para ofuscar únicamente la lógica JavaScript de cliente en el servidor (`https://didaktikos.com.mx`), preservando CSP `script-src 'self'`, `file://`, licencias SPDX y `api/`/`eval/data/` intactos:
+
+- `PROMPT_ofuscacion_servidor.md`: prompt maestro `P0–P8` listo para pegar en SSH/Antigravity del servidor (detecta raíz real desde Nginx, build aislado fuera de `SITE_ROOT`, staging espejo completo, smoke y rollback).
+- `ofuscacion/README_OFUSCACION_SERVIDOR.md`: guía rápida e inventario.
+- `ofuscacion/ofuscacion.config.mjs`: configuración segura (`javascript-obfuscator`), banner SPDX, lista blanca (`32` núcleo + `22` animaciones opcionales) y exclusiones obligatorias.
+- `ofuscacion/obfuscate-client.mjs` y `ofuscacion/smoke-obfuscated.mjs`: motor con `vm.Script`/CSP check y prueba de humo sobre artefactos ofuscados.
+- `ofuscacion/LOG_ofuscacion_que_funciona_y_que_no.md` y `ofuscacion/refs/`: bitácora empírica (sincronizada con `Conocimiento acumulado/`) y snapshots de referencia.
+- `MANIFIESTO_OFUSCACION.sha256`: huellas SHA-256 de verificación.
