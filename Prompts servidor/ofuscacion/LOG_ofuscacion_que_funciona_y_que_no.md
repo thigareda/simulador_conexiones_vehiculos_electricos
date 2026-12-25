@@ -51,4 +51,19 @@
 | `node tools/verify-site.mjs` | ✅ `0` problemas | `18` páginas HTML, `359` claves `site-i18n`, `220` `tour-i18n`, `29` artículos Wiki |
 | `node tests/battery_validation.test.mjs` | ✅ `48/48 PASS` | Todos los casos `V1–V7` coinciden con §12 |
 | `node --test web/eprix/tests/*.test.mjs` | ✅ `15/15 PASS` | `AC-01`..`AC-09`, `AC-13`..`AC-15` en verde (spread `26.68 %`) |
-| Ofuscación real en servidor Linux | ⏳ Pendiente de ejecución en servidor | Ejecutar con `Prompts servidor/PROMPT_ofuscacion_servidor.md` y anexar resultados aquí |
+| Ofuscación real en servidor Linux | ✅ Ejecutada y publicada (`25-12-2026`) | Publicada en `/var/www/didaktikos-prod` con fuente clara intacta en `/var/www/simulador` |
+
+---
+
+## 4 · Ejecución en servidor Linux (25-12-2026)
+
+| Rubro | Resultado verificado |
+|---|---|
+| **Arquitectura de despliegue** | Fuente clara intacta en `/var/www/simulador` (`didaktikos-api` sin cambios); build aislado en `/opt/didaktikos-obf/`; publicación activa en `/var/www/didaktikos-prod` vía Nginx (`/etc/nginx/sites-available/simulador`, respaldo en `simulador.bak.pre-obf`) |
+| **Scripts cliente planos + E-Prix (`P3`)** | **32/32** archivos de `OBFUSCATE_ALLOWLIST` ofuscados con banner SPDX, prefijo `dk_*_0x...` y `0` `eval()`/`new Function()`. Total: **931.9 KB → 914.4 KB** raw (`0.98×`) y **218.7 KB → 265.9 KB** gzip (`1.22×`). `eprix.bundle.js`: `411 475 B → 249 548 B`. Animaciones Wiki opcionales: `0/22` (modo por defecto) |
+| **Vite 6 + React 19 (`P4`)** | Plugin Rollup propio `didaktikosSrcObfuscatorPlugin` (`enforce: 'post'`) filtrando solo `/src/` (excluye `node_modules`) + banner SPDX en `generateBundle`. `simucanbus.bundle.js`: `333.6 KB → 357.3 KB` (`38` arreglos de cadenas rotados); `escaner.bundle.js`: `323.3 KB → 345.3 KB` (`42` arreglos rotados) |
+| **Exclusiones y backend** | **13/13** exclusiones (`eval/data/*`, `eval/config.js`, `vendor/`, `i18n`, `wiki-data.js`, `circuits.generated.js`) idénticas al fuente claro; `diff -rq` en `api/` sin cambios |
+| **Smoke test y producción (`P5`/`P7`)** | `smoke-obfuscated.mjs --dir /var/www/didaktikos-prod`: **4/4 OK**. En `https://didaktikos.com.mx`: **HTTP 200** + CSP `script-src 'self'` en `battery_physics.js`, `eprix.bundle.js`, `simucanbus.bundle.js` y `escaner.bundle.js`; **HTTP 403** en `/eval/data/bank.js`, `/api/server.mjs`, `/SimuCANBus/src/` y `/escaner/src/` |
+
+### Hallazgo operativo adicional (Vite 6 + esbuild)
+- Cuando se ofusca solo `/src/` en el hook `transform` de Rollup/Vite, la fase posterior de minificación de **esbuild** renombra los identificadores `_0x...` a nombres cortos (`Fl`, `$n`, `bn`, etc.). Como resultado, `grep -c "_0x"` sobre `simucanbus.bundle.js` o `escaner.bundle.js` devuelve `0` aunque los arreglos de cadenas rotados (`.push(...shift())`) sí estén activos en el bundle final. Para validar ofuscación en bundles Vite conviene verificar las rotaciones de `stringArray` y la cabecera SPDX en lugar de buscar únicamente el patrón `_0x`.
