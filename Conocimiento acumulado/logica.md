@@ -1,7 +1,7 @@
 # Lógica de Negocio Canónica · Plataforma Didaktikos
 
 > **Archivo núcleo 4 de 4** del `Conocimiento acumulado` de Didaktikos (junto con [`Conocimiento_acumulado.md`](Conocimiento_acumulado.md), [`Conocimiento_acumulado_grafos.md`](Conocimiento_acumulado_grafos.md) y [`fallas_y_soluciones.md`](fallas_y_soluciones.md)).
-> **Versión:** 1.3 · **Actualizado:** 25-12-2026 · **Licencia:** `GPL-3.0-only AND LicenseRef-HEUL-1.0`.
+> **Versión:** 1.4 · **Actualizado:** 26-12-2026 · **Licencia:** `GPL-3.0-only AND LicenseRef-HEUL-1.0`.
 > **Regla de gobernanza:** Cada ejecución de prompt o cambio funcional en Didaktikos **debe** actualizar este archivo cuando cambien roles, flujos, API, reglas físicas/didácticas, evaluaciones, simuladores, wiki o despliegue, y sincronizarlo en `Conocimiento acumulado/` y `Simulador/Conocimiento acumulado/`.
 
 ---
@@ -18,7 +18,7 @@
 3. **Acceso público vs protegido:**
    - **Públicas:** `index.html` (portal multiárea), `electromovilidad.html`, `robotica-movil.html`, `iot.html`, `diseno-3d.html`, `emprendimiento.html`, `login.html`, `wiki/index.html`, `unirse.html`, `profesor/registro.html`.
    - **Protegidas por sesión (`site/js/session-gate.js` o plugin Vite equivalente):** `hub.html`, `web/`, `web/eprix/`, `eval/`, `profesor/index.html`, `SimuCANBus/dist/`, `SimuCANConnect/`, `escaner/dist/`, `hexapodo/dist/`, `site/diag/`.
-   - **Bloqueadas por Nginx (`HTTP 403`):** `/api/`, `/eval/data/`, `/Conocimiento acumulado/`, `/SimuCANBus/src/`, `/escaner/src/`.
+   - **Bloqueadas por Nginx (`HTTP 403`) y excluidas de `/var/www/didaktikos-prod`:** `/api/`, `/eval/data/`, `/Conocimiento acumulado/`, `/BDD Design/`, `/Prompts servidor/`, `/.agents/`, `/tools/`, `/tests/`, `/docs/`, `/GEMINI.md`, `/SimuCANBus/src/`, `/escaner/src/`, `/hexapodo/src/`, `/hexapodo/tests/`, `/hexapodo/tools/` (protección estricta de licencia `DRL-1.0`; solo se sirven `/hexapodo/dist/*`, `/hexapodo/media/*` y `/hexapodo/LICENSE.md`).
 
 ---
 

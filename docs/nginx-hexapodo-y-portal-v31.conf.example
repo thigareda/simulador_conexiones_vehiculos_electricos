@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0
+# =============================================================================
+# Fragmento Nginx para Didaktikos v3.1.0 (Portal Multiárea + Hexápodo DRL-1.0)
+# Añadir dentro del bloque `server {}` de https://www.didaktikos.com.mx (443 ssl)
+# y validar SIEMPRE con `nginx -t` antes de `systemctl reload nginx`.
+#
+# ⚠️ REGLA CRÍTICA DE NGINX (FS-017):
+#    Si un bloque `location` usa `add_header`, Nginx DESCARTA todos los `add_header`
+#    del nivel `server {}` (incluida `Content-Security-Policy` y `Strict-Transport-Security`).
+#    Por eso estos bloques de bloqueo NO usan `add_header`, o bien deben incluir el
+#    snippet de cabeceras de seguridad que ya use el servidor.
+# =============================================================================
+
+# 1 · Protección obligatoria de código fuente y pruebas del Hexápodo (Licencia DRL-1.0)
+#     Solo deben quedar accesibles públicamente:
+#       - /hexapodo/dist/*   (simulador ofuscado con session-gate.js)
+#       - /hexapodo/media/*  (3 ilustraciones optimizadas para landing y hub)
+#       - /hexapodo/LICENSE.md (texto legal DRL-1.0 enlazado en el footer)
+location ^~ /hexapodo/src/   { return 403; }
+location ^~ /hexapodo/tests/ { return 403; }
+location ^~ /hexapodo/tools/ { return 403; }
+location ~ ^/hexapodo/(package\.json|vite\.config\.js|README\.md)$ { return 403; }
+
+# 2 · Bloqueo explícito de directorios internos de gobernanza, migraciones, API y prompts
+#     (defensa en profundidad aunque el staging de /var/www/didaktikos-prod ya los excluya)
+location ^~ "/Prompts servidor/"       { return 403; }
+location ^~ "/Conocimiento acumulado/" { return 403; }
+location ^~ "/BDD Design/"             { return 403; }
+location ^~ /.agents/                  { return 403; }
+location ^~ /tools/                    { return 403; }
+location ^~ /tests/                    { return 403; }
+location ^~ /docs/                     { return 403; }
+location = /GEMINI.md                  { return 403; }

@@ -110,23 +110,66 @@ check("eprix.bundle.js carga sin errores y expone global.initEPrix", () => {
   assert.equal(typeof sandbox.initEPrix, "function", "window.initEPrix debe ser función pública");
 });
 
-// 3. Verificar que los archivos ofuscados de BASE tienen SPDX y cero eval/new Function
+// 3. Verificar que hexapodo.bundle.js carga en stub de navegador, expone global.initHexapodApp y conserva banner/DRL-1.0
+check("hexapodo.bundle.js carga sin errores y expone global.initHexapodApp", () => {
+  const hexPath = path.join(BASE, "hexapodo/dist/assets/hexapodo.bundle.js");
+  assert.ok(fs.existsSync(hexPath), "Falta hexapodo/dist/assets/hexapodo.bundle.js");
+  const code = fs.readFileSync(hexPath, "utf8");
+  assert.ok(!/\beval\s*\(/.test(code), "hexapodo.bundle.js no debe contener eval()");
+  assert.ok(!/\bnew\s+Function\s*\(/.test(code), "hexapodo.bundle.js no debe contener new Function()");
+  assert.ok(code.includes("SPDX-License-Identifier"), "hexapodo.bundle.js debe conservar cabecera SPDX");
+
+  const sandbox = {
+    console,
+    Math,
+    Date,
+    Blob: typeof Blob !== "undefined" ? Blob : class {},
+    URL: { createObjectURL: () => "", revokeObjectURL: () => {} },
+    FileReader: class {},
+    setTimeout,
+    clearTimeout,
+    requestAnimationFrame: () => 0,
+    cancelAnimationFrame: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
+    document: {
+      readyState: "complete",
+      getElementById: () => null,
+      querySelector: () => null,
+      querySelectorAll: () => [],
+      createElement: () => ({ classList: { add() {}, remove() {}, toggle() {} }, setAttribute() {}, appendChild() {}, addEventListener() {} }),
+      addEventListener: () => {}
+    }
+  };
+  sandbox.window = sandbox;
+  sandbox.globalThis = sandbox;
+  vm.runInNewContext(code, sandbox, { filename: "hexapodo.bundle.js" });
+  assert.equal(typeof sandbox.initHexapodApp, "function", "window.initHexapodApp debe ser función pública");
+});
+
+// 4. Verificar que los archivos ofuscados de BASE tienen SPDX y cero eval/new Function
 check("Cumplimiento SPDX y CSP en archivos JS de BASE", () => {
-  const checkFiles = ["web/js/battery_physics.js", "web/eprix/eprix.bundle.js"];
+  const checkFiles = [
+    "web/js/battery_physics.js",
+    "web/eprix/eprix.bundle.js",
+    "hexapodo/dist/assets/hexapodo.bundle.js",
+    "site/js/site.js",
+    "site/js/session.js"
+  ];
   for (const rel of checkFiles) {
     const p = path.join(BASE, rel);
     if (!fs.existsSync(p)) continue;
     const code = fs.readFileSync(p, "utf8");
     assert.ok(!/\beval\s*\(/.test(code), `${rel}: contiene eval()`);
     assert.ok(!/\bnew\s+Function\s*\(/.test(code), `${rel}: contiene new Function()`);
-    // Comprueba bandera solo si parece ofuscado (_0x)
     if (/_0x[0-9a-f]+/i.test(code)) {
       assert.ok(code.includes("SPDX-License-Identifier"), `${rel}: falta banner SPDX`);
     }
   }
 });
 
-// 4. Verificar que NO quedaron nombres internos legibles en battery_physics.js si está ofuscado
+// 5. Verificar que NO quedaron nombres internos legibles en battery_physics.js si está ofuscado
 check("Preservación de API externa y ocultamiento interno (cuando hay _0x)", () => {
   const bp = fs.readFileSync(path.join(BASE, "web/js/battery_physics.js"), "utf8");
   const isObf = /_0x[0-9a-f]+/i.test(bp);

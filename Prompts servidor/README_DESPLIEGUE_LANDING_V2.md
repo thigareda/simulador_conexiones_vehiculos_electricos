@@ -1,85 +1,39 @@
-# Paquete de servidor · Didaktikos v3.1.0
+# Paquete Autocontenido de Despliegue en Servidor · Didaktikos® v3.1.0
 
-> **Landing multiárea por rutas «Aprender …»** + portal multiárea v3.0.0 + hexápodo + migración `13`.
-> Ejecutar en el servidor de producción (`https://www.didaktikos.com.mx`) desde una sesión SSH/Antigravity.
-> **Fecha:** 25-12-2026 · **Versión:** 3.1.0.
+> **Destino en el servidor:** `/var/www/simulador/Prompts servidor/` (o `/var/www/didaktikos/Prompts servidor/`).
+> **Fecha:** 26-12-2026 · **Versión:** `3.1.0` (Portal Multiárea «Aprender …» + Remediación CSP `FS-028..FS-033` + Simulador CNN de Hexápodo `DRL-1.0` + Migración MariaDB `13` + Ofuscación `33+22` scripts).
 
-## 1 · Qué contiene
+---
 
-| Ruta | Contenido | Destino |
+## 1 · Contenido completo del paquete
+
+| Ruta dentro de `Prompts servidor/` | Contenido | Uso en el servidor |
 |---|---|---|
-| `PROMPT_migracion_activacion_servidor.md` | Prompt de migración, actualización y activación (SSH/Antigravity) | Se pega en la sesión del servidor |
-| `sitio/` | **112 archivos** de la entrega (v3.0.0 + landing v2): páginas, CSS, JS, i18n, fuentes, iconos, hexápodo, API de áreas, migración `13`, `CHANGELOG.md`, `MAPA_DEL_SITIO.md`, 4 archivos de conocimiento y `tools/` | Copiar a la fuente clara `$SRC` (`/var/www/simulador` o `/var/www/didaktikos`) |
-| `ofuscacion/` | `ofuscacion.config.mjs`, `obfuscate-client.mjs`, `smoke-obfuscated.mjs` | Se usan en `/opt/didaktikos-obf/work/obf-tools/` |
-| `capturas/landing-v2/` | Evidencia visual (desktop, EN, ZH, claro, móvil) | Solo consulta; no se copia al servidor |
-| `MANIFIESTO_LANDING_V2.sha256` | Huellas SHA-256 de todo el paquete | Se verifica con `sha256sum -c` |
+| `PROMPT_migracion_activacion_servidor.md` | Prompt maestro `P1–P11` mejorado con el `Conocimiento acumulado` | Copiar y pegar en la sesión Antigravity / SSH conectada al servidor Linux |
+| `sitio/` | **120 archivos** listos para sincronizar sobre `$SRC` (`/var/www/simulador`): páginas HTML (`index`, `electromovilidad`, `robotica-movil`, `iot`, `diseno-3d`, `emprendimiento`, `hub`, `login`, etc.), `site/css/home.css`, `site-i18n.js` (`503` claves), `tour-i18n.js` (`237` claves), `12` fuentes `.woff2` + licencias OFL, `hexapodo/` (`dist/` + `src/` + `tests/` + `LICENSE.md` `DRL-1.0`), `BDD Design/13_migracion_areas_landing.sql`, `api/server.mjs` + `api/lib/areas-routes.mjs`, `GEMINI.md`, `.agents/skills/*`, `tools/verify-site.mjs`, `tools/ofuscacion/*`, `docs/nginx-hexapodo-y-portal-v31.conf.example` y los 4 archivos de `Conocimiento acumulado/` | `rsync -rlt "Prompts servidor/sitio/" "$SRC/"` |
+| `ofuscacion/` | `ofuscacion.config.mjs` (`33` scripts núcleo + `22` animaciones), `obfuscate-client.mjs` y `smoke-obfuscated.mjs` (`5/5` checks incluyendo `hexapodo.bundle.js`) | Se copian a `/opt/didaktikos-obf/obf-tools/` para construir `/var/www/didaktikos-prod` |
+| `nginx/` | `nginx-hexapodo-y-portal-v31.conf.example` | Reglas `return 403;` para blindar `hexapodo/src/` (`DRL-1.0`) y carpetas internas sin romper la herencia `Content-Security-Policy` (`FS-017`) |
+| `capturas/` | Evidencia visual de referencia (`landing-v2/` y `hexapodo-v3/`) | Solo consulta visual; nunca se publica en `$PUB` |
+| `MANIFIESTO_LANDING_V2.sha256` | Huellas criptográficas `SHA-256` (formato estándar Unix `sha256sum`) de todos los archivos del paquete | `sha256sum -c MANIFIESTO_LANDING_V2.sha256` |
 
-## 2 · Requisitos de la línea base
+---
 
-El paquete asume que producción está al menos en **v2.9.0** (BEV v2) y wiki v3 (29 artículos). El prompt
-lo comprueba antes de copiar y se detiene si no se cumple. Requisitos del servidor:
+## 2 · Cómo subir y ejecutar en el servidor
 
-- `$SRC` con la fuente clara (`/var/www/simulador` o `/var/www/didaktikos`).
-- `$PUB` con la publicación que sirve Nginx (`/var/www/didaktikos-prod`, normalmente).
-- MariaDB en Docker (`simulador_vehiculos_nuevas_energias` o equivalente) y `DB_ROOT_PASSWORD` en la sesión.
-- Servicio `didaktikos-api.service` (o equivalente), Node 22+, Nginx, `rsync`, `tar`, `sha256sum`.
-- `javascript-obfuscator` se instala en el build aislado; no en la raíz pública.
+1. Sube la carpeta `Prompts servidor` completa a `/var/www/simulador/Prompts servidor` (por `scp -r`, `rsync -avz` o Remote SSH).
+2. En la terminal del servidor verifica la transferencia:
+   ```bash
+   cd "/var/www/simulador/Prompts servidor"
+   sha256sum -c MANIFIESTO_LANDING_V2.sha256
+   ```
+3. Abre `PROMPT_migracion_activacion_servidor.md`, copia el bloque del prompt (`P1` a `P11`) y ejecútalo en Antigravity conectado por SSH al servidor.
 
-## 3 · Orden de ejecución
+---
 
-```text
-0  detectar SRC, PUB, contenedor de BD y servicio de API
-1  verificar integridad del paquete (sha256sum -c)
-2  respaldo: MariaDB + fuente + publicación + Nginx
-3  copiar sitio/ a la fuente clara
-4  verify-site (0 problemas; 503 claves; Landing v2) + tests 48/48, 15/15, 14/14
-5  aplicar BDD Design/13_migracion_areas_landing.sql y verificar tablas/bandera
-6  reiniciar la API y comprobar health + /api/v1/areas (5 áreas)
-7  reconstruir staging ofuscado en /opt/didaktikos-obf y publicar en $PUB
-8  verificar producción: landing, API, activos, CSP y 403 en rutas internas
-9  rollback listo (respaldos) e informe
-```
+## 3 · Mejoras clave incorporadas desde el Conocimiento Acumulado
 
-El detalle y los comandos están en `PROMPT_migracion_activacion_servidor.md`.
-
-## 4 · Qué cambia en esta entrega (resumen)
-
-- **Landing v2** (`index.html`, `site/css/home.css`, `site/js/site-i18n.js`): cinco secciones
-  «Aprender Diseño 3D», «Aprender IoT», «Aprender Robótica Móvil», «Aprender Electromovilidad» y
-  «Emprender»; barra sticky de rutas; HUD con `data-stat`; absorción del spotlight del hexápodo y de la
-  tarjeta de electromovilidad; `26` claves i18n nuevas (`477 → 503`).
-- **Portal v3.0.0** (ya incluido en `sitio/`): páginas de área, fuentes autoalojadas, corrección CSP,
-  hexápodo CNN (`dist/`), migración `13`, `api/lib/areas-routes.mjs`, `api/server.mjs`.
-- **Verificación**: `tools/verify-site.mjs` con guarda nueva de la landing; `tools/browser-test.mjs`
-  actualizado parcialmente (ver `FS-033`).
-- **Base de datos**: solo la migración aditiva `13`; no hay DDL destructivo.
-
-## 5 · Verificación de la transferencia
-
-```bash
-cd "/var/www/simulador/Prompts servidor"   # o la ruta donde copiaste el paquete
-sha256sum -c MANIFIESTO_LANDING_V2.sha256
-```
-
-## 6 · Rollback
-
-El prompt incluye los comandos completos. En resumen:
-
-1. `UPDATE feature_flags SET is_enabled = 0 WHERE flag_key = 'landing_multiarea';`
-2. Restaurar `source_pre_v31.tar.gz` y `publish_pre_v31.tar.gz` desde `/root/backups/…`.
-3. Si hizo falta, restaurar `simulador_pre_v31.sql` (solo con autorización del operador).
-4. `systemctl restart didaktikos-api` y `systemctl reload nginx`.
-
-La migración `13` es aditiva: no es necesario borrar tablas/columnas para revertir el código.
-
-## 7 · Notas
-
-- **No** se publica `Prompts servidor/` en la raíz web: el staging lo excluye y Nginx bloquea los
-  directorios internos (`tools/`, `docs/`, `BDD Design/`, `Conocimiento acumulado/`, etc.).
-- **No** se toca `api/.env` ni credenciales.
-- El paquete no incluye `node_modules`; las apps Vite (`SimuCANBus`, `escaner`) no cambiaron sus
-  bundles en esta entrega: se conservan los ofuscados que ya están en producción. El bundle del
-  hexápodo sí entra en la lista de ofuscación.
-- `tools/browser-test.mjs` tiene comprobaciones heredadas de eval v1/wiki v1; no debe usarse como
-  puerta bloqueante (registrado como `FS-033`). Las puertas son `verify-site`, tests de fuente,
-  `smoke-obfuscated`, API, HTTP/CSP y la revisión manual de la landing.
+- **Protección legal `DRL-1.0` del Hexápodo:** excluye físicamente `hexapodo/src/`, `hexapodo/tests/` y `hexapodo/tools/` del staging `/var/www/didaktikos-prod` y añade bloqueo `HTTP 403` en Nginx conservando públicos únicamente `hexapodo/dist/*`, `hexapodo/media/*` y `hexapodo/LICENSE.md`.
+- **Prevención de pérdida de CSP en Nginx (`FS-017`):** los bloques nuevos usan `return 403;` sin `add_header` sueltos para no anular `Content-Security-Policy` del bloque `server {}`.
+- **Permisos de `simulador_app` en MariaDB 12.3.4:** asegura `GRANT SELECT` en `subject_areas` y `GRANT SELECT, INSERT, UPDATE` en la tabla `113` (`area_interest_signups`) tras correr la migración `13` con cuenta administrativa, sin imprimir contraseñas (`MYSQL_PWD` en memoria).
+- **Smoke test `5/5` sobre código ofuscado:** `smoke-obfuscated.mjs` valida ahora `BatteryPhysics` (Joule `4×`), `eprix.bundle.js` (`window.initEPrix`), **`hexapodo.bundle.js` (`window.initHexapodApp`)**, banner SPDX y `0` `eval()`/`new Function()`.
+- **Preservación de bundles Vite (`FS-012`) y exclusión de `browser-test.mjs` como puerta (`FS-033`):** conserva `simucanbus.bundle.js` y `escaner.bundle.js` ya ofuscados desde `$PUB` y usa las 5 puertas reales verificadas.

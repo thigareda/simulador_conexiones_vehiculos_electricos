@@ -1,7 +1,7 @@
 ---
 titulo: "Conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.28"
-fecha: "2026-12-25"
+version: "2.27"
+fecha: "2026-12-26"
 sede: "Instituto Tecnológico de Zacatepec (ITZ) · Seminario en Instituto Tecnológico de Puebla (ITP)"
 alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN, ingeniería inversa de CANTest, simulador web SimuCANBus, proyecto de software, arquitectura MariaDB, despliegue productivo endurecido (SO, Nginx, API, evaluación 100 % servidor), eje de tracción integrado, gestión del vehículo y electrónica de potencia (VCU, energía, PDU, alta tensión, carga y CC/CC), manual de diagramas del AITO M7, traducción editorial de los cuatro libros chinos con figuras generadas, biblioteca de skills, biblioteca documental, sistema de grafos, corpus visual de las diapositivas (1 042 imágenes) y bloque de diagnóstico y fallas (F80–F88), arquitecturas híbridas, chasis X-by-Wire, industria mexicana, normativa y manual AITO M7 traducido y banco de preguntas con imágenes asociadas"
 fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105, F106]
@@ -3998,3 +3998,12 @@ Implementación verificada:
 Verificación final: `node tools/verify-site.mjs` → `0` problemas; la landing renderiza las 24 páginas sin errores y la imagen del hexápodo carga al hacer *scroll*.
 
 El paquete de servidor para esta entrega quedó en `Simulador/Prompts servidor/`: `sitio/` (112 archivos de v3.0.0 + landing v2), `ofuscacion/`, `capturas/landing-v2/`, `MANIFIESTO_LANDING_V2.sha256` y `PROMPT_migracion_activacion_servidor.md` (migración 13, bandera `landing_multiarea`, reinicio de API, publicación ofuscada y rollback).
+
+### 52.6 Paquete autocontenido de despliegue en servidor Linux v3.1.0 (`Simulador/Prompts servidor/`, 26-12-2026)
+
+Se consolidó y endureció el paquete autocontenido `Simulador/Prompts servidor/` para ejecutar la actualización `v2.9.0 → v3.1.0` directamente dentro del servidor Linux (`https://www.didaktikos.com.mx`) sin depender del equipo Windows local:
+
+- **Prompt ejecutable `P1–P11` (`PROMPT_migracion_activacion_servidor.md` + `README_DESPLIEGUE_LANDING_V2.md`):** incorpora detección automática de `$SRC` (`/var/www/simulador`), `$PUB` (`/var/www/didaktikos-prod`), `$DB_CONTAINER` y `$API_UNIT`; verificación criptográfica `sha256sum -c MANIFIESTO_LANDING_V2.sha256`; respaldo atómico de MariaDB + `$SRC` + `$PUB` + Nginx; `rsync -rlt` preservando permisos `640` de `api/`; aplicación de `13_migracion_areas_landing.sql` con `MYSQL_PWD` en memoria (cero contraseñas en consola/logs) y `GRANT` explícito sobre `area_interest_signups` para `simulador_app` (`FS-034`); staging público limpio excluyendo fuentes internas y código `hexapodo/src/` (`DRL-1.0`, `FS-035`); ofuscación de `33` scripts núcleo + `22` animaciones wiki (`55` archivos) preservando bundles Vite previos (`FS-012`); y verificación HTTP `200` / `403` + CSP.
+- **Ampliación de `smoke-obfuscated.mjs` (`5/5 OK`):** añadida prueba de ejecución en `node:vm` para `hexapodo/dist/assets/hexapodo.bundle.js` verificando exposición de `window.initHexapodApp`, cabecera SPDX y ausencia de `eval()`/`new Function()`.
+- **Plantilla Nginx (`docs/nginx-hexapodo-y-portal-v31.conf.example` y `Prompts servidor/nginx/`):** reglas `location ... { return 403; }` para blindar `/hexapodo/src/`, `/hexapodo/tests/`, `/hexapodo/tools/`, `/Prompts servidor/`, `/Conocimiento acumulado/`, `/BDD Design/`, `/.agents/`, `/tools/` y `/GEMINI.md` sin usar `add_header` sueltos que anulen la herencia de `Content-Security-Policy` (`FS-017`).
+- **Inventario sincronizado en `Prompts servidor/sitio/`:** incluye además `GEMINI.md`, las `4` skills de `Simulador/.agents/skills/*/SKILL.md`, `Conocimiento acumulado/LOG_ofuscacion_que_funciona_y_que_no.md`, `tools/ofuscacion/README_OFUSCACION_SERVIDOR.md`, `docs/nginx-hexapodo-y-portal-v31.conf.example` y los `4` archivos núcleo sincronizados.
