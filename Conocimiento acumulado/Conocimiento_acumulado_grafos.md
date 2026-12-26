@@ -782,7 +782,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | MIG-13-AREAS-LANDING | Migración `13_migracion_areas_landing.sql` + `/api/v1/areas*` | Instrumento | `[IMPLEMENTADO]` Extiende `subject_areas`, añade `iot`/`emprendimiento`, `area_interest_signups` (tabla 113), `sim_catalog.hexapodo_cnn` y `areas-routes.mjs` | [F42·§52] |
 | MOD-HEXAPODO-CNN | Simulador CNN — Andares del Hexápodo (`Simulador/hexapodo/`) | Módulo | Simulador IIFE CSP-safe/`file://` de 6 patas (`PIC18F2550`, `Master.c`), 72 pesos `T`, GA/GD determinista (`seed=42`, `14/14` tests) bajo licencia `DRL-1.0` | [F42·§52] |
 | MOD-AREA-IOT-ELEC | Página `iot.html` con diseño electrónico Didaktikos | Módulo | Interfaz electrónica de pistas/nodos sobre `--ddk-sky`/`--ddk-aquamarine` con paridad `es`/`en`/`zh` | [F42·§52] |
-| PKG-DESPLIEGUE-V31 | Paquete autocontenido de servidor `Simulador/Prompts servidor/` (v3.1.0) | Instrumento | Prompt `P1–P11`, `sitio/` sincronizado, `ofuscacion/` (`smoke 5/5`), `nginx/` (`403` `DRL-1.0`) y manifiesto `SHA-256` | [F42·§52] |
+| PKG-DESPLIEGUE-V31 | Paquete autocontenido de servidor `Simulador/Prompts servidor/` (v3.1.0) | Instrumento | `[DESPLEGADO 26-12-2026]` Prompt `P1–P11` ejecutado en `https://www.didaktikos.com.mx`: migración `13` (`113` tablas), `55/55` ofuscados (`smoke 5/5`), `25/25` `200` + `13/13` `403`, `FS-036..FS-037` | [F42·§52] |
 | INS-PROMPT-LANDING-V2 | Prompt v2.0 del rediseño de la landing por rutas «Aprender …» | Instrumento | `[IMPLEMENTADO]` 25-12-2026: 5 secciones (Diseño 3D, IoT, Robótica Móvil, Electromovilidad, Emprender), barra de rutas, HUD `data-stat` con guarda en `verify-site.mjs` y `26` claves i18n nuevas (`503` en total); absorbe el hexápodo y prohíbe la invención | [F42·§52.5] |
 
 ## 2 · Catálogo de aristas
@@ -1701,7 +1701,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-LM10 | MOD-HEXAPODO-CNN | PARTE_DE | PRY-DIDAKTIKOS | A | [F42·§52] | Integrado en `hub.html` (12 simuladores) y Tour Spotlight |
 | E14-LM11 | MOD-AREA-IOT-ELEC | PARTE_DE | MOD-PORTAL-MULTIAREA | A | [F42·§52] | Diseño electrónico adaptado a tokens `--ddk-*` |
 | E14-LM12 | PKG-DESPLIEGUE-V31 | HABILITA | MOD-PORTAL-MULTIAREA | A | [F42·§52] | Despliegue atómico `v2.9.0 → v3.1.0` en `/var/www/simulador` y `/var/www/didaktikos-prod` |
-| E14-LM13 | PKG-DESPLIEGUE-V31 | REGULA | MOD-HEXAPODO-CNN | A | [F42·§52] | Excluye `hexapodo/src/` de `$PUB`, bloquea `403` en Nginx y valida `smoke 5/5` (`FS-035`) |
+| E14-LM13 | PKG-DESPLIEGUE-V31 | REGULA | MOD-HEXAPODO-CNN | A | [F42·§52] | Excluye `hexapodo/src/` de `$PUB`, bloquea `13/13` rutas `403` en Nginx, permite `/hexapodo/LICENSE.md` (`FS-037`) y valida `smoke 5/5` (`FS-035`) |
 | E14-LM14 | PKG-DESPLIEGUE-V31 | USA | PROC-OFUSCACION-CLIENTE | A | [F42·§52] | Ofusca `33` scripts núcleo + `22` animaciones wiki preservando bundles Vite (`FS-012`) |
 | E14-LM12 | INS-PROMPT-LANDING-V2 | HABILITA | MOD-PORTAL-MULTIAREA | A | [F42·§52.5] | Rediseño de la portada por rutas; no cambia BD ni simuladores |
 
