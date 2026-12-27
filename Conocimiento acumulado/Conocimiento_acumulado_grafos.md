@@ -1,12 +1,12 @@
 ---
 id: G14
 titulo: "Grafo de conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.27"
+version: "2.28"
 tipo: grafo
 cluster: integrador
 fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105, F106]
-n_nodos: 537
-n_aristas: 759
+n_nodos: 538
+n_aristas: 761
 actualizado: 2026-12-26
 documento_hermano: "Conocimiento_acumulado.md"
 ---
@@ -755,9 +755,9 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | MOD-BEV-WIRING-V2 | Interfaz panorámica Cableado BEV v2 | Tecnología | Escena 16:9 (`1920×1080`) con 16 sprites isométricos RGBA, 39 bornes, 22 conexiones y silueta X-Ray | [§49] |
 | MOD-WIKI-V3 | Wiki Didaktikos v3 (29 artículos + 22 animaciones) | Instrumento | Artículos `f01–f29`, 90 imágenes curadas, 22 módulos `:::anim` CSP-safe y migración `12_migracion_wiki_v3.sql` | [§47] |
 | MOD-TOUR-SPOTLIGHT | Tour interactivo Spotlight trilingüe | Tecnología | Guía SVG 60 FPS (`[data-tour-launch]`, 220 claves `es`/`en`/`zh`) persistida en `extra_ui_settings_json` | [§49] |
-| PROC-OFUSCACION-CLIENTE | Pipeline de ofuscación cliente CSP-safe | Proceso | Publicación en `/var/www/didaktikos-prod` preservando `/var/www/simulador` claro, SPDX y 0 `eval()` | [§48] |
+| PROC-OFUSCACION-CLIENTE | Pipeline de ofuscación cliente CSP-safe | Proceso | Publicación en `/var/www/didaktikos-prod` preservando `/var/www/simulador` claro, SPDX y 0 `eval()`; cobertura auditada por `ofuscate` | [§48] |
 | DOC-LOGICA-NEGOCIO | Lógica de negocio canónica (`logica.md`) | Instrumento | Archivo núcleo 4/4 con RBAC, flujos docentes/QR, simuladores, evaluación, wiki y reglas operativas | [§49] |
-| DOC-FALLAS-SOLUCIONES | Bitácora técnica `fallas_y_soluciones.md` | Instrumento | Archivo núcleo 3/4 con incidencias reales (`FS-001..FS-027`) de BD, CSP, Vite, ofuscación, i18n y Windows | [§49] |
+| DOC-FALLAS-SOLUCIONES | Bitácora técnica `fallas_y_soluciones.md` | Instrumento | Archivo núcleo 3/4 con incidencias reales (`FS-001..FS-038`) de BD, CSP, Vite, ofuscación, i18n y Windows | [§49] |
 | REG-GOBERNANZA-4ARCHIVOS | Regla obligatoria de 4 archivos tras cada prompt | Política | Norma en `Simulador/GEMINI.md`: cada prompt actualiza y sincroniza los 4 archivos de `Conocimiento acumulado` | [§49] |
 
 
@@ -768,7 +768,8 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | PROC-FONDO-BLANCO-ISNET | Pipeline secuencial fondo `#FFFFFF` (`isnet-general-use`) | Proceso | Limpieza Fase 0 → segmentación Fase 1 (`188` fotos, `206` diagramas omitidos) → auditoría en 4 hojas de contacto + 9 rescates selectivos | [F42·§50] |
 | INS-IMAGENES-CARACTERIZADAS | Biblioteca `Imagenes caracterizadas/` (`908` imágenes) | Instrumento | `188` fotos base a color sobre `#FFFFFF` en 10 decks + `720` estilizadas en `18` subcarpetas Didaktikos curadas en `F32_bateria/` | [F42·§50] |
 | INS-CATALOGO-ESTILOS-DDK | Catálogo de estilos visuales Didaktikos (`design-tokens.json`) | Instrumento | `25` estilos generados → `18` conservados sobre `F32_bateria/` usando exclusivamente tokens `--ddk-*` y máscara externa en fondos oscuros | [F42·§50] |
-| INS-SKILLS-3CAPAS | Biblioteca de skills en 3 capas (`17` del ecosistema) | Instrumento | `10` skills raíz (`SKILL/` → `.agents`/`.dsh`), `4` plataforma (`Simulador/.agents/skills/`) y `3` globales Didaktikos (`~/.gemini/config/skills/`) | [F42·§50] |
+| INS-SKILLS-3CAPAS | Biblioteca de skills en 3 capas (`19` del ecosistema) | Instrumento | `12` skills raíz (`SKILL/` → `.agents`/`.dsh`, incluye `wiki_creator` y `ofuscate`), `5` plataforma (`Simulador/.agents/skills/`, con espejo de `ofuscate`) y `3` globales Didaktikos (`~/.gemini/config/skills/`) | [F42·§50] |
+| INS-SKILL-OFUSCATE | Skill `ofuscate`: ofuscación obligatoria del contenido nuevo de cliente | Instrumento | Registro en la lista blanca, puerta `cobertura.mjs` (`0 SIN COBERTURA`), staging aislado, SPDX, `0 eval()` y `smoke` antes de publicar; espejo raíz + plataforma | [F42·§53] |
 | PROC-GOBERNANZA-SKILL | Skill `conocimiento-acumulado-didaktikos` | Proceso | Runbook verificable de actualización de 4 archivos núcleo, recálculo de `G14`, paridad SHA-256, UTF-8 sin BOM y auditoría de skills | [F42·§50] |
 
 ### 1.27 Clúster T · Portal multiárea Didaktikos® v3.0 y Hexápodo CNN (v2.26, implementado)
@@ -1652,24 +1653,24 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 
 | ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
 |---|---|---|---|---|---|---|
-| E14-R01 | INS-BDD-MARIADB-112 | SOPORTA | PRY-DIDAKTIKOS | A | [§49] | Persistencia unificada de 112 tablas |
+| E14-R01 | INS-BDD-MARIADB-112 | HABILITA | PRY-DIDAKTIKOS | A | [§49] | Persistencia unificada de 112 tablas |
 | E14-R02 | MOD-EVAL-V2-SERVIDOR | USA | INS-BDD-MARIADB-112 | A | [§49] | Banco v2/v3 y calificación server-side |
 | E14-R03 | MOD-PROFESOR-QR | USA | INS-BDD-MARIADB-112 | A | [§49] | Grupos, universidades e invitaciones QR |
-| E14-R04 | MOD-PROFESOR-QR | GESTIONA | MOD-EVAL-V2-SERVIDOR | A | [§49] | Consulta de intentos y calificación docente |
-| E14-R05 | MOD-PILOTO-PSI | VALIDA | MOD-EVAL-V2-SERVIDOR | A | [§49] | 5 formas balanceadas A–E |
+| E14-R04 | MOD-PROFESOR-QR | USA | MOD-EVAL-V2-SERVIDOR | A | [§49] | Consulta de intentos y calificación docente |
+| E14-R05 | MOD-PILOTO-PSI | EVIDENCIA | MOD-EVAL-V2-SERVIDOR | A | [§49] | 5 formas balanceadas A–E |
 | E14-R06 | MOD-SISTEMA-DIAG-AMEF | USA | INS-BDD-MARIADB-112 | A | [§49] | 12 tablas + 2 vistas AMEF (114 fallas) |
-| E14-R07 | MOD-ESCANER-OBD | INTEGRA | MOD-SISTEMA-DIAG-AMEF | A | [§49] | Acoplamiento determinista falla→PIDs→DTC |
-| E14-R08 | MOD-OSCILOSCOPIO-4CH | INTEGRA | MOD-ESCANER-OBD | A | [§49] | Comparte `SimState` y Modo Examen opaco |
-| E14-R09 | MOD-OSCILOSCOPIO-4CH | MIDE | TEC-CAN | A | [§49] | Terminación 60 Ω y reflexión abierta 120 Ω |
+| E14-R07 | MOD-ESCANER-OBD | USA | MOD-SISTEMA-DIAG-AMEF | A | [§49] | Acoplamiento determinista falla→PIDs→DTC |
+| E14-R08 | MOD-OSCILOSCOPIO-4CH | DEPENDE_DE | MOD-ESCANER-OBD | A | [§49] | Comparte `SimState` y Modo Examen opaco |
+| E14-R09 | MOD-OSCILOSCOPIO-4CH | ABORDA | TEC-CAN | A | [§49] | Terminación 60 Ω y reflexión abierta 120 Ω |
 | E14-R10 | MOD-BEV-WIRING-V2 | PARTE_DE | PRY-DIDAKTIKOS | A | [§49] | Escena panorámica 16:9 con 16 sprites RGBA |
 | E14-R11 | MOD-WIKI-V3 | PARTE_DE | PRY-DIDAKTIKOS | A | [§47] | 29 artículos, 90 imágenes y 22 animaciones |
 | E14-R12 | MOD-WIKI-V3 | USA | INS-BDD-MARIADB-112 | A | [§47] | Migración `12_migracion_wiki_v3.sql` (v3.1.0) |
-| E14-R13 | MOD-TOUR-SPOTLIGHT | GUIA | PRY-DIDAKTIKOS | A | [§49] | Delegación `[data-tour-launch]` y `tour-i18n.js` |
-| E14-R14 | PROC-OFUSCACION-CLIENTE | PROTEGE | PRY-DIDAKTIKOS | A | [§48] | Publica `/var/www/didaktikos-prod` CSP-safe |
-| E14-R15 | DOC-LOGICA-NEGOCIO | DOCUMENTA | PRY-DIDAKTIKOS | A | [§49] | Reglas de negocio, RBAC, API y simuladores |
-| E14-R16 | DOC-FALLAS-SOLUCIONES | DOCUMENTA | PROC-OFUSCACION-CLIENTE | A | [§48] | Incidencias `FS-001..FS-027` y soluciones |
-| E14-R17 | REG-GOBERNANZA-4ARCHIVOS | GOBIERNA | DOC-LOGICA-NEGOCIO | A | [§49] | Actualización obligatoria tras cada prompt |
-| E14-R18 | REG-GOBERNANZA-4ARCHIVOS | GOBIERNA | DOC-FALLAS-SOLUCIONES | A | [§49] | Sincronización doble de los 4 archivos núcleo |
+| E14-R13 | MOD-TOUR-SPOTLIGHT | HABILITA | PRY-DIDAKTIKOS | A | [§49] | Delegación `[data-tour-launch]` y `tour-i18n.js` |
+| E14-R14 | PROC-OFUSCACION-CLIENTE | BENEFICIA_A | PRY-DIDAKTIKOS | A | [§48] | Publica `/var/www/didaktikos-prod` CSP-safe |
+| E14-R15 | DOC-LOGICA-NEGOCIO | EVIDENCIA | PRY-DIDAKTIKOS | A | [§49] | Reglas de negocio, RBAC, API y simuladores |
+| E14-R16 | DOC-FALLAS-SOLUCIONES | EVIDENCIA | PROC-OFUSCACION-CLIENTE | A | [§48] | Incidencias `FS-001..FS-027` y soluciones |
+| E14-R17 | REG-GOBERNANZA-4ARCHIVOS | REGULA | DOC-LOGICA-NEGOCIO | A | [§49] | Actualización obligatoria tras cada prompt |
+| E14-R18 | REG-GOBERNANZA-4ARCHIVOS | REGULA | DOC-FALLAS-SOLUCIONES | A | [§49] | Sincronización doble de los 4 archivos núcleo |
 
 
 ### 2.27 Clúster S · Pipeline de imágenes Didaktikos y biblioteca de skills en 3 capas
@@ -1680,10 +1681,12 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-SK02 | PROC-FONDO-BLANCO-ISNET | REQUIERE | INS-CORPUS-IMAGENES | A | [F42·§50] | Filtra 188 fotografías y omite 206 diagramas |
 | E14-SK03 | INS-CATALOGO-ESTILOS-DDK | PARTE_DE | INS-IMAGENES-CARACTERIZADAS | A | [F42·§50] | 18 subcarpetas curadas × 40 fotos = 720 salidas en `F32_bateria/` |
 | E14-SK04 | INS-CATALOGO-ESTILOS-DDK | DEPENDE_DE | PROC-FONDO-BLANCO-ISNET | A | [F42·§50] | Regla `FS-027`: nunca estilizar antes de remover fondo |
-| E14-SK05 | INS-SKILLS-3CAPAS | HABILITA | PRY-DIDAKTIKOS | A | [F42·§50] | 10 raíz + 4 Simulador + 3 globales Didaktikos |
+| E14-SK05 | INS-SKILLS-3CAPAS | HABILITA | PRY-DIDAKTIKOS | A | [F42·§50] | 12 raíz + 5 Simulador + 3 globales Didaktikos |
 | E14-SK06 | PROC-GOBERNANZA-SKILL | PARTE_DE | INS-SKILLS-3CAPAS | A | [F42·§50] | Skill `SKILL/conocimiento-acumulado-didaktikos/` |
 | E14-SK07 | PROC-GOBERNANZA-SKILL | REGULA | REG-GOBERNANZA-4ARCHIVOS | A | [F42·§50] | Automatiza paridad SHA-256, recálculo `G14` y auditoría |
 | E14-SK08 | PROC-GOBERNANZA-SKILL | USA | DOC-FALLAS-SOLUCIONES | A | [F42·§50] | Registra incidencias `FS-001..FS-027` sin mezclar con AMEF JSON |
+| E14-OF01 | INS-SKILL-OFUSCATE | PARTE_DE | INS-SKILLS-3CAPAS | A | [F42·§53] | Skill de capa 1 con espejo en capa 2 |
+| E14-OF02 | INS-SKILL-OFUSCATE | HABILITA | PROC-OFUSCACION-CLIENTE | A | [F42·§53] | Puerta de registro y cobertura antes de ofuscar/publicar |
 
 ### 2.28 Clúster T · Portal multiárea Didaktikos
 

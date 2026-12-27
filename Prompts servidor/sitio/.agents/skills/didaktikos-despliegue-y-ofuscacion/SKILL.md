@@ -17,7 +17,8 @@ description: >-
 - **Herramientas locales preservadas:** `tools/ofuscacion/` (`ofuscacion.config.mjs`, `obfuscate-client.mjs`, `smoke-obfuscated.mjs`).
 
 ## 2 · Qué Ofuscar y Qué EXCLUIR Siempre
-- **Ofuscar:** los `32` scripts núcleo de `OBFUSCATE_ALLOWLIST` (`web/js/`, `web/eprix/eprix.bundle.js`, `site/js/`, `eval/eval.js`, `eval/piloto.js`, `profesor/*.js`, `wiki/wiki.js`, `wiki/animaciones/wiki-anim.js`, etc.; `22` animaciones wiki opcionales con `--include-wiki-anims`) y solo `/src/` en `SimuCANBus/` y `escaner/` mediante `didaktikosSrcObfuscatorPlugin` (`enforce: 'post'`, excluyendo `node_modules`).
+- **Contenido nuevo:** antes de cerrar cualquier tarea que cree o modifique JS/bundles/HTML de cliente, seguir la skill `ofuscate` (`SKILL/ofuscate/` y espejo `Simulador/.agents/skills/ofuscate/`): alta del JS en `OBFUSCATE_ALLOWLIST` y `scripts/cobertura.mjs` con `0 SIN COBERTURA`.
+- **Ofuscar:** los `33` scripts núcleo de `OBFUSCATE_ALLOWLIST` (`web/js/`, `web/eprix/eprix.bundle.js`, `site/js/`, `site/diag/diag.js`, `eval/eval.js`, `eval/piloto.js`, `profesor/*.js`, `wiki/wiki.js`, `wiki/animaciones/wiki-anim.js`, `SimuCANConnect/js/*`, `hexapodo/dist/assets/hexapodo.bundle.js`, etc.; `22` animaciones wiki opcionales con `--include-wiki-anims`) y solo `/src/` en `SimuCANBus/` y `escaner/` mediante `didaktikosSrcObfuscatorPlugin` (`enforce: 'post'`, excluyendo `node_modules`).
 - **EXCLUIR SIEMPRE:**
   - `api/` (backend Node).
   - `eval/data/bank.js`, `eval/data/dynamic.js`, `eval/config.js` (cargados en `node:vm` y bloqueados `403` por Nginx).

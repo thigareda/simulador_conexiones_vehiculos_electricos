@@ -41,5 +41,5 @@ Reglas vinculantes para todo desarrollo, mantenimiento, migración o despliegue 
 
 1. `node tools/verify-site.mjs` → **0 problemas**.
 2. Si se tocó física/batería/E-Prix: `node tests/battery_validation.test.mjs` (`48/48`) y `node --test web/eprix/tests/*.test.mjs` (`15/15`).
-3. Si se ofusca cliente: mantener fuente clara en `/var/www/simulador`, publicar en `/var/www/didaktikos-prod` y validar `tools/ofuscacion/smoke-obfuscated.mjs` (`4/4 OK`).
+3. Si se ofusca cliente: mantener fuente clara en `/var/www/simulador`, publicar en `/var/www/didaktikos-prod` y validar `tools/ofuscacion/smoke-obfuscated.mjs` (`5/5 OK`). Todo JS de cliente nuevo o modificado debe registrarse en `tools/ofuscacion/ofuscacion.config.mjs` (`OBFUSCATE_ALLOWLIST`) y pasar la puerta de cobertura de la skill `ofuscate` (`0 SIN COBERTURA`); una página HTML nueva exige `0` `<script>`/`on*`/`style=` inline y alta en `HTML_PAGES` de `verify-site.mjs`.
 4. Confirmar que los **4 archivos de `Conocimiento acumulado`** están actualizados y sincronizados en raíz y en `Simulador/Conocimiento acumulado/`.
