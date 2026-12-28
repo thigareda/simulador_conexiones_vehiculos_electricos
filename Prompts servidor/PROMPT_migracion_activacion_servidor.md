@@ -1,5 +1,7 @@
 # PROMPT · Despliegue, Migración 13, Ofuscación y Activación en Servidor · Didaktikos® v3.1.0
 
+> **Nota de vigencia:** este prompt es histórico de **v3.1.0**. Para la entrega v3.2.0 (41 artículos de wiki, migración 12 regenerada) usa `PROMPT_despliegue_robotica_wiki_v32_servidor.md` y `MANIFIESTO_ROBOTICA_WIKI_V32.sha256`.
+>
 > **Ejecutar directamente en:** sesión SSH o Remote SSH de Antigravity dentro del servidor Linux de producción (**`https://www.didaktikos.com.mx`**).
 > **Paquete autocontenido:** esta misma carpeta (`Simulador/Prompts servidor/` → `/var/www/simulador/Prompts servidor/`). Contiene **el 100 % de los archivos necesarios** (`sitio/`, `ofuscacion/`, `nginx/`, `capturas/` y `MANIFIESTO_LANDING_V2.sha256`); **no requiere acceso a la máquina Windows local**.
 > **Alcance de la entrega (`v2.9.0 → v3.1.0`):**

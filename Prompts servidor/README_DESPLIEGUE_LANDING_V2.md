@@ -1,5 +1,7 @@
 # Paquete Autocontenido de Despliegue en Servidor · Didaktikos® v3.1.0
 
+> **Nota de vigencia:** este README y su manifiesto describen el paquete **v3.1.0**. Para la entrega v3.2.0 (wiki de Robótica, 41 artículos, migración 12 regenerada), cuando se haya completado la Fase 4 del prompt local, usa `PROMPT_despliegue_robotica_wiki_v32_servidor.md` y `MANIFIESTO_ROBOTICA_WIKI_V32.sha256`. Este documento permanece como historial.
+>
 > **Destino en el servidor:** `/var/www/simulador/Prompts servidor/` (o `/var/www/didaktikos/Prompts servidor/`).
 > **Fecha:** 26-12-2026 · **Versión:** `3.1.0` (Portal Multiárea «Aprender …» + Remediación CSP `FS-028..FS-033` + Simulador CNN de Hexápodo `DRL-1.0` + Migración MariaDB `13` + Ofuscación `33+22` scripts).
 
