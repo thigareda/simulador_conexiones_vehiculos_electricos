@@ -4102,5 +4102,14 @@ Las citas de los artículos nuevos se normalizaron del formato de `Hexpod_wiki` 
 - `node tools/verify-site.mjs` → 0 problemas; `site-i18n` 563 claves; 592 claves distintas en 24 páginas; HUD 5/12/41/257/3.
 - Pares de conocimiento `Conocimiento_acumulado.md`, `Conocimiento_acumulado_grafos.md`, `fallas_y_soluciones.md` y `logica.md` sincronizados byte a byte entre esta carpeta y la copia padre.
 
-**Estado:** `[INTEGRADO EN LOCAL · PAQUETE v3.2.0 LISTO PARA SUBIR]`. El despliegue productivo queda pendiente de que el paquete se suba al servidor y se ejecute el prompt único.
+**Estado:** `[DESPLEGADO EN PRODUCCIÓN · v3.2.0]` (28-12-2026, `https://www.didaktikos.com.mx`).
+
+### 55.7 Ejecución productiva v3.2.0 en servidor Linux (28-12-2026, `FS-045`)
+
+- **Pre-vuelo y manifiesto (`P1–P2`):** `MANIFIESTO_ROBOTICA_WIKI_V32.sha256` validado con `EXACT=188 LF_ONLY=0 CRLF_ONLY=25 REAL_DIFF=0` (`FS-036`).
+- **Respaldo atómico (`P3`):** `/root/backups/didaktikos_v32_20261228_203641` (`254M`: `simulador_pre_v32.sql` `2.3M`, `src_pre_v32.tar.gz` `113M`, `pub_pre_v32.tar.gz` `70M`, `obf_pre_v32.tar.gz` `70M`, Nginx).
+- **Sincronización y puertas (`P4–P5`):** `rsync -rlt` hacia `$SRC` (`41` artículos), `verify-site.mjs` (`0` problemas, `563` `site-i18n`, `592` claves HTML en `24` páginas, HUD `5/12/41/257/3`), `cobertura.mjs` (`100` JS, `0 SIN COBERTURA`), batería `48/48`, E-Prix `15/15`, hexápodo `14/14`.
+- **Base de datos y API (`P6–P7`):** migración `12_migracion_wiki_v3.sql` aplicada con `root` vía `$MARIADB_ROOT_PASSWORD` interno del contenedor (`FS-045`); `wiki_articles_total = 41`, `f30–f41 = 12` publicados en `es`, `hexapodo_cnn` activo, `landing_multiarea = 1`. `didaktikos-api.service` `active` sin reinicio (`NO_NEW_SERVICE`); `/api/v1/wiki/articles` devuelve `41` (`f30` y `f41` `200`).
+- **Ofuscación y publicación (`P8`):** staging limpio `/opt/didaktikos-obf/staging_v32` con `rsync -a --delete --delete-excluded` (`FS-040`), bundles Vite preservados (`FS-012`), `55/55` scripts ofuscados (`1053.0K → 1111.7K`, gzip `261.1K → 329.5K`, reporte `obfuscation-v32-20261228_203641.json`), `smoke 5/5 OK` en staging y `$PUB`, publicación con `rsync -rlt --no-o --no-g --delete --delay-updates` (`FS-045`), `0` residuos internos/`DRL-1.0` en `$PUB`.
+- **Auditoría HTTPS/Nginx (`P9–P10`):** `nginx -t` OK, `16/16` rutas públicas/wiki/API `HTTP 200` (`wiki-data.js` = `41`, API = `41`, HUD `41`, `12` enlaces en `robotica-movil.html`, `0` Google Fonts, `0` `<style>` inline, `/wiki/wiki.js` ofuscado + `SPDX`), `10/10` rutas internas/`DRL-1.0` en `HTTP 403`, CSP intacta.
 
