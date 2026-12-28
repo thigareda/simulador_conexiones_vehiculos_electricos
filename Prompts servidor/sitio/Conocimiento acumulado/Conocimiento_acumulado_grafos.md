@@ -1,13 +1,13 @@
 ---
 id: G14
 titulo: "Grafo de conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.28"
+version: "2.29"
 tipo: grafo
 cluster: integrador
 fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105, F106]
-n_nodos: 538
-n_aristas: 761
-actualizado: 2026-12-26
+n_nodos: 539
+n_aristas: 762
+actualizado: 2026-12-28
 documento_hermano: "Conocimiento_acumulado.md"
 ---
 
@@ -768,8 +768,9 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | PROC-FONDO-BLANCO-ISNET | Pipeline secuencial fondo `#FFFFFF` (`isnet-general-use`) | Proceso | Limpieza Fase 0 → segmentación Fase 1 (`188` fotos, `206` diagramas omitidos) → auditoría en 4 hojas de contacto + 9 rescates selectivos | [F42·§50] |
 | INS-IMAGENES-CARACTERIZADAS | Biblioteca `Imagenes caracterizadas/` (`908` imágenes) | Instrumento | `188` fotos base a color sobre `#FFFFFF` en 10 decks + `720` estilizadas en `18` subcarpetas Didaktikos curadas en `F32_bateria/` | [F42·§50] |
 | INS-CATALOGO-ESTILOS-DDK | Catálogo de estilos visuales Didaktikos (`design-tokens.json`) | Instrumento | `25` estilos generados → `18` conservados sobre `F32_bateria/` usando exclusivamente tokens `--ddk-*` y máscara externa en fondos oscuros | [F42·§50] |
-| INS-SKILLS-3CAPAS | Biblioteca de skills en 3 capas (`19` del ecosistema) | Instrumento | `12` skills raíz (`SKILL/` → `.agents`/`.dsh`, incluye `wiki_creator` y `ofuscate`), `5` plataforma (`Simulador/.agents/skills/`, con espejo de `ofuscate`) y `3` globales Didaktikos (`~/.gemini/config/skills/`) | [F42·§50] |
+| INS-SKILLS-3CAPAS | Biblioteca de skills en 3 capas (`20` del ecosistema) | Instrumento | `13` skills raíz (`SKILL/` → `.agents`/`.dsh`, incluye `wiki_creator`, `ofuscate` e `image-classificator`), `5` plataforma (`Simulador/.agents/skills/`, con espejo de `ofuscate`) y `3` globales Didaktikos (`~/.gemini/config/skills/`) | [F42·§50] |
 | INS-SKILL-OFUSCATE | Skill `ofuscate`: ofuscación obligatoria del contenido nuevo de cliente | Instrumento | Registro en la lista blanca, puerta `cobertura.mjs` (`0 SIN COBERTURA`), staging aislado, SPDX, `0 eval()` y `smoke` antes de publicar; espejo raíz + plataforma | [F42·§53] |
+| INS-SKILL-IMAGE-CLASSIFICATOR | Skill `image-classificator`: clasificación y etiquetado rápido de imágenes | Instrumento | Taxonomía de `15` categorías, esquema `{id, categoria, n_personas, descripcion, etiquetas, texto_visible}`, metadatos con Pillow + SHA-256, dedupe y pipeline por lotes; instalada en `.dsh` y `.agents` | [F42·§54] |
 | PROC-GOBERNANZA-SKILL | Skill `conocimiento-acumulado-didaktikos` | Proceso | Runbook verificable de actualización de 4 archivos núcleo, recálculo de `G14`, paridad SHA-256, UTF-8 sin BOM y auditoría de skills | [F42·§50] |
 
 ### 1.27 Clúster T · Portal multiárea Didaktikos® v3.0 y Hexápodo CNN (v2.26, implementado)
@@ -783,7 +784,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | MIG-13-AREAS-LANDING | Migración `13_migracion_areas_landing.sql` + `/api/v1/areas*` | Instrumento | `[IMPLEMENTADO]` Extiende `subject_areas`, añade `iot`/`emprendimiento`, `area_interest_signups` (tabla 113), `sim_catalog.hexapodo_cnn` y `areas-routes.mjs` | [F42·§52] |
 | MOD-HEXAPODO-CNN | Simulador CNN — Andares del Hexápodo (`Simulador/hexapodo/`) | Módulo | Simulador IIFE CSP-safe/`file://` de 6 patas (`PIC18F2550`, `Master.c`), 72 pesos `T`, GA/GD determinista (`seed=42`, `14/14` tests) bajo licencia `DRL-1.0` | [F42·§52] |
 | MOD-AREA-IOT-ELEC | Página `iot.html` con diseño electrónico Didaktikos | Módulo | Interfaz electrónica de pistas/nodos sobre `--ddk-sky`/`--ddk-aquamarine` con paridad `es`/`en`/`zh` | [F42·§52] |
-| PKG-DESPLIEGUE-V31 | Paquete autocontenido de servidor `Simulador/Prompts servidor/` (v3.1.0) | Instrumento | `[DESPLEGADO 26-12-2026]` Prompt `P1–P11` ejecutado en `https://www.didaktikos.com.mx`: migración `13` (`113` tablas), `55/55` ofuscados (`smoke 5/5`), `25/25` `200` + `13/13` `403`, `FS-036..FS-037` | [F42·§52] |
+| PKG-DESPLIEGUE-V31 | Paquete autocontenido de servidor `Simulador/Prompts servidor/` (v3.1.0) | Instrumento | `[DESPLEGADO 26-12-2026]` Prompt `P1–P11` ejecutado en `https://www.didaktikos.com.mx`: migración `13` (`113` tablas), `55/55` ofuscados (`smoke 5/5`), `25/25` `200` + `13/13` `403`, `FS-036..FS-039`; sincronizado con `origin/main` (`c831f5a`, 28-12-2026) | [F42·§52] |
 | INS-PROMPT-LANDING-V2 | Prompt v2.0 del rediseño de la landing por rutas «Aprender …» | Instrumento | `[IMPLEMENTADO]` 25-12-2026: 5 secciones (Diseño 3D, IoT, Robótica Móvil, Electromovilidad, Emprender), barra de rutas, HUD `data-stat` con guarda en `verify-site.mjs` y `26` claves i18n nuevas (`503` en total); absorbe el hexápodo y prohíbe la invención | [F42·§52.5] |
 
 ## 2 · Catálogo de aristas
@@ -1681,12 +1682,13 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-SK02 | PROC-FONDO-BLANCO-ISNET | REQUIERE | INS-CORPUS-IMAGENES | A | [F42·§50] | Filtra 188 fotografías y omite 206 diagramas |
 | E14-SK03 | INS-CATALOGO-ESTILOS-DDK | PARTE_DE | INS-IMAGENES-CARACTERIZADAS | A | [F42·§50] | 18 subcarpetas curadas × 40 fotos = 720 salidas en `F32_bateria/` |
 | E14-SK04 | INS-CATALOGO-ESTILOS-DDK | DEPENDE_DE | PROC-FONDO-BLANCO-ISNET | A | [F42·§50] | Regla `FS-027`: nunca estilizar antes de remover fondo |
-| E14-SK05 | INS-SKILLS-3CAPAS | HABILITA | PRY-DIDAKTIKOS | A | [F42·§50] | 12 raíz + 5 Simulador + 3 globales Didaktikos |
+| E14-SK05 | INS-SKILLS-3CAPAS | HABILITA | PRY-DIDAKTIKOS | A | [F42·§50] | 13 raíz + 5 Simulador + 3 globales Didaktikos |
 | E14-SK06 | PROC-GOBERNANZA-SKILL | PARTE_DE | INS-SKILLS-3CAPAS | A | [F42·§50] | Skill `SKILL/conocimiento-acumulado-didaktikos/` |
 | E14-SK07 | PROC-GOBERNANZA-SKILL | REGULA | REG-GOBERNANZA-4ARCHIVOS | A | [F42·§50] | Automatiza paridad SHA-256, recálculo `G14` y auditoría |
 | E14-SK08 | PROC-GOBERNANZA-SKILL | USA | DOC-FALLAS-SOLUCIONES | A | [F42·§50] | Registra incidencias `FS-001..FS-027` sin mezclar con AMEF JSON |
 | E14-OF01 | INS-SKILL-OFUSCATE | PARTE_DE | INS-SKILLS-3CAPAS | A | [F42·§53] | Skill de capa 1 con espejo en capa 2 |
 | E14-OF02 | INS-SKILL-OFUSCATE | HABILITA | PROC-OFUSCACION-CLIENTE | A | [F42·§53] | Puerta de registro y cobertura antes de ofuscar/publicar |
+| E14-IC01 | INS-SKILL-IMAGE-CLASSIFICATOR | PARTE_DE | INS-SKILLS-3CAPAS | A | [F42·§54] | Skill de capa 1 (raíz) para clasificación y etiquetado rápido de imágenes |
 
 ### 2.28 Clúster T · Portal multiárea Didaktikos
 
@@ -2230,7 +2232,7 @@ vacíos que el material chino no explicita.
 | Clúster P | G14 (nuevo) | **Evaluación**: banco de reactivos, polaridad, imágenes y validación |
 | Clúster Q | G14 (nuevo) | **Diagnóstico**: base de fallas, AMEF, árboles y reglas del sistema experto |
 | Clúster R | G14 (nuevo) | **Plataforma v2.6–v2.9 y Gobernanza**: MariaDB 112 tablas, Eval v2, Profesor QR, Escáner/Osciloscopio, BEV v2, Wiki v3, Tour, Ofuscación y 4 archivos núcleo |
-| Clúster S | G14 (nuevo) | **Imágenes Didaktikos y Skills en 3 capas**: pipeline `isnet-general-use`, `908` imágenes (`188` base + `18` estilos en `F32_bateria/`), `17` skills y `conocimiento-acumulado-didaktikos` |
+| Clúster S | G14 (nuevo) | **Imágenes Didaktikos y Skills en 3 capas**: pipeline `isnet-general-use`, `908` imágenes (`188` base + `18` estilos en `F32_bateria/`), `20` skills y `conocimiento-acumulado-didaktikos` |
 | Clúster T | G14 (nuevo) | **Portal multiárea v3.0 y Hexápodo CNN**: 5 áreas públicas, `hexapodo/` (`14/14` tests, `DRL-1.0`), `iot.html` electrónico, remediación CSP `FS-028..FS-032` y migración `13` (§51–§52) |
 
 **Nodos que G14 redefine con más detalle:** `CMP-BMS`, `CMP-PDU`, `CMP-OBC`, `CMP-DCDC`, `CMP-VCU`, `CON-SOC`, `CON-CRATE`, `MAT-LFP`, `MAT-NCM`, `TEC-BLADE`, `CON-FUGA-TERMICA`. En caso de conflicto, **prevalece la fuente citada más específica** (F30/F31 para el vehículo y la batería; F35/F36 para el BMS y su versión didáctica).
@@ -2299,7 +2301,7 @@ vacíos que el material chino no explicita.
 
 ### 7.3 Cómo citarlo
 
-> «Grafo de conocimiento acumulado del Seminario de Electromovilidad ITZ 2026 (G14), v2.27, 26-12-2026», con la cita de la fuente original que corresponda.
+> «Grafo de conocimiento acumulado del Seminario de Electromovilidad ITZ 2026 (G14), v2.29, 28-12-2026», con la cita de la fuente original que corresponda.
 
 ---
 
