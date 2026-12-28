@@ -47,8 +47,29 @@ Esta entrega integra:
    - Aplica con cuenta administrativa; no uses `--apply` del sincronizador de cliente.
 8. **Puertas reales (`FS-012`, `FS-033`):**
    - No uses `tools/browser-test.mjs` como puerta bloqueante.
-   - Las puertas son: (a) `sha256sum -c` del paquete, (b) `verify-site.mjs` en `$SRC` con 0 problemas, (c) pruebas físicas/CNN `48/48`, `15/15`, `14/14`, (d) migración/API con 41 artículos, (e) `smoke-obfuscated.mjs` `5/5`, (f) auditoría HTTP/CSP/403.
+   - Las puertas son: (a) verificador de manifiesto conforme a `FS-036` (hashes exactos o solo LF/CRLF; `REAL_DIFF=0`), (b) `verify-site.mjs` en `$SRC` con 0 problemas, (c) pruebas físicas/CNN `48/48`, `15/15`, `14/14`, (d) migración/API con 41 artículos, (e) `smoke-obfuscated.mjs` `5/5`, (f) auditoría HTTP/CSP/403.
 9. **Sin despliegue parcial:** si una puerta falla, restaura con el rollback de P11 y no dejes producción en un estado intermedio.
+
+---
+
+## P0 · Actualización del repositorio (si el paquete llega por Git)
+
+El autor hará `git push` del paquete. En el servidor, actualiza como `superUsuario` y **nunca** con `sudo git` (`FS-039`):
+
+```bash
+set -euo pipefail
+SRC=""
+for d in /var/www/simulador /var/www/didaktikos; do
+  if [ -d "$d/.git" ]; then SRC="$d"; break; fi
+done
+[ -n "$SRC" ] || { echo "ABORT: no se encontró el repositorio Git del sitio"; exit 1; }
+cd "$SRC"
+git status --short --branch
+git pull --ff-only origin main
+git log -1 --oneline
+```
+
+Si `git status` muestra cambios locales ajenos o commits locales no empujados, **detente y repórtalos**; no hagas `reset`, `checkout` ni `push`. Si el paquete se subió por `scp`/`rsync` en lugar de Git, omite solo el `git pull` y valida su presencia en P1. No uses `sudo git`.
 
 ---
 
@@ -104,7 +125,11 @@ grep -q 'data-stat="wiki"[^>]*>41' "$PKG/sitio/index.html" || { echo "ABORT: ind
 grep -q 'PENDIENTE-USUARIO' "$PKG/sitio/robotica-movil.html" && { echo "ABORT: robotica-movil.html todavía contiene el marcador"; exit 1; } || true
 grep -q 'wiki/index.html#f30' "$PKG/sitio/robotica-movil.html" || { echo "ABORT: robotica-movil.html no enlaza la ruta pública f30"; exit 1; }
 [ -f "$PKG/sitio/site/media/wiki/hexapodo/mapa_curricular.png" ] || { echo "ABORT: Falta site/media/wiki/hexapodo/mapa_curricular.png en el paquete"; exit 1; }
-grep -q 'wiki/wiki-data.js' "$PKG/sitio/tools/verify-site.mjs" || true
+grep -q 'version: "2.30"' "$PKG/sitio/Conocimiento acumulado/Conocimiento_acumulado.md" || { echo "ABORT: conocimiento del paquete no es v2.30"; exit 1; }
+grep -q '## 55 · Integración de Hexpod_wiki' "$PKG/sitio/Conocimiento acumulado/Conocimiento_acumulado.md" || { echo "ABORT: paquete sin §55"; exit 1; }
+grep -q 'FS-041' "$PKG/sitio/Conocimiento acumulado/fallas_y_soluciones.md" || { echo "ABORT: paquete sin FS-041"; exit 1; }
+grep -q 'FS-044' "$PKG/sitio/Conocimiento acumulado/fallas_y_soluciones.md" || { echo "ABORT: paquete sin FS-044"; exit 1; }
+grep -q 'articleFiles.length !== 41' "$PKG/sitio/tools/verify-site.mjs" || { echo "ABORT: verify-site del paquete no espera 41 artículos"; exit 1; }
 
 # 4. Línea base del servidor: v3.1.0 y 29 o 41 artículos (idempotencia)
 WIKI_SRC=$(find "$SRC/wiki/articles" -maxdepth 1 -name '*.md' 2>/dev/null | wc -l)
@@ -130,14 +155,34 @@ grep -Fq 'f\d{2}' "$SRC/api/server.mjs" \
 
 ---
 
-## P2 · Verificación criptográfica del paquete
+## P2 · Verificación criptográfica del paquete (FS-036)
 
 ```bash
 cd "$PKG"
-sha256sum -c MANIFIESTO_ROBOTICA_WIKI_V32.sha256
+node - <<'NODE'
+const fs = require("fs"), crypto = require("crypto"), path = require("path");
+const root = process.cwd();
+const lines = fs.readFileSync("MANIFIESTO_ROBOTICA_WIKI_V32.sha256", "utf8").split(/\r?\n/).filter(Boolean);
+let exact = 0, lfOnly = 0, crlfOnly = 0, real = 0;
+const hash = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
+for (const line of lines) {
+  const m = line.match(/^([0-9a-fA-F]{64})\s+\*?(.+)$/);
+  if (!m) { console.log("BAD_LINE", line); real++; continue; }
+  const expected = m[1].toLowerCase(), rel = m[2].trim(), file = path.join(root, rel);
+  if (!fs.existsSync(file)) { console.log("MISSING", rel); real++; continue; }
+  const buf = fs.readFileSync(file);
+  if (hash(buf) === expected) { exact++; continue; }
+  const s = buf.toString("latin1");
+  if (hash(Buffer.from(s.replace(/\r\n/g, "\n"), "latin1")) === expected) { lfOnly++; continue; }
+  if (hash(Buffer.from(s.replace(/\r?\n/g, "\r\n"), "latin1")) === expected) { crlfOnly++; continue; }
+  console.log("REAL_DIFF", rel); real++;
+}
+console.log(`EXACT=${exact} LF_ONLY=${lfOnly} CRLF_ONLY=${crlfOnly} REAL_DIFF=${real}`);
+if (real) process.exit(1);
+NODE
 ```
 
-**Puerta 2 (bloqueante):** el 100 % de las entradas debe devolver `OK`. Si una sola falla, aborta antes de respaldar o copiar. El manifiesto debe cubrir `sitio/` (incluidos los 41 artículos y `wiki-data.js`), `ofuscacion/`, `nginx/`, `capturas/` y los documentos raíz de v3.2. Si el manifiesto viejo (`MANIFIESTO_LANDING_V2.sha256`) ya no coincide, es histórico: no lo uses para esta ejecución.
+**Puerta 2 (bloqueante):** `REAL_DIFF=0`. Se admiten hashes exactos o diferencias exclusivas de fin de línea (`LF_ONLY`/`CRLF_ONLY`, `FS-036`); cualquier otro `REAL_DIFF` aborta antes de respaldar o copiar. El manifiesto debe cubrir `sitio/` (41 artículos, `wiki-data.js`, migración 12, imágenes y conocimiento 2.30), `ofuscacion/`, `nginx/`, `capturas/` y el prompt único. No uses el antiguo manifiesto v3.1; fue retirado.
 
 ---
 
@@ -355,7 +400,7 @@ export STAGE="$WORK/staging_v32"
 mkdir -p "$STAGE" "$WORK/obf-tools" "$WORK/reports"
 
 # 1. Espejo público limpio
-rsync -a --delete \
+rsync -a --delete --delete-excluded \
   --exclude='.git/' --exclude='.agents/' --exclude='node_modules/' \
   --exclude='api/' --exclude='BDD Design/' --exclude='Conocimiento acumulado/' \
   --exclude='Prompts servidor/' --exclude='tools/' --exclude='tests/' --exclude='docs/' \
@@ -366,6 +411,11 @@ rsync -a --delete \
   --exclude='hexapodo/package.json' --exclude='hexapodo/vite.config.js' --exclude='hexapodo/README.md' \
   --exclude='GEMINI.md' --exclude='conocimiento_acumulado.md' \
   "$SRC/" "$STAGE/"
+
+# 1b. Verificar que no queden residuos internos en STAGE (FS-040)
+for d in api "BDD Design" "Conocimiento acumulado" tools tests docs wiki/tools eval/data SimuCANBus/src escaner/src hexapodo/src hexapodo/tests hexapodo/tools; do
+  [ -e "$STAGE/$d" ] && { echo "ABORT: residuo interno en STAGE: $d"; exit 1; }
+done
 
 # 2. Preservar bundles Vite ya ofuscados
 for vb in SimuCANBus/dist/assets/simucanbus.bundle.js escaner/dist/assets/escaner.bundle.js; do
@@ -451,8 +501,7 @@ curl -fsSL "$BASE_URL/robotica-movil.html" | grep -q '<style' && { echo "FAIL: <
 for u in '/hexapodo/src/main.js' '/hexapodo/tests/cnn.test.js' '/hexapodo/tools/build-bundle.mjs' \
          '/api/server.mjs' '/BDD%20Design/12_migracion_wiki_v3.sql' \
          '/Conocimiento%20acumulado/Conocimiento_acumulado.md' \
-         '/Prompts%20servidor/PROMPT_despliegue_robotica_wiki_v32_servidor.md' \
-         '/Prompts%20servidor/PROMPT_migracion_activacion_servidor.md' \
+         '/Prompts%20servidor/PROMPT_EJECUCION_SERVIDOR.md' \
          '/wiki/tools/build-wiki-data.mjs' '/tools/verify-site.mjs' '/GEMINI.md'; do
   code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE_URL$u")
   printf '  %s  %s\n' "$code" "$u"
@@ -498,10 +547,10 @@ nginx -t && systemctl reload nginx
 
 ## P12 · Gobernanza, servicios y reporte de cierre
 
-1. Verifica que `$SRC/Conocimiento acumulado/` tiene los 4 archivos de la corrida local (versión 2.29, §55, FS-039…FS-042) y que `Prompts servidor/MANIFIESTO_ROBOTICA_WIKI_V32.sha256` cubre la copia.
-2. Si el servidor descubre una particularidad Linux/Nginx/MariaDB/servicio no prevista, regístrala como `FS-043+` en `$SRC/Conocimiento acumulado/fallas_y_soluciones.md` y añade la nota de ejecución productiva en `$SRC/Conocimiento acumulado/Conocimiento_acumulado.md` (§55.x), manteniendo paridad entre los 4 archivos. **No publiques esa carpeta.**
+1. Verifica que `$SRC/Conocimiento acumulado/` tiene los 4 archivos de la corrida local (versión 2.30, §55, FS-041…FS-044) y que `Prompts servidor/MANIFIESTO_ROBOTICA_WIKI_V32.sha256` cubre la copia.
+2. Si el servidor descubre una particularidad Linux/Nginx/MariaDB/servicio no prevista, regístrala como `FS-045+` en `$SRC/Conocimiento acumulado/fallas_y_soluciones.md` y añade la nota de ejecución productiva en `$SRC/Conocimiento acumulado/Conocimiento_acumulado.md` (§55.x), manteniendo paridad entre los 4 archivos. **No publiques esa carpeta.**
 3. Reporta:
-   - resultado del manifiesto `sha256sum -c`;
+   - resultado del verificador de manifiesto (EXACT/LF_ONLY/CRLF_ONLY/REAL_DIFF=0);
    - `verify-site.mjs`, física `48/48`, E-Prix `15/15`, hexápodo `14/14`;
    - 41 artículos en `$SRC`, `wiki-data.js` y API;
    - `f30`–`f41` en DB con sus versiones publicadas;

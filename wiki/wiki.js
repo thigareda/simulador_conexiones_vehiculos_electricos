@@ -39,7 +39,19 @@
     { id: "f28", num: "28", group: "referencia", icon: "🧪", mdKey: "f28", titleKey: "land_m28_title", descKey: "land_m28_desc", demo: "../web/index.html?view=batteryLab", demoLabel: "demo_battery_lab" },
     { id: "f29", num: "29", group: "referencia", icon: "🗺️", mdKey: "f29", titleKey: "land_m29_title", descKey: "land_m29_desc", demo: null, demoLabel: null },
     { id: "f11", num: "11", group: "referencia", icon: "🔤", mdKey: "f11", titleKey: "wiki_a11_title", descKey: "wiki_a11_desc", demo: null, demoLabel: null },
-    { id: "f12", num: "12", group: "referencia", icon: "📊", mdKey: "f12", titleKey: "wiki_a12_title", descKey: "wiki_a12_desc", demo: null, demoLabel: null }
+    { id: "f12", num: "12", group: "referencia", icon: "📊", mdKey: "f12", titleKey: "wiki_a12_title", descKey: "wiki_a12_desc", demo: null, demoLabel: null },
+    { id: "f30", num: "30", group: "robotica", icon: "🦿", mdKey: "f30", titleKey: "rob_m01_title", descKey: "rob_m01_desc", demo: "../hexapodo/dist/index.html", demoLabel: "home_spot_cta_sim" },
+    { id: "f31", num: "31", group: "robotica", icon: "🔁", mdKey: "f31", titleKey: "rob_m02_title", descKey: "rob_m02_desc", demo: "../hexapodo/dist/index.html", demoLabel: "home_spot_cta_sim" },
+    { id: "f32", num: "32", group: "robotica", icon: "🧠", mdKey: "f32", titleKey: "rob_m03_title", descKey: "rob_m03_desc", demo: "../hexapodo/dist/index.html", demoLabel: "home_spot_cta_sim" },
+    { id: "f33", num: "33", group: "robotica", icon: "📐", mdKey: "f33", titleKey: "rob_m04_title", descKey: "rob_m04_desc", demo: "../hexapodo/dist/index.html", demoLabel: "home_spot_cta_sim" },
+    { id: "f34", num: "34", group: "robotica", icon: "🤝", mdKey: "f34", titleKey: "rob_m05_title", descKey: "rob_m05_desc", demo: "../hexapodo/dist/index.html", demoLabel: "home_spot_cta_sim" },
+    { id: "f35", num: "35", group: "robotica", icon: "📈", mdKey: "f35", titleKey: "rob_m06_title", descKey: "rob_m06_desc", demo: "../hexapodo/dist/index.html", demoLabel: "home_spot_cta_sim" },
+    { id: "f36", num: "36", group: "robotica", icon: "🔎", mdKey: "f36", titleKey: "rob_m07_title", descKey: "rob_m07_desc", demo: "../hexapodo/dist/index.html", demoLabel: "home_spot_cta_sim" },
+    { id: "f37", num: "37", group: "robotica", icon: "🧬", mdKey: "f37", titleKey: "rob_m08_title", descKey: "rob_m08_desc", demo: "../hexapodo/dist/index.html", demoLabel: "home_spot_cta_sim" },
+    { id: "f38", num: "38", group: "robotica", icon: "🛠️", mdKey: "f38", titleKey: "rob_m09_title", descKey: "rob_m09_desc", demo: "../hexapodo/dist/index.html", demoLabel: "home_spot_cta_sim" },
+    { id: "f39", num: "39", group: "robotica", icon: "🔌", mdKey: "f39", titleKey: "rob_m10_title", descKey: "rob_m10_desc", demo: "../hexapodo/dist/index.html", demoLabel: "home_spot_cta_sim" },
+    { id: "f40", num: "40", group: "robotica", icon: "💻", mdKey: "f40", titleKey: "rob_m11_title", descKey: "rob_m11_desc", demo: "../hexapodo/dist/index.html", demoLabel: "home_spot_cta_sim" },
+    { id: "f41", num: "41", group: "robotica", icon: "🎯", mdKey: "f41", titleKey: "rob_m12_title", descKey: "rob_m12_desc", demo: "../hexapodo/dist/index.html", demoLabel: "home_spot_cta_sim" }
   ];
 
   var GROUPS = [
@@ -47,7 +59,8 @@
     { id: "gestion", key: "wiki_group_gestion" },
     { id: "traccion", key: "wiki_group_traccion" },
     { id: "diagnostico", key: "wiki_group_diagnostico" },
-    { id: "referencia", key: "wiki_group_referencia" }
+    { id: "referencia", key: "wiki_group_referencia" },
+    { id: "robotica", key: "wiki_group_robotica" }
   ];
   var searchQuery = "";
 

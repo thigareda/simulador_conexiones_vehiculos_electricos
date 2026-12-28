@@ -1,12 +1,12 @@
 ---
 id: G14
 titulo: "Grafo de conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.29"
+version: "2.30"
 tipo: grafo
 cluster: integrador
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105, F106]
-n_nodos: 539
-n_aristas: 762
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105, F106, F107, F108, F109, F110, F111, F112, F113, F114, F115, F116]
+n_nodos: 555
+n_aristas: 778
 actualizado: 2026-12-28
 documento_hermano: "Conocimiento_acumulado.md"
 ---
@@ -97,6 +97,16 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 > F67 → `26`; F30 → `05`; F31 → `08`; F36 → `09`; F41 → `06-07`; F47 → `10`; F48 → `11`; F50 → `19`.
 
 | **F106** | Uniformización y enriquecimiento de las 53 didácticas | `[F106]` |
+| **F107** | IGA V6 (2012), fuente rectora de Robótica Móvil | `[F107·s01]`…`[F107·s05]` |
+| **F108** | Artículo CIINDET V8, andar tolerante a fallas con algoritmo genético | `[F108·s04]` |
+| **F109** | Simulador CNN operativo (2026) | `[F109·s01]` |
+| **F110** | Firmware `Master.c` (PIC18F2550 / PIC16F887) | `[F110·s01]` |
+| **F111** | Chua y Yang (1988), Cellular neural networks: Theory | `[F111·s01]` |
+| **F112** | Arena y Fortuna (2002), Analog cellular locomotion control | `[F112·s01]` |
+| **F113** | Yang y Kim (1998), Fault-tolerant locomotion | `[F113·s01]` |
+| **F114** | Frasca, Arena y Fortuna (2004), Bio-inspired emergent control | `[F114·s01]` |
+| **F115** | Isermann (2005), Model-based fault detection and diagnosis | `[F115·s01]` |
+| **F116** | Estado del arte 2026 del proyecto | `[F116·s03]` |
 
 ### 0.2 Los dieciséis clústeres
 
@@ -778,7 +788,23 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | ID | Etiqueta | Tipo | Definición breve | Evidencia |
 |---|---|---|---|---|
 | MOD-PORTAL-MULTIAREA | Portal multiárea Didaktikos (`index.html`) | Módulo | `[IMPLEMENTADO]` Portal con 5 áreas (`index.html`, `electromovilidad.html`, `robotica-movil.html`, `iot.html`, `diseno-3d.html`, `emprendimiento.html`), marca registrada DIDAKTIKOS® y tokens `--ddk-*`; landing v2 con 5 secciones «Aprender …», chips sticky y HUD `data-stat` verificado | [F42·§52.5] |
-| MOD-AREA-ROBOTICA-MOVIL | Área Robótica Móvil (nuevo módulo) | Módulo | `[IMPLEMENTADO]` Página `robotica-movil.html` destacada con acento coral, simulador `hexapodo_cnn` activo y temario guiado en construcción | [F42·§52] |
+| MOD-AREA-ROBOTICA-MOVIL | Área Robótica Móvil (nuevo módulo) | Módulo | `[IMPLEMENTADO]` Página `robotica-movil.html` con acento coral, simulador `hexapodo_cnn` activo y ruta de 12 módulos en `#ruta` (§55) | [F42·§52] [F42·§55] |
+| CON-HEXPOD-BI | Bloque I · 13 h (M01–M03) | Concepto | Parte de la ruta de 12 módulos; `13 h` y módulos `M01–M03` | [F42·§55] |
+| CON-HEXPOD-BII | Bloque II · 14 h (M04–M06) | Concepto | Parte de la ruta de 12 módulos; `14 h` y módulos `M04–M06` | [F42·§55] |
+| CON-HEXPOD-BIII | Bloque III · 15 h (M07–M09) | Concepto | Parte de la ruta de 12 módulos; `15 h` y módulos `M07–M09` | [F42·§55] |
+| CON-HEXPOD-BIV | Bloque IV · 18 h (M10–M12) | Concepto | Parte de la ruta de 12 módulos; `18 h` y módulos `M10–M12` | [F42·§55] |
+| MOD-HEXPOD-M01 | M01 · Por qué patas: locomoción bioinspirada y hexápodos | Módulo | Módulo de la ruta Robótica Móvil (60 h en total) | [F42·§55] |
+| MOD-HEXPOD-M02 | M02 · Ritmo que nace del cuerpo: CPG | Módulo | Módulo de la ruta Robótica Móvil (60 h en total) | [F42·§55] |
+| MOD-HEXPOD-M03 | M03 · Redes neuronales celulares: neuronas que son circuitos | Módulo | Módulo de la ruta Robótica Móvil (60 h en total) | [F42·§55] |
+| MOD-HEXPOD-M04 | M04 · La célula CNN en ecuaciones | Módulo | Módulo de la ruta Robótica Móvil (60 h en total) | [F42·§55] |
+| MOD-HEXPOD-M05 | M05 · Un robot como sociedad de agentes | Módulo | Módulo de la ruta Robótica Móvil (60 h en total) | [F42·§55] |
+| MOD-HEXPOD-M06 | M06 · Marcha, estabilidad y diagramas de pasos | Módulo | Módulo de la ruta Robótica Móvil (60 h en total) | [F42·§55] |
+| MOD-HEXPOD-M07 | M07 · Detección de fallas en patas | Módulo | Módulo de la ruta Robótica Móvil (60 h en total) | [F42·§55] |
+| MOD-HEXPOD-M08 | M08 · Algoritmo genético: buscar sin saber | Módulo | Módulo de la ruta Robótica Móvil (60 h en total) | [F42·§55] |
+| MOD-HEXPOD-M09 | M09 · Reconfiguración tolerante a fallas | Módulo | Módulo de la ruta Robótica Móvil (60 h en total) | [F42·§55] |
+| MOD-HEXPOD-M10 | M10 · Del modelo al microcontrolador | Módulo | Módulo de la ruta Robótica Móvil (60 h en total) | [F42·§55] |
+| MOD-HEXPOD-M11 | M11 · Laboratorio con el simulador CNN | Módulo | Módulo de la ruta Robótica Móvil (60 h en total) | [F42·§55] |
+| MOD-HEXPOD-M12 | M12 · Proyecto integrador: camina, detecta y reconfigura | Módulo | Módulo de la ruta Robótica Móvil (60 h en total) | [F42·§55] |
 | INS-PROPUESTA-TECH-UI | Propuesta de estilo `Didaktikos Tech UI` (Gemini) | Instrumento | Sprite con retícula 12 col, tarjetas glow, 5 iconos de área; paleta navy/cian/naranja y logo de circuito **no adoptados** | [F42·§51] |
 | RIE-CSP-FUENTES-ESTILOS | Defectos CSP de la landing en producción | Riesgo | Resuelto (`FS-028..FS-032`): 12 `.woff2` autoalojados, `0` `style=`/`on*=`, `url()` CSS válidas y guardas en `verify-site.mjs` | [F42·§52] |
 | MIG-13-AREAS-LANDING | Migración `13_migracion_areas_landing.sql` + `/api/v1/areas*` | Instrumento | `[IMPLEMENTADO]` Extiende `subject_areas`, añade `iot`/`emprendimiento`, `area_interest_signups` (tabla 113), `sim_catalog.hexapodo_cnn` y `areas-routes.mjs` | [F42·§52] |
@@ -1709,6 +1735,22 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-LM13 | PKG-DESPLIEGUE-V31 | REGULA | MOD-HEXAPODO-CNN | A | [F42·§52] | Excluye `hexapodo/src/` de `$PUB`, bloquea `13/13` rutas `403` en Nginx, permite `/hexapodo/LICENSE.md` (`FS-037`) y valida `smoke 5/5` (`FS-035`) |
 | E14-LM14 | PKG-DESPLIEGUE-V31 | USA | PROC-OFUSCACION-CLIENTE | A | [F42·§52] | Ofusca `33` scripts núcleo + `22` animaciones wiki preservando bundles Vite (`FS-012`) |
 | E14-LM12 | INS-PROMPT-LANDING-V2 | HABILITA | MOD-PORTAL-MULTIAREA | A | [F42·§52.5] | Rediseño de la portada por rutas; no cambia BD ni simuladores |
+| E14-HX01 | CON-HEXPOD-BI | PARTE_DE | MOD-AREA-ROBOTICA-MOVIL | A | [F42·§55] | Bloque I de la ruta de 12 módulos |
+| E14-HX02 | CON-HEXPOD-BII | PARTE_DE | MOD-AREA-ROBOTICA-MOVIL | A | [F42·§55] | Bloque II de la ruta de 12 módulos |
+| E14-HX03 | CON-HEXPOD-BIII | PARTE_DE | MOD-AREA-ROBOTICA-MOVIL | A | [F42·§55] | Bloque III de la ruta de 12 módulos |
+| E14-HX04 | CON-HEXPOD-BIV | PARTE_DE | MOD-AREA-ROBOTICA-MOVIL | A | [F42·§55] | Bloque IV de la ruta de 12 módulos |
+| E14-HX05 | MOD-HEXPOD-M01 | PARTE_DE | CON-HEXPOD-BI | A | [F42·§55] | M01 dentro del bloque I |
+| E14-HX06 | MOD-HEXPOD-M02 | PARTE_DE | CON-HEXPOD-BI | A | [F42·§55] | M02 dentro del bloque I |
+| E14-HX07 | MOD-HEXPOD-M03 | PARTE_DE | CON-HEXPOD-BI | A | [F42·§55] | M03 dentro del bloque I |
+| E14-HX08 | MOD-HEXPOD-M04 | PARTE_DE | CON-HEXPOD-BII | A | [F42·§55] | M04 dentro del bloque II |
+| E14-HX09 | MOD-HEXPOD-M05 | PARTE_DE | CON-HEXPOD-BII | A | [F42·§55] | M05 dentro del bloque II |
+| E14-HX10 | MOD-HEXPOD-M06 | PARTE_DE | CON-HEXPOD-BII | A | [F42·§55] | M06 dentro del bloque II |
+| E14-HX11 | MOD-HEXPOD-M07 | PARTE_DE | CON-HEXPOD-BIII | A | [F42·§55] | M07 dentro del bloque III |
+| E14-HX12 | MOD-HEXPOD-M08 | PARTE_DE | CON-HEXPOD-BIII | A | [F42·§55] | M08 dentro del bloque III |
+| E14-HX13 | MOD-HEXPOD-M09 | PARTE_DE | CON-HEXPOD-BIII | A | [F42·§55] | M09 dentro del bloque III |
+| E14-HX14 | MOD-HEXPOD-M10 | PARTE_DE | CON-HEXPOD-BIV | A | [F42·§55] | M10 dentro del bloque IV |
+| E14-HX15 | MOD-HEXPOD-M11 | PARTE_DE | CON-HEXPOD-BIV | A | [F42·§55] | M11 dentro del bloque IV |
+| E14-HX16 | MOD-HEXPOD-M12 | PARTE_DE | CON-HEXPOD-BIV | A | [F42·§55] | M12 dentro del bloque IV |
 
 ## 3 · Vistas Mermaid
 

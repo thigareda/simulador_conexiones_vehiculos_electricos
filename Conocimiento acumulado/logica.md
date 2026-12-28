@@ -1,7 +1,7 @@
 # Lógica de Negocio Canónica · Plataforma Didaktikos
 
 > **Archivo núcleo 4 de 4** del `Conocimiento acumulado` de Didaktikos (junto con [`Conocimiento_acumulado.md`](Conocimiento_acumulado.md), [`Conocimiento_acumulado_grafos.md`](Conocimiento_acumulado_grafos.md) y [`fallas_y_soluciones.md`](fallas_y_soluciones.md)).
-> **Versión:** 1.6 · **Actualizado:** 28-12-2026 · **Licencia:** `GPL-3.0-only AND LicenseRef-HEUL-1.0`.
+> **Versión:** 1.7 · **Actualizado:** 28-12-2026 · **Licencia:** `GPL-3.0-only AND LicenseRef-HEUL-1.0`.
 > **Regla de gobernanza:** Cada ejecución de prompt o cambio funcional en Didaktikos **debe** actualizar este archivo cuando cambien roles, flujos, API, reglas físicas/didácticas, evaluaciones, simuladores, wiki o despliegue, y sincronizarlo en `Conocimiento acumulado/` y `Simulador/Conocimiento acumulado/`.
 
 ---
@@ -98,9 +98,10 @@ Todos los simuladores registran ejecuciones mediante `DidakSimTracker` (`POST /a
 
 ## 7 · Wiki Versionada (`wiki/`) y Motor de Animaciones
 
-1. **Estructura editorial:** `29` artículos (`f01–f29`) generados desde `wiki/articles/*.md` hacia `wiki/wiki-data.js` (`node wiki/tools/build-wiki-data.mjs`) y sincronizados con MariaDB (`wiki_articles`, `wiki_article_versions` v`3.1.0`) vía `wiki/tools/sync-wiki-db.mjs` (`12_migracion_wiki_v3.sql`).
-2. **Invariante de compatibilidad:** `f01–f12` no se renombran ni eliminan; `api/server.mjs` valida `/^\/api\/v1\/wiki\/articles\/(f\d{2})$/`. En HTTPS, `wiki.js` lee primero la API y cae a `wiki-data.js` solo en offline.
-3. **Medios y animaciones:** `90` archivos curados (`91` inserciones en `site/media/wiki/f##/`) con lightbox accesible y `22` módulos interactivos (`26` bloques `:::anim` en `wiki/animaciones/defs/anim-*.js`) bajo `window.WikiAnim.register`, CSP-safe, `IntersectionObserver` y `prefers-reduced-motion`.
+1. **Estructura editorial:** `41` artículos (`f01–f41`) generados desde `wiki/articles/*.md` hacia `wiki/wiki-data.js` (`node wiki/tools/build-wiki-data.mjs`) y sincronizados con MariaDB (`wiki_articles`, `wiki_article_versions` v`3.2.0`) vía `wiki/tools/sync-wiki-db.mjs` (`12_migracion_wiki_v3.sql`). Los artículos `f30–f41` son la ruta de Robótica Móvil y viven en el grupo `robotica`.
+2. **Invariante de compatibilidad:** `f01–f12` no se renombran ni eliminan; `f30–f41` se añaden sin tocar `f01–f29`; `api/server.mjs` valida `/^\/api\/v1\/wiki\/articles\/(f\d{2})$/`. En HTTPS, `wiki.js` lee primero la API y cae a `wiki-data.js` solo en offline.
+3. **Medios y animaciones:** `90` archivos curados (`91` inserciones en `site/media/wiki/f##/`) más `30` activos de `Hexpod_wiki` en `site/media/wiki/hexapodo/`, con lightbox accesible y `22` módulos interactivos (`26` bloques `:::anim` en `wiki/animaciones/defs/anim-*.js`) bajo `window.WikiAnim.register`, CSP-safe, `IntersectionObserver` y `prefers-reduced-motion`.
+4. **Robótica Móvil v3.2.0 (28-12-2026):** la ruta pública `robotica-movil.html#ruta` muestra 12 módulos en 4 bloques (60 h), resultados, perfiles Sistemas/Electromecánica, laboratorio y nota de honestidad. El wiki añade `f30–f41` (12 artículos) con citas normalizadas `F107–F116`; el total es 41. `index.html` declara HUD `5/12/41/257/3`. La base de datos solo requiere `12_migracion_wiki_v3.sql` (versión 3.2.0); se reutiliza `didaktikos-api.service` (`NO_NEW_SERVICE`), sin migración 14 ni cambios de `courses`/`subject_areas`. El paquete de servidor se valida con manifiesto `FS-036` y staging `--delete-excluded` (`FS-040`).
 
 ---
 

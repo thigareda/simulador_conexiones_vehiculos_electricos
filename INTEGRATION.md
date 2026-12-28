@@ -21,7 +21,7 @@ Simulador/
 │   ├── index.html          LECTURA del wiki (público)
 │   ├── wiki.js             índice, rutas por hash y render
 │   ├── wiki-data.js        payload offline generado (no editar a mano)
-│   ├── articles/*.md       fuente de los 12 artículos
+│   ├── articles/*.md       fuente de los 41 artículos
 │   └── tools/              extractores y empaquetador
 ├── site/
 │   ├── css/site.css        piel Didaktikos del sitio público
@@ -179,7 +179,7 @@ ya está protegida.
 | Sin sesión, toda demo va al login | `browser-test`: bloque «gate:» (SPA, E-Prix, hub) |
 | `didaktiko` / `demo` abre el hub | `browser-test`: «login: redirige al hub» |
 | ES / EN / 中文 en todas las vistas | `verify-site` (cobertura de claves) + `browser-test` (persistencia) |
-| Wiki con citas verificables | `verify-site`: 12 artículos, citas mínimas; `browser-test`: render y TOC |
+| Wiki con citas verificables | `verify-site`: 41 artículos, citas mínimas; `browser-test`: render y TOC |
 | Estilo Didaktikos | tokens vendored, HUD, botones, modo oscuro, 5 temas |
 | Motor intacto | `simulator.js`, `battery_*`, `autonomy.js` y `eprix/` sin cambios funcionales |
 | Evaluación con banco y <3 min | `browser-test`: bloque «eval:» (banco, composición, tiempo, gate, infracciones y revisión) |

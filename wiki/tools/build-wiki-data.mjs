@@ -16,7 +16,7 @@ const wikiDir = path.resolve(here, "..");
 const articlesDir = path.join(wikiDir, "articles");
 const outFile = path.join(wikiDir, "wiki-data.js");
 
-const EXPECTED_IDS = Array.from({ length: 29 }, (_, idx) => "f" + String(idx + 1).padStart(2, "0"));
+const EXPECTED_IDS = Array.from({ length: 41 }, (_, idx) => "f" + String(idx + 1).padStart(2, "0"));
 
 const files = fs
   .readdirSync(articlesDir)

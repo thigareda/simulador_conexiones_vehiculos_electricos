@@ -1,10 +1,10 @@
 ---
 titulo: "Conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.29"
+version: "2.30"
 fecha: "2026-12-28"
 sede: "Instituto Tecnológico de Zacatepec (ITZ) · Seminario en Instituto Tecnológico de Puebla (ITP)"
 alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN, ingeniería inversa de CANTest, simulador web SimuCANBus, proyecto de software, arquitectura MariaDB, despliegue productivo endurecido (SO, Nginx, API, evaluación 100 % servidor), eje de tracción integrado, gestión del vehículo y electrónica de potencia (VCU, energía, PDU, alta tensión, carga y CC/CC), manual de diagramas del AITO M7, traducción editorial de los cuatro libros chinos con figuras generadas, biblioteca de skills, biblioteca documental, sistema de grafos, corpus visual de las diapositivas (1 042 imágenes) y bloque de diagnóstico y fallas (F80–F88), arquitecturas híbridas, chasis X-by-Wire, industria mexicana, normativa y manual AITO M7 traducido y banco de preguntas con imágenes asociadas y skill `image-classificator` para clasificación y etiquetado rápido de imágenes"
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105, F106]
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105, F106, F107, F108, F109, F110, F111, F112, F113, F114, F115, F116]
 estado: "Síntesis de estudio e investigación; cifras fieles al corpus, no verificadas con fuente primaria"
 documento_hermano: "Conocimiento_acumulado_grafos.md"
 documento_simulador: "../canbus-sim.md"
@@ -289,6 +289,16 @@ La carpeta tiene **tres capas de conocimiento** y conviene no confundirlas:
 | **F104** | **Fotos del laboratorio de Federico** | **15 imágenes** | **Nuevo (v2.19): extraídas del DOCX y guardadas en `Fotografías del curso/`** |
 | **F105** | **D01–D03 y M01–M02 — didácticas documentales y del manual** | **5 decks `.pptx` + 5 `.pdf`** | **Nuevo (v2.19): marco normativo, paquetes formativos, laboratorio, guía de lectura y contenido del manual (§45–§46)** |
 | **F106** | **Uniformización y enriquecimiento de las 53 didácticas** | **9 reescritas + 17 con imágenes** | **Nuevo (v2.22): las 9 didácticas legadas se reescribieron con el motor compacto y se insertaron 3–4 láminas `figura` por etiqueta del corpus en los 17 decks del motor que no tenían imagen (§17)** |
+| **F107** | **IGA V6 (2012) — Control tolerante a fallas de un robot hexápodo bajo el esquema de un generador central de patrones mediante el uso de agentes inteligentes** | **Tesis / examen predoctoral** | **Nuevo (v2.30): fuente rectora de Robótica Móvil (§55)** |
+| **F108** | **Artículo CIINDET V8 — Uso de un algoritmo genético para producir un andar tolerante a fallas** | **Artículo** | **Nuevo (v2.30): base del módulo de optimización (§55)** |
+| **F109** | **Simulador CNN operativo (2026) — código, README, prompts y pruebas** | **Paquete de software** | **Nuevo (v2.30): laboratorio de los 12 módulos (§55)** |
+| **F110** | **Firmware `Master.c` (PIC18F2550 maestro; PIC16F887 esclavos)** | **Código mikroC** | **Nuevo (v2.30): implementación embebida (§55)** |
+| **F111** | **Chua y Yang (1988), Cellular neural networks: Theory** | **Artículo clásico** | **Nuevo (v2.30): fundamento CNN (§55)** |
+| **F112** | **Arena y Fortuna (2002), Analog cellular locomotion control of hexapod robots** | **Artículo clásico** | **Nuevo (v2.30): control de locomoción (§55)** |
+| **F113** | **Yang y Kim (1998), Fault-tolerant locomotion of the hexapod robot** | **Artículo** | **Nuevo (v2.30): tolerancia a fallas (§55)** |
+| **F114** | **Frasca, Arena y Fortuna (2004), Bio-Inspired Emergent Control of Locomotion Systems** | **Libro** | **Nuevo (v2.30): referencia de sistemas emergentes (§55)** |
+| **F115** | **Isermann (2005), Model-based fault-detection and diagnosis: Status and applications** | **Artículo** | **Nuevo (v2.30): marco FDI (§55)** |
+| **F116** | **Estado del arte 2026 del proyecto** | **Documento** | **Nuevo (v2.30): frontera de CPG y tolerancia a fallas (§55)** |
 > **Nota de nomenclatura.** Los materiales originales no traían los IDs F30–F40; se asignaron en este documento para conservar la trazabilidad. Quedan integrados al sistema sin renumerar los F1–F29.
 
 ---
@@ -3951,7 +3961,7 @@ Se ejecutó de extremo a extremo `Prompts/landing_multiarea/PROMPT_landing_multi
 |---|---|---|
 | `index.html` | `disponible` | Portal multiárea (`site/css/home.css`): órbita con mascota robot + 5 iconos SVG (`web/vendor/didaktikos/assets/svg/areas/area-*.svg`), HUD (`5` áreas · `12` simuladores · `29` artículos · `257` reactivos · `3` idiomas), rejilla de 5 áreas, spotlight del Hexápodo CNN, flujo de 4 pasos, bloque docente QR, sección **Acerca de Didaktikos®** (autor único **Tomás Emmanuel Higareda Pliego**), formulario de interés y footer de 4 columnas |
 | `electromovilidad.html` | `disponible` | Landing completa del seminario de Electromovilidad trasladada íntegra con breadcrumb `Inicio › Electromovilidad` y enlaces `#curso` actualizados (`wiki/index.html`) |
-| `robotica-movil.html` | `en_desarrollo` | Área destacada con acento coral, acceso directo a `hexapodo/dist/index.html`, ilustraciones de red CNN y nota de temario guiado en construcción |
+| `robotica-movil.html` | `en_desarrollo` | Área destacada con acento coral, acceso directo a `hexapodo/dist/index.html`, ilustraciones de red CNN y nota de temario guiado en construcción; actualizado a ruta de 12 módulos en §55 |
 | `iot.html` | `proximamente` | Estética electrónica de pistas/nodos sobre tokens `--ddk-sky`/`--ddk-aquamarine` (`NODOS & SENSORES`, `CONECTIVIDAD & BUSES`, `PANELES & ACTUACIÓN`) y temario en construcción |
 | `diseno-3d.html`, `emprendimiento.html` | `proximamente` | Plantilla multiárea con acentos `--ddk-golden` y `--ddk-purple`, chips cruzados a las demás áreas y registro de interés |
 | `sitemap.xml`, `robots.txt`, `site/media/og/didaktikos-og.png` | `disponible` | Mapa XML de 7 URLs públicas e imagen Open Graph `1200×630` generada con logos oficiales |
@@ -4036,3 +4046,61 @@ Se incorporó a `SKILL/` la skill `image-classificator` (origen: biblioteca de f
 
 - **Sincronización Git en servidor `/var/www/simulador` (28-12-2026, `FS-039`):** corregida propiedad `root:root` heredada de `sudo git commit` previo (`9e5ad4e`) en `.git/` y `Prompts servidor/sitio/`, verificada paridad `SHA-256` de los `12` archivos parcialmente escritos por el intento fallido anterior, completado `git pull --ff-only origin main` (`9e5ad4e..c831f5a`) preservando `_backups/`, resincronizado byte a byte `Prompts servidor/sitio/Conocimiento acumulado/` y verificado `node tools/verify-site.mjs` (`0` problemas) y `node .agents/skills/ofuscate/scripts/cobertura.mjs --src .` (`100` JS, `0 SIN COBERTURA`).
 - **Auditoría de prompts de servidor, saneamiento de `$PUB` y aplicación de skill `ofuscate` (28-12-2026, `FS-040`):** se auditaron los dos prompts en `Prompts servidor/`: `PROMPT_migracion_activacion_servidor.md` (`v3.1.0`) confirmado ya desplegado (`113` tablas, migración `13`, `0` diffs reales contra `$SRC`) y `PROMPT_despliegue_robotica_wiki_v32_servidor.md` (`v3.2.0`) confirmado compatible con el servidor (`api/server.mjs` con `f\d{2}`, `NO_NEW_SERVICE`, MariaDB `12.3.4`, `Node v22.22.1`, `5.1 GB` libres) pero bloqueado en P1/P2 en espera de subir el paquete `v3.2.0` desde local (`41` artículos + `MANIFIESTO_ROBOTICA_WIKI_V32.sha256`). En Fase A se creó respaldo en `/root/backups/didaktikos_obf_clean_20261228_200018` (`98M` + bundles Vite), se normalizaron permisos `root:root` en `/opt/didaktikos-obf` y `/var/www/didaktikos-prod`, se reconstruyó `$STAGE` con `rsync -a --delete --delete-excluded` eliminando físicamente `10` carpetas internas heredadas (`FS-040`), se ofuscaron `55/55` scripts (`1050.6K → 1107.2K`, gzip `260.8K → 328.9K`, reporte `obfuscation-20261228_200018.json`) preservando bundles Vite (`FS-012`), se publicó atómicamente en `$PUB` (`0` residuos físicos) y se validó `smoke 5/5 OK`, `verify-site.mjs` (`0` problemas), `cobertura.mjs` (`0 SIN COBERTURA`), `48/48` batería, `15/15` E-Prix, `14/14` hexápodo, `nginx -t`, `31/31` `HTTP 200`, `15/15` rutas internas/`DRL-1.0` bloqueadas y CSP intacta.
+
+## 55 · Integración de Hexpod_wiki en Robótica Móvil: ruta de 12 módulos y 41 artículos de wiki (28-12-2026)
+
+Se integró el paquete `Hexpod_wiki` en la ruta pública **Robótica Móvil** de Didaktikos. La ruta conserva el simulador CNN existente, añade 12 módulos en cuatro bloques (60 h) y los publica como 12 artículos nuevos del wiki (`f30`–`f41`), con lo que el total pasa de 29 a **41 artículos**. La fuente de contenido es `Hexpod_wiki/modulos/M01…M12`; el detalle canónico sigue en español y la navegación se mantiene en `es`/`en`/`zh`.
+
+### 55.1 Fuentes incorporadas (F107–F116)
+
+| Hexpod_wiki | Didaktikos | Documento |
+|---|---|---|
+| F01 | F107 | IGA V6 (2012), documento rector de la tesis |
+| F02 | F108 | Artículo CIINDET, versión V8 |
+| F03 | F109 | Simulador CNN operativo y documentación del proyecto |
+| F04 | F110 | Firmware `Master.c` |
+| F05 | F111 | Chua y Yang (1988) |
+| F06 | F112 | Arena y Fortuna (2002) |
+| F07 | F113 | Yang y Kim (1998) |
+| F08 | F114 | Frasca, Arena y Fortuna (2004) |
+| F09 | F115 | Isermann (2005) |
+| F10 | F116 | Estado del arte 2026 del proyecto |
+
+Las citas de los artículos nuevos se normalizaron del formato de `Hexpod_wiki` (`F01·s2.2`, `F03·s-README`, etc.) al formato del sitio y se mapearon a `[F107·s##]` … `[F116·s##]`. No se reutilizaron los IDs `F01`–`F10` en el contenido del sitio.
+
+### 55.2 Ruta pública y wiki
+
+- `robotica-movil.html`: se sustituyó el marcador `[PENDIENTE-USUARIO]` por la sección `#ruta` con 4 resultados de aprendizaje, 4 bloques, 12 tarjetas de módulo, mapa de la ruta, perfil dual Sistemas/Electromecánica, laboratorio CNN y nota de honestidad. El hero y el `rob_curriculum_note` ya no declaran «en construcción».
+- `wiki/articles/30-m01-…md` … `41-m12-…md`: 12 artículos con resumen didáctico, secciones, práctica, errores, autoevaluación y fuentes normalizadas.
+- `wiki/wiki.js`: 12 entradas `f30`–`f41` y grupo `robotica`; `wiki/wiki-data.js` regenerado con 41 artículos.
+- `wiki/index.html` y `site/js/site-i18n.js`: grupo Robótica, navegación, marca y títulos trilingües; `index.html` con HUD `wiki = 41`.
+- Imágenes: 30 activos de `Hexpod_wiki/imagenes/` copiados a `site/media/wiki/hexapodo/`, incluida `mapa_curricular.png`.
+
+### 55.3 Citas normalizadas usadas por los artículos nuevos
+
+`[F107·s01]` · `[F107·s02]` · `[F107·s03]` · `[F107·s04]` · `[F107·s05]` · `[F108·s04]` · `[F109·s01]` · `[F110·s01]` · `[F111·s01]` · `[F113·s01]` · `[F115·s01]` · `[F116·s03]`.
+
+### 55.4 Servicios, API y base de datos
+
+- **Servicio:** se reutiliza `didaktikos-api.service`. `api/server.mjs` ya acepta rutas `f\d{2}`, por lo que `f30`–`f41` no requieren un servicio nuevo ni un microservicio de contenido estático. El prompt de servidor registra `NO_NEW_SERVICE`.
+- **API:** `GET /api/v1/wiki/articles` y `GET /api/v1/wiki/articles/fNN` sirven los 41 artículos; el wiki público sigue usando `wiki-data.js` embebido.
+- **Base de datos:** solo se aplica `BDD Design/12_migracion_wiki_v3.sql` regenerada con 41 artículos. No se crean tablas, columnas, cursos ni migración 14.
+- **Nginx:** no requiere un `location` nuevo para `site/media/wiki/hexapodo/`; se mantiene el bloqueo de rutas internas y la CSP.
+
+### 55.5 Paquete de servidor
+
+- El paquete `Prompts servidor/` contiene `sitio/` con los 41 artículos, `wiki-data.js`, la migración 12 regenerada, imágenes, documentación y el conocimiento 2.30; más `ofuscacion/`, `nginx/`, `capturas/`, un único prompt de ejecución y `MANIFIESTO_ROBOTICA_WIKI_V32.sha256`.
+- El prompt único es `PROMPT_EJECUCION_SERVIDOR.md`; los prompts v3.1/v3.2 anteriores se retiraron del paquete.
+- El manifiesto se valida con tolerancia `FS-036` (hashes exactos o solo CRLF/LF; `REAL_DIFF = 0`). El staging usa `rsync -a --delete --delete-excluded` y auditoría de residuos internos (`FS-040`).
+- No se despliega `Conocimiento acumulado/`, `BDD Design/`, `api/`, `Prompts servidor/`, `tools/`, `tests/`, `wiki/tools/` ni `docs/`.
+
+### 55.6 Verificación de la integración local
+
+- `node wiki/tools/build-wiki-data.mjs` → 41 artículos, 1024 citas, 116 imágenes y 26 animaciones.
+- `node wiki/tools/sync-wiki-db.mjs --emit-sql` → migración 12 regenerada con 41 artículos y versión 3.2.0.
+- Auditoría focalizada de `f30–f41`: `0` citas faltantes en este documento (§55.3). El `audit-citations.mjs` global conserva fallas históricas de los 29 artículos anteriores y no se usa como puerta de esta integración.
+- `node tools/verify-site.mjs` → 0 problemas; `site-i18n` 563 claves; 592 claves distintas en 24 páginas; HUD 5/12/41/257/3.
+- Pares de conocimiento `Conocimiento_acumulado.md`, `Conocimiento_acumulado_grafos.md`, `fallas_y_soluciones.md` y `logica.md` sincronizados byte a byte entre esta carpeta y la copia padre.
+
+**Estado:** `[INTEGRADO EN LOCAL · PAQUETE v3.2.0 LISTO PARA SUBIR]`. El despliegue productivo queda pendiente de que el paquete se suba al servidor y se ejecute el prompt único.
+

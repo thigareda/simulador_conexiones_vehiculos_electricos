@@ -1,5 +1,24 @@
 # CHANGELOG · Didaktikos Electromovilidad
 
+## v3.2.0 — 28 de diciembre de 2026 · Robótica Móvil: 12 módulos y wiki de 41 artículos
+
+### Robótica Móvil (`robotica-movil.html`, `site/css/home.css`, `site/js/site-i18n.js`, `index.html`)
+- Se sustituye el marcador `[PENDIENTE-USUARIO]` por la sección `#ruta`: 4 resultados de aprendizaje, 4 bloques, 12 tarjetas de módulo, mapa de la ruta, perfiles Sistemas/Electromecánica, laboratorio CNN y nota de honestidad. El hero y `rob_curriculum_note` ya no declaran «en construcción».
+- `index.html`: HUD `5/12/41/257/3`; la sección de Robótica Móvil suma `12 módulos · 60 h`; Electromovilidad conserva `29 artículos de electromovilidad`.
+- `site-i18n.js`: 60 claves nuevas en `es`/`en`/`zh`; 563 claves totales; 592 claves distintas en 24 páginas.
+
+### Wiki (`wiki/articles/30–41`, `wiki/wiki.js`, `wiki/wiki-data.js`, `wiki/index.html`)
+- 12 artículos `f30`–`f41` (M01–M12) con citas normalizadas `F107`–`F116`; total de 41 artículos.
+- Nuevo grupo `robotica`; `wiki-data.js` regenerado (41 artículos, 1024 citas, 116 imágenes, 26 animaciones).
+- `wiki/index.html`: marca y navegación de Didaktikos; enlace a Robótica; `wiki_brand_sub`; `nav_robotics`.
+- `wiki/wiki.js`: entradas `f30`–`f41`; `build-wiki-data.mjs` y `verify-site.mjs` actualizados a 41; `browser-test.mjs` a 41.
+
+### Base de datos y despliegue
+- `BDD Design/12_migracion_wiki_v3.sql` regenerada con versión 3.2.0 y 41 artículos; no hay migración 14 ni cambios de `courses`/`subject_areas`.
+- `api/server.mjs` ya acepta `f\d{2}`; no se crea un servicio nuevo: se reutiliza `didaktikos-api.service` (`NO_NEW_SERVICE`).
+- `Prompts servidor/` queda con un único prompt de ejecución (`PROMPT_EJECUCION_SERVIDOR.md`), `sitio/` con los 41 artículos, migración 12, imágenes, conocimiento 2.30 y `MANIFIESTO_ROBOTICA_WIKI_V32.sha256`; se retiran los prompts/README/manifiesto v3.1 y v3.2 anteriores.
+- `Conocimiento acumulado`: v2.30, §55, F107–F116, FS-041–FS-044; `logica.md` 1.7; `fallas_y_soluciones.md` 1.8; grafo 555/778.
+
 ## v3.1.0 — 25 de diciembre de 2026 · Landing multiárea por rutas «Aprender …»
 
 ### Landing (`index.html`, `site/css/home.css`, `site/js/site-i18n.js`)

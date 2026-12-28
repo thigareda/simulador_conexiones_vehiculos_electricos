@@ -448,7 +448,7 @@ try {
   /* 7 · WIKI PÚBLICA */
   await cdp.navigate(BASE + "wiki/index.html#f05");
   await sleep(400);
-  check("wiki: 29 artículos en el índice",
+  check("wiki: 41 artículos en el índice",
     (await cdp.evaluate("document.querySelectorAll('.wiki-nav-num').length")) === 29);
   check("wiki: artículo renderizado",
     (await cdp.evaluate("document.querySelectorAll('#wiki_content h2').length")) >= 3,

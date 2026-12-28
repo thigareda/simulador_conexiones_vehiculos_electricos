@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0
 /**
- * Sincronizador transaccional y generador SQL para los 29 artículos del Wiki v3.
+ * Sincronizador transaccional y generador SQL para los 41 artículos del Wiki v3.
  *
  *   node wiki/tools/sync-wiki-db.mjs              # Simulación (no escribe)
  *   node wiki/tools/sync-wiki-db.mjs --emit-sql   # Genera BDD Design/12_migracion_wiki_v3.sql completo
@@ -19,7 +19,7 @@ const sqlOut = path.resolve(simRoot, "BDD Design/12_migracion_wiki_v3.sql");
 const args = process.argv.slice(2);
 const APPLY = args.includes("--apply");
 const EMIT_SQL = args.includes("--emit-sql");
-const VERSION_LABEL = "3.1.0";
+const VERSION_LABEL = "3.2.0";
 
 const META = {
   f01: { icon: "⚡", titleKey: "land_m01_title", descKey: "land_m01_desc", simId: null, demo: "../hub.html" },
@@ -50,7 +50,19 @@ const META = {
   f26: { icon: "🏭", titleKey: "land_m26_title", descKey: "land_m26_desc", simId: null, demo: "../hub.html" },
   f27: { icon: "🚀", titleKey: "land_m27_title", descKey: "land_m27_desc", simId: null, demo: "../hub.html" },
   f28: { icon: "🧪", titleKey: "land_m28_title", descKey: "land_m28_desc", simId: 6, demo: "../web/index.html?view=batteryLab" },
-  f29: { icon: "🗺️", titleKey: "land_m29_title", descKey: "land_m29_desc", simId: null, demo: null }
+  f29: { icon: "🗺️", titleKey: "land_m29_title", descKey: "land_m29_desc", simId: null, demo: null },
+  f30: { icon: "🦿", titleKey: "rob_m01_title", descKey: "rob_m01_desc", simId: null, demo: "../hexapodo/dist/index.html" },
+  f31: { icon: "🦿", titleKey: "rob_m02_title", descKey: "rob_m02_desc", simId: null, demo: "../hexapodo/dist/index.html" },
+  f32: { icon: "🦿", titleKey: "rob_m03_title", descKey: "rob_m03_desc", simId: null, demo: "../hexapodo/dist/index.html" },
+  f33: { icon: "🦿", titleKey: "rob_m04_title", descKey: "rob_m04_desc", simId: null, demo: "../hexapodo/dist/index.html" },
+  f34: { icon: "🦿", titleKey: "rob_m05_title", descKey: "rob_m05_desc", simId: null, demo: "../hexapodo/dist/index.html" },
+  f35: { icon: "🦿", titleKey: "rob_m06_title", descKey: "rob_m06_desc", simId: null, demo: "../hexapodo/dist/index.html" },
+  f36: { icon: "🦿", titleKey: "rob_m07_title", descKey: "rob_m07_desc", simId: null, demo: "../hexapodo/dist/index.html" },
+  f37: { icon: "🦿", titleKey: "rob_m08_title", descKey: "rob_m08_desc", simId: null, demo: "../hexapodo/dist/index.html" },
+  f38: { icon: "🦿", titleKey: "rob_m09_title", descKey: "rob_m09_desc", simId: null, demo: "../hexapodo/dist/index.html" },
+  f39: { icon: "🦿", titleKey: "rob_m10_title", descKey: "rob_m10_desc", simId: null, demo: "../hexapodo/dist/index.html" },
+  f40: { icon: "🦿", titleKey: "rob_m11_title", descKey: "rob_m11_desc", simId: null, demo: "../hexapodo/dist/index.html" },
+  f41: { icon: "🦿", titleKey: "rob_m12_title", descKey: "rob_m12_desc", simId: null, demo: "../hexapodo/dist/index.html" }
 };
 
 const files = fs.readdirSync(articlesDir).filter((n) => /^\d{2}-.+\.md$/.test(n)).sort();
@@ -79,7 +91,7 @@ for (const it of items) {
 if (EMIT_SQL) {
   const lines = [
     "-- SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0",
-    `-- Migración aditiva e idempotente Wiki v3 (${VERSION_LABEL}): 29 artículos, 91 imágenes y 22 animaciones.`,
+    `-- Migración aditiva e idempotente Wiki v3 (${VERSION_LABEL}): 41 artículos, imágenes curadas y 22 animaciones.`,
     "-- Generado automáticamente por: node wiki/tools/sync-wiki-db.mjs --emit-sql",
     "-- No destructiva: preserva f01..f12, historial de wiki_article_versions y sin credenciales.",
     "",

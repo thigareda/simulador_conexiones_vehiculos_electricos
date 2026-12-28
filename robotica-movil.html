@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Robótica Móvil en Didaktikos®: Simulador CNN de andares de hexápodo tolerante a fallas (PIC18F2550, 72 pesos, Algoritmo Genético y Gradiente).">
+  <meta name="description" content="Robótica Móvil en Didaktikos®: ruta de 12 módulos y simulador CNN de andares de hexápodo tolerante a fallas (PIC18F2550, 72 pesos, Algoritmo Genético y Gradiente).">
   <meta name="theme-color" content="#1A132B">
   <link rel="canonical" href="https://www.didaktikos.com.mx/robotica-movil.html">
-  <title>Robótica Móvil · Simulador CNN de Hexápodo · Didaktikos</title>
+  <title>Robótica Móvil · Ruta de 12 módulos y Simulador CNN de Hexápodo · Didaktikos</title>
   <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-fonts.css">
   <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-tokens.css">
   <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-components.css">
@@ -77,10 +77,10 @@
         <div class="home-hero-copy">
           <span class="hero-badge" data-i18n="area_robotica_badge">¡Nuevo módulo!</span>
           <h1 class="hero-title" data-i18n="area_robotica_title">Robótica Móvil</h1>
-          <p class="hero-lead" data-i18n="rob_hero_lead">Explora locomoción bioinspirada y control tolerante a fallas mediante Redes Neuronales Celulares (CNN). El simulador interactivo del hexápodo ya está disponible mientras el temario guiado continúa en construcción.</p>
+          <p class="hero-lead" data-i18n="rob_hero_lead">Explora la locomoción bioinspirada y el control tolerante a fallas con Redes Neuronales Celulares (CNN). El simulador del hexápodo y la ruta guiada de 12 módulos ya están disponibles.</p>
           <div class="hero-actions">
             <a class="site-btn site-btn--coral" href="login.html?next=hexapodo/dist/index.html" data-i18n="home_spot_cta_sim">Abrir simulador del hexápodo →</a>
-            <a class="site-btn site-btn--aqua-outline" href="#interes" data-i18n="interest_submit">Quiero enterarme</a>
+            <a class="site-btn site-btn--aqua-outline" href="#ruta" data-i18n="rob_route_cta">Ver la ruta →</a>
           </div>
         </div>
         <div class="home-hero-visual">
@@ -109,18 +109,162 @@
       </div>
     </section>
 
-    <!-- [PENDIENTE-USUARIO]: Temario curricular detallado de robotica-movil -->
-    <section class="section section--tight">
+    <section class="section section--tight" id="ruta">
       <div class="home-container">
-        <div class="info-panel reveal">
-          <div>
-            <span class="section-badge" data-i18n="area_status_active_sim">Nuevo · Simulador activo</span>
-            <h2 class="section-title" data-i18n="area_curriculum_title">Qué aprenderás en esta área</h2>
-            <p data-i18n="rob_curriculum_note">Temario curricular guiado en construcción · Simulador CNN de laboratorio ya operativo.</p>
-          </div>
+        <div class="section-head reveal">
+          <span class="section-badge" data-i18n="rob_route_badge">Ruta de aprendizaje</span>
+          <h2 class="section-title" id="ruta_title" data-i18n="area_curriculum_title">Qué aprenderás en esta área</h2>
+          <p class="section-desc" data-i18n="rob_curriculum_note">12 módulos · 60 horas · 4 bloques · Simulador CNN de laboratorio ya operativo.</p>
         </div>
+        <figure class="rob-map-wrap reveal">
+          <img class="rob-map" src="site/media/wiki/hexapodo/mapa_curricular.png" alt="Mapa de la ruta de Robótica Móvil: 12 módulos organizados en cuatro bloques y 60 horas." width="1200" height="675" loading="lazy" decoding="async">
+          <figcaption data-i18n="rob_map_caption">Mapa de la ruta · 12 módulos · 4 bloques · 60 h. El módulo 0 es orientación opcional.</figcaption>
+        </figure>
+        <h3 class="rob-block-title" data-i18n="rob_outcomes_title">Cuatro resultados que podrás demostrar</h3>
+        <div class="module-grid rob-outcomes">
+          <article class="mcard reveal">
+            <div class="mcard-top"><span class="mcard-num">01</span><span class="mcard-tag" data-i18n="rob_outcome_tag">Resultado</span></div>
+            <h3 class="mcard-title" data-i18n="rob_outcome_1_title">Modelar el ritmo</h3>
+            <p class="mcard-desc" data-i18n="rob_outcome_1_desc">Explicar cómo un CPG y una CNN celular producen seis señales coordinadas y modificar sus parámetros.</p>
+          </article>
+          <article class="mcard reveal">
+            <div class="mcard-top"><span class="mcard-num">02</span><span class="mcard-tag" data-i18n="rob_outcome_tag">Resultado</span></div>
+            <h3 class="mcard-title" data-i18n="rob_outcome_2_title">Leer la marcha</h3>
+            <p class="mcard-desc" data-i18n="rob_outcome_2_desc">Interpretar diagramas de pasos, comprobar el equilibrio y distinguir una marcha normal de una degradada.</p>
+          </article>
+          <article class="mcard reveal">
+            <div class="mcard-top"><span class="mcard-num">03</span><span class="mcard-tag" data-i18n="rob_outcome_tag">Resultado</span></div>
+            <h3 class="mcard-title" data-i18n="rob_outcome_3_title">Buscar la solución</h3>
+            <p class="mcard-desc" data-i18n="rob_outcome_3_desc">Usar un algoritmo genético y un descenso por gradiente para encontrar plantillas T con evidencia reproducible.</p>
+          </article>
+          <article class="mcard reveal">
+            <div class="mcard-top"><span class="mcard-num">04</span><span class="mcard-tag" data-i18n="rob_outcome_tag">Resultado</span></div>
+            <h3 class="mcard-title" data-i18n="rob_outcome_4_title">Tolerar fallas</h3>
+            <p class="mcard-desc" data-i18n="rob_outcome_4_desc">Explicar la arquitectura de agentes que detecta, aísla y reconfigura, y reconocer sus límites.</p>
+          </article>
+        </div>
+        <h3 class="rob-block-title" data-i18n="rob_block_1_title">Bloque I · Fundamentos · 13 h</h3>
+        <div class="module-grid">
+          <article class="mcard reveal">
+            <div class="mcard-top"><span class="mcard-num">M01</span><span class="mcard-tag">4 h</span></div>
+            <h3 class="mcard-title" data-i18n="rob_m01_title">Por qué patas: locomoción bioinspirada y hexápodos</h3>
+            <p class="mcard-desc" data-i18n="rob_m01_desc">Compara ruedas, orugas y patas; reconoce las seis patas, los 12 servos y la base de sustentación que exige una marcha estable.</p>
+            <div class="mcard-foot">
+              <a class="mcard-link" href="wiki/index.html#f30" data-i18n="rob_wiki_cta">Ver el módulo</a>
+            </div>
+          </article>
+          <article class="mcard reveal">
+            <div class="mcard-top"><span class="mcard-num">M02</span><span class="mcard-tag">4 h</span></div>
+            <h3 class="mcard-title" data-i18n="rob_m02_title">Ritmo que nace del cuerpo: generadores centrales de patrones</h3>
+            <p class="mcard-desc" data-i18n="rob_m02_desc">Entiende el CPG como un conjunto de osciladores acoplados que produce el ritmo de la marcha y lo sincroniza entre las seis patas.</p>
+            <div class="mcard-foot">
+              <a class="mcard-link" href="wiki/index.html#f31" data-i18n="rob_wiki_cta">Ver el módulo</a>
+            </div>
+          </article>
+          <article class="mcard reveal">
+            <div class="mcard-top"><span class="mcard-num">M03</span><span class="mcard-tag">5 h</span></div>
+            <h3 class="mcard-title" data-i18n="rob_m03_title">Redes neuronales celulares: neuronas que son circuitos</h3>
+            <p class="mcard-desc" data-i18n="rob_m03_desc">Distingue la CNN celular de una red convolucional y comprende cómo las células acopladas generan ondas y patrones de apoyo.</p>
+            <div class="mcard-foot">
+              <a class="mcard-link" href="wiki/index.html#f32" data-i18n="rob_wiki_cta">Ver el módulo</a>
+            </div>
+          </article>
+        </div>
+        <h3 class="rob-block-title" data-i18n="rob_block_2_title">Bloque II · Modelado y marcha · 14 h</h3>
+        <div class="module-grid">
+          <article class="mcard reveal">
+            <div class="mcard-top"><span class="mcard-num">M04</span><span class="mcard-tag">5 h</span></div>
+            <h3 class="mcard-title" data-i18n="rob_m04_title">La célula CNN en ecuaciones</h3>
+            <p class="mcard-desc" data-i18n="rob_m04_desc">Escribe la dinámica de dos estados de la célula CNN, la matriz sináptica y el criterio de fase AIRE/PISO que produce la marcha.</p>
+            <div class="mcard-foot">
+              <a class="mcard-link" href="wiki/index.html#f33" data-i18n="rob_wiki_cta">Ver el módulo</a>
+            </div>
+          </article>
+          <article class="mcard reveal">
+            <div class="mcard-top"><span class="mcard-num">M05</span><span class="mcard-tag">4 h</span></div>
+            <h3 class="mcard-title" data-i18n="rob_m05_title">Un robot como sociedad de agentes</h3>
+            <p class="mcard-desc" data-i18n="rob_m05_desc">Modela el robot como una sociedad de agentes que detecta, aísla y reconfigura la marcha, y reconoce los límites de esa arquitectura.</p>
+            <div class="mcard-foot">
+              <a class="mcard-link" href="wiki/index.html#f34" data-i18n="rob_wiki_cta">Ver el módulo</a>
+            </div>
+          </article>
+          <article class="mcard reveal">
+            <div class="mcard-top"><span class="mcard-num">M06</span><span class="mcard-tag">5 h</span></div>
+            <h3 class="mcard-title" data-i18n="rob_m06_title">Marcha, estabilidad y diagramas de pasos</h3>
+            <p class="mcard-desc" data-i18n="rob_m06_desc">Lee diagramas de marcha, comprueba el equilibrio y distingue una marcha normal de una degradada por una o dos fallas.</p>
+            <div class="mcard-foot">
+              <a class="mcard-link" href="wiki/index.html#f35" data-i18n="rob_wiki_cta">Ver el módulo</a>
+            </div>
+          </article>
+        </div>
+        <h3 class="rob-block-title" data-i18n="rob_block_3_title">Bloque III · Tolerancia a fallas · 15 h</h3>
+        <div class="module-grid">
+          <article class="mcard reveal">
+            <div class="mcard-top"><span class="mcard-num">M07</span><span class="mcard-tag">5 h</span></div>
+            <h3 class="mcard-title" data-i18n="rob_m07_title">Detección de fallas en patas: del sensor al residual</h3>
+            <p class="mcard-desc" data-i18n="rob_m07_desc">Diseña la detección de fallas desde la señal del servo hasta el residual y reconoce la diferencia entre simulación y FDI física.</p>
+            <div class="mcard-foot">
+              <a class="mcard-link" href="wiki/index.html#f36" data-i18n="rob_wiki_cta">Ver el módulo</a>
+            </div>
+          </article>
+          <article class="mcard reveal">
+            <div class="mcard-top"><span class="mcard-num">M08</span><span class="mcard-tag">5 h</span></div>
+            <h3 class="mcard-title" data-i18n="rob_m08_title">Algoritmo genético: buscar sin saber</h3>
+            <p class="mcard-desc" data-i18n="rob_m08_desc">Optimiza los 72 pesos sinápticos con un algoritmo genético y un descenso por gradiente, usando una semilla reproducible.</p>
+            <div class="mcard-foot">
+              <a class="mcard-link" href="wiki/index.html#f37" data-i18n="rob_wiki_cta">Ver el módulo</a>
+            </div>
+          </article>
+          <article class="mcard reveal">
+            <div class="mcard-top"><span class="mcard-num">M09</span><span class="mcard-tag">5 h</span></div>
+            <h3 class="mcard-title" data-i18n="rob_m09_title">Reconfiguración tolerante a fallas</h3>
+            <p class="mcard-desc" data-i18n="rob_m09_desc">Reconfigura la marcha tras una o dos fallas y explica cómo se selecciona una plantilla degradada compatible con el equilibrio.</p>
+            <div class="mcard-foot">
+              <a class="mcard-link" href="wiki/index.html#f38" data-i18n="rob_wiki_cta">Ver el módulo</a>
+            </div>
+          </article>
+        </div>
+        <h3 class="rob-block-title" data-i18n="rob_block_4_title">Bloque IV · Laboratorio y proyecto · 18 h</h3>
+        <div class="module-grid">
+          <article class="mcard reveal">
+            <div class="mcard-top"><span class="mcard-num">M10</span><span class="mcard-tag">4 h</span></div>
+            <h3 class="mcard-title" data-i18n="rob_m10_title">Del modelo al microcontrolador</h3>
+            <p class="mcard-desc" data-i18n="rob_m10_desc">Lleva el modelo de la célula CNN al microcontrolador PIC18F2550 y entiende las decisiones de implementación embebida.</p>
+            <div class="mcard-foot">
+              <a class="mcard-link" href="wiki/index.html#f39" data-i18n="rob_wiki_cta">Ver el módulo</a>
+            </div>
+          </article>
+          <article class="mcard reveal">
+            <div class="mcard-top"><span class="mcard-num">M11</span><span class="mcard-tag">4 h</span></div>
+            <h3 class="mcard-title" data-i18n="rob_m11_title">Laboratorio con el simulador CNN</h3>
+            <p class="mcard-desc" data-i18n="rob_m11_desc">Practica con el simulador CNN: presets, edición del patrón, optimización, exportación JSON/PNG y comparación de marchas.</p>
+            <div class="mcard-foot">
+              <a class="mcard-link" href="wiki/index.html#f40" data-i18n="rob_wiki_cta">Ver el módulo</a>
+            </div>
+          </article>
+          <article class="mcard reveal">
+            <div class="mcard-top"><span class="mcard-num">M12</span><span class="mcard-tag">10 h</span></div>
+            <h3 class="mcard-title" data-i18n="rob_m12_title">Proyecto integrador: camina, detecta y reconfigura</h3>
+            <p class="mcard-desc" data-i18n="rob_m12_desc">Integra modelo, detección y reconfiguración en un proyecto final con evidencia reproducible y límites declarados.</p>
+            <div class="mcard-foot">
+              <a class="mcard-link" href="wiki/index.html#f41" data-i18n="rob_wiki_cta">Ver el módulo</a>
+            </div>
+          </article>
+        </div>
+        <h3 class="rob-block-title" data-i18n="rob_profiles_title">Dos rutas de entrada, una misma competencia</h3>
+        <div class="split-cards">
+          <article class="info-panel reveal"><h3 data-i18n="rob_profile_sys_title">Ingeniería en Sistemas</h3><p data-i18n="rob_profile_sys_desc">Entra por el simulador, los estados, los agentes, el algoritmo genético y las pruebas; convierte la ecuación en código y verifica el modelo.</p></article>
+          <article class="info-panel reveal"><h3 data-i18n="rob_profile_em_title">Ingeniería Electromecánica</h3><p data-i18n="rob_profile_em_desc">Entra por el circuito, el servo, la potencia, el sensor y la estabilidad; entiende la CNN como un sistema físico y mide su comportamiento.</p></article>
+          <article class="info-panel reveal"><h3 data-i18n="rob_profile_common_title">Competencia común</h3><p data-i18n="rob_profile_common_desc">Trabajar con evidencia, límites y decisiones de diseño. El proyecto final se puede hacer desde cualquiera de las dos rutas.</p></article>
+        </div>
+        <div class="split-cards">
+          <article class="info-panel reveal"><span class="section-badge" data-i18n="rob_lab_badge">Laboratorio</span><h3 data-i18n="rob_lab_title">Simulador CNN de laboratorio</h3><p data-i18n="rob_lab_desc">Abre la Marcha Normal, prueba Una Falla (R3) y Dos Fallas (L1 y R2), edita el patrón, optimiza los 72 pesos y compara con el patrón objetivo.</p><a class="site-btn site-btn--coral" href="login.html?next=hexapodo/dist/index.html" data-i18n="home_spot_cta_sim">Abrir simulador del hexápodo →</a></article>
+          <article class="info-panel reveal"><h3 data-i18n="rob_honest_title">Lo que este laboratorio sí y no hace</h3><p data-i18n="rob_honest_text">Sí simula la célula CNN, edita patrones, optimiza T y exporta JSON/PNG. No simula toda la mecánica, no mide corriente real y no detecta fallas automáticamente: la falla se marca y el sistema propone una nueva plantilla. El prototipo de la tesis tampoco cerró la detección física (FDI).</p></article>
+        </div>
+        <p class="rob-sources" data-i18n="rob_sources_note">Fuentes: F107–F116 (ver Conocimiento acumulado §55).</p>
       </div>
     </section>
+
 
     <section class="section section--tight">
       <div class="home-container">

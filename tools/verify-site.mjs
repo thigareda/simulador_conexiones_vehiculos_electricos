@@ -340,6 +340,9 @@ for (const page of HTML_PAGES) {
   if (/<script(?![^>]*\bsrc=)[^>]*>/i.test(html)) {
     fail(`${page}: <script> inline prohibido por CSP`);
   }
+  if (/<style\b/i.test(html)) {
+    fail(`${page}: <style> inline prohibido por CSP`);
+  }
   if (/\bon(?:click|change|input|submit|error|load)=/i.test(html)) {
     fail(`${page}: handler inline on*= prohibido por CSP`);
   }
@@ -398,12 +401,24 @@ const EXPECTED = {
   f26: ["land_m26_title", 5, 4],
   f27: ["land_m27_title", 5, 0],
   f28: ["land_m28_title", 5, 0],
-  f29: ["land_m29_title", 5, 0]
+  f29: ["land_m29_title", 5, 0],
+  f30: ["rob_m01_title", 5, 4],
+  f31: ["rob_m02_title", 5, 4],
+  f32: ["rob_m03_title", 5, 4],
+  f33: ["rob_m04_title", 5, 4],
+  f34: ["rob_m05_title", 5, 4],
+  f35: ["rob_m06_title", 5, 4],
+  f36: ["rob_m07_title", 5, 4],
+  f37: ["rob_m08_title", 5, 4],
+  f38: ["rob_m09_title", 5, 4],
+  f39: ["rob_m10_title", 5, 4],
+  f40: ["rob_m11_title", 5, 4],
+  f41: ["rob_m12_title", 5, 4]
 };
 
 const articlesDir = path.join(root, "wiki", "articles");
 const articleFiles = fs.readdirSync(articlesDir).filter((name) => name.endsWith(".md")).sort();
-if (articleFiles.length !== 29) fail(`wiki: se esperaban 29 artículos, hay ${articleFiles.length}`);
+if (articleFiles.length !== 41) fail(`wiki: se esperaban 29 artículos, hay ${articleFiles.length}`);
 
 for (const file of articleFiles) {
   const text = fs.readFileSync(path.join(articlesDir, file), "utf8");
@@ -432,7 +447,7 @@ const wikiData = read("wiki/wiki-data.js");
 for (const id of Object.keys(EXPECTED)) {
   if (!wikiData.includes(`${id}:`)) fail(`wiki-data.js: falta ${id}`);
 }
-ok("Wiki: 29 artículos, imágenes y animaciones verificadas");
+ok("Wiki: 41 artículos, imágenes y animaciones verificadas");
 
 /* ------------------------------------------ 5b. landing por rutas v2 */
 

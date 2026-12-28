@@ -908,3 +908,37 @@
   .home-area-inner { transition: none; }
   .route-chip:hover { transform: none; }
 }
+
+
+/* --- Ruta de Robótica Móvil (12 módulos) --- */
+.rob-map-wrap {
+  margin: 0 auto 30px;
+  max-width: 1040px;
+}
+.rob-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1.5px solid var(--ddk-border-subtle);
+  border-radius: var(--ddk-radius-lg);
+  box-shadow: var(--ddk-shadow-card);
+}
+.rob-map-wrap figcaption {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--ddk-text-secondary);
+}
+.rob-block-title {
+  margin: 34px 0 14px;
+  font-family: var(--ddk-font-sticker);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--ddk-text-primary);
+}
+.rob-outcomes { margin-bottom: 8px; }
+.rob-sources {
+  margin: 18px 0 0;
+  font-size: 0.75rem;
+  color: var(--ddk-text-secondary);
+}

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0
+﻿# SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0
 # =============================================================================
 # Fragmento Nginx para Didaktikos v3.1.0 (Portal Multiárea + Hexápodo DRL-1.0)
 # Añadir dentro del bloque `server {}` de https://www.didaktikos.com.mx (443 ssl)
@@ -29,5 +29,6 @@ location ^~ "/BDD Design/"             { return 403; }
 location ^~ /.agents/                  { return 403; }
 location ^~ /tools/                    { return 403; }
 location ^~ /tests/                    { return 403; }
+location ^~ /wiki/tools/             { return 403; }
 location ^~ /docs/                     { return 403; }
 location = /GEMINI.md                  { return 403; }

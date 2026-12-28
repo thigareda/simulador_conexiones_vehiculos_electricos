@@ -6,7 +6,7 @@
 Simulador/
 ├── index.html                        # Portal multiárea público: 5 secciones «Aprender…» + rutas sticky + HUD verificable
 ├── electromovilidad.html             # Página pública del área Electromovilidad (10 módulos + Wiki + Demos)
-├── robotica-movil.html               # Página pública del área Robótica Móvil (destacada + Hexápodo CNN)
+├── robotica-movil.html               # Página pública del área Robótica Móvil (ruta de 12 módulos + Hexápodo CNN)
 ├── iot.html                          # Página pública del área IoT · Internet de las Cosas (diseño electrónico)
 ├── diseno-3d.html                    # Página pública del área Diseño 3D (CAD y prototipado)
 ├── emprendimiento.html               # Página pública del área Emprendimiento (innovación tecnológica)
@@ -98,7 +98,7 @@ Simulador/
 │   ├── index.html                    # Lector de la wiki
 │   ├── wiki.js                       # Controlador de navegación y búsqueda
 │   ├── wiki-data.js                  # Índice compilado de artículos
-│   └── articles/                     # Artículos fuente en Markdown (01 a 12)
+│   └── articles/                     # Artículos fuente en Markdown (01 a 41)
 │
 ├── api/                              # Backend opcional (Node/MariaDB para despliegue HTTP)
 │   ├── server.mjs                    # Servidor API /api/v1/*
