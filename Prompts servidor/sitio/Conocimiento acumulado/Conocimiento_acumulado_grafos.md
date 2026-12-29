@@ -1,13 +1,13 @@
 ---
 id: G14
 titulo: "Grafo de conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.33"
+version: "2.34"
 tipo: grafo
 cluster: integrador
 fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105, F106, F107, F108, F109, F110, F111, F112, F113, F114, F115, F116]
 n_nodos: 558
-n_aristas: 781
-actualizado: 2026-12-28
+n_aristas: 782
+actualizado: 2026-12-29
 documento_hermano: "Conocimiento_acumulado.md"
 ---
 
@@ -813,7 +813,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | MIG-13-AREAS-LANDING | Migración `13_migracion_areas_landing.sql` + `/api/v1/areas*` | Instrumento | `[IMPLEMENTADO]` Extiende `subject_areas`, añade `iot`/`emprendimiento`, `area_interest_signups` (tabla 113), `sim_catalog.hexapodo_cnn` y `areas-routes.mjs` | [F42·§52] |
 | MOD-HEXAPODO-CNN | Simulador CNN — Andares del Hexápodo (`Simulador/hexapodo/`) | Módulo | Simulador IIFE CSP-safe/`file://` de 6 patas (`PIC18F2550`, `Master.c`), 72 pesos `T`, GA/GD determinista (`seed=42`, `14/14` tests) bajo licencia `DRL-1.0` | [F42·§52] |
 | MOD-AREA-IOT-ELEC | Página `iot.html` con diseño electrónico Didaktikos | Módulo | Interfaz electrónica de pistas/nodos sobre `--ddk-sky`/`--ddk-aquamarine` con paridad `es`/`en`/`zh` | [F42·§52] |
-| PKG-DESPLIEGUE-V31 | Paquete autocontenido de servidor `Simulador/Prompts servidor/` (v3.1.0 → v3.2.0) | Instrumento | `[DESPLEGADO v3.2.0 · 28-12-2026]` `41` artículos (`f01–f41`), migración `12` regenerada (`NO_NEW_SERVICE`), `55/55` ofuscados (`smoke 5/5`), `$PUB` limpio (`--delete-excluded`, `0` residuos), `16/16` `200` + `10/10` `403`, `FS-036..FS-045` | [F42·§52] [F42·§55.7] |
+| PKG-DESPLIEGUE-V31 | Paquete autocontenido de servidor `Simulador/Prompts servidor/` (v3.1.0 → v3.3.0) | Instrumento | `[DESPLEGADO v3.3.0 · 29-12-2026]` `51` artículos (`f01–f51`), migraciones `12` + `14` (IoT), `60/60` ofuscados (`smoke 5/5`), staging `staging_v33` con `--delete-excluded`, `$PUB` sin `.md` heredados, `21/21` `200` + `14/14` `403`, `FS-036..FS-050` | [F42·§52] [F42·§55.7] [F42·§59.4] |
 | INS-PROMPT-LANDING-V2 | Prompt v2.0 del rediseño de la landing por rutas «Aprender …» | Instrumento | `[IMPLEMENTADO]` 25-12-2026: 5 secciones (Diseño 3D, IoT, Robótica Móvil, Electromovilidad, Emprender), barra de rutas, HUD `data-stat` con guarda en `verify-site.mjs` y `26` claves i18n nuevas (`503` en total); absorbe el hexápodo y prohíbe la invención | [F42·§52.5] |
 
 ## 2 · Catálogo de aristas
@@ -1740,6 +1740,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-LM12 | PKG-DESPLIEGUE-V31 | HABILITA | MOD-PORTAL-MULTIAREA | A | [F42·§52] | Despliegue atómico `v2.9.0 → v3.1.0` en `/var/www/simulador` y `/var/www/didaktikos-prod` |
 | E14-LM13 | PKG-DESPLIEGUE-V31 | REGULA | MOD-HEXAPODO-CNN | A | [F42·§52] | Excluye `hexapodo/src/` de `$PUB`, bloquea `13/13` rutas `403` en Nginx, permite `/hexapodo/LICENSE.md` (`FS-037`) y valida `smoke 5/5` (`FS-035`) |
 | E14-LM14 | PKG-DESPLIEGUE-V31 | USA | PROC-OFUSCACION-CLIENTE | A | [F42·§52] | Ofusca `33` scripts núcleo + `22` animaciones wiki preservando bundles Vite (`FS-012`) |
+| E14-LM15 | PKG-DESPLIEGUE-V31 | HABILITA | MOD-AREA-IOT-ELEC | A | [F42·§59.4] | Despliegue `v3.3.0`: `IoT/lab.html`, `POST /api/v1/iot/compile-verify`, migración `14` y `f42–f51` publicados con `60/60` JS ofuscados (`FS-050`) |
 | E14-LM12 | INS-PROMPT-LANDING-V2 | HABILITA | MOD-PORTAL-MULTIAREA | A | [F42·§52.5] | Rediseño de la portada por rutas; no cambia BD ni simuladores |
 | E14-HX01 | CON-HEXPOD-BI | PARTE_DE | MOD-AREA-ROBOTICA-MOVIL | A | [F42·§55] | Bloque I de la ruta de 12 módulos |
 | E14-HX02 | CON-HEXPOD-BII | PARTE_DE | MOD-AREA-ROBOTICA-MOVIL | A | [F42·§55] | Bloque II de la ruta de 12 módulos |
@@ -2370,3 +2371,4 @@ vacíos que el material chino no explicita.
 
 - Nuevos nodos conceptuales lógicos: `MOD-IOT-LAB` (`IoT/lab.html`), `API-IOT-COMPILE` (`POST /api/v1/iot/compile-verify`), `DB-MIG-14` (`14_migracion_iot.sql`), `WIKI-IOT-F42-F51` (10 artículos `f42`–`f51`, 3 animaciones `iot-tres-tanques`, `iot-multi-sensor`, `iot-protocolos-bus`).
 - Aristas: `WIKI-IOT-F42-F51 → MOD-IOT-LAB`, `MOD-IOT-LAB → API-IOT-COMPILE`, `MOD-IOT-LAB → CP-01..CP-20`, `API-IOT-COMPILE → DB-MIG-14`.
+- **Despliegue productivo (29-12-2026, §59.4, `FS-050`):** `PKG-DESPLIEGUE-V31` actualizado a `v3.3.0` y nueva arista de catálogo `E14-LM15` (`PKG-DESPLIEGUE-V31 → HABILITA → MOD-AREA-IOT-ELEC`). Conteos recalculados: `n_nodos = 558` (sin nodos nuevos de catálogo), `n_aristas = 782`.
