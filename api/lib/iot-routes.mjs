@@ -14,15 +14,77 @@ const require = createRequire(import.meta.url);
 const iotPhysics = require("../../IoT/iot-physics.js");
 
 const MAX_CODE_BYTES = 32 * 1024;
-const FORBIDDEN_CPP_RE = /\b(system|popen|exec[lv]p?|fork|socket|connect)\s*\(|#\s*include\s*[<"](?:fstream|filesystem|sys\/|net|unistd|windows|cstdlib)/i;
+const MAX_CONCURRENT_COMPILES = 1;
+const ARDUINO_CLI_TIMEOUT_MS = 15_000;
+const ARDUINO_CLI_CONFIG = process.env.ARDUINO_CLI_CONFIG || "/opt/arduino-cli/arduino-cli.yaml";
+const SAFE_ENV = Object.freeze({
+  PATH: "/usr/local/bin:/usr/bin:/bin",
+  HOME: "/nonexistent",
+  LANG: "C.UTF-8",
+  LC_ALL: "C.UTF-8",
+});
+export const AVR_BOARDS = Object.freeze({
+  uno: Object.freeze({ fqbn: "arduino:avr:uno", label: "Arduino Uno" }),
+  mega: Object.freeze({ fqbn: "arduino:avr:mega", label: "Arduino Mega 2560" }),
+  nano: Object.freeze({ fqbn: "arduino:avr:nano", label: "Arduino Nano" }),
+});
+const FORBIDDEN_CPP_RE = /\b(system|popen|exec[lv]p?|fork|socket|connect)\s*\(|\b(?:__asm__|__asm|asm)\b|#\s*include\s*[<"]\s*(?:\/|\\|\.\.|(?:fstream|filesystem|sys\/|net|unistd|windows|cstdlib))/i;
 const FORBIDDEN_PY_RE = /\b(?:import|from)\s+(?:os|sys|subprocess|socket|urllib|http|requests|shutil|pathlib|ctypes|importlib|multiprocessing|threading)\b|\b(?:open|eval|exec|compile|__import__)\s*\(/i;
+let activeCompiles = 0;
 
 function cmdExists(cmd) {
   const probe = spawnSync(process.platform === "win32" ? "where" : "which", [cmd], {
     timeout: 2000,
     encoding: "utf8",
+    env: SAFE_ENV,
   });
   return probe.status === 0;
+}
+
+function buildTanksAvrSketch(studentCode) {
+  return `
+#include <Arduino.h>
+${studentCode}
+void setup() {
+  Serial.begin(9600);
+}
+void loop() {
+  bool b1 = false, v12 = false, v23 = false, b2 = false, alarm = false;
+  controlTanques(45.0f, 30.0f, 20.0f, false, b1, v12, v23, b2, alarm);
+  Serial.println(alarm ? 1 : 0);
+}
+`;
+}
+
+function buildMultiAvrSketch(studentCode) {
+  return `
+#include <Arduino.h>
+${studentCode}
+void setup() {
+  Serial.begin(9600);
+}
+void loop() {
+  int fanPwm = 0;
+  bool riegoOn = false, alarmaGas = false, luzApoyo = false;
+  controlEstacion(24.0f, 52.0f, 110.0f, 420.0f, fanPwm, riegoOn, alarmaGas, luzApoyo);
+  Serial.println(alarmaGas ? 1 : 0);
+}
+`;
+}
+
+function parseAvrSizeOutput(stdout) {
+  const text = String(stdout || "");
+  const flash = text.match(/Sketch uses\s+(\d+)\s+bytes\s+\((\d+)%\).*?Maximum is\s+(\d+)\s+bytes/i);
+  const ram = text.match(/Global variables use\s+(\d+)\s+bytes\s+\((\d+)%\).*?Maximum is\s+(\d+)\s+bytes/i);
+  if (!flash && !ram) return null;
+  return {
+    flashBytes: flash ? Number(flash[1]) : null,
+    flashPct: flash ? Number(flash[2]) : null,
+    flashMaxBytes: flash ? Number(flash[3]) : null,
+    ramBytes: ram ? Number(ram[1]) : null,
+    ramPct: ram ? Number(ram[2]) : null,
+    ramMaxBytes: ram ? Number(ram[3]) : null,
+  };
 }
 
 function buildTanksHarness(studentCode) {
@@ -104,12 +166,23 @@ int main() {
 `;
 }
 
-export function evaluateIoTSubmission({ practiceId, arduinoCode, pythonCode, injectFault = true, seed = 2026 }) {
+export function evaluateIoTSubmission({ practiceId, arduinoCode, pythonCode, board = "uno", injectFault = true, seed = 2026 }) {
   const prac = practiceId === "multi_sensor" ? "multi_sensor" : "tres_tanques";
+  const boardKey = board === undefined || board === null || board === "" ? "uno" : String(board).toLowerCase();
+  const boardInfo = Object.prototype.hasOwnProperty.call(AVR_BOARDS, boardKey) ? AVR_BOARDS[boardKey] : null;
   const aCode = String(arduinoCode || "");
   const pCode = String(pythonCode || "");
   const diagnostics = [];
 
+  if (!boardInfo) {
+    return {
+      ok: false,
+      error: "invalid_board",
+      compiled: false,
+      score: 0,
+      diagnostics: ["Placa AVR no soportada. Usa: uno, mega o nano."],
+    };
+  }
   if (Buffer.byteLength(aCode, "utf8") > MAX_CODE_BYTES || Buffer.byteLength(pCode, "utf8") > MAX_CODE_BYTES) {
     return {
       ok: false,
@@ -144,6 +217,7 @@ export function evaluateIoTSubmission({ practiceId, arduinoCode, pythonCode, inj
   let trace = [];
   let criteriaResults = [];
   let pythonOutput = null;
+  let avrMetrics = null;
 
   try {
     tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ddk-iot-"));
@@ -151,9 +225,54 @@ export function evaluateIoTSubmission({ practiceId, arduinoCode, pythonCode, inj
     const hasPy = cmdExists("python3") || cmdExists("python");
     const pyBin = cmdExists("python3") ? "python3" : "python";
     const hasArduinoCli = cmdExists("arduino-cli");
+    let avrOk = null;
 
-    if (hasArduinoCli) {
-      diagnostics.push("arduino-cli detectado en servidor.");
+    if (hasArduinoCli && aCode.trim().length > 0) {
+      const sketchDir = path.join(tmpDir, "sketch");
+      const avrBuildDir = path.join(tmpDir, "avr-build");
+      fs.mkdirSync(sketchDir, { recursive: true });
+      fs.mkdirSync(avrBuildDir, { recursive: true });
+      const sketchSrc = prac === "tres_tanques" ? buildTanksAvrSketch(aCode) : buildMultiAvrSketch(aCode);
+      fs.writeFileSync(path.join(sketchDir, "sketch.ino"), sketchSrc, "utf8");
+      const cliArgs = ["compile"];
+      if (fs.existsSync(ARDUINO_CLI_CONFIG)) {
+        cliArgs.push("--config-file", ARDUINO_CLI_CONFIG);
+      }
+      cliArgs.push("--fqbn", boardInfo.fqbn, "--build-path", avrBuildDir, "--jobs", "1", "--no-color", sketchDir);
+      const avrComp = spawnSync("arduino-cli", cliArgs, {
+        cwd: tmpDir,
+        timeout: ARDUINO_CLI_TIMEOUT_MS,
+        encoding: "utf8",
+        maxBuffer: 1024 * 1024,
+        env: SAFE_ENV,
+      });
+      if (avrComp.status === 0) {
+        avrOk = true;
+        const sizes = parseAvrSizeOutput(avrComp.stdout);
+        avrMetrics = {
+          board: boardKey,
+          fqbn: boardInfo.fqbn,
+          label: boardInfo.label,
+          compiled: true,
+          ...(sizes || {}),
+        };
+        if (sizes && sizes.flashBytes !== null && sizes.ramBytes !== null) {
+          diagnostics.push(
+            `AVR (${boardInfo.label} · ${boardInfo.fqbn}): OK — Flash ${sizes.flashBytes}/${sizes.flashMaxBytes} B (${sizes.flashPct}%), RAM ${sizes.ramBytes}/${sizes.ramMaxBytes} B (${sizes.ramPct}%).`
+          );
+        } else {
+          diagnostics.push(`AVR (${boardInfo.label} · ${boardInfo.fqbn}): compilación limpia.`);
+        }
+      } else {
+        avrOk = false;
+        avrMetrics = {
+          board: boardKey,
+          fqbn: boardInfo.fqbn,
+          label: boardInfo.label,
+          compiled: false,
+        };
+        diagnostics.push(`AVR (${boardInfo.label}): ${(avrComp.stderr || avrComp.stdout || "Error de compilación AVR").trim().slice(0, 600)}`);
+      }
     }
 
     if (hasGpp && aCode.trim().length > 0) {
@@ -165,14 +284,21 @@ export function evaluateIoTSubmission({ practiceId, arduinoCode, pythonCode, inj
         cwd: tmpDir,
         timeout: 8000,
         encoding: "utf8",
+        env: SAFE_ENV,
       });
       if (comp.status === 0) {
-        const run = spawnSync(binFile, [], { cwd: tmpDir, timeout: 2000, encoding: "utf8", maxBuffer: 2 * 1024 * 1024 });
+        const run = spawnSync(binFile, [], {
+          cwd: tmpDir,
+          timeout: 2000,
+          encoding: "utf8",
+          maxBuffer: 2 * 1024 * 1024,
+          env: SAFE_ENV,
+        });
         if (run.status === 0 && run.stdout.includes("\nMETA:")) {
           const [jsonPart, metaPart] = run.stdout.trim().split("\nMETA:");
           trace = JSON.parse(jsonPart);
           const flags = metaPart.trim().split(",").map(Number);
-          compiled = true;
+          compiled = avrOk !== false;
           engine = hasArduinoCli ? "arduino-cli+g++-sandbox" : "g++-sandbox";
           if (prac === "tres_tanques") {
             criteriaResults = [
@@ -189,12 +315,26 @@ export function evaluateIoTSubmission({ practiceId, arduinoCode, pythonCode, inj
               { id: "gas_safety", label: "Alarma y ventilación máxima ante gas (>= 400 ppm)", passed: flags[2] === 1 },
             ];
           }
+          if (avrOk !== null) {
+            criteriaResults.push({
+              id: "avr_compile",
+              label: `Compilación AVR (${boardInfo.label})`,
+              passed: avrOk,
+            });
+          }
         } else {
           diagnostics.push("Error al ejecutar harness compilado (timeout o salida inválida).");
         }
       } else {
         diagnostics.push((comp.stderr || "Error de compilación C++").slice(0, 600));
         criteriaResults = [{ id: "compiles", label: "Compilación C++ / Arduino limpia", passed: false }];
+        if (avrOk !== null) {
+          criteriaResults.push({
+            id: "avr_compile",
+            label: `Compilación AVR (${boardInfo.label})`,
+            passed: avrOk,
+          });
+        }
       }
     } else {
       const sim = prac === "tres_tanques"
@@ -239,7 +379,7 @@ spec.loader.exec_module(mod)
 out = getattr(mod, ${JSON.stringify(fnName)})(${JSON.stringify(sampleLine)})
 print(json.dumps(out))
 `;
-      const pyRun = spawnSync(pyBin, ["-I", "-c", pyTest], { cwd: tmpDir, timeout: 2500, encoding: "utf8" });
+      const pyRun = spawnSync(pyBin, ["-I", "-c", pyTest], { cwd: tmpDir, timeout: 2500, encoding: "utf8", env: SAFE_ENV });
       if (pyRun.status === 0 && pyRun.stdout.trim()) {
         try {
           pythonOutput = JSON.parse(pyRun.stdout.trim().split(/\r?\n/).pop());
@@ -270,6 +410,7 @@ print(json.dumps(out))
       criteriaResults,
       trace,
       pythonOutput,
+      avrMetrics,
     };
   } finally {
     if (tmpDir) {
@@ -285,6 +426,7 @@ print(json.dumps(out))
 export async function handleIoTRoutes({
   req, res, method, path: reqPath, ALLOWED_ORIGINS,
   sendJson, readJsonBody, authenticateRequest, verifyCsrfAndOrigin, db, COOKIE_NAME,
+  iotCompileLimiter,
 }) {
   if (method === "POST" && reqPath === "/api/v1/iot/compile-verify") {
     if (!verifyCsrfAndOrigin(req, ALLOWED_ORIGINS)) {
@@ -294,15 +436,35 @@ export async function handleIoTRoutes({
     if (!authUser) {
       return sendJson(res, 401, { ok: false, error: "unauthorized" }), true;
     }
+    if (iotCompileLimiter && !iotCompileLimiter.check(`iot:u:${authUser.userId}`)) {
+      return sendJson(res, 429, {
+        ok: false,
+        error: "rate_limited",
+        diagnostics: ["Límite de compilaciones alcanzado (8/min). Espera un momento."],
+      }), true;
+    }
+    if (activeCompiles >= MAX_CONCURRENT_COMPILES) {
+      return sendJson(res, 429, {
+        ok: false,
+        error: "compiler_busy",
+        diagnostics: ["Compilador ocupado; intenta de nuevo en unos segundos."],
+      }), true;
+    }
     const body = await readJsonBody(req);
-    const result = evaluateIoTSubmission({
-      practiceId: body.practiceId,
-      arduinoCode: body.arduinoCode,
-      pythonCode: body.pythonCode,
-      injectFault: body.injectFault !== false,
-      seed: Number(body.seed) || 2026,
-    });
-    return sendJson(res, result.ok ? 200 : 400, result), true;
+    activeCompiles++;
+    try {
+      const result = evaluateIoTSubmission({
+        practiceId: body.practiceId,
+        arduinoCode: body.arduinoCode,
+        pythonCode: body.pythonCode,
+        board: body.board,
+        injectFault: body.injectFault !== false,
+        seed: Number(body.seed) || 2026,
+      });
+      return sendJson(res, result.ok ? 200 : 400, result), true;
+    } finally {
+      activeCompiles--;
+    }
   }
   return false;
 }

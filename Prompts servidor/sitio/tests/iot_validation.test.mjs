@@ -6,7 +6,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { evaluateIoTSubmission } from "../api/lib/iot-routes.mjs";
+import { evaluateIoTSubmission, AVR_BOARDS } from "../api/lib/iot-routes.mjs";
 
 const require = createRequire(import.meta.url);
 const phys = require("../IoT/iot-physics.js");
@@ -64,4 +64,74 @@ test("Evaluador valida solución Python de Tres Tanques", () => {
   assert.equal(res.ok, true);
   assert.equal(res.compiled, true);
   assert.ok(res.score >= 80, `score=${res.score}`);
+});
+
+test("Sandbox bloquea asm e #include con ruta absoluta o traversal y placas inválidas", () => {
+  const absInc = evaluateIoTSubmission({
+    practiceId: "tres_tanques",
+    arduinoCode: '#include "/etc/passwd"\nvoid controlTanques(){}',
+    pythonCode: "",
+  });
+  assert.equal(absInc.ok, false);
+  assert.equal(absInc.error, "forbidden_cpp_construct");
+
+  const relInc = evaluateIoTSubmission({
+    practiceId: "tres_tanques",
+    arduinoCode: '#include "../secret.h"\nvoid controlTanques(){}',
+    pythonCode: "",
+  });
+  assert.equal(relInc.ok, false);
+  assert.equal(relInc.error, "forbidden_cpp_construct");
+
+  const asmBlk = evaluateIoTSubmission({
+    practiceId: "tres_tanques",
+    arduinoCode: 'void controlTanques(){ asm("nop"); }',
+    pythonCode: "",
+  });
+  assert.equal(asmBlk.ok, false);
+  assert.equal(asmBlk.error, "forbidden_cpp_construct");
+
+  const badBoard = evaluateIoTSubmission({
+    practiceId: "tres_tanques",
+    board: "uno;rm -rf /",
+    arduinoCode: "void controlTanques(){}",
+    pythonCode: "",
+  });
+  assert.equal(badBoard.ok, false);
+  assert.equal(badBoard.error, "invalid_board");
+  assert.deepEqual(Object.keys(AVR_BOARDS), ["uno", "mega", "nano"]);
+});
+
+test("Compilación real AVR soporta Uno, Mega y Nano con métricas Flash/RAM", () => {
+  const tanksCode = "void controlTanques(float h1,float h2,float h3,bool faultSensor,bool&b1,bool&v12,bool&v23,bool&b2,bool&alarm){ if(faultSensor){b1=v12=v23=b2=false;alarm=true;return;} alarm=(h1>95||h2>95||h3>95); if(h1<65)b1=true; else if(h1>=88)b1=false; v12=(h1>20&&h2<75); v23=(h2>20&&h3<70); b2=(h3>25); }";
+  const pyCode = "def procesar_trama(linea):\n    p=dict(kv.split('=') for kv in linea.strip().split(',') if '=' in kv)\n    return {'alerta': int(p.get('alarm',0))==1 or float(p.get('h1',0))>95}\n";
+  for (const board of ["uno", "mega", "nano"]) {
+    const res = evaluateIoTSubmission({
+      practiceId: "tres_tanques",
+      board,
+      arduinoCode: tanksCode,
+      pythonCode: pyCode,
+    });
+    assert.equal(res.ok, true);
+    assert.equal(res.engine, "arduino-cli+g++-sandbox");
+    assert.equal(res.compiled, true);
+    assert.equal(res.avrMetrics?.board, board);
+    assert.equal(res.avrMetrics?.compiled, true);
+    assert.ok(res.avrMetrics?.flashBytes > 0, `${board} flashBytes`);
+    assert.ok(res.avrMetrics?.ramBytes > 0, `${board} ramBytes`);
+  }
+});
+
+test("Compilación AVR detecta código incompatible con ATmega328P", () => {
+  const res = evaluateIoTSubmission({
+    practiceId: "multi_sensor",
+    board: "uno",
+    arduinoCode: "#include <iostream>\nvoid controlEstacion(float t,float h,float g,float l,int&f,bool&r,bool&a,bool&lz){ f=255;r=true;a=true;lz=true; }",
+    pythonCode: "",
+  });
+  assert.equal(res.ok, true);
+  assert.equal(res.avrMetrics?.compiled, false);
+  assert.equal(res.compiled, false);
+  const avrCrit = res.criteriaResults.find((c) => c.id === "avr_compile");
+  assert.equal(avrCrit?.passed, false);
 });

@@ -72,6 +72,7 @@ const registerLimiter = new RateLimiter(8, 60_000);
 const simRunLimiter = new RateLimiter(20, 60_000);
 const evalAttemptLimiter = new RateLimiter(10, 300_000);
 const interestLimiter = new RateLimiter(6, 600_000);
+const iotCompileLimiter = new RateLimiter(8, 60_000);
 const apiLimiter = new RateLimiter(120, 60_000);
 
 // Carga segura del banco v2 al iniciar (degrada a v1 si falla)
@@ -2326,6 +2327,7 @@ const server = http.createServer(async (req, res) => {
     const handledIoT = await handleIoTRoutes({
       req, res, method, path, db,
       COOKIE_NAME, ALLOWED_ORIGINS,
+      iotCompileLimiter,
       sendJson, readJsonBody, authenticateRequest, verifyCsrfAndOrigin,
     });
     if (handledIoT) return;
