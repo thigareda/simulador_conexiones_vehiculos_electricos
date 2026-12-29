@@ -7,3 +7,6 @@
 # Dependencias y logs locales
 node_modules/
 *.log
+
+# Respaldos locales
+_backups/
