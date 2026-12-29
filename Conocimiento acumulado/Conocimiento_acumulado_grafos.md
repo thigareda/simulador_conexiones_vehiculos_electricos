@@ -1,12 +1,12 @@
 ---
 id: G14
 titulo: "Grafo de conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.30"
+version: "2.33"
 tipo: grafo
 cluster: integrador
 fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105, F106, F107, F108, F109, F110, F111, F112, F113, F114, F115, F116]
-n_nodos: 555
-n_aristas: 778
+n_nodos: 558
+n_aristas: 781
 actualizado: 2026-12-28
 documento_hermano: "Conocimiento_acumulado.md"
 ---
@@ -780,6 +780,9 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | INS-CATALOGO-ESTILOS-DDK | Catálogo de estilos visuales Didaktikos (`design-tokens.json`) | Instrumento | `25` estilos generados → `18` conservados sobre `F32_bateria/` usando exclusivamente tokens `--ddk-*` y máscara externa en fondos oscuros | [F42·§50] |
 | INS-SKILLS-3CAPAS | Biblioteca de skills en 3 capas (`20` del ecosistema) | Instrumento | `13` skills raíz (`SKILL/` → `.agents`/`.dsh`, incluye `wiki_creator`, `ofuscate` e `image-classificator`), `5` plataforma (`Simulador/.agents/skills/`, con espejo de `ofuscate`) y `3` globales Didaktikos (`~/.gemini/config/skills/`) | [F42·§50] |
 | INS-SKILL-OFUSCATE | Skill `ofuscate`: ofuscación obligatoria del contenido nuevo de cliente | Instrumento | Registro en la lista blanca, puerta `cobertura.mjs` (`0 SIN COBERTURA`), staging aislado, SPDX, `0 eval()` y `smoke` antes de publicar; espejo raíz + plataforma | [F42·§53] |
+| INS-DOMINIO-EM | Dominio `Curso 04 - Aprender Electromovilidad/`: contenido del dominio en la raíz | Instrumento | `12` carpetas · `6 077` archivos · `1 804.6 MB` movidos el 28-12-2026; `Simulador/` y `SKILL/` congelados (solo copia del conocimiento); taller `_work*` actualizado; renombrado a `Curso 04 - Aprender Electromovilidad/` y rutas recortadas (§57); convención `Curso NN - Aprender <Dominio>` | [F42·§56] |
+| INS-BIBLIOTECA-IOT | Biblioteca de casos prácticos IoT (`Curso 02 - Aprender IoT/Casos prácticos/`) | Instrumento | 20 casos · 128 imágenes · 70 ideas; 12 IOT_CONECTADO, 4 EMBEBIDO, 4 POR_CONFIRMAR; fuentes Tutoría y Conferencias; 66 candidatos evaluados; gate 0 errores | [F42·§58] |
+| PROC-RECORTE-RUTAS | Recorte de rutas largas por MAX_PATH | Proceso | 89 carpetas y 257 archivos renombrados (mapa `_work/_reorg_electromovilidad/mapa_nombres.csv`); 6 077 archivos y bytes idénticos; máximo 258; 0 rutas >260; 3 rutas 251–258 canónicas intactas | [F42·§57] |
 | INS-SKILL-IMAGE-CLASSIFICATOR | Skill `image-classificator`: clasificación y etiquetado rápido de imágenes | Instrumento | Taxonomía de `15` categorías, esquema `{id, categoria, n_personas, descripcion, etiquetas, texto_visible}`, metadatos con Pillow + SHA-256, dedupe y pipeline por lotes; instalada en `.dsh` y `.agents` | [F42·§54] |
 | PROC-GOBERNANZA-SKILL | Skill `conocimiento-acumulado-didaktikos` | Proceso | Runbook verificable de actualización de 4 archivos núcleo, recálculo de `G14`, paridad SHA-256, UTF-8 sin BOM y auditoría de skills | [F42·§50] |
 
@@ -1715,6 +1718,9 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-OF01 | INS-SKILL-OFUSCATE | PARTE_DE | INS-SKILLS-3CAPAS | A | [F42·§53] | Skill de capa 1 con espejo en capa 2 |
 | E14-OF02 | INS-SKILL-OFUSCATE | HABILITA | PROC-OFUSCACION-CLIENTE | A | [F42·§53] | Puerta de registro y cobertura antes de ofuscar/publicar |
 | E14-IC01 | INS-SKILL-IMAGE-CLASSIFICATOR | PARTE_DE | INS-SKILLS-3CAPAS | A | [F42·§54] | Skill de capa 1 (raíz) para clasificación y etiquetado rápido de imágenes |
+| E14-EM01 | INS-DOMINIO-EM | PARTE_DE | PRY-DIDAKTIKOS | A | [F42·§56] | 12 carpetas de contenido movidas a `Electromovilidad/`; plataforma Didaktikos en la raíz |
+| E14-EM02 | INS-DOMINIO-EM | REQUIERE | PROC-RECORTE-RUTAS | A | [F42·§57] | Mantener 0 rutas >260 tras el renombrado del dominio |
+| E14-IOT01 | INS-BIBLIOTECA-IOT | PARTE_DE | PRY-DIDAKTIKOS | A | [F42·§58] | Biblioteca de casos IoT del Curso 02 |
 
 ### 2.28 Clúster T · Portal multiárea Didaktikos
 
@@ -2359,3 +2365,8 @@ vacíos que el material chino no explicita.
 - Bitácora técnica de fallas y soluciones: [`fallas_y_soluciones.md`](fallas_y_soluciones.md)
 - Datos y verificación: [`Analisis_NEV/03_datos.md`](../Analisis_NEV/03_datos.md)
 - Calidad del corpus: [`Analisis_NEV/04_calidad.md`](../Analisis_NEV/04_calidad.md)
+
+### Actualización IoT v3.3.0 (29-12-2026, §59)
+
+- Nuevos nodos conceptuales lógicos: `MOD-IOT-LAB` (`IoT/lab.html`), `API-IOT-COMPILE` (`POST /api/v1/iot/compile-verify`), `DB-MIG-14` (`14_migracion_iot.sql`), `WIKI-IOT-F42-F51` (10 artículos `f42`–`f51`, 3 animaciones `iot-tres-tanques`, `iot-multi-sensor`, `iot-protocolos-bus`).
+- Aristas: `WIKI-IOT-F42-F51 → MOD-IOT-LAB`, `MOD-IOT-LAB → API-IOT-COMPILE`, `MOD-IOT-LAB → CP-01..CP-20`, `API-IOT-COMPILE → DB-MIG-14`.

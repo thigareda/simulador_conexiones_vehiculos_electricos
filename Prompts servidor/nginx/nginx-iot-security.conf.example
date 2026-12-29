@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0
+# Incluir dentro de server { ... } SIN add_header sueltos (FS-017).
+location ~* ^/(Prompts\ servidor|Conocimiento\ acumulado|BDD\ Design|api|tools|tests|wiki/tools|\.agents)(/|$) {
+    return 403;
+}
+location ~* \.(md|sql|sha256|env|py|mjs)$ {
+    return 403;
+}
+location = /hexapodo/LICENSE.md {
+    allow all;
+}

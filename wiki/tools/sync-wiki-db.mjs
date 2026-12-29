@@ -19,7 +19,7 @@ const sqlOut = path.resolve(simRoot, "BDD Design/12_migracion_wiki_v3.sql");
 const args = process.argv.slice(2);
 const APPLY = args.includes("--apply");
 const EMIT_SQL = args.includes("--emit-sql");
-const VERSION_LABEL = "3.2.0";
+const VERSION_LABEL = "3.3.0";
 
 const META = {
   f01: { icon: "⚡", titleKey: "land_m01_title", descKey: "land_m01_desc", simId: null, demo: "../hub.html" },
@@ -62,7 +62,17 @@ const META = {
   f38: { icon: "🦿", titleKey: "rob_m09_title", descKey: "rob_m09_desc", simId: null, demo: "../hexapodo/dist/index.html" },
   f39: { icon: "🦿", titleKey: "rob_m10_title", descKey: "rob_m10_desc", simId: null, demo: "../hexapodo/dist/index.html" },
   f40: { icon: "🦿", titleKey: "rob_m11_title", descKey: "rob_m11_desc", simId: null, demo: "../hexapodo/dist/index.html" },
-  f41: { icon: "🦿", titleKey: "rob_m12_title", descKey: "rob_m12_desc", simId: null, demo: "../hexapodo/dist/index.html" }
+  f41: { icon: "🦿", titleKey: "rob_m12_title", descKey: "rob_m12_desc", simId: null, demo: "../hexapodo/dist/index.html" },
+  f42: { icon: "📡", titleKey: "iot_m01_title", descKey: "iot_m01_desc", simId: null, demo: "../IoT/lab.html" },
+  f43: { icon: "🧠", titleKey: "iot_m02_title", descKey: "iot_m02_desc", simId: null, demo: "../IoT/lab.html" },
+  f44: { icon: "🔗", titleKey: "iot_m03_title", descKey: "iot_m03_desc", simId: null, demo: "../IoT/lab.html" },
+  f45: { icon: "📊", titleKey: "iot_m04_title", descKey: "iot_m04_desc", simId: null, demo: "../IoT/lab.html" },
+  f46: { icon: "🌱", titleKey: "iot_m05_title", descKey: "iot_m05_desc", simId: null, demo: "../IoT/lab.html" },
+  f47: { icon: "⌚", titleKey: "iot_m06_title", descKey: "iot_m06_desc", simId: null, demo: "../IoT/lab.html" },
+  f48: { icon: "🏭", titleKey: "iot_m07_title", descKey: "iot_m07_desc", simId: null, demo: "../IoT/lab.html" },
+  f49: { icon: "🏠", titleKey: "iot_m08_title", descKey: "iot_m08_desc", simId: null, demo: "../IoT/lab.html" },
+  f50: { icon: "🔒", titleKey: "iot_m09_title", descKey: "iot_m09_desc", simId: null, demo: "../IoT/lab.html" },
+  f51: { icon: "🚀", titleKey: "iot_m10_title", descKey: "iot_m10_desc", simId: null, demo: "../IoT/lab.html" }
 };
 
 const files = fs.readdirSync(articlesDir).filter((n) => /^\d{2}-.+\.md$/.test(n)).sort();

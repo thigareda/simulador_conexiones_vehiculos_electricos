@@ -1,6 +1,6 @@
 ---
 titulo: "Conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.30"
+version: "2.33"
 fecha: "2026-12-28"
 sede: "Instituto Tecnológico de Zacatepec (ITZ) · Seminario en Instituto Tecnológico de Puebla (ITP)"
 alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN, ingeniería inversa de CANTest, simulador web SimuCANBus, proyecto de software, arquitectura MariaDB, despliegue productivo endurecido (SO, Nginx, API, evaluación 100 % servidor), eje de tracción integrado, gestión del vehículo y electrónica de potencia (VCU, energía, PDU, alta tensión, carga y CC/CC), manual de diagramas del AITO M7, traducción editorial de los cuatro libros chinos con figuras generadas, biblioteca de skills, biblioteca documental, sistema de grafos, corpus visual de las diapositivas (1 042 imágenes) y bloque de diagnóstico y fallas (F80–F88), arquitecturas híbridas, chasis X-by-Wire, industria mexicana, normativa y manual AITO M7 traducido y banco de preguntas con imágenes asociadas y skill `image-classificator` para clasificación y etiquetado rápido de imágenes"
@@ -4113,3 +4113,237 @@ Las citas de los artículos nuevos se normalizaron del formato de `Hexpod_wiki` 
 - **Ofuscación y publicación (`P8`):** staging limpio `/opt/didaktikos-obf/staging_v32` con `rsync -a --delete --delete-excluded` (`FS-040`), bundles Vite preservados (`FS-012`), `55/55` scripts ofuscados (`1053.0K → 1111.7K`, gzip `261.1K → 329.5K`, reporte `obfuscation-v32-20261228_203641.json`), `smoke 5/5 OK` en staging y `$PUB`, publicación con `rsync -rlt --no-o --no-g --delete --delay-updates` (`FS-045`), `0` residuos internos/`DRL-1.0` en `$PUB`.
 - **Auditoría HTTPS/Nginx (`P9–P10`):** `nginx -t` OK, `16/16` rutas públicas/wiki/API `HTTP 200` (`wiki-data.js` = `41`, API = `41`, HUD `41`, `12` enlaces en `robotica-movil.html`, `0` Google Fonts, `0` `<style>` inline, `/wiki/wiki.js` ofuscado + `SPDX`), `10/10` rutas internas/`DRL-1.0` en `HTTP 403`, CSP intacta.
 
+
+## 56 · Organización por dominios · Fase 1: carpeta `Electromovilidad/` (28-12-2026)
+
+Se ejecutó la reorganización multi-dominio: se creó **`Electromovilidad/`** en la raíz y se movieron allí las
+**12 carpetas de contenido** del dominio; **`Simulador/` y `SKILL/` no se tocaron** (salvo la copia de
+conocimiento que exige la regla de negocio). El enunciado original («Crea una carpeta que se llame Electromovilidad
+y coloca ahí toda la información concerniente a electromovilidad… `Simulador`, el conocimiento acumulado, las
+skills, los prompts y toda la lógica del sitio permanecen en la raíz») se especificó en
+`Prompts/PROMPT_reorganizacion_dominios_fase1_electromovilidad.md` (v2.1).
+
+### 56.1 Carpetas movidas a `Electromovilidad/` (12 carpetas · 6 077 archivos · 1 804.6 MB)
+
+| Carpeta | Archivos | Tamaño |
+|---|---:|---:|
+| `Diapositivas chinas/` | 623 | 766.1 MB |
+| `Diapositivas didácticas/` | 53 | 99.1 MB |
+| `Imagenes diapositivas chinas/` | 1 102 | 375.6 MB |
+| `Imagenes caracterizadas/` | 908 | 130.6 MB |
+| `libros de chino/` | 4 | 136.9 MB |
+| `libros de electromovilidad/` | 3 070 | 197.3 MB |
+| `Manual_NEV/` | 16 | 35.2 MB |
+| `Manuales electromovilidad/` | 0 (vacía) | 0.0 MB |
+| `Normatividad/` | 10 | 3.7 MB |
+| `Notas del curso/` | 148 | 34.7 MB |
+| `Fotografías del curso/` | 83 | 19.2 MB |
+| `Analisis_NEV/` | 60 | 6.1 MB |
+
+Se movieron con `os.rename` (mismo volumen) y manifiesto SHA-256 antes/después: **0 diferencias, 0 pérdidas**.
+`Diapositivas chinas/` reporta 623 archivos (no 616): 7 archivos del `Manual AITO M7 2023 - diagrama eléctrico (ES)`
+tienen rutas de más de 260 caracteres y solo se enumeran/leen con el prefijo `\\?\` (Windows local con
+`LongPathsEnabled = 0`).
+
+### 56.2 Lo que permanece en la raíz (plataforma Didaktikos y taller)
+
+`Simulador/` (sitio, API, BDD, tools, tests, copia del conocimiento; **no se modificó**), `Conocimiento acumulado/`,
+`SKILL/` (13 skills), `.agents/`, `.dsh/`, `Prompts/`, `GEMINI.md`, `Estilos-globales/`, `Credentials/`,
+`Imagenes para diseñar interfaces/`, `canbus-sim.md`, `Carreras/`, `_work/` (737 archivos) y `_work_*/` (10 carpetas),
+y los tres documentos administrativos (`Contacts.docx`, `Oficio_1166…pdf`, `Plantilla_Participantes_ES.xlsx`).
+
+### 56.3 Convención para los siguientes dominios (fase 2+)
+
+`Robotica/`, `IoT/`, `Emprendimiento/` replicarán la estructura de `Electromovilidad/` (mismas subcarpetas de
+contenido, empezando por `Diapositivas chinas/`, `Diapositivas didácticas/`, `Imagenes diapositivas chinas/`,
+`libros…/`, `Notas del curso/`, `Fotografías del curso/` y `Analisis_<Dominio>/`). La plataforma
+(`Simulador/`, `Conocimiento acumulado/`, `SKILL/`, `Prompts/`, `Estilos-globales/`, herramientas) es compartida
+y vive en la raíz.
+
+### 56.4 Referencias actualizadas en el taller (`_work` y `_work_*`)
+
+Se actualizaron **233 sustituciones en 129 archivos** de código del taller (7 reglas: `os.path.join(ROOT|R|BASE, "<carpeta>")`,
+rutas absolutas, `_ROOT + r"\…"`, `../../<carpeta>`, `libros de chino` relativo, `Join-Path $Root` y bloques
+multilínea de `build_deck.py`): doble pasada en `0` cambios, `py_compile` 127/127 archivos `.py` sin errores y
+`.ps1` con `Join-Path` anidado. Los scripts del taller calculan `ROOT` como la raíz del proyecto y ahora resuelven
+`<ROOT>/Electromovilidad/<carpeta>`.
+
+### 56.5 Deuda declarada (por instrucción del autor, no se tocó `Simulador/` ni `SKILL/`)
+
+- `Simulador/wiki/tools/curate-wiki-images.py` (L24) conserva `os.path.join(ROOT, "Imagenes diapositivas chinas")`.
+- `Simulador/tools/audit-citations.mjs` (L24) y su copia en `Simulador/Prompts servidor/sitio/tools/` conservan
+  `Analisis_NEV/_trabajo/corpus_NEV.md` (si faltan las fuentes, el script informa y termina con 0).
+- `Simulador/wiki/articles/29-mapa-temario-00-47.md` y `wiki/wiki-data.js` mantienen el texto «53 decks en
+  `Diapositivas didácticas/`».
+- `SKILL/**` (Anexo A del prompt: `AGENTS.snippet.md`, `imagenes-diapositivas`, `diapositivas-didacticas`,
+  `escaneos-bitonal-doble-pagina`, `traduccion-libros-electromovilidad`, `glosario-electromovilidad`,
+  `verificacion-visual-corpus`, `conocimiento-acumulado-didaktikos`, `wiki_creator`) conserva sus rutas de ejemplo
+  viejas; no se reeditó ni se ejecutó `install.ps1`.
+- `Simulador/Prompts servidor/sitio/` conserva la copia de conocimiento y el manifiesto anteriores al 28-12-2026;
+  se sincronizará en el próximo despliegue.
+
+Estas menciones no afectan al sitio en ejecución (`verify-site.mjs` no las lee) ni a la API; se resolverán en
+una fase posterior cuando el autor autorice editar `Simulador/` y `SKILL/`.
+
+### 56.6 Regla de negocio · copia del conocimiento
+
+`Simulador/Conocimiento acumulado/` **debe ser idéntica byte a byte** a `Conocimiento acumulado/` de la raíz: es la
+copia que el servidor usa para mejorar prompts y decisiones. Cualquier disparidad se reconcilia siempre (modo
+aditivo, sin perder líneas) y se cierra con SHA-256 par. En esta fase se reconciliaron las copias (la de `Simulador/`
+era la más reciente, con §55.7, `FS-045` y `logica.md` 1.8) y, tras este cierre, ambas quedan en
+`Conocimiento_acumulado.md` v2.31, grafo v2.31 (556 nodos / 779 aristas), `logica.md` v1.9 y `fallas_y_soluciones.md`
+v1.10; única escritura permitida dentro de `Simulador/`.
+
+
+## 57 · Renombrado a `Curso 04 - Aprender Electromovilidad` y recorte de rutas largas (28-12-2026, `FS-047`)
+
+### 57.1 Convención de dominios vigente
+
+Tras §56, el autor reorganizó la raíz en cinco carpetas de curso: `Curso 01 - Aprender Diseño 3D`,
+`Curso 02 - Aprender IoT`, `Curso 03 - Aprender Robótica Móvil`, `Curso 04 - Aprender Electromovilidad` y
+`Curso 05 - Emprender`. `Electromovilidad/` (§56) pasó primero a `Curso 04 - Electromovilidad/` y luego a
+`Curso 04 - Aprender Electromovilidad/`; las menciones de §56 y del prompt de reorganización a
+`Electromovilidad/` se leen como esta última. La plataforma sigue en la raíz (`Simulador/`,
+`Conocimiento acumulado/`, `SKILL/`, `.agents/`, `.dsh/`, `Prompts/`, `GEMINI.md`, `Estilos-globales/`,
+`Credentials/`, `_work*`).
+
+### 57.2 Referencias del taller reparadas
+
+**233** referencias de `_work*` al segmento de dominio y **23** nombres del manual AITO, en **132 archivos**:
+`Electromovilidad` → `Curso 04 - Aprender Electromovilidad` (90 `os.path.join`, 126 rutas absolutas,
+7 `_ROOT + r"\…"`, 4 `../../…`, 2 `libros de chino` relativas, 2 `Join-Path`); manual AITO →
+`Manual AITO M7 (ES)`, `Texto ES` y secciones `01 Uso` … `05 Masas`. Se corrigieron además dos rutas
+terminales que se habían escapado (`_work/extract_40_47.py`, `_work/renombrar_diapositivas_v2.ps1`) y los
+contenedores `CAN BUS\Software` y `CAN BUS\Software\CANTest` en `_work/renombrar_canbus.ps1` y
+`_work_canbus/traducir_canbus.py`. Segunda pasada de referencia: **0** cambios; `py_compile`: **132/132** OK.
+No se tocaron `Simulador/` ni `SKILL/` (solo la copia del conocimiento que exige la regla de negocio).
+
+### 57.3 Recorte de nombres (límite Windows 260; objetivo 250)
+
+- **89 carpetas** renombradas: 4 de `libros de electromovilidad` (`CHINO 1 - Seguridad AT`,
+  `CHINO 2 - Tecnología VNE`, `CHINO 3 - Pruebas bat`, `CHINO 4 - Seguridad AT`); 11 de `Notas del curso`
+  (`1 Banco con ranura aislante`, `2 Base modular movil`, `3 Banco de practicas`, `4 Simulador VE`,
+  `Fotos de referencia`, `Figuras de patente`, `Planos de patente`, `Planos 3D`, `Software VE`,
+  `Residencia Zhang Qi`, `Fotos componentes`); 72 del manual AITO (`Manual AITO M7 (ES)`, `Texto ES`,
+  secciones `01 Uso` … `05 Masas`, `30 Aire acondicionado`, etc.); y 2 de `Diapositivas chinas\CAN BUS`
+  (`Software`, `CANTest`).
+- **257 archivos** renombrados: 253 del manual AITO y 4 de `Notas del curso`, con sufijo `~<hash4>` cuando
+  se recortó el nombre. La lista completa `antes → después` está en
+  `_work/_reorg_electromovilidad/mapa_nombres.csv` (**346 filas**: 89 carpetas + 257 archivos).
+- **Resultado:** 6 077 archivos y el mismo total de bytes; longitud máxima **258**; **0 rutas >260**;
+  3 rutas entre 251 y 258 sin tocar por ser nombres canónicos:
+  `Diapositivas didácticas/40 Sistema híbrido enchufable - estructura y modos de funcionamiento - versión didáctica.pptx`,
+  `Diapositivas didácticas/41 Vehículo eléctrico de autonomía extendida y extensor de autonomía - versión didáctica.pptx` y
+  `Manual_NEV/Tomo_01_Principios_Basicos/_trabajo/img_png/F38_alta_tension/s06_06_fusible_principal_del_paquete_de_bateria.png`.
+- **No se tocaron** los archivos de `libros de electromovilidad` (0 rutas >250 tras renombrar sus 4 libros)
+  ni los otros dominios: `Curso 02 - Aprender IoT` (115 rutas >260) y `Curso 03 - Aprender Robótica Móvil`
+  (1 536 rutas >260) conservan sus longitudes y quedan para cuando el autor lo pida.
+- **Históricos con nombres viejos** (no se reescriben): `_work/mapa_m7.csv`, `_work/mapa_ver.txt`,
+  `_work/m7_resumen.md`, `_work/renumeracion_v3_manifiesto.json`,
+  `Notas del curso/registro_renombrado.json`, el `README.md` de `libros de electromovilidad` y los titulares
+  dentro de los `.md` traducidos.
+
+### 57.4 Regla operativa
+
+Toda ruta del repositorio debe quedar **≤250 caracteres** (nunca >260): al renombrar una carpeta de dominio o
+crear archivos anidados, medir con el barrido de `_work/_reorg_electromovilidad/` y recortar primero los
+nombres de carpetas/contenedores y después los de archivo, guardando el mapa. En Python, para leer/escribir
+rutas largas con `LongPathsEnabled=0`, usar el prefijo `\\?\`. Antes de cerrar: verificar **0 rutas >260** y que
+`_work*` no conserve rutas hacia el nombre de dominio anterior.
+
+
+## 58 · Biblioteca de casos prácticos IoT del Curso 02 - Aprender IoT (29-12-2026, `FS-048`)
+
+Se creó la biblioteca `Curso 02 - Aprender IoT/Casos prácticos/` a partir de los acervos **Tutoría**
+(concursos, residencias y tesis) y **Conferencias** (ponencias, talleres y kits), ambos de solo lectura.
+El detalle por caso está en la biblioteca; esta sección resume el estado.
+
+### 58.1 Composición
+
+- **20 casos completos**, cada uno con 7 documentos (`01_ficha_caso.md` … `07_fuentes.md`) e imágenes con
+  procedencia: **12 IOT_CONECTADO**, **4 EMBEBIDO_SIN_CONEXION**, **4 POR_CONFIRMAR**.
+- **Origen:** 13 de concurso, 2 mixtos (concurso + SS&R/conferencia), 4 de residencia/tesis y 1 de conferencia.
+- **128 imágenes** (60 diagramas didácticos generados y 68 imágenes extraídas de fuentes), todas con
+  `imagenes/_procedencia.csv`. **70 ideas** de proyecto (60 derivadas de casos + 10 transversales) en
+  `90_BANCO_IDEAS.md`.
+- **Inventario:** 47 documentos en `_inventario/inventario_fuentes.csv` y **66 candidatos evaluados** en
+  `_inventario/candidatos_iot.csv` (incluye `NO_IOT`, `RECURSO` y `POR_CONFIRMAR`); 7 duplicados documentados.
+- **Rutas y apoyos:** `00_BASE_CONOCIMIENTO.md`, `00_MAPA_DIDACTICO.md`, `91_RUTAS_PROYECTO.md`,
+  `92_BOM_Y_COSTOS.md`, `_inventario/recursos_conferencias.md`, `_inventario/metodologia.md`.
+- **Puerta de calidad:** `_inventario/verificar_casos.py` → **0 errores**; verificación en
+  `_inventario/verificacion_2026-12-29.txt`.
+
+### 58.2 Casos
+
+| ID | Caso | Origen | Nivel IoT |
+|---|---|---|---|
+| CP-01 | Grow Advisor | CONCURSO | POR_CONFIRMAR |
+| CP-02 | IncubEggs | MIXTO | IOT_CONECTADO |
+| CP-03 | MI FAV | CONCURSO | IOT_CONECTADO |
+| CP-04 | Tlallinnova | CONCURSO | POR_CONFIRMAR |
+| CP-05 | Beat | CONCURSO | IOT_CONECTADO |
+| CP-06 | NOMSense | CONCURSO | IOT_CONECTADO |
+| CP-07 | SensorVital | CONCURSO | IOT_CONECTADO |
+| CP-08 | VelDron | CONCURSO | IOT_CONECTADO |
+| CP-09 | Aqua-sense | MIXTO | IOT_CONECTADO |
+| CP-10 | IctioMind | CONCURSO | IOT_CONECTADO |
+| CP-11 | SIGRI | CONCURSO | IOT_CONECTADO |
+| CP-12 | Access | CONCURSO | IOT_CONECTADO |
+| CP-13 | BiciPremium | CONCURSO | EMBEBIDO_SIN_CONEXION |
+| CP-14 | CycloTime | CONCURSO | EMBEBIDO_SIN_CONEXION |
+| CP-15 | Bambú Casa Inteligente (TecnoHouse) | RESIDENCIA_TESIS | IOT_CONECTADO |
+| CP-16 | Incubadora IoTec | RESIDENCIA_TESIS | EMBEBIDO_SIN_CONEXION |
+| CP-17 | Contador de personas de biblioteca | RESIDENCIA_TESIS | EMBEBIDO_SIN_CONEXION |
+| CP-18 | Control autónomo de riego para invernadero | RESIDENCIA_TESIS | POR_CONFIRMAR |
+| CP-19 | Sagrado Agave (Industria 4.0) | CONFERENCIA | IOT_CONECTADO |
+| CP-20 | TechGuard | CONCURSO | POR_CONFIRMAR |
+
+### 58.3 Hallazgos
+
+- Los patrones de arquitectura recurrentes son: nodo+sensor+app/panel; red de nodos+gateway+nube;
+  control local con actuadores; wearable con alertas; domótica por RF; dron con sensores; IIoT de proceso.
+- Sensores dominantes: temperatura/humedad, gas, luz, sonido, vibración, pH/oxígeno disuelto, presencia,
+  efecto Hall, GPS. Controladores: Arduino, ESP32/ESP8266, Raspberry Pi (gateway), STC-3028/STC-1000.
+- El método de ideación observado: dolor local o normativo → vigilancia tecnológica → variable medible →
+  flujo dato-decisión-acción → prototipo mínimo → pruebas → modelo de negocio → pitch.
+- La conferencia de Tuletto aporta la regla de proceso: «proceso malo + tecnología = proceso malo más rápido»;
+  primero se normaliza el proceso, después se instrumenta (IIoT).
+- Los casos de salud (MI FAV, Beat) y los de agro/agua (Aqua-sense, IctioMind, Tlallinnova) muestran la
+  importancia de la calibración, la autonomía y la privacidad de datos personales.
+- La biblioteca debe leerse con sus fuentes; los casos `POR_CONFIRMAR` requieren entrevista o revisión de
+  anexos/código para cerrar la arquitectura.
+
+### 58.4 Límites y pendientes
+
+- 4 casos `POR_CONFIRMAR`: Grow Advisor, Tlallinnova, Invernadero y TechGuard (controlador o prototipo no detallados).
+- 4 casos `EMBEBIDO_SIN_CONEXION`: BiciPremium, CycloTime, IoTec y Contador; el reto didáctico es añadir
+  conectividad (WiFi/BLE/RF) y datos.
+- La fuente no siempre tiene memoria (Bambú, Contador) o solo hay ponencia (Sagrado Agave); se
+  reconstruyó desde código, SQL o diapositivas y se marcó la confianza.
+- No se revisaron a fondo todos los anteproyectos históricos ni videos; el inventario documenta lo revisado.
+- Las imágenes extraídas requieren revisión humana antes de publicación; las generadas están marcadas.
+- No se tocaron `Simulador/` ni `SKILL/` (solo la copia del conocimiento que exige la regla de negocio).
+
+## 59 · Módulo IoT, Laboratorio Interactivo y Paquete Servidor v3.3.0 (29-12-2026, `FS-049`)
+
+Se integró de extremo a extremo el ecosistema educativo de **IoT y Sistemas Programables** en `Simulador/IoT/`, `Simulador/wiki/` (`f42`–`f51`), `Simulador/api/lib/iot-routes.mjs`, `BDD Design/14_migracion_iot.sql` y el paquete autocontenido `Simulador/Prompts servidor/`.
+
+### 59.1 Corpus visual y documental
+
+- **Curación visual (`tools/curate-iot-images.py`):** **138 imágenes** deduplicadas por SHA-1 y optimizadas (`<= 1280 px`: `AGRO`: 39, `SENS`: 69, `WEAR`: 5, `MCU`: 25; descartadas: 3 ext, 31 baja res, 14 dup, 9 filtro, 0 corruptas) en `Curso 02 - Aprender IoT/Imagenes extraidas/` (`indice_imagenes.csv` UTF-8 sin BOM + `catalogo_imagenes.md`) y copias web en `Simulador/site/media/wiki/iot/` (`manifest.json`).
+- **Contenidos en `Simulador/IoT/`:** `README.md`, `GUIA_WIKI_IOT.md`, `CASOS_DE_ESTUDIO.md` (`CP-01`–`CP-20`), `RETOS_ESTUDIANTE.md` (Niveles 1–3), `REPERTORIO_CODIGO.md` (**361 programas** `.ino`/`.py` sanitizados) e `iot-data.js` offline (`file://`).
+- **Wiki global (`f01`–`f51`):** **51 artículos** (`46 971` palabras, `1 171` citas, `136` imágenes, `29` animaciones), `wiki/wiki-data.js` (`294 KB`) y `BDD Design/12_migracion_wiki_v3.sql` (`384 KB`, versión `3.3.0`). Se agregaron 3 animaciones CSP-safe: `iot-tres-tanques`, `iot-multi-sensor` e `iot-protocolos-bus`.
+
+### 59.2 Laboratorio IoT, compilador sandbox y animaciones reactivas
+
+- **Frontend (`Simulador/IoT/lab.html`, `iot-lab.css`, `iot-physics.js`, `iot-lab.js`):** 100 % CSP-safe (`0` inline scripts/styles/handlers, `0` `eval()`/`new Function()`), determinista (`mulberry32`), soporte `file://` y servidor, y 2 simulaciones acopladas: **Sistema de Tres Tanques** (evolución de `3Tanques.ino`) y **Estación Multi-Sensor** (`DTH11.ino` + suelo + MQ + LDR).
+- **Backend (`Simulador/api/lib/iot-routes.mjs` + `api/server.mjs`):** `POST /api/v1/iot/compile-verify` con sesión, `verifyCsrfAndOrigin`, límites `32 KB`, bloqueo de directivas/módulos peligrosos, soporte `arduino-cli` / `g++` harness / `python3 -I` aislado y fallback determinista transparente cuando no hay compilador nativo.
+- **Migración SQL (`BDD Design/14_migracion_iot.sql`):** aditiva e idempotente (`subject_areas.landing_status = 'en_desarrollo'` para `'iot'`, categoría `iot_lab` y alta `iot_lab` en `sim_catalog`, bandera `iot_lab_compiler`).
+
+### 59.3 Verificación local
+
+- `node tools/verify-site.mjs` → **0 problemas** (`25` páginas, `51` artículos wiki, `13` simuladores, `607` claves `site-i18n` en `es`/`en`/`zh`).
+- `node --test tests/iot_validation.test.mjs` → **5/5 OK**.
+- `node tests/battery_validation.test.mjs` → **48/48 OK**.
+- `node --test web/eprix/tests/*.test.mjs` → **15/15 OK**.
+- `node .agents/skills/ofuscate/scripts/cobertura.mjs --src .` → **0 SIN COBERTURA**.

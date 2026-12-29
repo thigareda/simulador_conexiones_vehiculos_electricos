@@ -26,6 +26,7 @@ import { handleTeacherRoutes } from "./lib/teacher-routes.mjs";
 import { handlePilotoRoutes } from "./lib/piloto-routes.mjs";
 import { handleDiagRoutes } from "./lib/diag-routes.mjs";
 import { handleAreasRoutes } from "./lib/areas-routes.mjs";
+import { handleIoTRoutes } from "./lib/iot-routes.mjs";
 import { verifyGoogleIdToken } from "./lib/google-oauth.mjs";
 import {
   hashPassword,
@@ -2318,6 +2319,16 @@ const server = http.createServer(async (req, res) => {
       verifyCsrfAndOrigin, getClientIp, sha256Hex,
     });
     if (handledAreas !== false) return;
+
+    // -------------------------------------------------------------------------
+    // 7E. LABORATORIO IOT (/api/v1/iot/compile-verify)
+    // -------------------------------------------------------------------------
+    const handledIoT = await handleIoTRoutes({
+      req, res, method, path, db,
+      COOKIE_NAME, ALLOWED_ORIGINS,
+      sendJson, readJsonBody, authenticateRequest, verifyCsrfAndOrigin,
+    });
+    if (handledIoT) return;
 
     // -------------------------------------------------------------------------
     // 8. MÓDULO PROFESOR MULTI-UNIVERSIDAD E INVITACIONES QR (B.2)

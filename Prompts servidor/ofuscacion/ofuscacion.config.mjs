@@ -91,7 +91,11 @@ export const OBFUSCATE_ALLOWLIST = [
   "wiki/animaciones/wiki-anim.js",
 
   // Frente 7 · Robótica Móvil — Simulador CNN Andares del Hexápodo (IIFE bundle)
-  "hexapodo/dist/assets/hexapodo.bundle.js"
+  "hexapodo/dist/assets/hexapodo.bundle.js",
+
+  // Frente 8 · IoT y Sistemas Programables (Laboratorio IoT + motor físico)
+  "IoT/iot-physics.js",
+  "IoT/iot-lab.js"
 ];
 
 /**
@@ -119,7 +123,10 @@ export const OBFUSCATE_OPTIONAL_WIKI_ANIMS = [
   "wiki/animaciones/defs/anim-red-can-aito-m7.js",
   "wiki/animaciones/defs/anim-reductor-diferencial-eaxle.js",
   "wiki/animaciones/defs/anim-soc-fuga-termica-bms.js",
-  "wiki/animaciones/defs/anim-umbral-lsev-lgmsv.js"
+  "wiki/animaciones/defs/anim-umbral-lsev-lgmsv.js",
+  "wiki/animaciones/defs/anim-iot-tres-tanques.js",
+  "wiki/animaciones/defs/anim-iot-multi-sensor.js",
+  "wiki/animaciones/defs/anim-iot-protocolos-bus.js"
 ];
 
 /**
@@ -141,6 +148,7 @@ export const EXCLUDE_FROM_OBFUSCATION = [
   "web/js/battery_data.js",
   "web/js/notes_data.js",
   "wiki/wiki-data.js",
+  "IoT/iot-data.js",
   "web/eprix/data/circuits.generated.js",
   "SimuCANBus/dist/assets/simucanbus.bundle.js", // Se gestiona en su build Vite (ver PROMPT P4)
   "escaner/dist/assets/escaner.bundle.js"        // Se gestiona en su build Vite (ver PROMPT P4)

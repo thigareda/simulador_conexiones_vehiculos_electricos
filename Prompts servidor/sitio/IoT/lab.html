@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="sky" data-mode="dark" data-doc-title="iot_lab_doc_title" data-site-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Laboratorio Interactivo IoT de Didaktikos: Arduino, Python, compilador en servidor y animaciones deterministas de tres tanques y estación multi-sensor.">
+  <title>Laboratorio IoT · Didaktikos</title>
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-fonts.css">
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-tokens.css">
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-components.css">
+  <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-csp-overrides.css">
+  <link rel="stylesheet" href="../site/css/site.css">
+  <link rel="stylesheet" href="iot-lab.css">
+  <link rel="icon" type="image/svg+xml" href="../web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
+</head>
+<body class="site">
+  <a class="skip-link" href="#contenido" data-i18n="skip_content">Saltar al contenido</a>
+
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="site-brand" href="../index.html">
+        <img src="../web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-coral.svg" alt="Didaktikos Super Creativos">
+        <span class="site-brand-text">
+          <span class="site-brand-title">DIDAKTIKOS</span>
+          <span class="site-brand-sub" data-i18n="site_brand_tagline">Super Creativos</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="../index.html" data-i18n="nav_home">Inicio</a>
+        <a href="../iot.html" data-i18n="area_iot_short">IoT Electrónico</a>
+        <a href="../wiki/index.html#f42" data-i18n="nav_wiki">Wiki</a>
+        <a href="../hub.html" data-i18n="nav_hub">Hub de demos</a>
+      </nav>
+      <div class="site-theme" role="group" aria-label="Tema Didaktikos">
+        <div class="ddk-theme-dots">
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--sky" data-ddk-theme="sky" title="Novato (Sky)" data-i18n-title="theme_novato" aria-pressed="true"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--golden" data-ddk-theme="golden" title="Principiante (Golden)" data-i18n-title="theme_principiante" aria-pressed="false"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--coral" data-ddk-theme="coral" title="Intermedio (Coral)" data-i18n-title="theme_intermedio" aria-pressed="false"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--aquamarine" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" data-i18n-title="theme_avanzado" aria-pressed="false"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--purple" data-ddk-theme="purple" title="Experto (Purple)" data-i18n-title="theme_experto" aria-pressed="false"></button>
+        </div>
+        <button type="button" class="ddk-mode-btn" id="ddk_mode_toggle" aria-pressed="true" data-i18n="mode_dark">🌙 Oscuro</button>
+      </div>
+      <div class="site-lang" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="iot-lab-shell">
+    <section class="iot-lab-hero">
+      <div>
+        <span class="section-badge" data-i18n="area_iot_badge">Conectividad &amp; sensores</span>
+        <h1 id="iot_prac_title" data-i18n="iot_prac_tanks_title">Sistema de Tres Tanques Acoplados</h1>
+        <p id="iot_prac_desc" data-i18n="iot_prac_tanks_desc">Completa la lógica de histéresis, válvulas y protección ante fallas de sensor basada en 3Tanques.ino.</p>
+      </div>
+      <div class="iot-toolbar">
+        <button type="button" id="iot_prac_tanks" class="iot-tab-btn is-active" data-i18n="iot_btn_tanks">Tres Tanques</button>
+        <button type="button" id="iot_prac_multi" class="iot-tab-btn" data-i18n="iot_btn_multi">Multi-Sensor</button>
+      </div>
+    </section>
+
+    <div class="iot-lab-grid">
+      <section class="iot-card">
+        <div class="iot-toolbar">
+          <button type="button" id="iot_tab_arduino" class="iot-tab-btn is-active" data-i18n="iot_tab_arduino">Arduino (.ino)</button>
+          <button type="button" id="iot_tab_python" class="iot-tab-btn" data-i18n="iot_tab_python">Python (.py)</button>
+          <span class="iot-metric-pill" id="iot_prac_source">3Tanques.ino · CP-09</span>
+        </div>
+        <textarea id="iot_code_editor" class="iot-editor" spellcheck="false" aria-label="Editor de código IoT"></textarea>
+        <div class="iot-toolbar">
+          <label><input type="checkbox" id="iot_chk_fault" checked> <span data-i18n="iot_chk_fault">Inyectar falla de sensor</span></label>
+          <button type="button" id="iot_btn_verify" class="site-btn site-btn--coral site-btn--sm" data-i18n="iot_btn_verify">Compilar y verificar</button>
+          <button type="button" id="iot_btn_play" class="site-btn site-btn--aqua-outline site-btn--sm" data-i18n="iot_btn_play">Reproducir</button>
+          <button type="button" id="iot_btn_pause" class="site-btn site-btn--ghost site-btn--sm" data-i18n="iot_btn_pause">Pausar</button>
+        </div>
+        <div id="iot_console_out" class="iot-console">Listo para compilar en servidor o ejecutar simulación determinista offline.</div>
+      </section>
+
+      <section>
+        <div class="iot-card">
+          <div id="iot_stage_tanks">
+            <svg class="iot-stage-svg" viewBox="0 0 680 225" role="img" aria-label="Animación tres tanques">
+              <rect x="0" y="0" width="680" height="225" rx="12" fill="#1A132B"/>
+              <line id="lab_p1" x1="30" y1="145" x2="90" y2="145" stroke="#02C8A7" stroke-width="6"/>
+              <rect x="90" y="40" width="110" height="140" rx="8" fill="#281D42" stroke="#7CDBD5" stroke-width="2"/>
+              <rect id="lab_f1" x="92" y="110" width="106" height="68" rx="6" fill="#7CDBD5" fill-opacity="0.72"/>
+              <text x="145" y="28" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="700">T1</text>
+              <text id="lab_l1" x="145" y="112" text-anchor="middle" fill="#F8FAFC" font-size="15" font-weight="700">45%</text>
+              <line id="lab_p12" x1="200" y1="145" x2="285" y2="145" stroke="#362759" stroke-width="6"/>
+              <rect x="285" y="40" width="110" height="140" rx="8" fill="#281D42" stroke="#7CDBD5" stroke-width="2"/>
+              <rect id="lab_f2" x="287" y="130" width="106" height="48" rx="6" fill="#7CDBD5" fill-opacity="0.72"/>
+              <text x="340" y="28" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="700">T2</text>
+              <text id="lab_l2" x="340" y="112" text-anchor="middle" fill="#F8FAFC" font-size="15" font-weight="700">30%</text>
+              <line id="lab_p23" x1="395" y1="145" x2="480" y2="145" stroke="#362759" stroke-width="6"/>
+              <rect x="480" y="40" width="110" height="140" rx="8" fill="#281D42" stroke="#7CDBD5" stroke-width="2"/>
+              <rect id="lab_f3" x="482" y="145" width="106" height="33" rx="6" fill="#7CDBD5" fill-opacity="0.72"/>
+              <text x="535" y="28" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="700">T3</text>
+              <text id="lab_l3" x="535" y="112" text-anchor="middle" fill="#F8FAFC" font-size="15" font-weight="700">20%</text>
+              <line id="lab_p2" x1="590" y1="145" x2="650" y2="145" stroke="#362759" stroke-width="6"/>
+              <circle id="lab_led_alarm" cx="60" cy="52" r="10" fill="#22C55E"/>
+              <text id="lab_tanks_status" x="340" y="206" text-anchor="middle" fill="#CBD5E1" font-size="12">B1:OFF · V12:OFF · V23:OFF · B2:OFF · NORMAL</text>
+            </svg>
+          </div>
+          <div id="iot_stage_multi" class="iot-hidden">
+            <svg class="iot-stage-svg" viewBox="0 0 680 225" role="img" aria-label="Animación multi-sensor">
+              <rect x="0" y="0" width="680" height="225" rx="12" fill="#1A132B"/>
+              <rect x="24" y="24" width="148" height="72" rx="10" fill="#281D42" stroke="#7CDBD5"/>
+              <text x="98" y="48" text-anchor="middle" fill="#CBD5E1" font-size="11">TEMP (DHT22)</text>
+              <text id="msl_temp" x="98" y="76" text-anchor="middle" fill="#F8FAFC" font-size="19" font-weight="700">24.0 °C</text>
+              <rect x="186" y="24" width="148" height="72" rx="10" fill="#281D42" stroke="#02C8A7"/>
+              <text x="260" y="48" text-anchor="middle" fill="#CBD5E1" font-size="11">HUMEDAD SUELO</text>
+              <text id="msl_hum" x="260" y="76" text-anchor="middle" fill="#F8FAFC" font-size="19" font-weight="700">52.0 %</text>
+              <rect x="348" y="24" width="148" height="72" rx="10" fill="#281D42" stroke="#F53240"/>
+              <text x="422" y="48" text-anchor="middle" fill="#CBD5E1" font-size="11">GAS (MQ-2/135)</text>
+              <text id="msl_gas" x="422" y="76" text-anchor="middle" fill="#F8FAFC" font-size="19" font-weight="700">110 ppm</text>
+              <rect x="510" y="24" width="146" height="72" rx="10" fill="#281D42" stroke="#F9BE02"/>
+              <text x="583" y="48" text-anchor="middle" fill="#CBD5E1" font-size="11">LUZ (LDR)</text>
+              <text id="msl_luz" x="583" y="76" text-anchor="middle" fill="#F8FAFC" font-size="19" font-weight="700">420 lx</text>
+              <rect x="24" y="120" width="148" height="72" rx="10" fill="#281D42" stroke="#7CDBD5"/>
+              <text x="98" y="146" text-anchor="middle" fill="#CBD5E1" font-size="11">FAN PWM</text>
+              <text id="msl_fan" x="98" y="174" text-anchor="middle" fill="#02C8A7" font-size="19" font-weight="700">0</text>
+              <rect x="186" y="120" width="148" height="72" rx="10" fill="#281D42" stroke="#02C8A7"/>
+              <text x="260" y="146" text-anchor="middle" fill="#CBD5E1" font-size="11">RELÉ RIEGO</text>
+              <text id="msl_riego" x="260" y="174" text-anchor="middle" fill="#F8FAFC" font-size="19" font-weight="700">OFF</text>
+              <rect x="348" y="120" width="148" height="72" rx="10" fill="#281D42" stroke="#F53240"/>
+              <text x="422" y="146" text-anchor="middle" fill="#CBD5E1" font-size="11">ESTADO GAS</text>
+              <text id="msl_gas_alarm" x="422" y="174" text-anchor="middle" fill="#22C55E" font-size="15" font-weight="700">NORMAL</text>
+              <rect x="510" y="120" width="146" height="72" rx="10" fill="#281D42" stroke="#F9BE02"/>
+              <text x="583" y="146" text-anchor="middle" fill="#CBD5E1" font-size="11">LUZ APOYO</text>
+              <text id="msl_luz_apoyo" x="583" y="174" text-anchor="middle" fill="#F8FAFC" font-size="19" font-weight="700">OFF</text>
+            </svg>
+          </div>
+          <div id="iot_serial_out" class="iot-console">t=0.00s | esperando traza…</div>
+        </div>
+
+        <div class="iot-card">
+          <h3 data-i18n="iot_criteria_title">Verificación de objetivos</h3>
+          <ul id="iot_criteria_list" class="iot-criteria-list"></ul>
+        </div>
+      </section>
+    </div>
+
+    <section class="iot-card">
+      <h2 data-i18n="iot_cases_heading">Casos de estudio reales (CP-01 a CP-20)</h2>
+      <div id="iot_cases_grid" class="iot-cases-grid"></div>
+    </section>
+  </main>
+
+  <script src="../web/js/i18n.js"></script>
+  <script src="../site/js/site-i18n.js"></script>
+  <script src="../web/js/theme.js"></script>
+  <script src="../site/js/api.js"></script>
+  <script src="../site/js/session.js"></script>
+  <script src="../site/js/session-gate.js"></script>
+  <script src="../site/js/site.js"></script>
+  <script src="iot-data.js"></script>
+  <script src="iot-physics.js"></script>
+  <script src="iot-lab.js"></script>
+</body>
+</html>

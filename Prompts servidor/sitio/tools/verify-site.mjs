@@ -185,7 +185,8 @@ const HTML_PAGES = [
   "SimuCANBus/dist/index.html",
   "SimuCANConnect/index.html",
   "escaner/dist/index.html",
-  "hexapodo/dist/index.html"
+  "hexapodo/dist/index.html",
+  "IoT/lab.html"
 ];
 
 const usedKeys = new Map();
@@ -279,7 +280,8 @@ const GATED = [
   ["SimuCANConnect/index.html", "session-gate.js"],
   ["SimuCANBus/dist/index.html", "session"],
   ["escaner/dist/index.html", "session-gate.js"],
-  ["hexapodo/dist/index.html", "session-gate.js"]
+  ["hexapodo/dist/index.html", "session-gate.js"],
+  ["IoT/lab.html", "session-gate.js"]
 ];
 
 for (const [page, needle] of GATED) {
@@ -413,12 +415,22 @@ const EXPECTED = {
   f38: ["rob_m09_title", 5, 4],
   f39: ["rob_m10_title", 5, 4],
   f40: ["rob_m11_title", 5, 4],
-  f41: ["rob_m12_title", 5, 4]
+  f41: ["rob_m12_title", 5, 4],
+  f42: ["iot_m01_title", 5, 4],
+  f43: ["iot_m02_title", 4, 4],
+  f44: ["iot_m03_title", 4, 4],
+  f45: ["iot_m04_title", 4, 4],
+  f46: ["iot_m05_title", 4, 4],
+  f47: ["iot_m06_title", 4, 4],
+  f48: ["iot_m07_title", 4, 4],
+  f49: ["iot_m08_title", 4, 4],
+  f50: ["iot_m09_title", 4, 4],
+  f51: ["iot_m10_title", 4, 4]
 };
 
 const articlesDir = path.join(root, "wiki", "articles");
 const articleFiles = fs.readdirSync(articlesDir).filter((name) => name.endsWith(".md")).sort();
-if (articleFiles.length !== 41) fail(`wiki: se esperaban 29 artículos, hay ${articleFiles.length}`);
+if (articleFiles.length !== 51) fail(`wiki: se esperaban 51 artículos, hay ${articleFiles.length}`);
 
 for (const file of articleFiles) {
   const text = fs.readFileSync(path.join(articlesDir, file), "utf8");
@@ -447,7 +459,7 @@ const wikiData = read("wiki/wiki-data.js");
 for (const id of Object.keys(EXPECTED)) {
   if (!wikiData.includes(`${id}:`)) fail(`wiki-data.js: falta ${id}`);
 }
-ok("Wiki: 41 artículos, imágenes y animaciones verificadas");
+ok("Wiki: 51 artículos, imágenes y animaciones verificadas");
 
 /* ------------------------------------------ 5b. landing por rutas v2 */
 

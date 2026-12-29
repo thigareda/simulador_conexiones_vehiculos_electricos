@@ -51,7 +51,17 @@
     { id: "f38", num: "38", group: "robotica", icon: "🛠️", mdKey: "f38", titleKey: "rob_m09_title", descKey: "rob_m09_desc", demo: "../hexapodo/dist/index.html", demoLabel: "home_spot_cta_sim" },
     { id: "f39", num: "39", group: "robotica", icon: "🔌", mdKey: "f39", titleKey: "rob_m10_title", descKey: "rob_m10_desc", demo: "../hexapodo/dist/index.html", demoLabel: "home_spot_cta_sim" },
     { id: "f40", num: "40", group: "robotica", icon: "💻", mdKey: "f40", titleKey: "rob_m11_title", descKey: "rob_m11_desc", demo: "../hexapodo/dist/index.html", demoLabel: "home_spot_cta_sim" },
-    { id: "f41", num: "41", group: "robotica", icon: "🎯", mdKey: "f41", titleKey: "rob_m12_title", descKey: "rob_m12_desc", demo: "../hexapodo/dist/index.html", demoLabel: "home_spot_cta_sim" }
+    { id: "f41", num: "41", group: "robotica", icon: "🎯", mdKey: "f41", titleKey: "rob_m12_title", descKey: "rob_m12_desc", demo: "../hexapodo/dist/index.html", demoLabel: "home_spot_cta_sim" },
+    { id: "f42", num: "42", group: "iot", icon: "📡", mdKey: "f42", titleKey: "iot_m01_title", descKey: "iot_m01_desc", demo: "../IoT/lab.html", demoLabel: "demo_iot_lab" },
+    { id: "f43", num: "43", group: "iot", icon: "🧠", mdKey: "f43", titleKey: "iot_m02_title", descKey: "iot_m02_desc", demo: "../IoT/lab.html", demoLabel: "demo_iot_lab" },
+    { id: "f44", num: "44", group: "iot", icon: "🔗", mdKey: "f44", titleKey: "iot_m03_title", descKey: "iot_m03_desc", demo: "../IoT/lab.html", demoLabel: "demo_iot_lab" },
+    { id: "f45", num: "45", group: "iot", icon: "📊", mdKey: "f45", titleKey: "iot_m04_title", descKey: "iot_m04_desc", demo: "../IoT/lab.html", demoLabel: "demo_iot_lab" },
+    { id: "f46", num: "46", group: "iot", icon: "🌱", mdKey: "f46", titleKey: "iot_m05_title", descKey: "iot_m05_desc", demo: "../IoT/lab.html", demoLabel: "demo_iot_lab" },
+    { id: "f47", num: "47", group: "iot", icon: "⌚", mdKey: "f47", titleKey: "iot_m06_title", descKey: "iot_m06_desc", demo: "../IoT/lab.html", demoLabel: "demo_iot_lab" },
+    { id: "f48", num: "48", group: "iot", icon: "🏭", mdKey: "f48", titleKey: "iot_m07_title", descKey: "iot_m07_desc", demo: "../IoT/lab.html", demoLabel: "demo_iot_lab" },
+    { id: "f49", num: "49", group: "iot", icon: "🏠", mdKey: "f49", titleKey: "iot_m08_title", descKey: "iot_m08_desc", demo: "../IoT/lab.html", demoLabel: "demo_iot_lab" },
+    { id: "f50", num: "50", group: "iot", icon: "🔒", mdKey: "f50", titleKey: "iot_m09_title", descKey: "iot_m09_desc", demo: "../IoT/lab.html", demoLabel: "demo_iot_lab" },
+    { id: "f51", num: "51", group: "iot", icon: "🚀", mdKey: "f51", titleKey: "iot_m10_title", descKey: "iot_m10_desc", demo: "../IoT/lab.html", demoLabel: "demo_iot_lab" }
   ];
 
   var GROUPS = [
@@ -60,7 +70,8 @@
     { id: "traccion", key: "wiki_group_traccion" },
     { id: "diagnostico", key: "wiki_group_diagnostico" },
     { id: "referencia", key: "wiki_group_referencia" },
-    { id: "robotica", key: "wiki_group_robotica" }
+    { id: "robotica", key: "wiki_group_robotica" },
+    { id: "iot", key: "wiki_group_iot" }
   ];
   var searchQuery = "";
 
