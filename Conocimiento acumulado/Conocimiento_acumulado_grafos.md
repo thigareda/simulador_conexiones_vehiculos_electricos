@@ -1,12 +1,12 @@
 ---
 id: G14
 titulo: "Grafo de conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.35"
+version: "2.36"
 tipo: grafo
 cluster: integrador
 fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105, F106, F107, F108, F109, F110, F111, F112, F113, F114, F115, F116]
-n_nodos: 579
-n_aristas: 803
+n_nodos: 584
+n_aristas: 809
 actualizado: 2027-01-02
 documento_hermano: "Conocimiento_acumulado.md"
 ---
@@ -2375,3 +2375,4 @@ vacíos que el material chino no explicita.
 - **Compilador AVR real (29-12-2026, §59.5, `FS-051`):** `API-IOT-COMPILE` ahora ejecuta `arduino-cli` v1.6.1 aislado en `/opt/arduino-cli` (`arduino:avr@1.8.8`: `uno`, `mega`, `nano`), con `iotCompileLimiter` (`8/min`), `MAX_CONCURRENT_COMPILES = 1` y `SAFE_ENV`; `n_nodos = 558`, `n_aristas = 782`.
 - **Despliegue v3.4.0 (01-01-2027, §60.1, `FS-052`, `FS-053`, `FS-054`):** corregido mojibake en MariaDB (`0` campos afectados en API HTTPS) y punto ciego `"IoT"` en `cobertura.mjs`; swap ampliada a `2 GB`. Añadidos `21` nodos (`SIM-IOT-CP01`..`CP20` + `API-IOT-CP-HARNESSES`) y `21` aristas (`MOD-IOT-LAB → INTEGRA → SIM-IOT-CP01..CP20`, `API-IOT-COMPILE → DELEGA → API-IOT-CP-HARNESSES`). Conteos recalculados: `n_nodos = 579`, `n_aristas = 803`.
 - **Paquete Prompt Servidor v3.5.0 (02-01-2027, §61, `FS-055`):** preparado en `Prompts servidor/v3.5_feedback_i18n_tour_y_visitas/` (sin cambios productivos aún). Planifica nodos futuros `MOD-FEEDBACK-FAB`, `API-FEEDBACK-M3`, `MOD-STATS-LANDING`, `PAGE-VISITAS`, `TOUR-IOT-LAB`. Sin nodos desplegados todavía: `n_nodos = 579`, `n_aristas = 803`.
+- **Despliegue productivo v3.5.0 (02-01-2027, §61.1, `FS-055` resuelta):** activados `5` nodos (`MOD-FEEDBACK-FAB`, `API-FEEDBACK-M3`, `MOD-STATS-LANDING`, `PAGE-VISITAS`, `TOUR-IOT-LAB`) y `6` aristas (`MOD-FEEDBACK-FAB → ENVÍA → API-FEEDBACK-M3`, `API-FEEDBACK-M3 → PROMUEVE → maintenance_tickets`, `MOD-STATS-LANDING → ENLAZA → PAGE-VISITAS`, `MOD-IOT-LAB → INCLUYE → TOUR-IOT-LAB`, `PAGE-VISITAS → CONSULTA → site_visit_events`, `WIKI → CARGA_LAZY → wiki-data-en/zh`). Conteos recalculados: `n_nodos = 584`, `n_aristas = 809`.

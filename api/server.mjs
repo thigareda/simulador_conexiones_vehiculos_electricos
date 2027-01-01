@@ -27,6 +27,8 @@ import { handlePilotoRoutes } from "./lib/piloto-routes.mjs";
 import { handleDiagRoutes } from "./lib/diag-routes.mjs";
 import { handleAreasRoutes } from "./lib/areas-routes.mjs";
 import { handleIoTRoutes } from "./lib/iot-routes.mjs";
+import { handleFeedbackRoutes } from "./lib/feedback-routes.mjs";
+import { handleStatsRoutes } from "./lib/stats-routes.mjs";
 import { verifyGoogleIdToken } from "./lib/google-oauth.mjs";
 import {
   hashPassword,
@@ -73,6 +75,8 @@ const simRunLimiter = new RateLimiter(20, 60_000);
 const evalAttemptLimiter = new RateLimiter(10, 300_000);
 const interestLimiter = new RateLimiter(6, 600_000);
 const iotCompileLimiter = new RateLimiter(8, 60_000);
+const feedbackLimiter = new RateLimiter(5, 300_000);
+const statsLimiter = new RateLimiter(10, 60_000);
 const apiLimiter = new RateLimiter(120, 60_000);
 
 // Carga segura del banco v2 al iniciar (degrada a v1 si falla)
@@ -1198,44 +1202,79 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (method === "GET" && path === "/api/v1/wiki/articles") {
-      const lang = reqUrl.searchParams.get("lang") || "es";
+      const rawLang = String(reqUrl.searchParams.get("lang") || "es").toLowerCase();
+      const lang = ["es", "en", "zh"].includes(rawLang) ? rawLang : "es";
       const rows = await db.query(
         `SELECT wa.article_code, wa.article_number, wa.slug, wa.icon_emoji, wa.demo_route_url,
                 wav.version_label, wav.lang_code, wav.title, wav.didactic_summary, wav.citations_json,
                 wav.predominant_confidence, wav.published_at, up.display_name AS author_name,
+                (wav.lang_code <> ?) AS is_fallback,
                 ROUND(COALESCE(AVG(cr.rating_stars), 5.0), 1) AS avg_rating,
                 COUNT(cr.id) AS reviews_count
          FROM wiki_articles wa
-         JOIN wiki_article_versions wav ON wav.id = wa.published_version_id
+         JOIN wiki_article_versions wav_es ON wav_es.id = wa.published_version_id
+         LEFT JOIN wiki_article_versions wav_loc ON wav_loc.id = (
+           SELECT v2.id
+           FROM wiki_article_versions v2
+           WHERE v2.wiki_article_id = wa.id
+             AND v2.lang_code = ?
+             AND v2.editorial_status = 'published'
+           ORDER BY v2.published_at DESC, v2.id DESC
+           LIMIT 1
+         )
+         JOIN wiki_article_versions wav ON wav.id = COALESCE(wav_loc.id, wav_es.id)
          JOIN user_profiles up ON up.user_id = wav.author_user_id
          LEFT JOIN content_reviews cr ON cr.wiki_article_id = wa.id AND cr.target_type = 'wiki_article'
          WHERE wa.is_public = 1
          GROUP BY wa.id, wa.article_code, wa.article_number, wa.slug, wa.icon_emoji, wa.demo_route_url,
                   wav.version_label, wav.lang_code, wav.title, wav.didactic_summary, wav.citations_json,
                   wav.predominant_confidence, wav.published_at, up.display_name
-         ORDER BY wa.article_number ASC`
+         ORDER BY wa.article_number ASC`,
+        [lang, lang]
       );
-      return sendJson(res, 200, { ok: true, requestedLang: lang, articles: rows });
+      return sendJson(res, 200, {
+        ok: true,
+        requestedLang: lang,
+        articles: rows.map((r) => ({ ...r, isFallback: Boolean(Number(r.is_fallback)) })),
+      });
     }
 
     const wikiMatch = path.match(/^\/api\/v1\/wiki\/articles\/(f\d{2})$/);
     if (method === "GET" && wikiMatch) {
       const code = wikiMatch[1];
+      const rawLang = String(reqUrl.searchParams.get("lang") || "es").toLowerCase();
+      const lang = ["es", "en", "zh"].includes(rawLang) ? rawLang : "es";
       const article = await db.queryOne(
         `SELECT wa.id, wa.article_code, wa.article_number, wa.slug, wa.icon_emoji, wa.demo_route_url,
-                wav.id AS version_id, wav.version_label, wav.title, wav.didactic_summary, wav.markdown_body,
+                wav.id AS version_id, wav.version_label, wav.lang_code, wav.title, wav.didactic_summary, wav.markdown_body,
                 wav.citations_json, wav.predominant_confidence, wav.changelog_note, wav.published_at,
+                (wav.lang_code <> ?) AS is_fallback,
                 up.display_name AS author_name, u.username AS author_username
          FROM wiki_articles wa
-         JOIN wiki_article_versions wav ON wav.id = wa.published_version_id
+         JOIN wiki_article_versions wav_es ON wav_es.id = wa.published_version_id
+         LEFT JOIN wiki_article_versions wav_loc ON wav_loc.id = (
+           SELECT v2.id
+           FROM wiki_article_versions v2
+           WHERE v2.wiki_article_id = wa.id
+             AND v2.lang_code = ?
+             AND v2.editorial_status = 'published'
+           ORDER BY v2.published_at DESC, v2.id DESC
+           LIMIT 1
+         )
+         JOIN wiki_article_versions wav ON wav.id = COALESCE(wav_loc.id, wav_es.id)
          JOIN users u ON u.id = wav.author_user_id
          JOIN user_profiles up ON up.user_id = u.id
          WHERE wa.article_code = ? AND wa.is_public = 1
          LIMIT 1`,
-        [code]
+        [lang, lang, code]
       );
       if (!article) return sendJson(res, 404, { ok: false, error: "article_not_found" });
-      return sendJson(res, 200, { ok: true, article });
+      return sendJson(res, 200, {
+        ok: true,
+        requestedLang: lang,
+        isFallback: Boolean(Number(article.is_fallback)),
+        article,
+      });
     }
 
     if (method === "POST" && path === "/api/v1/cms/wiki-versions") {
@@ -2331,6 +2370,25 @@ const server = http.createServer(async (req, res) => {
       sendJson, readJsonBody, authenticateRequest, verifyCsrfAndOrigin,
     });
     if (handledIoT) return;
+
+    // -------------------------------------------------------------------------
+    // 7F. GLOBO DE FEEDBACK M3 Y ANALÍTICA DE VISITAS (/api/v1/feedback*, /api/v1/stats/*)
+    // -------------------------------------------------------------------------
+    const handledFeedback = await handleFeedbackRoutes({
+      req, res, method, path, reqUrl, db,
+      COOKIE_NAME,
+      feedbackLimiter,
+      sendJson, readJsonBody, authenticateRequest, writeAuditLog,
+    });
+    if (handledFeedback) return;
+
+    const handledStats = await handleStatsRoutes({
+      req, res, method, path, reqUrl, db,
+      COOKIE_NAME,
+      statsLimiter,
+      sendJson, readJsonBody, authenticateRequest, getClientIp, sha256Hex,
+    });
+    if (handledStats) return;
 
     // -------------------------------------------------------------------------
     // 8. MÓDULO PROFESOR MULTI-UNIVERSIDAD E INVITACIONES QR (B.2)

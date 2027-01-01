@@ -68,7 +68,7 @@
     var tbody = byId("prof_groups_tbody");
     if (!tbody) return;
     if (!GROUPS.length) {
-      tbody.innerHTML = '<tr><td colspan="5">Aún no tienes grupos creados.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="5">' + esc(window.I18N ? window.I18N.t("prof_no_groups") : "Aún no tienes grupos creados.") + "</td></tr>";
       return;
     }
     tbody.innerHTML = GROUPS.map(function (g) {
@@ -114,14 +114,14 @@
       body.innerHTML =
         '<div class="prof-qr-box">' +
           '<div id="pq_svg_wrap">' + svgHtml + "</div>" +
-          '<div>Código corto de salón: <strong style="font-size:1.1rem;letter-spacing:1px;">' + esc(activeInv.join_code) + "</strong></div>" +
+          '<div>' + esc(window.I18N ? window.I18N.t("prof_join_code_label") : "Código corto de salón:") + ' <strong class="prof-join-code">' + esc(activeInv.join_code) + "</strong></div>" +
           '<input class="field-input" type="text" readonly value="' + esc(fullUrl) + '" id="pq_url_input">' +
-          '<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">' +
+          '<div class="prof-flex-center">' +
             '<button type="button" class="site-btn site-btn--play site-btn--sm" id="pq_copy">📋 Copiar enlace</button>' +
             '<button type="button" class="site-btn site-btn--ghost site-btn--sm" id="pq_dl_svg">⬇ Descargar QR SVG</button>' +
             '<button type="button" class="site-btn site-btn--ghost site-btn--sm" id="pq_regen">🔄 Revocar y regenerar</button>' +
           "</div>" +
-          '<small style="color:var(--ddk-text-secondary);">Usos registrados: ' + Number(activeInv.uses_count || 0) + "</small>" +
+          '<small class="prof-muted">Usos registrados: ' + Number(activeInv.uses_count || 0) + "</small>" +
         "</div>";
 
       byId("pq_copy").addEventListener("click", function () {
@@ -179,7 +179,7 @@
         "<td>" + esc(s.group_code) + "</td>" +
         "<td>" + esc(s.origen_alta) + "</td>" +
         "<td>" + (s.mejor_puntaje_pct != null ? esc(s.mejor_puntaje_pct) + "%" : "—") + "</td>" +
-        '<td style="display:flex;gap:6px;flex-wrap:wrap;">' +
+        '<td class="prof-td-actions">' +
           '<button type="button" class="site-btn site-btn--ghost site-btn--sm" data-move-sid="' + s.student_user_id + '">⇄ Asignar grupo</button>' +
           '<button type="button" class="site-btn site-btn--ghost site-btn--sm" data-drop-gid="' + s.group_id + '" data-drop-sid="' + s.student_user_id + '">🗑 Quitar</button>' +
         "</td>" +
@@ -209,9 +209,9 @@
     if (title) title.textContent = "Asignar / Mover alumno a grupos";
     modal.hidden = false;
     body.innerHTML =
-      '<div style="display:grid;gap:8px;">' +
+      '<div class="prof-grid-gap">' +
       GROUPS.map(function (g) {
-        return '<label style="display:flex;gap:8px;align-items:center;">' +
+        return '<label class="prof-check-row">' +
           '<input type="checkbox" class="pd_grp_chk" value="' + g.id + '"> ' + esc(g.group_code + " · " + g.name) + "</label>";
       }).join("") +
       '<button type="button" class="site-btn site-btn--play" id="pd_save_assign">Guardar asignación</button>' +
@@ -279,7 +279,7 @@
       }
       var qs = res.data.questions || [];
       body.innerHTML = qs.map(function (q) {
-        return '<div style="padding:8px 0;border-bottom:1px solid var(--ddk-border-subtle);">' +
+        return '<div class="prof-detail-row">' +
           "<strong>#" + (q.order + 1) + " [" + esc(q.tipo || q.kind) + "]</strong> · Puntaje: " +
           (q.scorePartial != null ? q.scorePartial : (q.isCorrect ? 1 : 0)) + "<br>" +
           "<small>" + esc(q.prompt) + "</small></div>";

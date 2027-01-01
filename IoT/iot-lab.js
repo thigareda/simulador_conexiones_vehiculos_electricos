@@ -574,7 +574,7 @@
       p.textContent = (c.resumen || "").slice(0, 118) + (c.resumen && c.resumen.length > 118 ? "…" : "");
       var cta = document.createElement("span");
       cta.className = "iot-case-open-tag";
-      cta.textContent = "Abrir simulador →";
+      cta.textContent = (window.I18N && window.I18N.t("iot_btn_open_sim")) || "Abrir simulador →";
 
       card.appendChild(tag);
       card.appendChild(h4);
@@ -642,8 +642,22 @@
       });
     }
 
-    window.addEventListener("sim:langchange", loadBuffer);
+    window.addEventListener("sim:langchange", function () {
+      loadBuffer();
+      renderCases();
+    });
+    var bTour = el("iot_btn_tour");
+    if (bTour) {
+      bTour.addEventListener("click", function () {
+        if (window.DidakTour && typeof window.DidakTour.start === "function") {
+          window.DidakTour.start("iot_lab");
+        }
+      });
+    }
     switchPractice(readInitialRoute(), { skipUrl: true });
+    if (window.DidakTour && typeof window.DidakTour.boot === "function") {
+      window.DidakTour.boot("iot_lab");
+    }
   }
 
   if (document.readyState === "loading") {

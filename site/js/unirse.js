@@ -22,7 +22,7 @@
     var statusEl = byId("unirse_status");
 
     if (!token) {
-      if (metaBox) metaBox.textContent = "Falta el token o código de invitación en la URL.";
+      if (metaBox) metaBox.textContent = (window.I18N && window.I18N.t("unirse_missing_token")) || "Falta el token o código de invitación en la URL.";
       return;
     }
 

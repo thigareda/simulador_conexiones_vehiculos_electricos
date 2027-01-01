@@ -37,6 +37,8 @@
     "simucanconnect",
     "escaner_obd",
     "diag_amef",
+    "hexapodo_cnn",
+    "iot_lab",
   ];
 
   var registry = Object.create(null);

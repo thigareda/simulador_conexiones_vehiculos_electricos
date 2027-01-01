@@ -95,7 +95,7 @@
       });
       var p = $("piloto_resume");
       p.hidden = false;
-      p.textContent = "Tienes un intento abierto (" + data.folio + "). Se reanudará al comenzar.";
+      p.textContent = (window.I18N && window.I18N.t("piloto_open_attempt")) || ("Tienes un intento abierto (" + data.folio + "). Se reanudará al comenzar.");
     }).catch(function () { /* sin intento previo */ });
   }
 

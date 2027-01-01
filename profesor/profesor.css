@@ -107,3 +107,36 @@
   padding: 22px;
   box-shadow: var(--ddk-shadow-card);
 }
+
+.prof-join-code {
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+.prof-flex-center {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.prof-muted {
+  color: var(--ddk-text-secondary);
+}
+.prof-td-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.prof-grid-gap {
+  display: grid;
+  gap: 8px;
+}
+.prof-check-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.prof-detail-row {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ddk-border-subtle);
+}

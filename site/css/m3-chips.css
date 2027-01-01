@@ -1,0 +1,156 @@
+/* SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0 */
+/* ==========================================================================
+   Didaktikos Material Design 3 Chips (100% CSS vanilla, --ddk-* tokens)
+   Variantes oficiales M3: assist | filter | input | suggestion
+   ========================================================================== */
+
+.ddk-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ddk-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--ddk-border-subtle, rgba(128, 134, 155, 0.35));
+  background: var(--ddk-surface-elevated, var(--ddk-bg-card, #ffffff));
+  color: var(--ddk-text-primary, #1a1f2b);
+  font-family: var(--ddk-font-body, system-ui, sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+}
+
+/* Área táctil mínima en móvil (>= 44px) sin inflar la geometría visual de 32px */
+.ddk-chip::after {
+  content: "";
+  position: absolute;
+  inset: -6px -2px;
+}
+
+.ddk-chip:hover {
+  background: color-mix(in srgb, var(--ddk-sky, #4eb8d6) 10%, var(--ddk-surface-elevated, #ffffff));
+}
+
+.ddk-chip:focus-visible {
+  outline: 3px solid var(--ddk-golden, #f0b429);
+  outline-offset: 2px;
+}
+
+/* Assist Chip: acción directa */
+.ddk-chip--assist {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  font-weight: 700;
+}
+
+/* Filter Chip: alternable con estado aria-pressed="true" */
+.ddk-chip--filter[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--ddk-aquamarine, #2ec4b6) 18%, var(--ddk-surface-elevated, #ffffff));
+  border-color: var(--ddk-aquamarine, #2ec4b6);
+  color: var(--ddk-text-primary, #111827);
+}
+
+.ddk-chip--filter[aria-pressed="true"]::before {
+  content: "✓";
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+/* Input Chip: etiqueta de entidad/clasificación (solo lectura o removible) */
+.ddk-chip--input {
+  background: color-mix(in srgb, var(--ddk-sky, #4eb8d6) 14%, var(--ddk-surface-elevated, #ffffff));
+  border-color: color-mix(in srgb, var(--ddk-sky, #4eb8d6) 45%, transparent);
+  cursor: default;
+}
+
+.ddk-chip--input.is-interactive {
+  cursor: pointer;
+}
+
+.ddk-chip__remove {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-right: -4px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ddk-chip__remove:hover {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+/* Suggestion Chip: recomendación contextual clicable */
+.ddk-chip--suggestion {
+  border-style: dashed;
+  background: color-mix(in srgb, var(--ddk-purple, #8b5cf6) 10%, var(--ddk-surface-elevated, #ffffff));
+  border-color: color-mix(in srgb, var(--ddk-purple, #8b5cf6) 45%, transparent);
+}
+
+/* Tonos semánticos mapeados a --ddk-* */
+.ddk-chip--tone-sky {
+  background: color-mix(in srgb, var(--ddk-sky, #38bdf8) 16%, var(--ddk-surface-elevated, #ffffff));
+  border-color: color-mix(in srgb, var(--ddk-sky, #38bdf8) 50%, transparent);
+}
+
+.ddk-chip--tone-golden {
+  background: color-mix(in srgb, var(--ddk-golden, #f59e0b) 18%, var(--ddk-surface-elevated, #ffffff));
+  border-color: color-mix(in srgb, var(--ddk-golden, #f59e0b) 55%, transparent);
+}
+
+.ddk-chip--tone-coral {
+  background: color-mix(in srgb, var(--ddk-coral, #fb7185) 18%, var(--ddk-surface-elevated, #ffffff));
+  border-color: color-mix(in srgb, var(--ddk-coral, #fb7185) 55%, transparent);
+}
+
+.ddk-chip--tone-aquamarine {
+  background: color-mix(in srgb, var(--ddk-aquamarine, #2ec4b6) 18%, var(--ddk-surface-elevated, #ffffff));
+  border-color: color-mix(in srgb, var(--ddk-aquamarine, #2ec4b6) 55%, transparent);
+}
+
+.ddk-chip--tone-purple {
+  background: color-mix(in srgb, var(--ddk-purple, #8b5cf6) 16%, var(--ddk-surface-elevated, #ffffff));
+  border-color: color-mix(in srgb, var(--ddk-purple, #8b5cf6) 50%, transparent);
+}
+
+.ddk-chip--tone-danger {
+  background: color-mix(in srgb, #ef4444 18%, var(--ddk-surface-elevated, #ffffff));
+  border-color: color-mix(in srgb, #ef4444 60%, transparent);
+}
+
+.ddk-chip--tone-ok {
+  background: color-mix(in srgb, #10b981 18%, var(--ddk-surface-elevated, #ffffff));
+  border-color: color-mix(in srgb, #10b981 55%, transparent);
+}
+
+.ddk-chip--tone-neutral {
+  background: color-mix(in srgb, var(--ddk-text-secondary, #64748b) 12%, var(--ddk-surface-elevated, #ffffff));
+  border-color: var(--ddk-border-subtle, rgba(100, 116, 139, 0.35));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ddk-chip {
+    transition: none;
+  }
+}

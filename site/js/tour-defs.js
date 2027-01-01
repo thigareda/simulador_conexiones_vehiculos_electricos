@@ -170,4 +170,18 @@
       { id: "matrix", target: "#hex_panel_mx", groupKey: "tour_g_hex_opt", titleKey: "tour_hex_matrix_title", bodyKey: "tour_hex_matrix_body", interactive: true },
     ],
   });
+
+  T.register("iot_lab", {
+    version: 1,
+    titleKey: "tour_name_iot_lab",
+    steps: [
+      { id: "practices", target: "#iot_prac_tanks", groupKey: "tour_g_iot_ctrl", titleKey: "tour_iot_prac_title", bodyKey: "tour_iot_prac_body", placement: "bottom", interactive: true },
+      { id: "board", target: "#iot_board_select", groupKey: "tour_g_iot_ctrl", titleKey: "tour_iot_board_title", bodyKey: "tour_iot_board_body", interactive: true },
+      { id: "editor", target: "#iot_code_editor", groupKey: "tour_g_iot_code", titleKey: "tour_iot_editor_title", bodyKey: "tour_iot_editor_body", interactive: true },
+      { id: "verify", target: "#iot_btn_verify", groupKey: "tour_g_iot_code", titleKey: "tour_iot_verify_title", bodyKey: "tour_iot_verify_body", interactive: true },
+      { id: "sliders", target: "#iot_sliders_bar", groupKey: "tour_g_iot_sim", titleKey: "tour_iot_sliders_title", bodyKey: "tour_iot_sliders_body", interactive: true },
+      { id: "how", target: "#iot_how_section", groupKey: "tour_g_iot_sim", titleKey: "tour_iot_how_title", bodyKey: "tour_iot_how_body" },
+      { id: "cases", target: "#iot_cases_section", groupKey: "tour_g_iot_sim", titleKey: "tour_iot_cases_title", bodyKey: "tour_iot_cases_body", interactive: true },
+    ],
+  });
 })(window);

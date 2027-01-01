@@ -1,11 +1,6 @@
 /**
- * Wiki de Electromovilidad · payload offline generado
- * ---------------------------------------------------------------------------
- * NO EDITAR A MANO. Fuente: wiki/articles/*.md
- * Regenerar con: node wiki/tools/build-wiki-data.mjs
- *
- * Cada entrada es Markdown canónico en español; las cifras llevan su cita
- * [F#·s##] / [F#·n##] / [F#·p##] verificable contra el corpus del seminario.
+ * Wiki Didaktikos · payload offline (es)
+ * NO EDITAR A MANO. Regenerar con: node wiki/tools/build-wiki-data.mjs --lang es
  * Contenido publicado: 51 artículos.
  */
 window.WIKI_ARTICLES = {

@@ -274,6 +274,26 @@
     tour_hex_opt_body: "Ejecuta el optimizador para recalcular los 72 pesos de T y adaptar la marcha a las patas sanas minimizando el error MSE.",
     tour_hex_matrix_title: "Matriz sináptica T (6×12 = 72 pesos)",
     tour_hex_matrix_body: "Inspecciona o edita manualmente cada peso excitatorio (rojo) o inhibitorio (azul) entre las seis neuronas centrales de patrón.",
+
+    // Laboratorio IoT (Tres Tanques, Multi-Sensor y CP-01..CP-20)
+    tour_name_iot_lab: "Laboratorio IoT y Casos CP-01..CP-20",
+    tour_g_iot_ctrl: "Práctica y placa AVR",
+    tour_g_iot_code: "Editor y compilación",
+    tour_g_iot_sim: "Escenario, explicación y 20 casos",
+    tour_iot_prac_title: "Selector de práctica y casos CP",
+    tour_iot_prac_body: "Alterna entre Tres Tanques, Multi-Sensor o cualquiera de los 20 casos de estudio reales (CP-01 a CP-20).",
+    tour_iot_board_title: "Placa AVR destino",
+    tour_iot_board_body: "Elige Arduino Uno, Mega 2560 o Nano para medir Flash y RAM reales al compilar en el servidor.",
+    tour_iot_editor_title: "Editor Arduino (.ino) y Python (.py)",
+    tour_iot_editor_body: "Programa la lógica de histéresis, filtros y seguridad ante fallas o restaura la plantilla base en cualquier momento.",
+    tour_iot_verify_title: "Compilar y verificar en servidor",
+    tour_iot_verify_body: "Ejecuta compilación AVR real más pruebas deterministas de comportamiento y falla inyectada.",
+    tour_iot_sliders_title: "Variables físicas e inyección de fallas",
+    tour_iot_sliders_body: "Modifica sensores en tiempo real y comprueba cómo responde el diagrama SVG y los criterios de aprobación.",
+    tour_iot_how_title: "Cómo funciona el caso de estudio",
+    tour_iot_how_body: "Consulta el principio físico, hardware real vs AVR, límites éticos y diagramas ampliables de arquitectura.",
+    tour_iot_cases_title: "Catálogo de 20 casos (CP-01 a CP-20)",
+    tour_iot_cases_body: "Filtra por estado o busca cualquier sensor para abrir su simulador dedicado con ?case=CP-XX.",
   };
 
   var en = {
@@ -539,6 +559,26 @@
     tour_hex_opt_body: "Run the optimizer to synthesize all 72 weights of T and adapt locomotion across healthy legs while minimizing MSE.",
     tour_hex_matrix_title: "Synaptic weight matrix T (6×12 = 72 weights)",
     tour_hex_matrix_body: "Inspect or edit excitatory (red) and inhibitory (blue) weights coupling the six Central Pattern Generator neurons.",
+
+    // IoT Lab (Three Tanks, Multi-Sensor & CP-01..CP-20)
+    tour_name_iot_lab: "IoT Lab & CP-01..CP-20 Cases",
+    tour_g_iot_ctrl: "Practice & AVR board",
+    tour_g_iot_code: "Editor & compilation",
+    tour_g_iot_sim: "Stage, explanation & 20 cases",
+    tour_iot_prac_title: "Practice & CP case switcher",
+    tour_iot_prac_body: "Switch between Three Tanks, Multi-Sensor, or any of the 20 real case studies (CP-01 to CP-20).",
+    tour_iot_board_title: "Target AVR board",
+    tour_iot_board_body: "Choose Arduino Uno, Mega 2560, or Nano to inspect real Flash and RAM usage when compiling on the server.",
+    tour_iot_editor_title: "Arduino (.ino) & Python (.py) editor",
+    tour_iot_editor_body: "Write hysteresis, filtering, and fault-safe logic or restore the starter template at any time.",
+    tour_iot_verify_title: "Compile & verify on server",
+    tour_iot_verify_body: "Runs real AVR compilation plus deterministic behavior and injected-fault checks.",
+    tour_iot_sliders_title: "Physical variables & fault injection",
+    tour_iot_sliders_body: "Adjust live sensor inputs and inspect the SVG stage response and pass criteria.",
+    tour_iot_how_title: "How the case study works",
+    tour_iot_how_body: "Review physical principles, real hardware vs AVR limits, ethics notes, and zoomable architecture diagrams.",
+    tour_iot_cases_title: "20 Case Studies Catalog (CP-01 to CP-20)",
+    tour_iot_cases_body: "Filter by status or search any sensor to open its dedicated simulator via ?case=CP-XX.",
   };
 
   var zh = {
@@ -804,6 +844,26 @@
     tour_hex_opt_body: "启动优化器重新求解 72 个突触权重 T，使剩余健康腿自适应重构步态并最小化均方误差 MSE。",
     tour_hex_matrix_title: "突触权重矩阵 T (6×12 = 72 个权重)",
     tour_hex_matrix_body: "查看或手动微调六个中枢模式发生器神经元之间的兴奋性（红）与抑制性（蓝）突触权重。",
+
+    // 物联网实验室（三水箱、多传感器与 CP-01..CP-20）
+    tour_name_iot_lab: "物联网实验室与 CP-01..CP-20 案例",
+    tour_g_iot_ctrl: "实验与 AVR 开发板",
+    tour_g_iot_code: "代码编辑器与编译",
+    tour_g_iot_sim: "场景、原理解析与 20 个案例",
+    tour_iot_prac_title: "实验与 CP 案例切换",
+    tour_iot_prac_body: "在三水箱、多传感器以及 20 个真实案例（CP-01 至 CP-20）之间切换。",
+    tour_iot_board_title: "目标 AVR 开发板",
+    tour_iot_board_body: "选择 Arduino Uno、Mega 2560 或 Nano，在服务端编译时查看真实的 Flash 和 RAM 占用。",
+    tour_iot_editor_title: "Arduino (.ino) 与 Python (.py) 编辑器",
+    tour_iot_editor_body: "编写滞回控制、滤波与故障保护逻辑，或随时恢复初始模板。",
+    tour_iot_verify_title: "服务端编译与验证",
+    tour_iot_verify_body: "执行真实 AVR 编译以及确定性行为与故障注入测试。",
+    tour_iot_sliders_title: "物理参数与故障注入",
+    tour_iot_sliders_body: "实时调节传感器输入，观察 SVG 场景响应与验收标准。",
+    tour_iot_how_title: "案例工作原理解析",
+    tour_iot_how_body: "查看物理原理、真实硬件与 AVR 对比、伦理边界及可放大架构图。",
+    tour_iot_cases_title: "20 个真实案例目录（CP-01 至 CP-20）",
+    tour_iot_cases_body: "按状态筛选或搜索传感器，通过 ?case=CP-XX 打开专属仿真器。",
   };
 
   var pack = { es: es, en: en, zh: zh };

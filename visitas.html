@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-doc-title="visitas_doc_title">Didaktikos · Visitas por País, Estado y Universidad</title>
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-fonts.css">
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-tokens.css">
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-components.css">
+  <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-csp-overrides.css">
+  <link rel="stylesheet" href="site/css/site.css">
+  <link rel="stylesheet" href="site/css/m3-chips.css">
+  <link rel="stylesheet" href="site/css/visitas.css">
+  <link rel="stylesheet" href="site/css/feedback-widget.css">
+</head>
+<body class="site">
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="site-brand" href="index.html">
+        <img src="web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-golden.svg" alt="Didaktikos">
+        <span class="site-brand-text">
+          <span class="site-brand-title">DIDAKTIKOS</span>
+          <span class="site-brand-sub" data-i18n="visitas_brand_sub">Comunidad académica</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="index.html" data-i18n="nav_home">Inicio</a>
+        <a href="wiki/index.html" data-i18n="nav_wiki">Wiki</a>
+        <a href="login.html?next=hub.html" data-i18n="nav_hub">Hub de demos</a>
+      </nav>
+      <div class="site-controls">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="es">ES</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="zh">中文</button>
+        </div>
+        <button type="button" class="theme-toggle" id="theme_toggle" aria-label="Tema">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ddk-visitas-wrap">
+    <div class="ddk-chip-row">
+      <a class="ddk-chip ddk-chip--assist ddk-chip--tone-sky" href="index.html" data-i18n="visitas_back_home">← Volver al inicio</a>
+    </div>
+
+    <h1 data-i18n="visitas_page_title">Comunidad Didaktikos: País, Estado y Universidad</h1>
+    <p class="ddk-fb-note" data-i18n="visitas_page_desc">Totales verificados con base en instituciones registradas y conteo diario deduplicado sin almacenar IPs ni rastreadores externos.</p>
+
+    <div class="ddk-chip-row" role="group" aria-label="Periodo">
+      <button type="button" class="ddk-chip ddk-chip--filter" data-visitas-range="30d" aria-pressed="false" data-i18n="visitas_range_30d">Últimos 30 días</button>
+      <button type="button" class="ddk-chip ddk-chip--filter" data-visitas-range="90d" aria-pressed="false" data-i18n="visitas_range_90d">Últimos 90 días</button>
+      <button type="button" class="ddk-chip ddk-chip--filter" data-visitas-range="all" aria-pressed="true" data-i18n="visitas_range_all">Todo el histórico</button>
+    </div>
+
+    <section class="ddk-visitas-kpis" aria-label="Indicadores globales">
+      <article class="ddk-visitas-kpi">
+        <span class="ddk-visitas-kpi__val" id="vk_users">—</span>
+        <span class="ddk-visitas-kpi__lbl" data-i18n="visitas_kpi_users">Usuarios registrados</span>
+      </article>
+      <article class="ddk-visitas-kpi">
+        <span class="ddk-visitas-kpi__val" id="vk_total">—</span>
+        <span class="ddk-visitas-kpi__lbl" data-i18n="visitas_kpi_total">Visitas registradas</span>
+      </article>
+      <article class="ddk-visitas-kpi">
+        <span class="ddk-visitas-kpi__val" id="vk_verified">—</span>
+        <span class="ddk-visitas-kpi__lbl" data-i18n="visitas_kpi_verified">Visitas con institución verificada</span>
+      </article>
+      <article class="ddk-visitas-kpi">
+        <span class="ddk-visitas-kpi__val" id="vk_public">—</span>
+        <span class="ddk-visitas-kpi__lbl" data-i18n="visitas_kpi_public">Visitantes públicos sin institución</span>
+      </article>
+    </section>
+
+    <section class="ddk-visitas-grid">
+      <article class="ddk-visitas-card">
+        <h2 data-i18n="visitas_by_country">Por país (verificado)</h2>
+        <div id="chart_country"></div>
+      </article>
+      <article class="ddk-visitas-card">
+        <h2 data-i18n="visitas_by_state">Por estado / región (verificado)</h2>
+        <div id="chart_state"></div>
+      </article>
+      <article class="ddk-visitas-card">
+        <h2 data-i18n="visitas_by_university">Por universidad (visitas + usuarios)</h2>
+        <div id="chart_university"></div>
+      </article>
+    </section>
+
+    <aside class="ddk-visitas-privacy" data-i18n="visitas_privacy_note">
+      Privacidad: no descargamos bases GeoIP de terceros ni almacenamos direcciones IP en claro. Los datos geográficos provienen exclusivamente de universidades y campus verificados en MariaDB.
+    </aside>
+  </main>
+
+  <script src="web/js/i18n.js"></script>
+  <script src="site/js/site-i18n.js"></script>
+  <script src="web/js/theme.js"></script>
+  <script src="site/js/site.js"></script>
+  <script src="site/js/visitas.js"></script>
+  <script src="site/js/feedback-widget.js"></script>
+</body>
+</html>

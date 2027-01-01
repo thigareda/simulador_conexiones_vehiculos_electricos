@@ -64,6 +64,8 @@ export const OBFUSCATE_ALLOWLIST = [
 
   // Frente 3 · Portal, sesión, dashboard y tours (site/)
   "site/js/api.js",
+  "site/js/feedback-panel.js",
+  "site/js/feedback-widget.js",
   "site/js/hub-dashboard.js",
   "site/js/login.js",
   "site/js/session.js",
@@ -72,6 +74,7 @@ export const OBFUSCATE_ALLOWLIST = [
   "site/js/tour-defs.js",
   "site/js/tour-engine.js",
   "site/js/unirse.js",
+  "site/js/visitas.js",
   "site/diag/diag.js",
 
   // Frente 4 · Evaluación (SOLO motor cliente; eval/data/* jamás se ofusca ni se sirve)
@@ -169,6 +172,8 @@ export const EXCLUDE_FROM_OBFUSCATION = [
   "web/js/battery_data.js",
   "web/js/notes_data.js",
   "wiki/wiki-data.js",
+  "wiki/wiki-data-en.js",
+  "wiki/wiki-data-zh.js",
   "IoT/iot-data.js",
   "IoT/cases/cp-catalog.js",
   "web/eprix/data/circuits.generated.js",

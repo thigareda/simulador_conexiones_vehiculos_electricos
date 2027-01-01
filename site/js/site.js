@@ -300,6 +300,37 @@
     }
     var year = document.getElementById("site_year");
     if (year) year.textContent = String(new Date().getFullYear());
+    initVisitAndLandingStats();
+  }
+
+  function initVisitAndLandingStats() {
+    if (window.location.protocol === "file:") return;
+    var today = new Date().toISOString().slice(0, 10);
+    try {
+      if (!sessionStorage.getItem("ddk_visit_sent_" + today)) {
+        sessionStorage.setItem("ddk_visit_sent_" + today, "1");
+        fetch("/api/v1/stats/visit", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json", "X-Didaktikos-CSRF": "1" },
+          body: JSON.stringify({ uiLang: currentLang() })
+        }).catch(function () {});
+      }
+    } catch (_) {}
+
+    var landingBox = document.getElementById("ddk_landing_stats");
+    if (!landingBox) return;
+    fetch("/api/v1/stats/landing")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !data.ok || !data.enabled) return;
+        var uEl = document.getElementById("ddk_stat_users");
+        var vEl = document.getElementById("ddk_stat_visits");
+        if (uEl) uEl.textContent = String(data.registeredUsers || 0);
+        if (vEl) vEl.textContent = String(data.totalVisits || 0);
+        landingBox.hidden = false;
+      })
+      .catch(function () {});
   }
 
   window.addEventListener("sim:langchange", function () {

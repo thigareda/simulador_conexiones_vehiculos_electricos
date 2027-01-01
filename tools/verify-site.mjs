@@ -186,7 +186,8 @@ const HTML_PAGES = [
   "SimuCANConnect/index.html",
   "escaner/dist/index.html",
   "hexapodo/dist/index.html",
-  "IoT/lab.html"
+  "IoT/lab.html",
+  "visitas.html"
 ];
 
 const usedKeys = new Map();

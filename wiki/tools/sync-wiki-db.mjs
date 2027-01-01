@@ -21,7 +21,9 @@ const sqlOut = path.resolve(simRoot, "BDD Design/12_migracion_wiki_v3.sql");
 const args = process.argv.slice(2);
 const APPLY = args.includes("--apply");
 const EMIT_SQL = args.includes("--emit-sql");
+const EMIT_I18N_SQL = args.includes("--emit-i18n-sql");
 const VERSION_LABEL = "3.3.0";
+const I18N_SQL_OUT = path.resolve(simRoot, "BDD Design/17_migracion_wiki_i18n.sql");
 
 const META = {
   f01: { icon: "⚡", titleKey: "land_m01_title", descKey: "land_m01_desc", simId: null, demo: "../hub.html" },
@@ -176,4 +178,47 @@ if (APPLY) {
   });
   await pool.close?.();
   console.log(`\nMariaDB sincronizada: ${items.length} artículos publicados en versión ${VERSION_LABEL}.`);
+}
+
+if (EMIT_I18N_SQL) {
+  const i18nLines = [
+    "-- SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0",
+    "-- Migración aditiva e idempotente Wiki i18n (en / zh) para los 51 artículos.",
+    "-- Importar SIEMPRE con: mariadb --default-character-set=utf8mb4 (FS-052).",
+    "",
+    "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;",
+    "SET CHARACTER SET utf8mb4;",
+    "",
+    "START TRANSACTION;",
+    ""
+  ];
+  let i18nCount = 0;
+  for (const lang of ["en", "zh"]) {
+    const langDir = path.join(articlesDir, lang);
+    if (!fs.existsSync(langDir)) continue;
+    const langFiles = fs.readdirSync(langDir).filter((n) => /^\d{2}-.+\.md$/.test(n)).sort();
+    for (const fn of langFiles) {
+      const code = "f" + fn.slice(0, 2);
+      const body = fs.readFileSync(path.join(langDir, fn), "utf8")
+        .replace(/\r\n?/g, "\n")
+        .replace(/\(\.\.\/\.\.\/site\/media\/wiki\//g, "(../site/media/wiki/")
+        .trim() + "\n";
+      const h1 = body.match(/^#\s+(.+)$/m);
+      const title = (h1 ? h1[1].trim() : code).slice(0, 200);
+      const sumM = body.match(/^>\s*\*\*[^*]+\*\*\s*(.+)$/m);
+      const summary = (sumM ? sumM[1].trim() : title).slice(0, 500);
+      const citations = Array.from(new Set(body.match(/\[F\d+·[snp]\d+\]/g) || []));
+      i18nLines.push(
+        `INSERT INTO wiki_article_versions (wiki_article_id, version_label, editorial_status, lang_code, title, didactic_summary, markdown_body, citations_json, predominant_confidence, author_user_id, reviewer_user_id, changelog_note, published_at)`,
+        `SELECT wa.id, ${escapeValue(VERSION_LABEL)}, 'published', ${escapeValue(lang)}, ${escapeValue(title)}, ${escapeValue(summary)}, ${escapeValue(body)}, ${escapeValue(JSON.stringify(citations))}, 'A', 1, 1, 'Traducción oficial Wiki v3.5.0', UTC_TIMESTAMP(3)`,
+        `FROM wiki_articles wa WHERE wa.article_code = ${escapeValue(code)}`,
+        `ON DUPLICATE KEY UPDATE title = VALUES(title), didactic_summary = VALUES(didactic_summary), markdown_body = VALUES(markdown_body), citations_json = VALUES(citations_json), editorial_status = 'published', published_at = UTC_TIMESTAMP(3);`,
+        ""
+      );
+      i18nCount += 1;
+    }
+  }
+  i18nLines.push("COMMIT;", "");
+  fs.writeFileSync(I18N_SQL_OUT, i18nLines.join("\n"), "utf8");
+  console.log(`\nSQL i18n escrito en: ${I18N_SQL_OUT} (${i18nCount} versiones en/zh)`);
 }

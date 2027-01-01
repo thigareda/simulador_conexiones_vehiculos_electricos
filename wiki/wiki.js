@@ -81,6 +81,32 @@
     return window.I18N && typeof window.I18N.t === "function" ? window.I18N.t(key) : key;
   }
 
+  function currentWikiLang() {
+    try {
+      var l = localStorage.getItem("simulador_lang") || document.documentElement.lang || "es";
+      return l === "en" || l === "zh" ? l : "es";
+    } catch (_) {
+      return "es";
+    }
+  }
+
+  var langLoadPromises = {};
+  function ensureLangPayload(lang) {
+    if (lang === "es") return Promise.resolve(window.WIKI_ARTICLES || {});
+    var key = lang === "en" ? "WIKI_ARTICLES_EN" : "WIKI_ARTICLES_ZH";
+    if (window[key]) return Promise.resolve(window[key]);
+    if (langLoadPromises[lang]) return langLoadPromises[lang];
+    langLoadPromises[lang] = new Promise(function (resolve) {
+      var sc = document.createElement("script");
+      sc.src = "wiki-data-" + lang + ".js";
+      sc.async = true;
+      sc.onload = function () { resolve(window[key] || {}); };
+      sc.onerror = function () { resolve({}); };
+      document.head.appendChild(sc);
+    });
+    return langLoadPromises[lang];
+  }
+
   function byId(id) {
     for (var i = 0; i < ARTICLES.length; i++) {
       if (ARTICLES[i].id === id) return ARTICLES[i];
@@ -265,11 +291,10 @@
 
   function render(id, opts) {
     var article = byId(id) || byId(DEFAULT_ID);
-    var md = window.WIKI_ARTICLES ? window.WIKI_ARTICLES[article.mdKey] : "";
+    var lang = currentWikiLang();
     var titleEl = document.getElementById("wiki_title");
     var descEl = document.getElementById("wiki_desc");
     var badgeEl = document.getElementById("wiki_article_num");
-    var contentEl = document.getElementById("wiki_content");
 
     if (titleEl) titleEl.textContent = t(article.titleKey);
     if (descEl) descEl.textContent = t(article.descKey);
@@ -280,18 +305,35 @@
     buildDemoBox(article);
     buildPager(article);
 
-    renderMarkdownPayload(article, md, null);
+    ensureLangPayload(lang).then(function (langMap) {
+      if (currentIdFromHash() !== article.id) return;
+      var localizedMd = lang !== "es" && langMap ? langMap[article.mdKey] : null;
+      var fallbackEs = window.WIKI_ARTICLES ? window.WIKI_ARTICLES[article.mdKey] : "";
+      var md = localizedMd || fallbackEs;
+      renderMarkdownPayload(article, md, null);
 
-    if (window.DidakApi && window.DidakApi.isHttpOrigin()) {
-      window.DidakApi.get("wiki/articles/" + encodeURIComponent(article.id)).then(function (res) {
-        if (res.ok && res.data && res.data.ok && res.data.article && res.data.article.markdown_body) {
-          if (currentIdFromHash() === article.id) {
-            renderMarkdownPayload(article, res.data.article.markdown_body, res.data.article);
-            window.dispatchEvent(new CustomEvent("wiki:rendered", { detail: { id: article.id, source: "mariadb" } }));
-          }
+      if (lang !== "es" && !localizedMd) {
+        var contentEl = document.getElementById("wiki_content");
+        if (contentEl) {
+          var warn = document.createElement("p");
+          warn.className = "ddk-wiki-fallback-note";
+          warn.textContent = t("wiki_lang_fallback");
+          contentEl.insertBefore(warn, contentEl.firstChild);
         }
-      });
-    }
+      }
+
+      if (window.DidakApi && window.DidakApi.isHttpOrigin()) {
+        window.DidakApi.get("wiki/articles/" + encodeURIComponent(article.id) + "?lang=" + encodeURIComponent(lang)).then(function (res) {
+          if (res.ok && res.data && res.data.ok && res.data.article && res.data.article.markdown_body) {
+            if (currentIdFromHash() === article.id) {
+              renderMarkdownPayload(article, res.data.article.markdown_body, res.data.article);
+              window.dispatchEvent(new CustomEvent("wiki:rendered", { detail: { id: article.id, source: "mariadb", lang: lang } }));
+            }
+          }
+        });
+      }
+      window.dispatchEvent(new CustomEvent("wiki:rendered", { detail: { id: article.id, lang: lang } }));
+    });
 
     if (!opts || !opts.keepScroll) {
       var target = document.getElementById("wiki_article");
@@ -301,8 +343,6 @@
         window.scrollTo({ top: 0, behavior: "auto" });
       }
     }
-
-    window.dispatchEvent(new CustomEvent("wiki:rendered", { detail: { id: article.id } }));
   }
 
   function refresh() {

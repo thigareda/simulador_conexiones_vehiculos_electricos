@@ -10,8 +10,11 @@
   <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-components.css">
   <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-csp-overrides.css">
   <link rel="stylesheet" href="../site/css/site.css">
+  <link rel="stylesheet" href="../site/css/tour.css">
   <link rel="stylesheet" href="iot-lab.css">
   <link rel="icon" type="image/svg+xml" href="../web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
+  <link rel="stylesheet" href="../site/css/m3-chips.css">
+  <link rel="stylesheet" href="../site/css/feedback-widget.css">
 </head>
 <body class="site">
   <a class="skip-link" href="#contenido" data-i18n="skip_content">Saltar al contenido</a>
@@ -60,6 +63,7 @@
         <button type="button" id="iot_prac_tanks" class="iot-tab-btn is-active" data-i18n="iot_btn_tanks">Tres Tanques</button>
         <button type="button" id="iot_prac_multi" class="iot-tab-btn" data-i18n="iot_btn_multi">Multi-Sensor</button>
         <a href="#iot_cases_section" class="iot-tab-btn iot-link-btn" data-i18n="iot_btn_cp20">20 Casos CP</a>
+        <button type="button" id="iot_btn_tour" class="iot-tab-btn" data-i18n="tour_launch_label">Tour</button>
       </div>
     </section>
 
@@ -216,6 +220,9 @@
 
   <script src="../web/js/i18n.js"></script>
   <script src="../site/js/site-i18n.js"></script>
+  <script src="../site/js/tour-i18n.js"></script>
+  <script src="../site/js/tour-engine.js"></script>
+  <script src="../site/js/tour-defs.js"></script>
   <script src="../web/js/theme.js"></script>
   <script src="../site/js/api.js"></script>
   <script src="../site/js/session.js"></script>
@@ -246,5 +253,6 @@
   <script src="sims/cp19-sagrado-agave.js"></script>
   <script src="sims/cp20-techguard.js"></script>
   <script src="iot-lab.js"></script>
+  <script src="../site/js/feedback-widget.js"></script>
 </body>
 </html>
