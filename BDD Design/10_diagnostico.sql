@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0
+SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci; -- FS-052: evita doble codificación UTF-8
 -- 10_diagnostico.sql · Sistema experto de fallas (AMEF)
 CREATE TABLE IF NOT EXISTS diag_systems (
   id            SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,

@@ -1,4 +1,5 @@
 -- SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0
+SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci; -- FS-052: evita doble codificación UTF-8
 -- ============================================================================
 -- Migración 08 · Banco de evaluación v2 (10 opciones / 3 correctas / 5 tipos)
 --

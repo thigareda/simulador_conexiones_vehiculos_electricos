@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0
 /**
- * Sincronizador transaccional y generador SQL para los 41 artículos del Wiki v3.
+ * Sincronizador transaccional y generador SQL para los artículos del Wiki v3.
+ * FS-052: el SQL emitido declara SET NAMES utf8mb4 para impedir doble codificación
+ * UTF-8→latin1→UTF-8 cuando se importa con el cliente `mariadb`.
  *
  *   node wiki/tools/sync-wiki-db.mjs              # Simulación (no escribe)
  *   node wiki/tools/sync-wiki-db.mjs --emit-sql   # Genera BDD Design/12_migracion_wiki_v3.sql completo
@@ -99,11 +101,16 @@ for (const it of items) {
 }
 
 if (EMIT_SQL) {
+  const totalAnims = items.reduce((n, it) => n + (it.body.match(/^:::anim\s+[a-z0-9-]+/gm) || []).length, 0);
   const lines = [
     "-- SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0",
-    `-- Migración aditiva e idempotente Wiki v3 (${VERSION_LABEL}): 41 artículos, imágenes curadas y 22 animaciones.`,
+    `-- Migración aditiva e idempotente Wiki v3 (${VERSION_LABEL}): ${items.length} artículos, imágenes curadas y ${totalAnims} animaciones.`,
     "-- Generado automáticamente por: node wiki/tools/sync-wiki-db.mjs --emit-sql",
     "-- No destructiva: preserva f01..f12, historial de wiki_article_versions y sin credenciales.",
+    "-- Importar SIEMPRE con: mariadb --default-character-set=utf8mb4 (FS-052).",
+    "",
+    "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;",
+    "SET CHARACTER SET utf8mb4;",
     "",
     "START TRANSACTION;",
     ""
@@ -145,6 +152,7 @@ if (APPLY) {
     poolMax: 2
   });
   await pool.withTransaction(async (tx) => {
+    await tx.query("SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci");
     for (const it of items) {
       await tx.query(
         `INSERT INTO wiki_articles (article_code, article_number, slug, icon_emoji, title_i18n_key, desc_i18n_key, related_simulator_id, demo_route_url, is_public)

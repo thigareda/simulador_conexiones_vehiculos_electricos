@@ -1,0 +1,2688 @@
+{
+  "version": "3.4.0",
+  "generatedFrom": [
+    "IoT/iot-data.js",
+    "site/media/wiki/iot/manifest.json",
+    "wiki/articles/42..51"
+  ],
+  "totalCases": 20,
+  "avrBoardsAvailable": [
+    "uno",
+    "mega",
+    "nano"
+  ],
+  "cases": [
+    {
+      "id": "CP-01",
+      "practiceId": "cp01",
+      "slug": "grow-advisor",
+      "nombre": "Grow Advisor",
+      "origen": "CONCURSO",
+      "anio": "2022",
+      "nivel": "POR_CONFIRMAR",
+      "dificultad": 2,
+      "horas": "6–8 h (5 sesiones)",
+      "modulos": [
+        "AGRO",
+        "SENS",
+        "DATOS",
+        "NEGOCIO"
+      ],
+      "confianza": "B/C",
+      "resumen": "Dispositivo sensor de crecimiento para cultivos de agricultura protegida (invernaderos, macrotúneles y malla sombra). Integra en un solo nodo la medición de temperatura ambiental, temperatura del suelo, calidad del aire, luminosidad y humedad ambiental, además del control de radiación ultravioleta; almacena los datos y los pone a disposición para consulta y análisis, con paneles solares como fuente principal de energía.",
+      "wikiAnchor": "f46",
+      "sourceCitation": "[F101·p01]",
+      "recommendedBoard": "uno",
+      "hardwareRealNote": "Nivel POR_CONFIRMAR en fuente (2022): controlador no detallado; núcleo modelado en AVR Uno (compatible ESP32) con alimentación solar.",
+      "domain": "AGRO",
+      "simFile": "IoT/sims/cp01-grow-advisor.js",
+      "arduinoFn": "controlGrowAdvisor",
+      "arduinoSignature": "void controlGrowAdvisor(float tempAmb, float tempSuelo, float airQ, float luzLux, float humAmb, float uvIndex, bool faultSensor, int &riegoPwm, bool &mallaUv, bool &ventilacion, bool &alarma)",
+      "pythonFn": "analizar_grow_advisor",
+      "pythonSampleLine": "tempAmb=31.5,tempSuelo=24.0,airQ=820,luzLux=900,humAmb=42.0,uvIndex=8.5,alarm=0",
+      "pythonExpectedCheck": "malla_uv==True and ventilacion==True and estado=='ALERTA'",
+      "sensors": [
+        "Temperatura ambiental (°C)",
+        "Temperatura de suelo (°C)",
+        "Calidad del aire (ppm)",
+        "Luminosidad (lx)",
+        "Humedad ambiental (%)",
+        "Índice UV (0–12)"
+      ],
+      "actuators": [
+        "Riego PWM (0–255)",
+        "Malla sombra UV (ON/OFF)",
+        "Ventilación cenital (ON/OFF)",
+        "Alarma visual/registro"
+      ],
+      "svgScene": "Invernadero/macrotúnel con panel solar, barra de radiación UV, sensores de aire y suelo, ventilador y aspersor.",
+      "sliders": [
+        {
+          "id": "solarLoad",
+          "label": "Carga solar / UV",
+          "min": 0.4,
+          "max": 1.6,
+          "step": 0.1,
+          "value": 1.0,
+          "unit": "×"
+        },
+        {
+          "id": "ventDemand",
+          "label": "Estrés térmico",
+          "min": 0.5,
+          "max": 1.5,
+          "step": 0.1,
+          "value": 1.0,
+          "unit": "×"
+        }
+      ],
+      "physicsModel": "Euler discreto dt=0.25 s (120 pasos, mulberry32): insolación sinusoidal + pulso de calor; tempAmb responde a carga solar y ventilación; uvIndex sube con insolación y se atenúa 55 % si mallaUv=true; humAmb cae por calor y sube con riegoPwm.",
+      "faultScenario": "Desconexión / lectura NaN o fuera de rango en sensor ambiental (pasos 80–98): apagar riegoPwm=0, activar ventilacion=false, desplegar mallaUv=true (protección pasiva) y alarma=true.",
+      "criteria": [
+        "compiles",
+        "uv_protection",
+        "thermal_vent",
+        "soil_irrigation",
+        "fault_safe",
+        "py_parse"
+      ],
+      "eticaYLimites": "Indicar explícitamente que el controlador y protocolo exactos de 2022 están POR_CONFIRMAR; evitar atribuir marca de placa no documentada.",
+      "imagenes": [
+        {
+          "archivo": "iot_cp01_cp01_img01_arquitectura_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp01_cp01_img01_arquitectura_01.png",
+          "tipo": "diagrama",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "11d400511840",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp01_cp01_img02_flujo_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp01_cp01_img02_flujo_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "b31bc06d8de1",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp01_cp01_img03_ruta_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp01_cp01_img03_ruta_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "80c391be6249",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp01_cp01_img04_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp01_cp01_img04_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 3456,
+          "alto": 4608,
+          "sha1": "5c7a6b8206fd",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp01_cp01_img05_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp01_cp01_img05_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 3456,
+          "alto": 4608,
+          "sha1": "50d85fd121fd",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp01_cp01_img06_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp01_cp01_img06_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 4608,
+          "alto": 3456,
+          "sha1": "c14753de8729",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp01_cp01_img07_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp01_cp01_img07_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 3456,
+          "alto": 4608,
+          "sha1": "422566dc5e91",
+          "confianza": "B"
+        }
+      ]
+    },
+    {
+      "id": "CP-02",
+      "practiceId": "cp02",
+      "slug": "incubeggs",
+      "nombre": "IncubEggs",
+      "origen": "MIXTO",
+      "anio": "2021–2023",
+      "nivel": "IOT_CONECTADO",
+      "dificultad": 2,
+      "horas": "8–10 h (5–6 sesiones)",
+      "modulos": [
+        "SENS",
+        "MCU",
+        "DATOS",
+        "NEGOCIO"
+      ],
+      "confianza": "B",
+      "resumen": "Incubadora automatizada, monitoreable y controlable a través de una aplicación móvil. Mide temperatura, humedad y ventilación, automatiza el volteo y avisa cuando algún parámetro sale de rango; busca ser accesible para pequeños y medianos avicultores y emprendedores.",
+      "wikiAnchor": "f43",
+      "sourceCitation": "[F102·p01]",
+      "recommendedBoard": "uno",
+      "hardwareRealNote": "Caso MIXTO (2021–2023) IOT_CONECTADO con app móvil; lógica de lazo térmico local compilable en Arduino Uno/Mega y escalable a ESP32.",
+      "domain": "AGRO_CTRL",
+      "simFile": "IoT/sims/cp02-incubeggs.js",
+      "arduinoFn": "controlIncubEggs",
+      "arduinoSignature": "void controlIncubEggs(float tempC, float humPct, float elapsedSec, bool faultSensor, int &heaterPwm, bool &humidifierOn, bool &fanOn, bool &turnServo, bool &alarm)",
+      "pythonFn": "evaluar_incubeggs",
+      "pythonSampleLine": "temp=39.2,hum=44.0,heater=0,fan=1,turn=1,alarm=1",
+      "pythonExpectedCheck": "alerta==True and causa_temp=='ALTA'",
+      "sensors": [
+        "Temperatura cámara (°C, rango huevo 37.5–37.8 °C)",
+        "Humedad relativa (%)",
+        "Reloj de ciclo de volteo (s)"
+      ],
+      "actuators": [
+        "Calefactor PWM (0–255)",
+        "Humidificador (ON/OFF)",
+        "Ventilador de circulación (ON/OFF)",
+        "Servomotor de volteo periódico",
+        "Alarma fuera de rango"
+      ],
+      "svgScene": "Cámara incubadora con bandeja inclinable animada (volteo), resistencia calefactora, neblina de humedad, ventilador y gráfica térmica.",
+      "sliders": [
+        {
+          "id": "ambientC",
+          "label": "Temperatura exterior",
+          "min": 15,
+          "max": 34,
+          "step": 1,
+          "value": 22,
+          "unit": "°C"
+        },
+        {
+          "id": "turnPeriodS",
+          "label": "Periodo de volteo",
+          "min": 4,
+          "max": 12,
+          "step": 1,
+          "value": 6,
+          "unit": "s"
+        }
+      ],
+      "physicsModel": "Balance térmico de cámara dt=0.25 s con pérdidas proporcionales a (tempC - ambientC), calefactor proporcional/PI clamped [0..255], humedad con pérdida por ventilador y aporte del humidificador, volteo periódico determinista.",
+      "faultScenario": "Falla de sonda térmica (pasos 85–102): corte obligatorio de heaterPwm=0 (evita sobrecalentar embriones), ventilación de seguridad o apagado seguro según regla y alarm=true.",
+      "criteria": [
+        "compiles",
+        "temp_band",
+        "humidity_band",
+        "turning_cycle",
+        "fault_safe",
+        "py_parse"
+      ],
+      "eticaYLimites": "Bienestar animal: nunca energizar calefactor sin lectura válida; incluir alarma acústica/app ante deriva > ±1.0 °C.",
+      "imagenes": [
+        {
+          "archivo": "iot_cp02_cp02_img01_arquitectura_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp02_cp02_img01_arquitectura_01.png",
+          "tipo": "diagrama",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "6d9434484463",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp02_cp02_img02_flujo_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp02_cp02_img02_flujo_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "cb34d0c30c80",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp02_cp02_img03_ruta_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp02_cp02_img03_ruta_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "dd469ffd6f16",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp02_cp02_img04_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp02_cp02_img04_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1195,
+          "alto": 978,
+          "sha1": "82403c1c2686",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp02_cp02_img05_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp02_cp02_img05_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 943,
+          "alto": 1200,
+          "sha1": "1b3df25d38a1",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp02_cp02_img06_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp02_cp02_img06_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1012,
+          "alto": 1200,
+          "sha1": "c0e1d7f8b695",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp02_cp02_img07_fuente_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp02_cp02_img07_fuente_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 2199,
+          "alto": 1329,
+          "sha1": "a53976d100a8",
+          "confianza": "B"
+        }
+      ]
+    },
+    {
+      "id": "CP-03",
+      "practiceId": "cp03",
+      "slug": "mi-fav",
+      "nombre": "MI FAV",
+      "origen": "CONCURSO",
+      "anio": "2023",
+      "nivel": "IOT_CONECTADO",
+      "dificultad": 3,
+      "horas": "8–10 h (5–6 sesiones)",
+      "modulos": [
+        "SENS",
+        "MCU",
+        "WEAR",
+        "DATOS",
+        "ETICA"
+      ],
+      "confianza": "B/C",
+      "resumen": "Pulsera de monitoreo y alertamiento para personas vulnerables. Integra sensores de respuesta galvánica (estrés), oxigenación y ritmo cardíaco, identificación por RFID, alertas por vibración, sonido y luz, y una aplicación móvil con visualización en tiempo real.",
+      "wikiAnchor": "f47",
+      "sourceCitation": "[F103·p01]",
+      "recommendedBoard": "nano",
+      "hardwareRealNote": "Pulsera wearable IOT_CONECTADO (2023) con app móvil; algoritmo de detección y alerta modelado en Nano (compacto) y escalable a ESP32+BLE.",
+      "domain": "WEARABLE",
+      "simFile": "IoT/sims/cp03-mi-fav.js",
+      "arduinoFn": "evaluarPulseraMiFav",
+      "arduinoSignature": "void evaluarPulseraMiFav(float bpm, float spo2Pct, float gsrStress, bool rfidValid, bool faultSensor, bool &vibAlert, bool &buzzerAlert, bool &ledAlert, bool &sosTx)",
+      "pythonFn": "procesar_mifav",
+      "pythonSampleLine": "bpm=134,spo2=89.0,gsr=840,rfid=1,sos=1",
+      "pythonExpectedCheck": "nivel_riesgo=='CRITICO' and anonimizado==True",
+      "sensors": [
+        "Ritmo cardíaco (bpm)",
+        "Oxigenación SpO2 (%)",
+        "Respuesta galvánica GSR (estrés, 0–1023)",
+        "Identificador RFID (validado/seudonimizado)"
+      ],
+      "actuators": [
+        "Vibrador háptico",
+        "Zumbador local",
+        "LED de alerta",
+        "Trama SOS (solo sin datos PII en claro)"
+      ],
+      "svgScene": "Pulsera biométrica con curva PPG/BPM, barra SpO2, indicador GSR, lector RFID y LEDs háptico/sonoro/SOS.",
+      "sliders": [
+        {
+          "id": "stressEvent",
+          "label": "Intensidad de evento estrés",
+          "min": 0,
+          "max": 1,
+          "step": 0.1,
+          "value": 0.8,
+          "unit": ""
+        },
+        {
+          "id": "spo2Drop",
+          "label": "Caída SpO2 simulada",
+          "min": 0,
+          "max": 15,
+          "step": 1,
+          "value": 8,
+          "unit": "%"
+        }
+      ],
+      "physicsModel": "Generador determinista de pulso cardíaco + episodio de estrés/desaturación (mulberry32), con histéresis para evitar parpadeo de falsas alarmas.",
+      "faultScenario": "Desprendimiento de pulsera / lectura inválida SpO2=0 (pasos 88–104): no disparar falso SOS médico definitivo, activar alerta técnica local (LED/vibración) para recolocar sensor.",
+      "criteria": [
+        "compiles",
+        "spo2_alert",
+        "stress_hysteresis",
+        "rfid_gate",
+        "fault_no_false_sos",
+        "py_parse"
+      ],
+      "eticaYLimites": "Privacidad y ética obligatoria: NO sustituye diagnóstico médico; seudonimizar RFID en tramas y no almacenar nombres reales (LFPDPPP).",
+      "imagenes": [
+        {
+          "archivo": "iot_cp03_cp03_img01_arquitectura_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp03_cp03_img01_arquitectura_01.png",
+          "tipo": "diagrama",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "da5a221f11c4",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp03_cp03_img02_flujo_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp03_cp03_img02_flujo_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "70dc6ea4b48e",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp03_cp03_img03_ruta_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp03_cp03_img03_ruta_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "4a7bf6c4656d",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp03_cp03_img05_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp03_cp03_img05_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1200,
+          "alto": 675,
+          "sha1": "cee0ae23b8a4",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp03_cp03_img06_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp03_cp03_img06_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 579,
+          "alto": 1200,
+          "sha1": "0d58f519312c",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp03_cp03_img07_fuente_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp03_cp03_img07_fuente_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 2352,
+          "alto": 321,
+          "sha1": "ba90b4278902",
+          "confianza": "B"
+        }
+      ]
+    },
+    {
+      "id": "CP-04",
+      "practiceId": "cp04",
+      "slug": "tlallinnova",
+      "nombre": "Tlallinnova",
+      "origen": "CONCURSO",
+      "anio": "2023",
+      "nivel": "POR_CONFIRMAR",
+      "dificultad": 2,
+      "horas": "6–8 h (5 sesiones)",
+      "modulos": [
+        "AGRO",
+        "SENS",
+        "DATOS",
+        "NEGOCIO"
+      ],
+      "confianza": "B/C",
+      "resumen": "Servicio de análisis de suelo para viabilidad de cultivos: sensores + análisis de datos con inteligencia artificial en la nube para evaluar nutrientes y recomendar manejo; se plantea una línea de sensores y suscripciones.",
+      "wikiAnchor": "f46",
+      "sourceCitation": "[F104·p01]",
+      "recommendedBoard": "uno",
+      "hardwareRealNote": "Nivel POR_CONFIRMAR (2023): arquitectura física de sensores no detallada; simula diagnóstico NPK/pH/humedad en nodo Uno con salida CSV hacia analítica en la nube.",
+      "domain": "AGRO",
+      "simFile": "IoT/sims/cp04-tlallinnova.js",
+      "arduinoFn": "evaluarSueloTlallinnova",
+      "arduinoSignature": "void evaluarSueloTlallinnova(float nMgKg, float pMgKg, float kMgKg, float phSuelo, float humPct, bool faultSensor, int &viabilidadPct, bool &reqRiego, bool &reqCal, bool &reqNpk, bool &alarm)",
+      "pythonFn": "recomendar_cultivo",
+      "pythonSampleLine": "n=28,p=18,k=110,ph=5.1,hum=29.0,viab=54",
+      "pythonExpectedCheck": "len(recomendaciones)>=2 and alerta_suelo==True",
+      "sensors": [
+        "Nitrógeno N (mg/kg)",
+        "Fósforo P (mg/kg)",
+        "Potasio K (mg/kg)",
+        "pH del suelo (3.5–9.0)",
+        "Humedad de suelo (%)"
+      ],
+      "actuators": [
+        "Índice de viabilidad calculado (0–100 %)",
+        "Bandera riego",
+        "Bandera enmienda pH/cal",
+        "Bandera fertilización NPK",
+        "Alerta de deriva/falla"
+      ],
+      "svgScene": "Perfil estratigráfico de suelo con sondas NPK/pH/humedad, barras comparativas contra óptimo agronómico y panel de recomendación.",
+      "sliders": [
+        {
+          "id": "acidification",
+          "label": "Acidificación del suelo",
+          "min": 0,
+          "max": 2.0,
+          "step": 0.2,
+          "value": 0.8,
+          "unit": "pH"
+        },
+        {
+          "id": "leaching",
+          "label": "Lavado de nutrientes",
+          "min": 0.5,
+          "max": 1.8,
+          "step": 0.1,
+          "value": 1.0,
+          "unit": "×"
+        }
+      ],
+      "physicsModel": "Modelo determinista de agotamiento de N/P/K y deriva de pH/humedad ante riego o lluvia simulada; cálculo de índice de viabilidad ponderado por distancia a banda óptima.",
+      "faultScenario": "Sonda pH en circuito abierto (pH <= 0 o >= 14, pasos 75–92): invalidar recomendación automática, congelar dosis de químicos y activar alarm=true.",
+      "criteria": [
+        "compiles",
+        "viability_calc",
+        "ph_amendment",
+        "npk_flag",
+        "fault_safe",
+        "py_parse"
+      ],
+      "eticaYLimites": "Controlador exacto y modelo de IA en la nube están POR_CONFIRMAR; las recomendaciones son didácticas y requieren análisis de laboratorio real.",
+      "imagenes": [
+        {
+          "archivo": "iot_cp04_cp04_img01_arquitectura_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp04_cp04_img01_arquitectura_01.png",
+          "tipo": "diagrama",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "b5c1da4fc665",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp04_cp04_img02_flujo_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp04_cp04_img02_flujo_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "84693ed40d84",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp04_cp04_img03_ruta_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp04_cp04_img03_ruta_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "5354d7f479ff",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp04_cp04_img06_fuente_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp04_cp04_img06_fuente_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 2199,
+          "alto": 1329,
+          "sha1": "e6eb61c44af0",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp04_cp04_img07_fuente_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp04_cp04_img07_fuente_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 2352,
+          "alto": 321,
+          "sha1": "87cea51b303b",
+          "confianza": "B"
+        }
+      ]
+    },
+    {
+      "id": "CP-05",
+      "practiceId": "cp05",
+      "slug": "beat",
+      "nombre": "Beat",
+      "origen": "CONCURSO",
+      "anio": "2024",
+      "nivel": "IOT_CONECTADO",
+      "dificultad": 3,
+      "horas": "8–10 h (5–6 sesiones)",
+      "modulos": [
+        "WEAR",
+        "DATOS",
+        "ETICA",
+        "NEGOCIO"
+      ],
+      "confianza": "B/C",
+      "resumen": "Dispositivo médico corporal y software IoMT para detección temprana de infarto: monitorea signos vitales mediante sensores, analiza los datos en una aplicación móvil y envía alertas automáticas a un familiar y al 911 con la ubicación geográfica.",
+      "wikiAnchor": "f47",
+      "sourceCitation": "[F105·p01]",
+      "recommendedBoard": "nano",
+      "hardwareRealNote": "Dispositivo corporal IoMT (2024) IOT_CONECTADO con alerta a familiar y 911; modelado lógico en Nano (AVR) con coordenadas anonimizadas de prueba.",
+      "domain": "WEARABLE_IOMT",
+      "simFile": "IoT/sims/cp05-beat.js",
+      "arduinoFn": "evaluarAlertaBeat",
+      "arduinoSignature": "void evaluarAlertaBeat(float hrBpm, float spo2Pct, float hrvMs, float motionG, bool faultSensor, int &riskLevel, bool &preAlertUser, bool &notifyContact, bool &escalate911)",
+      "pythonFn": "analizar_beat_iomt",
+      "pythonSampleLine": "hr=158,spo2=86.5,hrv=14.0,motion=0.1,risk=3,esc911=1",
+      "pythonExpectedCheck": "escalar_911==True and pii_enmascarada==True",
+      "sensors": [
+        "Frecuencia cardíaca HR (bpm)",
+        "Saturación SpO2 (%)",
+        "Variabilidad HRV (ms)",
+        "Acelerómetro / caída (g)"
+      ],
+      "actuators": [
+        "Nivel de riesgo (0–3)",
+        "Pre-alerta local (confirmación/cancelación)",
+        "Aviso a contacto",
+        "Escalación simulada 911 (sin GPS real)"
+      ],
+      "svgScene": "Monitor IoMT con trazo ECG esquemático sintético, semáforo de riesgo 0–3, temporizador de cancelación anti-falsa alarma y mapa abstracto de ubicación.",
+      "sliders": [
+        {
+          "id": "cardiacSpike",
+          "label": "Severidad evento simulado",
+          "min": 0.2,
+          "max": 1.0,
+          "step": 0.1,
+          "value": 0.9,
+          "unit": ""
+        },
+        {
+          "id": "artifactNoise",
+          "label": "Artefacto de movimiento",
+          "min": 0,
+          "max": 1.0,
+          "step": 0.1,
+          "value": 0.2,
+          "unit": ""
+        }
+      ],
+      "physicsModel": "Simulación determinista de signos vitales sintéticos (no clínicos): periodo basal, episodio de taquicardia/baja HRV/baja SpO2, más artefacto de movimiento para enseñar filtrado anti-falsa alarma.",
+      "faultScenario": "Electrodo/sensor desconectado o saturado (pasos 82–100): degradar a riskLevel=0/aviso técnico, PROHIBIDO escalar al 911 por ruido o falla de sensor.",
+      "criteria": [
+        "compiles",
+        "motion_artifact_filter",
+        "risk_escalation",
+        "contact_before_911",
+        "fault_no_911",
+        "py_parse"
+      ],
+      "eticaYLimites": "CRÍTICO: Simulador estrictamente educativo, NO apto para diagnóstico médico real ni llamadas reales a 911. Coordenadas siempre ficticias.",
+      "imagenes": [
+        {
+          "archivo": "iot_cp05_cp05_img01_arquitectura_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp05_cp05_img01_arquitectura_01.png",
+          "tipo": "diagrama",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "1961d319f703",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp05_cp05_img02_flujo_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp05_cp05_img02_flujo_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "2578f12455a4",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp05_cp05_img03_ruta_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp05_cp05_img03_ruta_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "9a09a13efdbf",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp05_cp05_img05_fuente_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp05_cp05_img05_fuente_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 500,
+          "alto": 307,
+          "sha1": "87747cd5628a",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp05_cp05_img07_fuente_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp05_cp05_img07_fuente_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 500,
+          "alto": 307,
+          "sha1": "6b9530696546",
+          "confianza": "B"
+        }
+      ]
+    },
+    {
+      "id": "CP-06",
+      "practiceId": "cp06",
+      "slug": "nomsense",
+      "nombre": "NOMSense",
+      "origen": "CONCURSO",
+      "anio": "2025",
+      "nivel": "IOT_CONECTADO",
+      "dificultad": 2,
+      "horas": "6–8 h (5 sesiones)",
+      "modulos": [
+        "SENS",
+        "MCU",
+        "DATOS",
+        "ETICA"
+      ],
+      "confianza": "B",
+      "resumen": "Sistema de monitoreo ambiental laboral con sensores Arduino y una interfaz en Python. Mide iluminación, ruido, vibración, humedad y temperatura, compara las lecturas contra umbrales de las NOMs y genera alertas visuales y sonoras en una computadora.",
+      "wikiAnchor": "f42",
+      "sourceCitation": "[F106·p01]",
+      "recommendedBoard": "uno",
+      "hardwareRealNote": "Arduino + interfaz Python (2025) IOT_CONECTADO: mapeo directo 1:1 con el servidor sandbox (arduino-cli uno + python3 -I).",
+      "domain": "AMBIENTE_NOM",
+      "simFile": "IoT/sims/cp06-nomsense.js",
+      "arduinoFn": "evaluarNomSense",
+      "arduinoSignature": "void evaluarNomSense(float luzLux, float ruidoDb, float vibMs2, float humPct, float tempC, bool faultSensor, bool &warnLuz, bool &warnRuido, bool &warnVib, bool &warnTermico, bool &alarmBuzzer)",
+      "pythonFn": "evaluar_cumplimiento_nom",
+      "pythonSampleLine": "luz=180,ruido=92.5,vib=5.4,hum=72.0,temp=33.2,alarm=1",
+      "pythonExpectedCheck": "cumple_nom==False and len(incumplimientos)>=2",
+      "sensors": [
+        "Iluminación (lx)",
+        "Ruido laboral (dB)",
+        "Vibración (m/s²)",
+        "Humedad (%)",
+        "Temperatura (°C)"
+      ],
+      "actuators": [
+        "Alertas individuales por magnitud (luz/ruido/vib/térmico)",
+        "Alarma visual y sonora (buzzer)",
+        "Registro CSV Python"
+      ],
+      "svgScene": "Estación de puesto laboral con 5 medidores tipo semáforo (luz, decibeles, vibración, humedad, temperatura) y baliza sonora.",
+      "sliders": [
+        {
+          "id": "noiseGain",
+          "label": "Carga de ruido taller",
+          "min": 0.6,
+          "max": 1.4,
+          "step": 0.1,
+          "value": 1.0,
+          "unit": "×"
+        },
+        {
+          "id": "luxLevel",
+          "label": "Atenuación luminaria",
+          "min": 0.3,
+          "max": 1.4,
+          "step": 0.1,
+          "value": 1.0,
+          "unit": "×"
+        }
+      ],
+      "physicsModel": "Perfil de turno laboral determinista dt=0.25 s con picos de maquinaria (ruido y vibración), caída de iluminación y deriva térmica (mulberry32). Umbrales pedagógicos configurables de referencia laboral.",
+      "faultScenario": "Micrófono/sensor fuera de escala (pasos 85–102): activar alarmBuzzer=true y marcar diagnóstico de calibración (evitar falso 'cumplimiento NOM').",
+      "criteria": [
+        "compiles",
+        "light_threshold",
+        "noise_threshold",
+        "vibration_threshold",
+        "fault_safe",
+        "py_parse"
+      ],
+      "eticaYLimites": "Nota normativa: los umbrales del simulador son didácticos; verificar siempre la NOM vigente y certificados de calibración del instrumento antes de dictaminar cumplimiento real.",
+      "imagenes": [
+        {
+          "archivo": "iot_cp06_cp06_img01_arquitectura_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp06_cp06_img01_arquitectura_01.png",
+          "tipo": "diagrama",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "1a42de711b9c",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp06_cp06_img02_flujo_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp06_cp06_img02_flujo_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "fd8f8902b6b8",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp06_cp06_img03_ruta_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp06_cp06_img03_ruta_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "41a823e36326",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp06_cp06_img04_fuente_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp06_cp06_img04_fuente_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1147,
+          "alto": 662,
+          "sha1": "c3c04f13cbb7",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp06_cp06_img05_fuente_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp06_cp06_img05_fuente_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1147,
+          "alto": 662,
+          "sha1": "8365dcc84baf",
+          "confianza": "B"
+        }
+      ]
+    },
+    {
+      "id": "CP-07",
+      "practiceId": "cp07",
+      "slug": "sensorvital",
+      "nombre": "SensorVital",
+      "origen": "CONCURSO",
+      "anio": "2025",
+      "nivel": "IOT_CONECTADO",
+      "dificultad": 3,
+      "horas": "10–12 h (6 sesiones)",
+      "modulos": [
+        "SENS",
+        "MCU",
+        "CONECT",
+        "DATOS",
+        "IND"
+      ],
+      "confianza": "A/B",
+      "resumen": "Sistema IoT para minas subterráneas: nodos ESP32 con sensores ambientales (temperatura/humedad, luz, sonido y gas MQ-2114L) que envían datos por HTTP o LoRaWAN a un gateway Raspberry Pi y a una plataforma web NestJS/MySQL/Angular, con alertas y predicción de mantenimiento con IA.",
+      "wikiAnchor": "f44",
+      "sourceCitation": "[F107·p01]",
+      "recommendedBoard": "mega",
+      "hardwareRealNote": "Real: nodos ESP32 + gateway Raspberry Pi + HTTP/LoRaWAN + NestJS/MySQL/Angular (2025, confianza A/B). El núcleo lógico de seguridad y buffer offline se compila en AVR Mega sin depender de WiFi.h/LoRa.h.",
+      "domain": "IIOT_MINA",
+      "simFile": "IoT/sims/cp07-sensorvital.js",
+      "arduinoFn": "controlNodoMina",
+      "arduinoSignature": "void controlNodoMina(float tempC, float humPct, float luzLux, float ruidoDb, float gasMqPpm, bool linkUp, bool faultSensor, int &alertLevel, bool &sirenEvac, bool &bufferFrame, bool &fallbackLora)",
+      "pythonFn": "gateway_sensorvital",
+      "pythonSampleLine": "temp=34.0,hum=82.0,luz=15,ruido=88,gas=460,link=0,lora=1,evac=1",
+      "pythonExpectedCheck": "evacuar==True and protocolo_activo=='LORAWAN'",
+      "sensors": [
+        "Temperatura (°C)",
+        "Humedad (%)",
+        "Luz galería (lx)",
+        "Sonido (dB)",
+        "Gas MQ-2114L (ppm)",
+        "Estado enlace primario (HTTP up/down)"
+      ],
+      "actuators": [
+        "Nivel de alerta (0–3)",
+        "Sirena de evacuación local",
+        "Buffer local en memoria ante pérdida de red",
+        "Conmutación a LoRaWAN"
+      ],
+      "svgScene": "Túnel minero subterráneo con 2 nodos sensores, enlace primario HTTP (con corte simulado), respaldo LoRaWAN hacia gateway Raspberry Pi y sirena.",
+      "sliders": [
+        {
+          "id": "gasSurge",
+          "label": "Fuga de gas en galería",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "value": 1.2,
+          "unit": "×"
+        },
+        {
+          "id": "blackout",
+          "label": "Fuerza corte HTTP",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "value": 1,
+          "unit": ""
+        }
+      ],
+      "physicsModel": "Evolución subterránea determinista: aumento súbito de gas MQ, caída de enlace HTTP (pasos 50–80) que exige buffer + conmutación LoRaWAN y evacuación local autónoma sin depender de la nube.",
+      "faultScenario": "Falla de sensor de gas (pasos 92–110): estado fail-safe máximo (alertLevel=3, sirenEvac=true, fallbackLora=true).",
+      "criteria": [
+        "compiles",
+        "gas_evac",
+        "http_to_lora_failover",
+        "local_buffer_on_drop",
+        "fault_safe",
+        "py_parse"
+      ],
+      "eticaYLimites": "Seguridad industrial: en minería subterránea la alarma local JAMÁS debe depender de conectividad externa ni sustituir detectores certificados intrínsecamente seguros.",
+      "imagenes": [
+        {
+          "archivo": "iot_cp07_cp07_img01_arquitectura_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp07_cp07_img01_arquitectura_01.png",
+          "tipo": "diagrama",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "fa70b584549a",
+          "confianza": "A"
+        },
+        {
+          "archivo": "iot_cp07_cp07_img02_flujo_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp07_cp07_img02_flujo_01.png",
+          "tipo": "prototipo",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "1069163b572d",
+          "confianza": "A"
+        },
+        {
+          "archivo": "iot_cp07_cp07_img03_ruta_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp07_cp07_img03_ruta_01.png",
+          "tipo": "prototipo",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "610dbf5573b4",
+          "confianza": "A"
+        },
+        {
+          "archivo": "iot_cp07_cp07_img04_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp07_cp07_img04_fuente_01.jpg",
+          "tipo": "prototipo",
+          "flags": "",
+          "ancho": 1200,
+          "alto": 675,
+          "sha1": "7dc3e96fcdac",
+          "confianza": "A"
+        },
+        {
+          "archivo": "iot_cp07_cp07_img05_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp07_cp07_img05_fuente_01.jpg",
+          "tipo": "prototipo",
+          "flags": "",
+          "ancho": 1024,
+          "alto": 768,
+          "sha1": "0db7f95d4c94",
+          "confianza": "A"
+        },
+        {
+          "archivo": "iot_cp07_cp07_img06_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp07_cp07_img06_fuente_01.jpg",
+          "tipo": "prototipo",
+          "flags": "",
+          "ancho": 1200,
+          "alto": 686,
+          "sha1": "7cf5f1063bef",
+          "confianza": "A"
+        }
+      ]
+    },
+    {
+      "id": "CP-08",
+      "practiceId": "cp08",
+      "slug": "veldron",
+      "nombre": "VelDron",
+      "origen": "CONCURSO",
+      "anio": "2025",
+      "nivel": "IOT_CONECTADO",
+      "dificultad": 3,
+      "horas": "10–12 h (6 sesiones)",
+      "modulos": [
+        "SENS",
+        "MCU",
+        "CONECT",
+        "ETICA",
+        "IND"
+      ],
+      "confianza": "B",
+      "resumen": "Dron con sensores de gas (MQ-2/MQ-135), microcontrolador y transmisión de datos por Bluetooth. Detecta gases tóxicos o inflamables en tiempo real y envía lecturas a un punto seguro; incluye carcasa impresa en 3D, capacitación y plan ADD (antes, durante y después).",
+      "wikiAnchor": "f48",
+      "sourceCitation": "[F108·p01]",
+      "recommendedBoard": "nano",
+      "hardwareRealNote": "Dron con MQ-2/MQ-135 + Bluetooth (2025) IOT_CONECTADO. Lógica de vuelo seguro/telemetría modelada en Nano (ligero) y portable a ESP32/BLE.",
+      "domain": "IIOT_DRON",
+      "simFile": "IoT/sims/cp08-veldron.js",
+      "arduinoFn": "controlVelDron",
+      "arduinoSignature": "void controlVelDron(float mq2Ppm, float mq135Ppm, float batPct, bool btLink, bool faultSensor, int &flightMode, bool &alarmBase, bool &buzzerDron, bool &rthCommand)",
+      "pythonFn": "procesar_veldron",
+      "pythonSampleLine": "mq2=480,mq135=520,bat=22.0,bt=1,rth=1,alarm=1",
+      "pythonExpectedCheck": "accion=='RTH_EMERGENCIA' and gas_peligroso==True",
+      "sensors": [
+        "Gas inflamable MQ-2 (ppm)",
+        "Calidad aire / tóxicos MQ-135 (ppm)",
+        "Batería dron (%)",
+        "Enlace Bluetooth a estación segura"
+      ],
+      "actuators": [
+        "Modo vuelo (0=STANDBY, 1=PATRULLA, 2=HOVER_MUESTREO, 3=RTH_SEGURO)",
+        "Alarma en estación base",
+        "Buzzer local",
+        "Comando RTH (Return to Home)"
+      ],
+      "svgScene": "Vista aérea de dron sobre zona industrial con pluma de gas creciente, barra de batería, enlace Bluetooth punteado y base segura.",
+      "sliders": [
+        {
+          "id": "plumeIntensity",
+          "label": "Concentración de pluma de gas",
+          "min": 0.4,
+          "max": 1.8,
+          "step": 0.1,
+          "value": 1.1,
+          "unit": "×"
+        },
+        {
+          "id": "windDrift",
+          "label": "Descarga de batería extra",
+          "min": 0.8,
+          "max": 1.6,
+          "step": 0.1,
+          "value": 1.0,
+          "unit": "×"
+        }
+      ],
+      "physicsModel": "Trayectoria de inspección 2D determinista que atraviesa pluma gaussiana de MQ-2/MQ-135 con descarga realista de batería y breve pérdida de enlace BLE.",
+      "faultScenario": "Falla sensor gas o pérdida BLE + batería baja (<25 %): ejecutar RTH obligatorio (flightMode=3, rthCommand=true) y alarma base.",
+      "criteria": [
+        "compiles",
+        "toxic_gas_detect",
+        "low_bat_rth",
+        "link_loss_safe",
+        "fault_rth",
+        "py_parse"
+      ],
+      "eticaYLimites": "Plan ADD (antes, durante y después): prohibido sobrevolar personas; un dron con motores no certificados no debe entrar a atmósferas explosivas reales (ATEX).",
+      "imagenes": [
+        {
+          "archivo": "iot_cp08_cp08_img01_arquitectura_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp08_cp08_img01_arquitectura_01.png",
+          "tipo": "diagrama",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "737aa79e89f3",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp08_cp08_img02_flujo_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp08_cp08_img02_flujo_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "22d342a75c69",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp08_cp08_img03_ruta_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp08_cp08_img03_ruta_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "2efcf6722527",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp08_cp08_img04_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp08_cp08_img04_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 927,
+          "alto": 1200,
+          "sha1": "709b3acc5e04",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp08_cp08_img05_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp08_cp08_img05_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 927,
+          "alto": 1200,
+          "sha1": "1fe14b7e146a",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp08_cp08_img06_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp08_cp08_img06_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 927,
+          "alto": 1200,
+          "sha1": "cd877b2c7ce6",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp08_cp08_img07_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp08_cp08_img07_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 927,
+          "alto": 1200,
+          "sha1": "d6f41f35750b",
+          "confianza": "B"
+        }
+      ]
+    },
+    {
+      "id": "CP-09",
+      "practiceId": "cp09",
+      "slug": "aqua-sense",
+      "nombre": "Aqua-sense",
+      "origen": "MIXTO",
+      "anio": "2026",
+      "nivel": "IOT_CONECTADO",
+      "dificultad": 3,
+      "horas": "10–12 h (6 sesiones)",
+      "modulos": [
+        "AGRO",
+        "SENS",
+        "MCU",
+        "CONECT",
+        "DATOS"
+      ],
+      "confianza": "B",
+      "resumen": "Dispositivo flotante con sensores de calidad de agua e inteligencia artificial para estanques acuícolas: mide oxígeno disuelto, pH y temperatura, añade variables ambientales, integra Arduino (adquisición) + ESP32 (HMI) y ofrece interfaz táctil local y plataforma web por Wi-Fi/Bluetooth.",
+      "wikiAnchor": "f46",
+      "sourceCitation": "[F109·p01]",
+      "recommendedBoard": "uno",
+      "hardwareRealNote": "Real: Arduino (adquisición) + ESP32 (HMI táctil y Wi-Fi/BLE), MIXTO 2026. Mapea directamente al nodo de adquisición AVR Uno/Mega + parseo Python.",
+      "domain": "AGRO_AGUA",
+      "simFile": "IoT/sims/cp09-aqua-sense.js",
+      "arduinoFn": "controlAquaSense",
+      "arduinoSignature": "void controlAquaSense(float doMgL, float phAgua, float tempAguaC, float h1, float h2, float h3, bool faultSensor, bool &aireadorOn, bool &valvRecirc, bool &bombaB1, bool &alarm)",
+      "pythonFn": "analizar_aquasense",
+      "pythonSampleLine": "do=3.4,ph=8.9,temp=29.8,h1=62,h2=50,h3=48,aireador=1,alarm=1",
+      "pythonExpectedCheck": "aireacion_urgente==True and alerta_calidad==True",
+      "sensors": [
+        "Oxígeno disuelto DO (mg/L)",
+        "pH del agua",
+        "Temperatura agua (°C)",
+        "Niveles T1/T2/T3 (conexión con 3Tanques.ino)"
+      ],
+      "actuators": [
+        "Aireador superficial",
+        "Válvula de recirculación",
+        "Bomba B1 (reposición)",
+        "Alarma de calidad/nivel"
+      ],
+      "svgScene": "Estanque acuícola con boya flotante Aqua-sense, medidores DO/pH/T° y sistema acoplado de aireación y reposición hídrica.",
+      "sliders": [
+        {
+          "id": "bioLoad",
+          "label": "Demanda biológica (caída DO)",
+          "min": 0.5,
+          "max": 1.8,
+          "step": 0.1,
+          "value": 1.1,
+          "unit": "×"
+        },
+        {
+          "id": "heatWave",
+          "label": "Calentamiento solar",
+          "min": 0.6,
+          "max": 1.5,
+          "step": 0.1,
+          "value": 1.0,
+          "unit": "×"
+        }
+      ],
+      "physicsModel": "Acoplamiento simplificado solubilidad O2-temperatura (a mayor temp menor DO de saturación), consumo biológico determinista, histéresis de aireador (DO<5.0 ON / >=7.0 OFF) y resguardo de nivel.",
+      "faultScenario": "Deriva/falla de sonda DO o pH (pasos 86–104): activar aireador en modo seguro de supervivencia (aireadorOn=true), bloquear bombaB1 si nivel desconocido y alarm=true.",
+      "criteria": [
+        "compiles",
+        "do_aeration",
+        "ph_alarm",
+        "temp_compensation",
+        "fault_safe",
+        "py_parse"
+      ],
+      "eticaYLimites": "Calibración periódica de sondas DO/pH indispensable; no mezclar con agua salina sin compensación de salinidad.",
+      "imagenes": [
+        {
+          "archivo": "iot_cp09_cp09_img01_arquitectura_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp09_cp09_img01_arquitectura_01.png",
+          "tipo": "diagrama",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "5694cdd08800",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp09_cp09_img02_flujo_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp09_cp09_img02_flujo_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "9da7551c537b",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp09_cp09_img03_ruta_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp09_cp09_img03_ruta_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "ff2ed5366ee5",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp09_cp09_img04_fuente_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp09_cp09_img04_fuente_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1029,
+          "alto": 618,
+          "sha1": "c4e0a60dbce6",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp09_cp09_img05_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp09_cp09_img05_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 780,
+          "alto": 468,
+          "sha1": "5f137d37a091",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp09_cp09_img06_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp09_cp09_img06_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 780,
+          "alto": 391,
+          "sha1": "16020dae583c",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp09_cp09_img07_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp09_cp09_img07_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 780,
+          "alto": 263,
+          "sha1": "41e0725805a9",
+          "confianza": "B"
+        }
+      ]
+    },
+    {
+      "id": "CP-10",
+      "practiceId": "cp10",
+      "slug": "ictiomind",
+      "nombre": "IctioMind",
+      "origen": "CONCURSO",
+      "anio": "2026",
+      "nivel": "IOT_CONECTADO",
+      "dificultad": 3,
+      "horas": "10–12 h (6 sesiones)",
+      "modulos": [
+        "AGRO",
+        "SENS",
+        "CONECT",
+        "DATOS",
+        "NEGOCIO"
+      ],
+      "confianza": "B",
+      "resumen": "Ecosistema IoT con «Cerebro Predictivo» que monitorea variables fisicoquímicas y meteorológicas para anticipar crisis biológicas en acuicultura. Combina nodos de captación con sensores sumergibles (temperatura, pH, oxígeno disuelto), clima externo vía API, un motor de reglas y una base de datos biológica para ajustar rangos por especie.",
+      "wikiAnchor": "f45",
+      "sourceCitation": "[F110·p01]",
+      "recommendedBoard": "mega",
+      "hardwareRealNote": "Ecosistema IoT con «Cerebro Predictivo» y base biológica por especie (2026, IOT_CONECTADO). El motor de reglas determinista por especie corre en AVR Mega y se complementa con pronóstico Python.",
+      "domain": "AGRO_AGUA",
+      "simFile": "IoT/sims/cp10-ictiomind.js",
+      "arduinoFn": "evaluarIctioMind",
+      "arduinoSignature": "void evaluarIctioMind(int speciesId, float doMgL, float phAgua, float tempC, float rainMmH, float dDoDt, bool faultSensor, int &riskScore, bool &aeratorBoost, bool &holdFeeding, bool &alarm)",
+      "pythonFn": "predecir_crisis_ictio",
+      "pythonSampleLine": "especie=1,do=4.3,ph=6.3,temp=31.0,rain=18.0,dDoDt=-0.35,risk=82",
+      "pythonExpectedCheck": "crisis_probable==True and suspender_alimento==True",
+      "sensors": [
+        "Especie (0=Tilapia, 1=Trucha, 2=Camarón)",
+        "DO (mg/L)",
+        "pH",
+        "Temperatura (°C)",
+        "Lluvia API externa (mm/h)",
+        "Pendiente dDO/dt"
+      ],
+      "actuators": [
+        "Índice de riesgo predictivo (0–100)",
+        "Aireación intensiva",
+        "Suspender alimentación",
+        "Alerta preventiva"
+      ],
+      "svgScene": "Estanque + nube meteorológica (lluvia externa) + tabla de rangos biológicos por especie + medidor predictivo de tendencia dDO/dt.",
+      "sliders": [
+        {
+          "id": "speciesId",
+          "label": "Especie (0=Til, 1=Tru, 2=Cam)",
+          "min": 0,
+          "max": 2,
+          "step": 1,
+          "value": 1,
+          "unit": ""
+        },
+        {
+          "id": "stormFactor",
+          "label": "Intensidad tormenta API",
+          "min": 0,
+          "max": 1.8,
+          "step": 0.2,
+          "value": 1.0,
+          "unit": "×"
+        }
+      ],
+      "physicsModel": "Modelo determinista por especie (trucha exige T más baja y DO más alto que tilapia) + frente meteorológico con caída de presión/DO y derivada suavizada dDO/dt.",
+      "faultScenario": "Pérdida de sonda sumergible o API clima caída (pasos 80–96): operar con rangos conservadores por especie, aeratorBoost=true y alarm=true.",
+      "criteria": [
+        "compiles",
+        "species_bounds",
+        "trend_prediction",
+        "feed_hold_safety",
+        "fault_safe",
+        "py_parse"
+      ],
+      "eticaYLimites": "Un motor de reglas determinista y auditable debe respaldar cualquier predicción de IA antes de accionar bombas o suspender alimentación masiva.",
+      "imagenes": [
+        {
+          "archivo": "iot_cp10_cp10_img01_arquitectura_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp10_cp10_img01_arquitectura_01.png",
+          "tipo": "diagrama",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "024c14ad95aa",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp10_cp10_img02_flujo_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp10_cp10_img02_flujo_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "ab42201f3b23",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp10_cp10_img03_ruta_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp10_cp10_img03_ruta_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "e10db1e732bc",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp10_cp10_img04_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp10_cp10_img04_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 901,
+          "alto": 1200,
+          "sha1": "d60cb6fb88bf",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp10_cp10_img05_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp10_cp10_img05_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1200,
+          "alto": 1200,
+          "sha1": "5c3a63b7b50a",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp10_cp10_img07_fuente_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp10_cp10_img07_fuente_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1029,
+          "alto": 618,
+          "sha1": "3809e7c2fe67",
+          "confianza": "B"
+        }
+      ]
+    },
+    {
+      "id": "CP-11",
+      "practiceId": "cp11",
+      "slug": "sigri",
+      "nombre": "SIGRI",
+      "origen": "CONCURSO",
+      "anio": "2026",
+      "nivel": "IOT_CONECTADO",
+      "dificultad": 3,
+      "horas": "10–12 h (6 sesiones)",
+      "modulos": [
+        "SENS",
+        "MCU",
+        "CONECT",
+        "DATOS",
+        "ETICA"
+      ],
+      "confianza": "B",
+      "resumen": "Sistema de Gestión de Riesgos de Incendios (SIGRI): red de nodos inteligentes con sensores de temperatura, humedad y humo/gases, módulo de comunicación y plataforma digital (app móvil y web) que genera alertas tempranas tipo semáforo y guarda historial.",
+      "wikiAnchor": "f50",
+      "sourceCitation": "[F111·p01]",
+      "recommendedBoard": "mega",
+      "hardwareRealNote": "Red de nodos SIGRI (2026, IOT_CONECTADO) con alertas tipo semáforo y plataforma digital. Simula 3 nodos zonales con consenso anti-falsa alarma en Mega + Python.",
+      "domain": "SEGURIDAD",
+      "simFile": "IoT/sims/cp11-sigri.js",
+      "arduinoFn": "evaluarSigri",
+      "arduinoSignature": "void evaluarSigri(float tempZ1, float tempZ2, float humZ1, float smokePpm, bool node2Fault, int &trafficLight, bool &sirenOn, bool &sprinklerArm, bool &logEvent)",
+      "pythonFn": "procesar_sigri",
+      "pythonSampleLine": "temp1=62.0,temp2=48.0,hum=18.0,smoke=540,semaforo=2,sirena=1",
+      "pythonExpectedCheck": "semaforo=='ROJO' and activar_evacuacion==True",
+      "sensors": [
+        "Temperatura zona 1 y 2 (°C)",
+        "Humedad relativa (%)",
+        "Humo/gases (ppm)",
+        "Estado salud nodo 2"
+      ],
+      "actuators": [
+        "Semáforo (0=VERDE, 1=ÁMBAR, 2=ROJO)",
+        "Sirena de alerta",
+        "Armado de supresión",
+        "Registro de historial"
+      ],
+      "svgScene": "Mapa de 3 zonas forestales/edificio con nodos inalámbricos, humo propagándose, semáforo VERDE/ÁMBAR/ROJO y sirena.",
+      "sliders": [
+        {
+          "id": "fireSpread",
+          "label": "Tasa de ignición / humo",
+          "min": 0.4,
+          "max": 1.8,
+          "step": 0.1,
+          "value": 1.2,
+          "unit": "×"
+        },
+        {
+          "id": "dryness",
+          "label": "Sequedad ambiental",
+          "min": 0.5,
+          "max": 1.6,
+          "step": 0.1,
+          "value": 1.1,
+          "unit": "×"
+        }
+      ],
+      "physicsModel": "Difusión determinista de temperatura y humo entre zonas bajo baja humedad; transición con histéresis VERDE→ÁMBAR→ROJO (evita oscilación del semáforo).",
+      "faultScenario": "Caída de nodo 2 (node2Fault=true, pasos 84–100): nunca mostrar VERDE silencioso; elevar al menos a ÁMBAR (tráfico=1) + logEvent=true.",
+      "criteria": [
+        "compiles",
+        "amber_prealarm",
+        "red_alarm_fire",
+        "no_flicker_hysteresis",
+        "fault_amber_safe",
+        "py_parse"
+      ],
+      "eticaYLimites": "No reemplaza alarmas contra incendio certificadas (NOM-002-STPS / NFPA); todo nodo caído debe alertar pérdida de cobertura.",
+      "imagenes": [
+        {
+          "archivo": "iot_cp11_cp11_img01_arquitectura_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp11_cp11_img01_arquitectura_01.png",
+          "tipo": "diagrama",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "e1270254c318",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp11_cp11_img02_flujo_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp11_cp11_img02_flujo_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "1346aee55c63",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp11_cp11_img03_ruta_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp11_cp11_img03_ruta_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "54d0e5cad48d",
+          "confianza": "B"
+        }
+      ]
+    },
+    {
+      "id": "CP-12",
+      "practiceId": "cp12",
+      "slug": "access",
+      "nombre": "Access",
+      "origen": "CONCURSO",
+      "anio": "2026",
+      "nivel": "IOT_CONECTADO",
+      "dificultad": 2,
+      "horas": "8–10 h (5 sesiones)",
+      "modulos": [
+        "SENS",
+        "MCU",
+        "DATOS",
+        "NEGOCIO",
+        "ETICA"
+      ],
+      "confianza": "B",
+      "resumen": "Kiosko inteligente que automatiza el registro de usuarios mediante sensores infrarrojos; un Arduino Mega o ESP32 gestiona la lógica de entrada y un backend en Python administra la base de datos, analíticas de flujo y sincronización con servidores en la nube.",
+      "wikiAnchor": "f45",
+      "sourceCitation": "[F112·p01]",
+      "recommendedBoard": "mega",
+      "hardwareRealNote": "Real: Arduino Mega o ESP32 + sensores IR + backend Python (2026, IOT_CONECTADO). Coincide de forma nativa con arduino-cli mega + python3 -I.",
+      "domain": "DOMOTICA_ACCESO",
+      "simFile": "IoT/sims/cp12-access.js",
+      "arduinoFn": "controlKioskoAccess",
+      "arduinoSignature": "void controlKioskoAccess(bool irEntry, bool irExit, int capacityMax, bool faultSensor, int &occupancy, bool &gateLock, bool &capacityFull, bool &alarm, bool &logEntry)",
+      "pythonFn": "registrar_flujo_access",
+      "pythonSampleLine": "evento=ENTRADA,occupancy=40,max=40,full=1,fault=0",
+      "pythonExpectedCheck": "permitir_acceso==False and pii_enmascarada==True",
+      "sensors": [
+        "Sensor IR entrada (flanco)",
+        "Sensor IR salida (flanco)",
+        "Capacidad máxima del recinto"
+      ],
+      "actuators": [
+        "Contador de ocupación (≥0, ≤capacidad)",
+        "Cerradura/torniquete (gateLock)",
+        "Indicador lleno",
+        "Registro de flujo anonimizado"
+      ],
+      "svgScene": "Kiosko inteligente con doble haz IR animado (detección de flanco/anti-rebote), torniquete, contador de aforo y cola de usuarios.",
+      "sliders": [
+        {
+          "id": "arrivalRate",
+          "label": "Flujo de llegada",
+          "min": 0.4,
+          "max": 1.8,
+          "step": 0.2,
+          "value": 1.0,
+          "unit": "×"
+        },
+        {
+          "id": "capMax",
+          "label": "Aforo máximo",
+          "min": 10,
+          "max": 60,
+          "step": 5,
+          "value": 25,
+          "unit": "pax"
+        }
+      ],
+      "physicsModel": "Secuencia determinista de pulsos IR de entrada/salida (incluyendo rebotes y ráfaga de saturación); requiere detección por flanco ascendente y saturación >= 0.",
+      "faultScenario": "Haz IR bloqueado/saboteado (pasos 88–104): congelar conteo (no desbordar ni contar fantasmas), bloquear puerta en modo seguro y alarm=true.",
+      "criteria": [
+        "compiles",
+        "edge_debounce",
+        "no_negative_count",
+        "capacity_lock",
+        "fault_safe",
+        "py_parse"
+      ],
+      "eticaYLimites": "Privacidad: registrar conteos y tokens opacos en backend Python; evitar guardar biometría o nombres en claro. Definir salida de emergencia fail-safe (liberación sin energía).",
+      "imagenes": [
+        {
+          "archivo": "iot_cp12_cp12_img01_arquitectura_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp12_cp12_img01_arquitectura_01.png",
+          "tipo": "diagrama",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "276eb28dfc33",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp12_cp12_img02_flujo_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp12_cp12_img02_flujo_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "8c73babd8662",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp12_cp12_img03_ruta_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp12_cp12_img03_ruta_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "beef060b4e31",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp12_cp12_img04_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp12_cp12_img04_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 900,
+          "alto": 1200,
+          "sha1": "11662b4bf374",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp12_cp12_img05_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp12_cp12_img05_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1200,
+          "alto": 670,
+          "sha1": "5f0cecde6b47",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp12_cp12_img06_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp12_cp12_img06_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1200,
+          "alto": 670,
+          "sha1": "d5531046a4a7",
+          "confianza": "B"
+        }
+      ]
+    },
+    {
+      "id": "CP-13",
+      "practiceId": "cp13",
+      "slug": "bicipremium",
+      "nombre": "BiciPremium",
+      "origen": "CONCURSO",
+      "anio": "2025",
+      "nivel": "EMBEBIDO_SIN_CONEXION",
+      "dificultad": 2,
+      "horas": "6–8 h (5 sesiones)",
+      "modulos": [
+        "SENS",
+        "MCU",
+        "WEAR",
+        "ETICA"
+      ],
+      "confianza": "B",
+      "resumen": "Bicicleta inteligente con luces LED, sensores de presión y velocímetro integrados: un ESP32 gestiona luces y modos de parpadeo, un sensor de efecto Hall y un imán miden la velocidad, y el velocímetro muestra datos de rendimiento en tiempo real.",
+      "wikiAnchor": "f47",
+      "sourceCitation": "[F113·p01]",
+      "recommendedBoard": "nano",
+      "hardwareRealNote": "EMBEBIDO_SIN_CONEXION (2025): ESP32 con luces LED, sensor de presión y efecto Hall. Lógica compilable en Nano AVR; reto didáctico opcional: añadir telemetría BLE/WiFi.",
+      "domain": "WEARABLE_MOV",
+      "simFile": "IoT/sims/cp13-bicipremium.js",
+      "arduinoFn": "controlBiciPremium",
+      "arduinoSignature": "void controlBiciPremium(int hallPulses, float dtSec, float wheelCircM, float pressurePsi, float ambientLux, bool faultHall, float &speedKmh, int &ledMode, bool &brakeLight, bool &lowPressureWarn)",
+      "pythonFn": "resumen_bicipremium",
+      "pythonSampleLine": "speed=24.5,psi=32.0,lux=120,mode=2,warn_psi=1",
+      "pythonExpectedCheck": "alerta_presion==True and modo_luz=='ALTA'",
+      "sensors": [
+        "Pulsos de sensor efecto Hall",
+        "Circunferencia de rueda (m)",
+        "Presión de neumático (psi)",
+        "Luz ambiental (lx)"
+      ],
+      "actuators": [
+        "Velocímetro (km/h)",
+        "Modo LED (0=OFF, 1=DIURNO_PARPADEO, 2=NOCTURNO_FIJO)",
+        "Luz de freno (desaceleración)",
+        "Alerta baja presión"
+      ],
+      "svgScene": "Bicicleta inteligente con rueda giratoria e imán Hall, faro LED dinámico, luz trasera de freno y manómetro digital de neumático.",
+      "sliders": [
+        {
+          "id": "cadence",
+          "label": "Velocidad de pedaleo",
+          "min": 0.4,
+          "max": 1.6,
+          "step": 0.1,
+          "value": 1.0,
+          "unit": "×"
+        },
+        {
+          "id": "tireLeak",
+          "label": "Fuga de presión simulada",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "value": 1,
+          "unit": ""
+        }
+      ],
+      "physicsModel": "Cinética de rueda determinista (pulsos Hall por paso dt=0.25 s), desaceleración súbita para activar luz de freno y caída gradual de presión de neumático.",
+      "faultScenario": "Falla de sensor Hall (sin pulsos válidos con flag faultHall=true, pasos 85–100): speedKmh=0 sin NaN/Inf, mantener luz de seguridad activa (ledMode>=1).",
+      "criteria": [
+        "compiles",
+        "hall_speed_calc",
+        "night_led_mode",
+        "brake_detection",
+        "low_pressure_warn",
+        "py_parse"
+      ],
+      "eticaYLimites": "Seguridad vial: el sistema de luces debe permanecer encendido si falla el sensor Hall. Caso EMBEBIDO_SIN_CONEXION: el reto avanzado agrega BLE.",
+      "imagenes": [
+        {
+          "archivo": "iot_cp13_cp13_img01_arquitectura_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp13_cp13_img01_arquitectura_01.png",
+          "tipo": "diagrama",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "9e91803cd9a0",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp13_cp13_img02_flujo_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp13_cp13_img02_flujo_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "bb382c8c42f6",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp13_cp13_img03_ruta_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp13_cp13_img03_ruta_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "aa1af6d5a5c0",
+          "confianza": "B"
+        }
+      ]
+    },
+    {
+      "id": "CP-14",
+      "practiceId": "cp14",
+      "slug": "cyclotime",
+      "nombre": "CycloTime",
+      "origen": "CONCURSO",
+      "anio": "2025",
+      "nivel": "EMBEBIDO_SIN_CONEXION",
+      "dificultad": 1,
+      "horas": "4–6 h (4 sesiones)",
+      "modulos": [
+        "SENS",
+        "MCU",
+        "WEAR"
+      ],
+      "confianza": "B",
+      "resumen": "Gadget compacto para bicicleta: un ESP32 con sensor magnético de odómetro y pantalla LCD calcula velocidad, kilómetros recorridos y calorías aproximadas, sin depender de un smartphone.",
+      "wikiAnchor": "f47",
+      "sourceCitation": "[F114·p01]",
+      "recommendedBoard": "nano",
+      "hardwareRealNote": "EMBEBIDO_SIN_CONEXION (2025): ESP32 con sensor magnético de odómetro y LCD, sin smartphone. Lógica de odómetro/calorías compilable en Nano AVR.",
+      "domain": "WEARABLE_MOV",
+      "simFile": "IoT/sims/cp14-cyclotime.js",
+      "arduinoFn": "actualizarCycloTime",
+      "arduinoSignature": "void actualizarCycloTime(int magPulses, float wheelCircM, float dtSec, float riderKg, bool resetTrip, bool faultSensor, float &speedKmh, float &distKm, float &kcalTotal, bool &sensorError)",
+      "pythonFn": "exportar_cyclotime",
+      "pythonSampleLine": "speed=21.2,dist=14.6,kcal=382.0,err=0",
+      "pythonExpectedCheck": "distancia_valida==True and kcal_estimada>0",
+      "sensors": [
+        "Pulsos magnéticos de odómetro",
+        "Circunferencia rueda (m)",
+        "Masa ciclista (kg)",
+        "Botón reset"
+      ],
+      "actuators": [
+        "Pantalla LCD simulada: velocidad (km/h)",
+        "Distancia acumulada (km)",
+        "Calorías estimadas (kcal)",
+        "Indicador error de sensor"
+      ],
+      "svgScene": "Ciclocomputador compacto con pantalla LCD 16x2 monocroma/retroiluminada, rueda con imán y gráfica de distancia/kcal.",
+      "sliders": [
+        {
+          "id": "riderKg",
+          "label": "Masa del ciclista",
+          "min": 45,
+          "max": 120,
+          "step": 5,
+          "value": 70,
+          "unit": "kg"
+        },
+        {
+          "id": "wheelM",
+          "label": "Perímetro rueda",
+          "min": 1.8,
+          "max": 2.3,
+          "step": 0.05,
+          "value": 2.1,
+          "unit": "m"
+        }
+      ],
+      "physicsModel": "Integración discreta de distancia ds = pulsos * wheelCircM / 1000, velocidad v = (ds / dt) * 3600, estimación metabólica MET determinista proporcional a velocidad y masa.",
+      "faultScenario": "Rebote/ruido extremo magnético o faultSensor=true (pasos 80–96): ignorar pulsos espurios, conservar distKm previo (sin salto irreal) y activar sensorError=true.",
+      "criteria": [
+        "compiles",
+        "distance_integration",
+        "speed_accuracy",
+        "kcal_monotonic",
+        "fault_freeze_trip",
+        "py_parse"
+      ],
+      "eticaYLimites": "Calorías son aproximación educativa (no clínica). Caso EMBEBIDO_SIN_CONEXION: el reto Nivel 3 añade exportación BLE/CSV.",
+      "imagenes": [
+        {
+          "archivo": "iot_cp14_cp14_img01_arquitectura_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp14_cp14_img01_arquitectura_01.png",
+          "tipo": "diagrama",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "c4e8e223bbc1",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp14_cp14_img02_flujo_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp14_cp14_img02_flujo_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "6b86689d1693",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp14_cp14_img03_ruta_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp14_cp14_img03_ruta_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "ffaecfd47dce",
+          "confianza": "B"
+        }
+      ]
+    },
+    {
+      "id": "CP-15",
+      "practiceId": "cp15",
+      "slug": "bambu-tecnohouse",
+      "nombre": "Bambú Casa Inteligente (TecnoHouse)",
+      "origen": "RESIDENCIA_TESIS",
+      "anio": "s.f. (código con fechas ≈2015–2020)",
+      "nivel": "IOT_CONECTADO",
+      "dificultad": 3,
+      "horas": "10–12 h (6 sesiones)",
+      "modulos": [
+        "SENS",
+        "MCU",
+        "CONECT",
+        "DATOS",
+        "DOMOTICA"
+      ],
+      "confianza": "B",
+      "resumen": "Sistema de casa inteligente (TecnoHouse / Bambú) documentado en código y base de datos: Arduino Mega/Uno/Nano con radios RF24 2.4 GHz, sensores ultrasónicos (contador de personas con filtro de Kalman), GPS, reloj en tiempo real, pantalla TFT, microSD, I2C, control de motores por puente H y una interfaz de escritorio en C# conectada a MySQL.",
+      "wikiAnchor": "f49",
+      "sourceCitation": "[F115·p01]",
+      "recommendedBoard": "mega",
+      "hardwareRealNote": "RESIDENCIA_TESIS (≈2015–2020) IOT_CONECTADO: Arduino Mega/Uno/Nano + RF24 2.4 GHz + ultrasónicos (Kalman) + GPS/RTC/TFT/SD/I2C + puente H + C#/MySQL. AVR Mega nativo (RF24 abstraído en struct).",
+      "domain": "DOMOTICA",
+      "simFile": "IoT/sims/cp15-bambu-tecnohouse.js",
+      "arduinoFn": "controlNodoBambu",
+      "arduinoSignature": "void controlNodoBambu(float rawDistCm, float prevEstCm, float ambientLux, bool rfOk, bool nightSchedule, float &kalmanDistCm, int &peopleCount, int &hBridgeDir, bool &lightOn, bool &rfRetry)",
+      "pythonFn": "procesar_bambu_mysql",
+      "pythonSampleLine": "dist=64.2,people=4,light=1,hbridge=0,rf=0,retry=1",
+      "pythonExpectedCheck": "reintento_rf==True and aforo_valido==True",
+      "sensors": [
+        "Distancia ultrasónica cruda con ruido (cm)",
+        "Luz ambiente (lx)",
+        "Estado radio RF24",
+        "Horario nocturno RTC"
+      ],
+      "actuators": [
+        "Filtro de Kalman 1D (dist estimada)",
+        "Contador de personas",
+        "Puente H (persiana/puerta: -1/0/+1)",
+        "Iluminación domótica",
+        "Bandera reintento RF24"
+      ],
+      "svgScene": "Planta arquitectónica de casa inteligente con 2 habitaciones, nodo maestro Mega, enlace RF24 a nodo esclavo, puente H persiana y filtro Kalman en vivo.",
+      "sliders": [
+        {
+          "id": "sensorNoise",
+          "label": "Ruido ultrasónico",
+          "min": 0,
+          "max": 25,
+          "step": 2,
+          "value": 10,
+          "unit": "cm"
+        },
+        {
+          "id": "rfDropPct",
+          "label": "Pérdida de paquetes RF24",
+          "min": 0,
+          "max": 50,
+          "step": 10,
+          "value": 20,
+          "unit": "%"
+        }
+      ],
+      "physicsModel": "Filtro Kalman 1D escalar determinista sobre distancia ultrasónica ruidosa (mulberry32), cruce por umbral para conteo, control de iluminación por lux/horario y pérdida RF24 programada.",
+      "faultScenario": "Pérdida sostenida de radio RF24 (pasos 70–95): activar rfRetry=true y mantener operación local segura de luz y puente H detenido (hBridgeDir=0).",
+      "criteria": [
+        "compiles",
+        "kalman_smoothing",
+        "people_count",
+        "rf_retry_local_mode",
+        "hbridge_safe",
+        "py_parse"
+      ],
+      "eticaYLimites": "Reconstrucción histórica desde código y SQL (sin memoria completa, confianza B). Nunca incrustar credenciales MySQL en firmware ni clientes de escritorio.",
+      "imagenes": [
+        {
+          "archivo": "iot_cp15_cp15_img01_arquitectura_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp15_cp15_img01_arquitectura_01.png",
+          "tipo": "diagrama",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "358c5a9cbdf4",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp15_cp15_img02_flujo_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp15_cp15_img02_flujo_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "24b00f06c05d",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp15_cp15_img03_ruta_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp15_cp15_img03_ruta_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "956e8e9adf70",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp15_cp15_img04_fuente_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp15_cp15_img04_fuente_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1168,
+          "alto": 1000,
+          "sha1": "003c2f0903bf",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp15_cp15_img05_fuente_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp15_cp15_img05_fuente_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 961,
+          "alto": 680,
+          "sha1": "b8e09e442d13",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp15_cp15_img06_fuente_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp15_cp15_img06_fuente_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 484,
+          "alto": 295,
+          "sha1": "4c5da6e763a8",
+          "confianza": "B"
+        }
+      ]
+    },
+    {
+      "id": "CP-16",
+      "practiceId": "cp16",
+      "slug": "incubadora-iotec",
+      "nombre": "Incubadora IoTec (bandeja automatizada)",
+      "origen": "RESIDENCIA_TESIS",
+      "anio": "2026 (protocolo con antecedentes 2019)",
+      "nivel": "EMBEBIDO_SIN_CONEXION",
+      "dificultad": 3,
+      "horas": "10–12 h (6 sesiones)",
+      "modulos": [
+        "SENS",
+        "MCU",
+        "AGRO",
+        "NEGOCIO"
+      ],
+      "confianza": "A",
+      "resumen": "Diseño 3D e implementación de una bandeja automatizada de volteo y nacimiento para la incubadora IoTec: modelado en SolidWorks, fabricación y verificación funcional; la configuración actual usa un controlador STC-3028, accionamiento de volteo e instrumentación comercial independiente. La arquitectura previa con DHT22, MQ135, MPU6050, LDR y ESP32 no está establecida en el prototipo reportado.",
+      "wikiAnchor": "f43",
+      "sourceCitation": "[F116·p01]",
+      "recommendedBoard": "uno",
+      "hardwareRealNote": "RESIDENCIA_TESIS 2026 EMBEBIDO_SIN_CONEXION (confianza A): bandeja automatizada real usa STC-3028 comercial e instrumentación independiente. Arquitectura previa (ESP32/DHT22/MQ135/MPU6050) NO está establecida en el prototipo reportado.",
+      "domain": "AGRO_MEC",
+      "simFile": "IoT/sims/cp16-incubadora-iotec.js",
+      "arduinoFn": "controlBandejaIoTec",
+      "arduinoSignature": "void controlBandejaIoTec(float angleDeg, float targetDeg, float stcTempC, bool limitLeft, bool limitRight, bool motorStall, int &motorDir, bool &heaterRelay, bool &faultStop, bool &cycleDone)",
+      "pythonFn": "auditar_iotec",
+      "pythonSampleLine": "angle=44.8,target=45.0,temp=37.6,stall=0,fault=0",
+      "pythonExpectedCheck": "en_tolerancia==True and fallo_mecanico==False",
+      "sensors": [
+        "Ángulo bandeja (°)",
+        "Ángulo objetivo (±45°)",
+        "Temperatura controlador STC-3028 (°C)",
+        "Finales de carrera izq/der",
+        "Atasco motor (stall)"
+      ],
+      "actuators": [
+        "Dirección motor volteo (-1/0/+1)",
+        "Relé térmico (interlock STC)",
+        "Paro de falla mecánica",
+        "Bandera ciclo completado"
+      ],
+      "svgScene": "Corte lateral CAD de bandeja de volteo IoTec con oscilación ±45°, finales de carrera izq/der, motorreductor y controlador STC-3028.",
+      "sliders": [
+        {
+          "id": "targetDeg",
+          "label": "Ángulo objetivo",
+          "min": 25,
+          "max": 45,
+          "step": 5,
+          "value": 45,
+          "unit": "°"
+        },
+        {
+          "id": "loadFactor",
+          "label": "Inercia de carga huevos",
+          "min": 0.6,
+          "max": 1.4,
+          "step": 0.2,
+          "value": 1.0,
+          "unit": "×"
+        }
+      ],
+      "physicsModel": "Cinemática rotacional de 1 GDL con histéresis de posición (±1.5°), finales de carrera físicos y ciclo periódico de volteo + control térmico tipo STC-3028.",
+      "faultScenario": "Atasco mecánico (motorStall=true, pasos 75–92) o ambos finales de carrera activos simultáneamente: detener motorDir=0 inmediatamente, apagar heaterRelay si sobretemperatura y faultStop=true.",
+      "criteria": [
+        "compiles",
+        "tilt_reaches_target",
+        "limit_switch_protection",
+        "stc_thermal_band",
+        "stall_fault_stop",
+        "py_parse"
+      ],
+      "eticaYLimites": "Transparencia de evidencia (confianza A): separar claramente la bandeja actual con STC-3028 de la arquitectura previa propuesta con ESP32/MPU6050.",
+      "imagenes": [
+        {
+          "archivo": "iot_cp16_cp16_img01_arquitectura_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp16_cp16_img01_arquitectura_01.png",
+          "tipo": "diagrama",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "5ce254ff7cfc",
+          "confianza": "A"
+        },
+        {
+          "archivo": "iot_cp16_cp16_img02_flujo_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp16_cp16_img02_flujo_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "fb536735879b",
+          "confianza": "A"
+        },
+        {
+          "archivo": "iot_cp16_cp16_img03_ruta_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp16_cp16_img03_ruta_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "460a9240b502",
+          "confianza": "A"
+        },
+        {
+          "archivo": "iot_cp16_cp16_img04_fuente_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp16_cp16_img04_fuente_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1200,
+          "alto": 1600,
+          "sha1": "b45cf9a4ef0d",
+          "confianza": "A"
+        },
+        {
+          "archivo": "iot_cp16_cp16_img05_fuente_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp16_cp16_img05_fuente_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1200,
+          "alto": 1600,
+          "sha1": "c467aeebdc02",
+          "confianza": "A"
+        },
+        {
+          "archivo": "iot_cp16_cp16_img06_fuente_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp16_cp16_img06_fuente_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1600,
+          "alto": 1200,
+          "sha1": "12caf0a9a284",
+          "confianza": "A"
+        },
+        {
+          "archivo": "iot_cp16_cp16_img07_fuente_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp16_cp16_img07_fuente_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1200,
+          "alto": 1600,
+          "sha1": "e8cf085207d0",
+          "confianza": "A"
+        }
+      ]
+    },
+    {
+      "id": "CP-17",
+      "practiceId": "cp17",
+      "slug": "contador-biblioteca",
+      "nombre": "Contador de personas de biblioteca",
+      "origen": "RESIDENCIA_TESIS",
+      "anio": "2016–2017",
+      "nivel": "EMBEBIDO_SIN_CONEXION",
+      "dificultad": 2,
+      "horas": "6–8 h (5 sesiones)",
+      "modulos": [
+        "SENS",
+        "MCU",
+        "DATOS",
+        "DOMOTICA"
+      ],
+      "confianza": "C",
+      "resumen": "Sistema de información estadística para el contador de personas de la biblioteca del IT Zacatepec: integra el hardware contador, una base de datos, backend y frontend para registrar y analizar el uso de la biblioteca.",
+      "wikiAnchor": "f49",
+      "sourceCitation": "[F117·p01]",
+      "recommendedBoard": "uno",
+      "hardwareRealNote": "RESIDENCIA_TESIS 2016–2017 EMBEBIDO_SIN_CONEXION (confianza C): reconstruido desde propósito estadístico de biblioteca ITZ; modelado con barrera doble IR A/B en Uno + agregación horaria Python.",
+      "domain": "DOMOTICA_DATOS",
+      "simFile": "IoT/sims/cp17-contador-biblioteca.js",
+      "arduinoFn": "procesarBarreraBiblioteca",
+      "arduinoSignature": "void procesarBarreraBiblioteca(bool beamA, bool beamB, bool prevA, bool prevB, bool faultBeam, int &inCount, int &outCount, int &currentInside, bool &alarm)",
+      "pythonFn": "estadistica_biblioteca",
+      "pythonSampleLine": "hora=11,in=84,out=41,actual=43,fault=0",
+      "pythonExpectedCheck": "ocupacion_consistente==True and hora_pico==True",
+      "sensors": [
+        "Haz óptico exterior A (bool)",
+        "Haz óptico interior B (bool)",
+        "Estados previos prevA/prevB"
+      ],
+      "actuators": [
+        "Conteo acumulado de entradas",
+        "Conteo de salidas",
+        "Ocupación actual (≥0)",
+        "Alarma obstrucción"
+      ],
+      "svgScene": "Acceso de biblioteca con dos barreras fotoeléctricas A/B, siluetas bidireccionales y gráfica de barras de ocupación horaria.",
+      "sliders": [
+        {
+          "id": "rushHour",
+          "label": "Intensidad hora pico",
+          "min": 0.5,
+          "max": 1.8,
+          "step": 0.1,
+          "value": 1.0,
+          "unit": "×"
+        },
+        {
+          "id": "backToBack",
+          "label": "Cruces simultáneos",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "value": 0,
+          "unit": ""
+        }
+      ],
+      "physicsModel": "Máquina de estados en cuadratura de 2 haces (A→B = entrada, B→A = salida) con eventos deterministas de jornada escolar, rebotes y cálculo de ocupación horaria.",
+      "faultScenario": "Haz obstruido > umbral o faultBeam=true (pasos 82–98): congelar contadores y emitir alarm=true para revisión física.",
+      "criteria": [
+        "compiles",
+        "direction_in_detect",
+        "direction_out_detect",
+        "non_negative_occupancy",
+        "fault_freeze",
+        "py_parse"
+      ],
+      "eticaYLimites": "Confianza C (sin memoria completa de hardware en fuente). Privacidad por diseño: solo estadísticas anónimas de aforo, cero cámaras ni datos personales.",
+      "imagenes": [
+        {
+          "archivo": "iot_cp17_cp17_img01_arquitectura_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp17_cp17_img01_arquitectura_01.png",
+          "tipo": "diagrama",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "df68e9fd3978",
+          "confianza": "C"
+        },
+        {
+          "archivo": "iot_cp17_cp17_img02_flujo_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp17_cp17_img02_flujo_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "f1f5caaad0c3",
+          "confianza": "C"
+        },
+        {
+          "archivo": "iot_cp17_cp17_img03_ruta_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp17_cp17_img03_ruta_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "2d3556738188",
+          "confianza": "C"
+        }
+      ]
+    },
+    {
+      "id": "CP-18",
+      "practiceId": "cp18",
+      "slug": "riego-invernadero",
+      "nombre": "Control autónomo de riego para invernadero",
+      "origen": "RESIDENCIA_TESIS",
+      "anio": "2016 (anteproyecto)",
+      "nivel": "POR_CONFIRMAR",
+      "dificultad": 3,
+      "horas": "8–10 h (5 sesiones)",
+      "modulos": [
+        "AGRO",
+        "SENS",
+        "MCU",
+        "CONECT",
+        "DATOS"
+      ],
+      "confianza": "C",
+      "resumen": "Propuesta de control autónomo de riego para un invernadero: interfaz hombre-máquina, registro histórico de temperatura, humedad, humedad relativa y luz; sensores inteligentes inalámbricos y solares; circuitos de potencia para actuadores; control estadístico y autocomprobación.",
+      "wikiAnchor": "f46",
+      "sourceCitation": "[F118·p01]",
+      "recommendedBoard": "uno",
+      "hardwareRealNote": "RESIDENCIA_TESIS 2016 (anteproyecto) POR_CONFIRMAR (confianza C): sensores inalámbricos solares y HMI; lógica autónoma de riego + autocomprobación compilable en Uno.",
+      "domain": "AGRO",
+      "simFile": "IoT/sims/cp18-riego-invernadero.js",
+      "arduinoFn": "controlRiegoInvernadero",
+      "arduinoSignature": "void controlRiegoInvernadero(float tempC, float humSuelo, float humRel, float luzLux, float batSolarPct, bool faultSensor, bool &valvRiego, bool &ventanaOn, bool &mallaSombra, bool &selfTestOk, bool &alarm)",
+      "pythonFn": "historico_invernadero",
+      "pythonSampleLine": "temp=33.0,humSuelo=28.0,hr=40.0,luz=920,bat=18.0,valv=1,selfTest=1",
+      "pythonExpectedCheck": "ahorro_energia==True and riego_activo==True",
+      "sensors": [
+        "Temperatura (°C)",
+        "Humedad de suelo (%)",
+        "Humedad relativa (%)",
+        "Luz (lx)",
+        "Batería solar (%)"
+      ],
+      "actuators": [
+        "Electroválvula de riego",
+        "Ventana cenital",
+        "Malla sombra",
+        "Autocomprobación selfTestOk",
+        "Alarma"
+      ],
+      "svgScene": "Invernadero solar con panel FV, batería, sensor de suelo/aire, ventana abatible, malla sombra y línea de goteo animada.",
+      "sliders": [
+        {
+          "id": "drought",
+          "label": "Tasa de evaporación",
+          "min": 0.5,
+          "max": 1.8,
+          "step": 0.1,
+          "value": 1.1,
+          "unit": "×"
+        },
+        {
+          "id": "clouds",
+          "label": "Nubosidad (solar)",
+          "min": 0.2,
+          "max": 1.0,
+          "step": 0.1,
+          "value": 0.8,
+          "unit": ""
+        }
+      ],
+      "physicsModel": "Balance hídrico + térmico + carga solar en batería (dt=0.25 s): riego repone humedad de suelo consumiendo energía; con batería <20 % se prioriza cierre seguro y pulsos cortos.",
+      "faultScenario": "Falla en sensor de humedad de suelo (pasos 85–102): selfTestOk=false, cerrar valvRiego=false (evita encharcamiento/desperdicio de agua) y alarm=true.",
+      "criteria": [
+        "compiles",
+        "irrigation_hysteresis",
+        "shade_vent_logic",
+        "solar_low_bat_guard",
+        "fault_selftest_safe",
+        "py_parse"
+      ],
+      "eticaYLimites": "Anteproyecto 2016 (POR_CONFIRMAR, confianza C): hardware exacto no cerrado. Buen ejercicio para completar arquitectura, presupuesto solar y BOM.",
+      "imagenes": [
+        {
+          "archivo": "iot_cp18_cp18_img01_arquitectura_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp18_cp18_img01_arquitectura_01.png",
+          "tipo": "diagrama",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "8e73dbc4714f",
+          "confianza": "C"
+        },
+        {
+          "archivo": "iot_cp18_cp18_img02_flujo_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp18_cp18_img02_flujo_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "2af61aef3e8f",
+          "confianza": "C"
+        },
+        {
+          "archivo": "iot_cp18_cp18_img03_ruta_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp18_cp18_img03_ruta_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "b145e6949b78",
+          "confianza": "C"
+        },
+        {
+          "archivo": "iot_cp18_cp18_img04_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp18_cp18_img04_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1600,
+          "alto": 1200,
+          "sha1": "5f2baae78221",
+          "confianza": "C"
+        },
+        {
+          "archivo": "iot_cp18_cp18_img05_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp18_cp18_img05_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1600,
+          "alto": 1200,
+          "sha1": "1af0ccfe35d7",
+          "confianza": "C"
+        },
+        {
+          "archivo": "iot_cp18_cp18_img06_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp18_cp18_img06_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1200,
+          "alto": 1600,
+          "sha1": "0934bf5f1ac3",
+          "confianza": "C"
+        },
+        {
+          "archivo": "iot_cp18_cp18_img07_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp18_cp18_img07_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1200,
+          "alto": 1600,
+          "sha1": "f0c96729d3f1",
+          "confianza": "C"
+        }
+      ]
+    },
+    {
+      "id": "CP-19",
+      "practiceId": "cp19",
+      "slug": "sagrado-agave",
+      "nombre": "Sagrado Agave: Industria 4.0 en una destilería de mezcal",
+      "origen": "CONFERENCIA",
+      "anio": "2023/2026",
+      "nivel": "IOT_CONECTADO",
+      "dificultad": 3,
+      "horas": "8–10 h (5 sesiones)",
+      "modulos": [
+        "AGRO",
+        "SENS",
+        "CONECT",
+        "DATOS",
+        "IND",
+        "NEGOCIO"
+      ],
+      "confianza": "B/C",
+      "resumen": "Caso de adopción de Industria 4.0 en la destilería Sagrado Agave (Morelos): sensores IoT para diagnóstico de suelo in situ, medición de componentes y erosión para seleccionar agave autóctono; trazabilidad bajo ciclo PDCA/Deming, soluciones de planta, software de gestión y app para residuos.",
+      "wikiAnchor": "f48",
+      "sourceCitation": "[F119·p01]",
+      "recommendedBoard": "mega",
+      "hardwareRealNote": "CONFERENCIA 2023/2026 IOT_CONECTADO (confianza B/C): adopción Industria 4.0 en destilería de mezcal (Morelos). Diagnóstico de suelo + control de proceso bajo ciclo PDCA/Deming.",
+      "domain": "IIOT_PROCESO",
+      "simFile": "IoT/sims/cp19-sagrado-agave.js",
+      "arduinoFn": "controlProcesoAgave",
+      "arduinoSignature": "void controlProcesoAgave(float soilMoistPct, float erosionIdx, float fermTempC, float fermPh, float wasteFillPct, bool faultSensor, int &pdcaPhase, bool &coolJacket, bool &wasteDispatch, bool &qualityOk, bool &alarm)",
+      "pythonFn": "trazabilidad_agave_pdca",
+      "pythonSampleLine": "fermTemp=36.5,fermPh=3.7,waste=88.0,erosion=0.72,pdca=2,alarm=1",
+      "pythonExpectedCheck": "despachar_residuo==True and alerta_fermentacion==True",
+      "sensors": [
+        "Humedad suelo parcela (%)",
+        "Índice de erosión (0–1)",
+        "Temperatura fermentación (°C)",
+        "pH fermentación",
+        "Nivel tolva residuos/bagazo (%)"
+      ],
+      "actuators": [
+        "Fase PDCA (0=Plan, 1=Do, 2=Check, 3=Act)",
+        "Camisa enfriamiento tina",
+        "Orden recolección residuos",
+        "Indicador calidad de lote",
+        "Alarma"
+      ],
+      "svgScene": "Flujo IIoT de 3 etapas: parcela de agave (suelo/erosión) → tina de fermentación (T°/pH + enfriamiento) → gestión de residuos, con anillo PDCA.",
+      "sliders": [
+        {
+          "id": "fermHeat",
+          "label": "Exotermia de fermentación",
+          "min": 0.6,
+          "max": 1.6,
+          "step": 0.1,
+          "value": 1.0,
+          "unit": "×"
+        },
+        {
+          "id": "wasteRate",
+          "label": "Tasa generación bagazo",
+          "min": 0.5,
+          "max": 1.8,
+          "step": 0.1,
+          "value": 1.1,
+          "unit": "×"
+        }
+      ],
+      "physicsModel": "Tres subsistemas acoplados deterministas: erosión/humedad en parcela, cinética térmica/pH de fermentación con enfriamiento y llenado de contenedor de residuos.",
+      "faultScenario": "Falla sonda tina fermentación (pasos 84–100): suspender evaluación qualityOk=false, activar enfriamiento conservador o paro según regla y alarm=true.",
+      "criteria": [
+        "compiles",
+        "ferm_thermal_control",
+        "ph_quality_window",
+        "waste_dispatch",
+        "fault_safe",
+        "py_parse"
+      ],
+      "eticaYLimites": "Regla de oro de la ponencia IIoT: «proceso malo + tecnología = proceso malo más rápido». Normalizar primero el proceso PDCA antes de sensorizar.",
+      "imagenes": [
+        {
+          "archivo": "iot_cp19_cp19_img01_arquitectura_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp19_cp19_img01_arquitectura_01.png",
+          "tipo": "diagrama",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "1f0fbc8207c8",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp19_cp19_img02_flujo_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp19_cp19_img02_flujo_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "f40dab869bba",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp19_cp19_img03_ruta_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp19_cp19_img03_ruta_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "c57252872e19",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp19_cp19_img04_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp19_cp19_img04_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 5792,
+          "alto": 4344,
+          "sha1": "3ac38352487c",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp19_cp19_img05_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp19_cp19_img05_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 4344,
+          "alto": 5792,
+          "sha1": "5846735a783d",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp19_cp19_img06_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp19_cp19_img06_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 5792,
+          "alto": 4344,
+          "sha1": "c648cce3a3be",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp19_cp19_img07_fuente_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp19_cp19_img07_fuente_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 6000,
+          "alto": 3375,
+          "sha1": "1317c0d547b5",
+          "confianza": "B"
+        }
+      ]
+    },
+    {
+      "id": "CP-20",
+      "practiceId": "cp20",
+      "slug": "techguard",
+      "nombre": "TechGuard",
+      "origen": "CONCURSO",
+      "anio": "2024",
+      "nivel": "POR_CONFIRMAR",
+      "dificultad": 2,
+      "horas": "6–8 h (5 sesiones)",
+      "modulos": [
+        "SENS",
+        "MCU",
+        "ETICA",
+        "NEGOCIO"
+      ],
+      "confianza": "B/C",
+      "resumen": "Alarma para detectar roturas de vidrio en automóviles: un sensor de impacto detecta alteraciones del estado base del cristal y activa una alarma inmediata cuando el sistema de seguridad está operativo, con el objetivo de disuadir robos y dar tranquilidad al propietario.",
+      "wikiAnchor": "f49",
+      "sourceCitation": "[F120·p01]",
+      "recommendedBoard": "nano",
+      "hardwareRealNote": "CONCURSO 2024 POR_CONFIRMAR (confianza B/C): alarma automotriz por rotura de vidrio con sensor de impacto; controlador no especificado, modelado en Nano con procesamiento de umbral/baseline.",
+      "domain": "SEGURIDAD_AUTO",
+      "simFile": "IoT/sims/cp20-techguard.js",
+      "arduinoFn": "evaluarTechGuard",
+      "arduinoSignature": "void evaluarTechGuard(float impactG, float baselineG, float vibDurationMs, bool systemArmed, bool faultSensor, bool &glassBreakDetected, bool &alarmSiren, bool &falseAlarmFiltered, bool &tamperAlert)",
+      "pythonFn": "analizar_techguard",
+      "pythonSampleLine": "impact=8.4,base=0.6,dur=12.0,armed=1,break=1,siren=1",
+      "pythonExpectedCheck": "rotura_confirmada==True and falsa_alarma==False",
+      "sensors": [
+        "Señal sensor de impacto piezo/acelerómetro (g)",
+        "Estado base adaptativo (g)",
+        "Duración del pulso (ms)",
+        "Estado armado del vehículo (bool)"
+      ],
+      "actuators": [
+        "Detección de rotura de cristal",
+        "Sirena inmediata",
+        "Indicador de golpe normal filtrado",
+        "Alerta de sabotaje/falla"
+      ],
+      "svgScene": "Cristal lateral automotriz con sensor piezo adherido, trazo osciloscópico de impacto vs estado base adaptativo, icono de armado y sirena.",
+      "sliders": [
+        {
+          "id": "bumpNoise",
+          "label": "Golpe accidental / tráfico",
+          "min": 0.2,
+          "max": 2.0,
+          "step": 0.2,
+          "value": 0.8,
+          "unit": "g"
+        },
+        {
+          "id": "armMode",
+          "label": "Sistema armado (0/1)",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "value": 1,
+          "unit": ""
+        }
+      ],
+      "physicsModel": "Serie temporal de impacto de alta resolución relativa: golpes breves de baja energía (tráfico/lluvia) vs pico agudo de rotura (alta energía + firma temporal) comparados contra baseline móvil.",
+      "faultScenario": "Desconexión/sabotaje de sensor de impacto mientras systemArmed=true (pasos 88–104): activar tamperAlert=true y alarmSiren=true.",
+      "criteria": [
+        "compiles",
+        "filters_minor_bump",
+        "detects_glass_break",
+        "respects_armed_state",
+        "tamper_fault_safe",
+        "py_parse"
+      ],
+      "eticaYLimites": "Controlador y conectividad exactos están POR_CONFIRMAR. Pruebas físicas deben evitar ruido molesto y definir temporización automática de paro de sirena.",
+      "imagenes": [
+        {
+          "archivo": "iot_cp20_cp20_img01_arquitectura_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp20_cp20_img01_arquitectura_01.png",
+          "tipo": "diagrama",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "46c7abf063ea",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp20_cp20_img02_flujo_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp20_cp20_img02_flujo_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "75c0785b8ef1",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp20_cp20_img03_ruta_01.png",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp20_cp20_img03_ruta_01.png",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1700,
+          "alto": 520,
+          "sha1": "79f560a5ffb0",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp20_cp20_img04_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp20_cp20_img04_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 927,
+          "alto": 1200,
+          "sha1": "be0dfbef08d7",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp20_cp20_img05_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp20_cp20_img05_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1200,
+          "alto": 675,
+          "sha1": "b0b4697f2f59",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp20_cp20_img06_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp20_cp20_img06_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1080,
+          "alto": 1080,
+          "sha1": "4eed4db48011",
+          "confianza": "B"
+        },
+        {
+          "archivo": "iot_cp20_cp20_img07_fuente_01.jpg",
+          "rutaWeb": "../site/media/wiki/iot/iot_cp20_cp20_img07_fuente_01.jpg",
+          "tipo": "foto_caso",
+          "flags": "",
+          "ancho": 1080,
+          "alto": 1080,
+          "sha1": "85c393cdde85",
+          "confianza": "B"
+        }
+      ]
+    }
+  ]
+}

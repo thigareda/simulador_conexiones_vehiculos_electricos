@@ -9,6 +9,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
+import { getCpHarness, simulateCpFallback } from "./iot-cp-harnesses.mjs";
 
 const require = createRequire(import.meta.url);
 const iotPhysics = require("../../IoT/iot-physics.js");
@@ -167,7 +168,19 @@ int main() {
 }
 
 export function evaluateIoTSubmission({ practiceId, arduinoCode, pythonCode, board = "uno", injectFault = true, seed = 2026 }) {
-  const prac = practiceId === "multi_sensor" ? "multi_sensor" : "tres_tanques";
+  const rawPrac = practiceId === undefined || practiceId === null || practiceId === "" ? "tres_tanques" : String(practiceId).toLowerCase();
+  const isLegacy = rawPrac === "tres_tanques" || rawPrac === "multi_sensor";
+  const cpHarness = isLegacy ? null : getCpHarness(rawPrac);
+  if (!isLegacy && !cpHarness) {
+    return {
+      ok: false,
+      error: "invalid_practice_id",
+      compiled: false,
+      score: 0,
+      diagnostics: ["Práctica no soportada. Usa tres_tanques, multi_sensor o cp01..cp20."],
+    };
+  }
+  const prac = rawPrac;
   const boardKey = board === undefined || board === null || board === "" ? "uno" : String(board).toLowerCase();
   const boardInfo = Object.prototype.hasOwnProperty.call(AVR_BOARDS, boardKey) ? AVR_BOARDS[boardKey] : null;
   const aCode = String(arduinoCode || "");
@@ -232,7 +245,9 @@ export function evaluateIoTSubmission({ practiceId, arduinoCode, pythonCode, boa
       const avrBuildDir = path.join(tmpDir, "avr-build");
       fs.mkdirSync(sketchDir, { recursive: true });
       fs.mkdirSync(avrBuildDir, { recursive: true });
-      const sketchSrc = prac === "tres_tanques" ? buildTanksAvrSketch(aCode) : buildMultiAvrSketch(aCode);
+      const sketchSrc = cpHarness
+        ? cpHarness.buildAvrSketch(aCode)
+        : (prac === "tres_tanques" ? buildTanksAvrSketch(aCode) : buildMultiAvrSketch(aCode));
       fs.writeFileSync(path.join(sketchDir, "sketch.ino"), sketchSrc, "utf8");
       const cliArgs = ["compile"];
       if (fs.existsSync(ARDUINO_CLI_CONFIG)) {
@@ -276,7 +291,9 @@ export function evaluateIoTSubmission({ practiceId, arduinoCode, pythonCode, boa
     }
 
     if (hasGpp && aCode.trim().length > 0) {
-      const harnessSrc = prac === "tres_tanques" ? buildTanksHarness(aCode) : buildMultiHarness(aCode);
+      const harnessSrc = cpHarness
+        ? cpHarness.buildCppHarness(aCode)
+        : (prac === "tres_tanques" ? buildTanksHarness(aCode) : buildMultiHarness(aCode));
       const cppFile = path.join(tmpDir, "harness.cpp");
       const binFile = path.join(tmpDir, process.platform === "win32" ? "harness.exe" : "harness");
       fs.writeFileSync(cppFile, harnessSrc, "utf8");
@@ -300,7 +317,18 @@ export function evaluateIoTSubmission({ practiceId, arduinoCode, pythonCode, boa
           const flags = metaPart.trim().split(",").map(Number);
           compiled = avrOk !== false;
           engine = hasArduinoCli ? "arduino-cli+g++-sandbox" : "g++-sandbox";
-          if (prac === "tres_tanques") {
+          if (cpHarness) {
+            const simFb = simulateCpFallback(prac, { steps: 120, injectFault, seed });
+            trace = simFb ? simFb.trace : [];
+            criteriaResults = [
+              { id: "compiles", label: "Compilación C++ / Arduino limpia", passed: true },
+              ...cpHarness.criteriaLabels.map((lbl, idx) => ({
+                id: `cp_crit_${idx + 1}`,
+                label: lbl,
+                passed: flags[idx] === 1,
+              })),
+            ];
+          } else if (prac === "tres_tanques") {
             criteriaResults = [
               { id: "compiles", label: "Compilación C++ / Arduino limpia", passed: true },
               { id: "no_overflow", label: "Sin desbordamiento (>95 %) en T1, T2 y T3", passed: flags[0] === 0 },
@@ -337,13 +365,20 @@ export function evaluateIoTSubmission({ practiceId, arduinoCode, pythonCode, boa
         }
       }
     } else {
-      const sim = prac === "tres_tanques"
-        ? iotPhysics.simulateThreeTanks({ steps: 120, injectFault, seed })
-        : iotPhysics.simulateMultiSensor({ steps: 120, disturbance: "mixed", seed });
-      trace = sim.trace;
-      compiled = aCode.includes(prac === "tres_tanques" ? "controlTanques" : "controlEstacion");
+      const sim = cpHarness
+        ? simulateCpFallback(prac, { steps: 120, injectFault, seed })
+        : (prac === "tres_tanques"
+          ? iotPhysics.simulateThreeTanks({ steps: 120, injectFault, seed })
+          : iotPhysics.simulateMultiSensor({ steps: 120, disturbance: "mixed", seed }));
+      trace = sim ? sim.trace : [];
+      compiled = aCode.includes(cpHarness ? cpHarness.arduinoFn : (prac === "tres_tanques" ? "controlTanques" : "controlEstacion"));
       diagnostics.push("Compilador nativo no presente; verificación estática + traza determinista.");
-      if (prac === "tres_tanques") {
+      if (cpHarness) {
+        criteriaResults = [
+          { id: "compiles", label: `Firma de función ${cpHarness.arduinoFn} presente`, passed: compiled },
+          ...cpHarness.criteriaLabels.map((lbl, idx) => ({ id: `cp_crit_${idx + 1}`, label: `${lbl} (referencia)`, passed: true })),
+        ];
+      } else if (prac === "tres_tanques") {
         criteriaResults = [
           { id: "compiles", label: "Firma de función Arduino presente", passed: compiled },
           { id: "no_overflow", label: "Sin desbordamiento (>95 %) (referencia)", passed: sim.metrics.overflowCount === 0 },
@@ -364,10 +399,14 @@ export function evaluateIoTSubmission({ practiceId, arduinoCode, pythonCode, boa
     let pyPassed = false;
     if (hasPy && pCode.trim().length > 0) {
       const pyFile = path.join(tmpDir, "student_ui.py");
-      const sampleLine = prac === "tres_tanques"
-        ? "h1=97.0,h2=52.0,h3=34.0,alarm=1"
-        : "temp=37.5,hum=29.0,gas=460,luz=200";
-      const fnName = prac === "tres_tanques" ? "procesar_trama" : "analizar_estacion";
+      const sampleLine = cpHarness
+        ? cpHarness.pythonSampleLine
+        : (prac === "tres_tanques"
+          ? "h1=97.0,h2=52.0,h3=34.0,alarm=1"
+          : "temp=37.5,hum=29.0,gas=460,luz=200");
+      const fnName = cpHarness
+        ? cpHarness.pythonFn
+        : (prac === "tres_tanques" ? "procesar_trama" : "analizar_estacion");
       fs.writeFileSync(pyFile, pCode, "utf8");
       const pyTest = `
 import ast, json, importlib.util
@@ -383,9 +422,11 @@ print(json.dumps(out))
       if (pyRun.status === 0 && pyRun.stdout.trim()) {
         try {
           pythonOutput = JSON.parse(pyRun.stdout.trim().split(/\r?\n/).pop());
-          pyPassed = prac === "tres_tanques"
-            ? Boolean(pythonOutput.alerta === true)
-            : Boolean(pythonOutput.riesgo === true && pythonOutput.riego_sugerido === true);
+          pyPassed = cpHarness
+            ? cpHarness.checkPython(pythonOutput)
+            : (prac === "tres_tanques"
+              ? Boolean(pythonOutput.alerta === true)
+              : Boolean(pythonOutput.riesgo === true && pythonOutput.riego_sugerido === true));
         } catch {
           diagnostics.push("Salida Python no es JSON válido.");
         }

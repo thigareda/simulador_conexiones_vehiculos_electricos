@@ -34,7 +34,7 @@ const allow = new Set(cfg.OBFUSCATE_ALLOWLIST);
 const optional = new Set(cfg.OBFUSCATE_OPTIONAL_WIKI_ANIMS);
 const exclusions = cfg.EXCLUDE_FROM_OBFUSCATION;
 
-const CLIENT_ROOTS = ["web", "site", "eval", "profesor", "wiki", "SimuCANConnect", "SimuCANBus", "escaner", "hexapodo"];
+const CLIENT_ROOTS = ["web", "site", "eval", "profesor", "wiki", "SimuCANConnect", "SimuCANBus", "escaner", "hexapodo", "IoT"];
 const SKIP_DIRS = new Set(["node_modules", ".git", "_backup_pre_v3"]);
 
 function walk(dir, out = []) {

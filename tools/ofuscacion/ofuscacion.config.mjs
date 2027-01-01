@@ -93,9 +93,30 @@ export const OBFUSCATE_ALLOWLIST = [
   // Frente 7 · Robótica Móvil — Simulador CNN Andares del Hexápodo (IIFE bundle)
   "hexapodo/dist/assets/hexapodo.bundle.js",
 
-  // Frente 8 · IoT y Sistemas Programables (Laboratorio IoT + motor físico)
+  // Frente 8 · IoT y Sistemas Programables (Laboratorio IoT + motor físico + 20 casos CP-01..CP-20)
   "IoT/iot-physics.js",
-  "IoT/iot-lab.js"
+  "IoT/iot-lab.js",
+  "IoT/cases/sim-registry.js",
+  "IoT/sims/cp01-grow-advisor.js",
+  "IoT/sims/cp02-incubeggs.js",
+  "IoT/sims/cp03-mi-fav.js",
+  "IoT/sims/cp04-tlallinnova.js",
+  "IoT/sims/cp05-beat.js",
+  "IoT/sims/cp06-nomsense.js",
+  "IoT/sims/cp07-sensorvital.js",
+  "IoT/sims/cp08-veldron.js",
+  "IoT/sims/cp09-aqua-sense.js",
+  "IoT/sims/cp10-ictiomind.js",
+  "IoT/sims/cp11-sigri.js",
+  "IoT/sims/cp12-access.js",
+  "IoT/sims/cp13-bicipremium.js",
+  "IoT/sims/cp14-cyclotime.js",
+  "IoT/sims/cp15-bambu-tecnohouse.js",
+  "IoT/sims/cp16-incubadora-iotec.js",
+  "IoT/sims/cp17-contador-biblioteca.js",
+  "IoT/sims/cp18-riego-invernadero.js",
+  "IoT/sims/cp19-sagrado-agave.js",
+  "IoT/sims/cp20-techguard.js"
 ];
 
 /**
@@ -149,6 +170,7 @@ export const EXCLUDE_FROM_OBFUSCATION = [
   "web/js/notes_data.js",
   "wiki/wiki-data.js",
   "IoT/iot-data.js",
+  "IoT/cases/cp-catalog.js",
   "web/eprix/data/circuits.generated.js",
   "SimuCANBus/dist/assets/simucanbus.bundle.js", // Se gestiona en su build Vite (ver PROMPT P4)
   "escaner/dist/assets/escaner.bundle.js"        // Se gestiona en su build Vite (ver PROMPT P4)

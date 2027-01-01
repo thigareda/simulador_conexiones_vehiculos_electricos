@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Laboratorio Interactivo IoT de Didaktikos: Arduino, Python, compilador en servidor y animaciones deterministas de tres tanques y estación multi-sensor.">
+  <meta name="description" content="Laboratorio Interactivo IoT de Didaktikos: Arduino, Python, compilador AVR en servidor, Tres Tanques, Multi-Sensor y 20 simuladores de casos reales (CP-01 a CP-20).">
   <title>Laboratorio IoT · Didaktikos</title>
   <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-fonts.css">
   <link rel="stylesheet" href="../web/vendor/didaktikos/css/didaktikos-tokens.css">
@@ -28,7 +28,7 @@
       <nav class="site-nav" aria-label="Navegación principal">
         <a href="../index.html" data-i18n="nav_home">Inicio</a>
         <a href="../iot.html" data-i18n="area_iot_short">IoT Electrónico</a>
-        <a href="../wiki/index.html#f42" data-i18n="nav_wiki">Wiki</a>
+        <a href="../wiki/index.html#f42" id="iot_nav_wiki" data-i18n="nav_wiki">Wiki</a>
         <a href="../hub.html" data-i18n="nav_hub">Hub de demos</a>
       </nav>
       <div class="site-theme" role="group" aria-label="Tema Didaktikos">
@@ -51,31 +51,50 @@
 
   <main id="contenido" class="iot-lab-shell">
     <section class="iot-lab-hero">
-      <div>
-        <span class="section-badge" data-i18n="area_iot_badge">Conectividad &amp; sensores</span>
+      <div class="iot-hero-copy">
+        <span class="section-badge" id="iot_prac_badge" data-i18n="area_iot_badge">Conectividad &amp; sensores</span>
         <h1 id="iot_prac_title" data-i18n="iot_prac_tanks_title">Sistema de Tres Tanques Acoplados</h1>
         <p id="iot_prac_desc" data-i18n="iot_prac_tanks_desc">Completa la lógica de histéresis, válvulas y protección ante fallas de sensor basada en 3Tanques.ino.</p>
       </div>
       <div class="iot-toolbar">
         <button type="button" id="iot_prac_tanks" class="iot-tab-btn is-active" data-i18n="iot_btn_tanks">Tres Tanques</button>
         <button type="button" id="iot_prac_multi" class="iot-tab-btn" data-i18n="iot_btn_multi">Multi-Sensor</button>
+        <a href="#iot_cases_section" class="iot-tab-btn iot-link-btn" data-i18n="iot_btn_cp20">20 Casos CP</a>
       </div>
     </section>
 
     <div class="iot-lab-grid">
       <section class="iot-card">
-        <div class="iot-toolbar">
-          <button type="button" id="iot_tab_arduino" class="iot-tab-btn is-active" data-i18n="iot_tab_arduino">Arduino (.ino)</button>
-          <button type="button" id="iot_tab_python" class="iot-tab-btn" data-i18n="iot_tab_python">Python (.py)</button>
+        <div class="iot-toolbar iot-toolbar--between">
+          <div class="iot-toolbar-group">
+            <button type="button" id="iot_tab_arduino" class="iot-tab-btn is-active" data-i18n="iot_tab_arduino">Arduino (.ino)</button>
+            <button type="button" id="iot_tab_python" class="iot-tab-btn" data-i18n="iot_tab_python">Python (.py)</button>
+          </div>
           <span class="iot-metric-pill" id="iot_prac_source">3Tanques.ino · CP-09</span>
         </div>
-        <textarea id="iot_code_editor" class="iot-editor" spellcheck="false" aria-label="Editor de código IoT"></textarea>
+
         <div class="iot-toolbar">
-          <label><input type="checkbox" id="iot_chk_fault" checked> <span data-i18n="iot_chk_fault">Inyectar falla de sensor</span></label>
+          <label class="iot-inline-label" for="iot_board_select" data-i18n="iot_board_label">Placa AVR:</label>
+          <select id="iot_board_select" class="iot-select">
+            <option value="uno">Arduino Uno (ATmega328P)</option>
+            <option value="mega">Arduino Mega 2560</option>
+            <option value="nano">Arduino Nano</option>
+          </select>
+          <button type="button" id="iot_btn_restore" class="site-btn site-btn--ghost site-btn--sm" data-i18n="iot_btn_restore">Restaurar plantilla</button>
+        </div>
+
+        <textarea id="iot_code_editor" class="iot-editor" spellcheck="false" aria-label="Editor de código IoT"></textarea>
+
+        <div class="iot-toolbar">
+          <label class="iot-inline-label"><input type="checkbox" id="iot_chk_fault" checked> <span data-i18n="iot_chk_fault">Inyectar falla de sensor</span></label>
           <button type="button" id="iot_btn_verify" class="site-btn site-btn--coral site-btn--sm" data-i18n="iot_btn_verify">Compilar y verificar</button>
           <button type="button" id="iot_btn_play" class="site-btn site-btn--aqua-outline site-btn--sm" data-i18n="iot_btn_play">Reproducir</button>
           <button type="button" id="iot_btn_pause" class="site-btn site-btn--ghost site-btn--sm" data-i18n="iot_btn_pause">Pausar</button>
+          <button type="button" id="iot_btn_step" class="site-btn site-btn--ghost site-btn--sm" data-i18n="iot_btn_step">Paso</button>
+          <button type="button" id="iot_btn_reset" class="site-btn site-btn--ghost site-btn--sm" data-i18n="iot_btn_reset">Reiniciar</button>
         </div>
+
+        <div id="iot_avr_metrics" class="iot-metrics-row iot-hidden"></div>
         <div id="iot_console_out" class="iot-console">Listo para compilar en servidor o ejecutar simulación determinista offline.</div>
       </section>
 
@@ -133,6 +152,8 @@
               <text id="msl_luz_apoyo" x="583" y="174" text-anchor="middle" fill="#F8FAFC" font-size="19" font-weight="700">OFF</text>
             </svg>
           </div>
+          <div id="iot_stage_case" class="iot-hidden"></div>
+          <div id="iot_sliders_bar" class="iot-sliders-bar iot-hidden"></div>
           <div id="iot_serial_out" class="iot-console">t=0.00s | esperando traza…</div>
         </div>
 
@@ -143,8 +164,52 @@
       </section>
     </div>
 
-    <section class="iot-card">
-      <h2 data-i18n="iot_cases_heading">Casos de estudio reales (CP-01 a CP-20)</h2>
+    <section id="iot_how_section" class="iot-card iot-hidden" aria-labelledby="iot_how_heading">
+      <div class="iot-toolbar iot-toolbar--between">
+        <h2 id="iot_how_heading" data-i18n="iot_how_title">Cómo funciona el caso de estudio</h2>
+        <a id="iot_how_wiki_link" class="site-btn site-btn--aqua-outline site-btn--sm" href="../wiki/index.html#f42" data-i18n="iot_how_wiki_cta">Abrir artículo en Wiki →</a>
+      </div>
+      <div id="iot_how_meta" class="iot-metrics-row"></div>
+      <div class="iot-how-grid">
+        <article class="iot-how-box">
+          <h3 data-i18n="iot_how_overview">Resumen y flujo dato → decisión → acción</h3>
+          <p id="iot_how_summary"></p>
+          <p id="iot_how_flow" class="iot-how-highlight"></p>
+          <h4 data-i18n="iot_how_physics">Modelo físico y falla inyectada</h4>
+          <p id="iot_how_physics_txt"></p>
+          <p id="iot_how_fault_txt"></p>
+        </article>
+        <article class="iot-how-box">
+          <h3 data-i18n="iot_how_io">Sensores, actuadores y hardware</h3>
+          <h4 data-i18n="iot_how_sensors">Sensores</h4>
+          <ul id="iot_how_sensors_list"></ul>
+          <h4 data-i18n="iot_how_actuators">Actuadores / salidas</h4>
+          <ul id="iot_how_actuators_list"></ul>
+          <h4 data-i18n="iot_hw_note_label">Hardware real vs simulación AVR</h4>
+          <p id="iot_how_hw_note"></p>
+        </article>
+        <article class="iot-how-box">
+          <h3 data-i18n="iot_ethics_label">Ética, seguridad y límites</h3>
+          <p id="iot_how_ethics"></p>
+          <h4 data-i18n="iot_how_challenges">Retos para el estudiante</h4>
+          <ol id="iot_how_retos"></ol>
+        </article>
+      </div>
+      <h3 data-i18n="iot_how_diagrams">Diagramas de arquitectura, flujo y ruta</h3>
+      <div id="iot_how_gallery" class="iot-diagrams-grid"></div>
+    </section>
+
+    <section id="iot_cases_section" class="iot-card">
+      <div class="iot-toolbar iot-toolbar--between">
+        <h2 data-i18n="iot_cases_heading">Casos de estudio reales (CP-01 a CP-20)</h2>
+        <input type="search" id="iot_case_search" class="iot-search" placeholder="Buscar caso, sensor o tecnología…" data-i18n-placeholder="iot_search_ph" aria-label="Buscar caso de estudio">
+      </div>
+      <div class="iot-toolbar" id="iot_filter_bar" role="group" aria-label="Filtrar casos">
+        <button type="button" class="iot-chip is-active" data-filter="ALL" data-i18n="iot_filter_all">Todos (20)</button>
+        <button type="button" class="iot-chip" data-filter="IOT_CONECTADO">IOT_CONECTADO (12)</button>
+        <button type="button" class="iot-chip" data-filter="EMBEBIDO_SIN_CONEXION">EMBEBIDO_SIN_CONEXION (4)</button>
+        <button type="button" class="iot-chip" data-filter="POR_CONFIRMAR">POR_CONFIRMAR (4)</button>
+      </div>
       <div id="iot_cases_grid" class="iot-cases-grid"></div>
     </section>
   </main>
@@ -158,6 +223,28 @@
   <script src="../site/js/site.js"></script>
   <script src="iot-data.js"></script>
   <script src="iot-physics.js"></script>
+  <script src="cases/cp-catalog.js"></script>
+  <script src="cases/sim-registry.js"></script>
+  <script src="sims/cp01-grow-advisor.js"></script>
+  <script src="sims/cp02-incubeggs.js"></script>
+  <script src="sims/cp03-mi-fav.js"></script>
+  <script src="sims/cp04-tlallinnova.js"></script>
+  <script src="sims/cp05-beat.js"></script>
+  <script src="sims/cp06-nomsense.js"></script>
+  <script src="sims/cp07-sensorvital.js"></script>
+  <script src="sims/cp08-veldron.js"></script>
+  <script src="sims/cp09-aqua-sense.js"></script>
+  <script src="sims/cp10-ictiomind.js"></script>
+  <script src="sims/cp11-sigri.js"></script>
+  <script src="sims/cp12-access.js"></script>
+  <script src="sims/cp13-bicipremium.js"></script>
+  <script src="sims/cp14-cyclotime.js"></script>
+  <script src="sims/cp15-bambu-tecnohouse.js"></script>
+  <script src="sims/cp16-incubadora-iotec.js"></script>
+  <script src="sims/cp17-contador-biblioteca.js"></script>
+  <script src="sims/cp18-riego-invernadero.js"></script>
+  <script src="sims/cp19-sagrado-agave.js"></script>
+  <script src="sims/cp20-techguard.js"></script>
   <script src="iot-lab.js"></script>
 </body>
 </html>

@@ -1,17 +1,27 @@
 /* SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0 */
 /**
- * Controlador del Laboratorio Interactivo IoT (100 % CSP-safe, cero eval/new Function).
- * Soporta verificación en servidor (POST /api/v1/iot/compile-verify) y simulación
- * offline determinista (file://) mediante window.IOT_PHYSICS.
+ * Controlador del Laboratorio Interactivo IoT · Didaktikos v3.4.0.
+ * - 100 % CSP-safe (cero eval/new Function, cero innerHTML con datos dinámicos).
+ * - Retrocompatible con tres_tanques y multi_sensor.
+ * - Integra los 20 simuladores dedicados CP-01..CP-20 con sección didáctica
+ *   «Cómo funciona el caso de estudio», sliders y selector de placa AVR.
  */
 (function () {
   "use strict";
 
   var DATA = window.IOT_DATA || { practices: [], cases: [] };
-  var PHYS = window.IOT_PHYSICS;
+  var CATALOG = Array.isArray(window.IOT_CASE_CATALOG) ? window.IOT_CASE_CATALOG : [];
+  var REG = window.IOT_CASE_REGISTRY || null;
+  var PHYS = window.IOT_PHYSICS || null;
 
   var currentPracticeId = "tres_tanques";
+  var currentCaseObj = null;
+  var currentSimObj = null;
+  var currentSvgRefs = null;
+  var currentSliderParams = {};
   var activeLangTab = "arduino";
+  var activeFilter = "ALL";
+  var searchQuery = "";
   var currentTrace = [];
   var frameIdx = 0;
   var playing = false;
@@ -19,6 +29,11 @@
   var buffers = {};
 
   function el(id) { return document.getElementById(id); }
+
+  function clearNode(n) {
+    if (!n) return;
+    while (n.firstChild) n.removeChild(n.firstChild);
+  }
 
   function t(key, fallback) {
     if (window.I18N && typeof window.I18N.t === "function") {
@@ -28,11 +43,28 @@
     return fallback || key;
   }
 
-  function findPractice(id) {
+  function findLegacyPractice(id) {
     for (var i = 0; i < DATA.practices.length; i++) {
       if (DATA.practices[i].id === id) return DATA.practices[i];
     }
     return DATA.practices[0];
+  }
+
+  function findCatalogCase(idOrPractice) {
+    var norm = String(idOrPractice || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    for (var i = 0; i < CATALOG.length; i++) {
+      if (CATALOG[i].practiceId === norm || CATALOG[i].id.toLowerCase().replace("-", "") === norm) {
+        return CATALOG[i];
+      }
+    }
+    return null;
+  }
+
+  function getStarter(id) {
+    var cat = findCatalogCase(id);
+    if (cat) return { arduino: cat.arduinoStarter || "", python: cat.pythonStarter || "" };
+    var p = findLegacyPractice(id);
+    return { arduino: (p && p.arduinoStarter) || "", python: (p && p.pythonStarter) || "" };
   }
 
   function saveBuffer() {
@@ -43,22 +75,32 @@
   }
 
   function loadBuffer() {
-    var prac = findPractice(currentPracticeId);
-    if (!prac) return;
     if (!buffers[currentPracticeId]) {
-      buffers[currentPracticeId] = {
-        arduino: prac.arduinoStarter,
-        python: prac.pythonStarter
-      };
+      buffers[currentPracticeId] = getStarter(currentPracticeId);
     }
     var ed = el("iot_code_editor");
     if (ed) ed.value = buffers[currentPracticeId][activeLangTab] || "";
+
     var titleEl = el("iot_prac_title");
     var descEl = el("iot_prac_desc");
     var srcEl = el("iot_prac_source");
-    if (titleEl) titleEl.textContent = t(prac.titleKey, prac.id);
-    if (descEl) descEl.textContent = t(prac.descKey, "");
-    if (srcEl) srcEl.textContent = prac.sourceCase;
+    var badgeEl = el("iot_prac_badge");
+    var navWiki = el("iot_nav_wiki");
+
+    if (currentCaseObj) {
+      if (badgeEl) badgeEl.textContent = currentCaseObj.id + " · " + currentCaseObj.nivel;
+      if (titleEl) titleEl.textContent = currentCaseObj.id + " · " + currentCaseObj.nombre;
+      if (descEl) descEl.textContent = currentCaseObj.resumen;
+      if (srcEl) srcEl.textContent = currentCaseObj.arduinoFn + " · " + currentCaseObj.sourceCitation;
+      if (navWiki) navWiki.setAttribute("href", "../wiki/index.html#" + currentCaseObj.wikiAnchor);
+    } else {
+      var prac = findLegacyPractice(currentPracticeId);
+      if (badgeEl) badgeEl.textContent = t("area_iot_badge", "Conectividad & sensores");
+      if (titleEl && prac) titleEl.textContent = t(prac.titleKey, prac.id);
+      if (descEl && prac) descEl.textContent = t(prac.descKey, "");
+      if (srcEl && prac) srcEl.textContent = prac.sourceCase;
+      if (navWiki) navWiki.setAttribute("href", "../wiki/index.html#f42");
+    }
   }
 
   function switchTab(tab) {
@@ -70,23 +112,208 @@
     loadBuffer();
   }
 
-  function switchPractice(id) {
+  function renderSliders() {
+    var bar = el("iot_sliders_bar");
+    if (!bar) return;
+    clearNode(bar);
+    if (!currentSimObj || !Array.isArray(currentSimObj.sliders) || !currentSimObj.sliders.length) {
+      bar.classList.add("iot-hidden");
+      return;
+    }
+    bar.classList.remove("iot-hidden");
+    currentSliderParams = {};
+    currentSimObj.sliders.forEach(function (s) {
+      currentSliderParams[s.id] = s.value;
+      var wrap = document.createElement("label");
+      wrap.className = "iot-slider-item";
+      var head = document.createElement("span");
+      head.textContent = s.label + ": " + s.value + (s.unit ? " " + s.unit : "");
+      var inp = document.createElement("input");
+      inp.type = "range";
+      inp.min = String(s.min);
+      inp.max = String(s.max);
+      inp.step = String(s.step);
+      inp.value = String(s.value);
+      inp.addEventListener("input", function () {
+        var val = Number(inp.value);
+        currentSliderParams[s.id] = val;
+        head.textContent = s.label + ": " + val + (s.unit ? " " + s.unit : "");
+        runOfflineSimulation(playing);
+      });
+      wrap.appendChild(head);
+      wrap.appendChild(inp);
+      bar.appendChild(wrap);
+    });
+  }
+
+  function openLightbox(src, alt) {
+    var overlay = document.createElement("div");
+    overlay.className = "iot-lightbox";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "iot-lightbox-close";
+    closeBtn.textContent = "✕";
+    var big = document.createElement("img");
+    big.src = src;
+    big.alt = alt || "";
+    overlay.appendChild(closeBtn);
+    overlay.appendChild(big);
+    function close() {
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      document.removeEventListener("keydown", onKey);
+    }
+    function onKey(e) { if (e.key === "Escape") close(); }
+    overlay.addEventListener("click", function (e) { if (e.target === overlay || e.target === closeBtn) close(); });
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(overlay);
+  }
+
+  function renderHowSection(cat) {
+    var sec = el("iot_how_section");
+    if (!sec) return;
+    if (!cat) {
+      sec.classList.add("iot-hidden");
+      return;
+    }
+    sec.classList.remove("iot-hidden");
+    var wikiLink = el("iot_how_wiki_link");
+    if (wikiLink) wikiLink.setAttribute("href", "../wiki/index.html#" + cat.wikiAnchor);
+
+    var meta = el("iot_how_meta");
+    clearNode(meta);
+    [
+      "Origen: " + cat.origen,
+      "Año: " + cat.anio,
+      "Nivel IoT: " + cat.nivel,
+      "Confianza: " + cat.confianza,
+      "Dificultad: N" + cat.dificultad,
+      "Cita: " + cat.sourceCitation,
+      "Placa AVR sim.: " + cat.recommendedBoard.toUpperCase()
+    ].forEach(function (txt) {
+      var pill = document.createElement("span");
+      pill.className = "iot-metric-pill";
+      pill.textContent = txt;
+      meta.appendChild(pill);
+    });
+
+    setText("iot_how_summary", cat.resumen);
+    setText("iot_how_flow", cat.flujoDatoDecisionAccion);
+    setText("iot_how_physics_txt", cat.physicsModel);
+    setText("iot_how_fault_txt", "Falla inyectada: " + cat.faultScenario);
+    setText("iot_how_hw_note", cat.hardwareRealNote);
+    setText("iot_how_ethics", cat.eticaYLimites);
+
+    fillList("iot_how_sensors_list", cat.sensors);
+    fillList("iot_how_actuators_list", cat.actuators);
+    fillList("iot_how_retos", cat.retos);
+
+    var gal = el("iot_how_gallery");
+    clearNode(gal);
+    (cat.diagramas || []).forEach(function (d) {
+      var fig = document.createElement("figure");
+      fig.className = "iot-diag-card";
+      var img = document.createElement("img");
+      img.src = d.rutaWeb;
+      img.alt = cat.id + " · " + cat.nombre + " — " + d.archivo;
+      img.loading = "lazy";
+      img.addEventListener("click", function () { openLightbox(d.rutaWeb, img.alt); });
+      var cap = document.createElement("figcaption");
+      var label = d.archivo.indexOf("arquitectura") !== -1 ? "Arquitectura"
+        : (d.archivo.indexOf("flujo") !== -1 ? "Flujo de datos" : "Ruta didáctica");
+      cap.textContent = label + " · " + cat.id;
+      fig.appendChild(img);
+      fig.appendChild(cap);
+      gal.appendChild(fig);
+    });
+  }
+
+  function fillList(id, arr) {
+    var ul = el(id);
+    if (!ul) return;
+    clearNode(ul);
+    (arr || []).forEach(function (item) {
+      var li = document.createElement("li");
+      li.textContent = item;
+      ul.appendChild(li);
+    });
+  }
+
+  function updateUrlParam(paramKey, paramVal) {
+    try {
+      var url = new URL(window.location.href);
+      url.searchParams.delete("case");
+      url.searchParams.delete("practice");
+      url.searchParams.set(paramKey, paramVal);
+      window.history.replaceState(null, "", url.toString());
+    } catch (_) {
+      // file:// o navegador antiguo
+    }
+  }
+
+  function switchPractice(id, opts) {
+    opts = opts || {};
     saveBuffer();
-    currentPracticeId = id;
+    stopPlayback();
+
+    var cat = findCatalogCase(id);
+    var sim = (cat && REG) ? REG.get(cat.practiceId) : null;
+    if (cat && sim) {
+      currentCaseObj = cat;
+      currentSimObj = sim;
+      currentPracticeId = cat.practiceId;
+      if (!opts.skipUrl) updateUrlParam("case", cat.id);
+    } else {
+      currentCaseObj = null;
+      currentSimObj = null;
+      currentPracticeId = (id === "multi_sensor") ? "multi_sensor" : "tres_tanques";
+      if (!opts.skipUrl) updateUrlParam("practice", currentPracticeId);
+    }
+
     var bT = el("iot_prac_tanks"), bM = el("iot_prac_multi");
-    if (bT) bT.classList.toggle("is-active", id === "tres_tanques");
-    if (bM) bM.classList.toggle("is-active", id === "multi_sensor");
-    var sT = el("iot_stage_tanks"), sM = el("iot_stage_multi");
-    if (sT) sT.classList.toggle("iot-hidden", id !== "tres_tanques");
-    if (sM) sM.classList.toggle("iot-hidden", id !== "multi_sensor");
+    if (bT) bT.classList.toggle("is-active", !currentCaseObj && currentPracticeId === "tres_tanques");
+    if (bM) bM.classList.toggle("is-active", !currentCaseObj && currentPracticeId === "multi_sensor");
+
+    var sT = el("iot_stage_tanks"), sM = el("iot_stage_multi"), sC = el("iot_stage_case");
+    if (sT) sT.classList.toggle("iot-hidden", Boolean(currentCaseObj) || currentPracticeId !== "tres_tanques");
+    if (sM) sM.classList.toggle("iot-hidden", Boolean(currentCaseObj) || currentPracticeId !== "multi_sensor");
+    if (sC) {
+      sC.classList.toggle("iot-hidden", !currentCaseObj);
+      if (currentCaseObj && currentSimObj) {
+        currentSvgRefs = currentSimObj.mountSvg(sC);
+      } else {
+        currentSvgRefs = null;
+        clearNode(sC);
+      }
+    }
+
+    var boardSel = el("iot_board_select");
+    if (boardSel && currentCaseObj && currentCaseObj.recommendedBoard) {
+      boardSel.value = currentCaseObj.recommendedBoard;
+    }
+    var avrBox = el("iot_avr_metrics");
+    if (avrBox) { clearNode(avrBox); avrBox.classList.add("iot-hidden"); }
+
+    renderSliders();
+    renderHowSection(currentCaseObj);
     loadBuffer();
+    renderCases();
     runOfflineSimulation(false);
+    if (opts.scrollTop) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   function renderFrame(fr) {
     if (!fr) return;
     var ser = el("iot_serial_out");
     if (ser) ser.textContent = "t=" + fr.t.toFixed(2) + "s | " + fr.serial;
+
+    if (currentSimObj && currentSvgRefs) {
+      currentSimObj.renderFrame(currentSvgRefs, fr);
+      return;
+    }
 
     if (currentPracticeId === "tres_tanques") {
       setTankVisual("lab_f1", "lab_l1", fr.h1);
@@ -139,13 +366,13 @@
 
   function setText(id, txt) {
     var n = el(id);
-    if (n) n.textContent = txt;
+    if (n) n.textContent = txt == null ? "" : String(txt);
   }
 
   function renderCriteria(results) {
     var list = el("iot_criteria_list");
     if (!list) return;
-    while (list.firstChild) list.removeChild(list.firstChild);
+    clearNode(list);
     (results || []).forEach(function (c) {
       var li = document.createElement("li");
       li.className = "iot-criteria-item";
@@ -157,6 +384,23 @@
       li.appendChild(name);
       li.appendChild(badge);
       list.appendChild(li);
+    });
+  }
+
+  function renderAvrMetrics(m) {
+    var box = el("iot_avr_metrics");
+    if (!box) return;
+    clearNode(box);
+    if (!m) { box.classList.add("iot-hidden"); return; }
+    box.classList.remove("iot-hidden");
+    var items = ["Placa: " + (m.label || m.board) + (m.compiled ? " · OK" : " · ERROR")];
+    if (m.flashBytes != null) items.push("Flash: " + m.flashBytes + "/" + m.flashMaxBytes + " B (" + m.flashPct + "%)");
+    if (m.ramBytes != null) items.push("RAM: " + m.ramBytes + "/" + m.ramMaxBytes + " B (" + m.ramPct + "%)");
+    items.forEach(function (txt) {
+      var pill = document.createElement("span");
+      pill.className = "iot-metric-pill";
+      pill.textContent = txt;
+      box.appendChild(pill);
     });
   }
 
@@ -176,17 +420,45 @@
     }, 120);
   }
 
+  function stepFrame() {
+    stopPlayback();
+    if (!currentTrace.length) return;
+    frameIdx = (frameIdx + 1) % currentTrace.length;
+    renderFrame(currentTrace[frameIdx]);
+  }
+
+  function resetSim() {
+    stopPlayback();
+    frameIdx = 0;
+    if (currentTrace.length) renderFrame(currentTrace[0]);
+  }
+
   function runOfflineSimulation(autoPlay) {
-    if (!PHYS) return;
     var injectFault = el("iot_chk_fault") ? el("iot_chk_fault").checked : true;
-    var sim = currentPracticeId === "tres_tanques"
+    var sim, criteria;
+
+    if (currentSimObj) {
+      sim = currentSimObj.simulate({
+        steps: 120, injectFault: injectFault, seed: 2026, params: currentSliderParams
+      });
+      currentTrace = sim.trace;
+      frameIdx = 0;
+      renderFrame(currentTrace[0]);
+      criteria = [{ label: "Simulación determinista offline (referencia)", passed: true }]
+        .concat(currentSimObj.evaluateTrace(sim.trace, sim.metrics));
+      renderCriteria(criteria);
+      if (autoPlay) startPlayback();
+      return;
+    }
+
+    if (!PHYS) return;
+    sim = currentPracticeId === "tres_tanques"
       ? PHYS.simulateThreeTanks({ steps: 120, injectFault: injectFault, seed: 2026 })
       : PHYS.simulateMultiSensor({ steps: 120, disturbance: "mixed", seed: 1337 });
     currentTrace = sim.trace;
     frameIdx = 0;
     renderFrame(currentTrace[0]);
 
-    var criteria;
     if (currentPracticeId === "tres_tanques") {
       criteria = [
         { label: "Modo offline determinista (referencia)", passed: true },
@@ -215,18 +487,19 @@
     saveBuffer();
     var buf = buffers[currentPracticeId] || {};
     var injectFault = el("iot_chk_fault") ? el("iot_chk_fault").checked : true;
+    var board = el("iot_board_select") ? el("iot_board_select").value : "uno";
     var payload = {
       practiceId: currentPracticeId,
       target: "fullstack",
+      board: board,
       arduinoCode: buf.arduino || "",
       pythonCode: buf.python || "",
       injectFault: injectFault,
-      seed: currentPracticeId === "tres_tanques" ? 2026 : 1337
+      seed: 2026
     };
 
-    appendConsole("Compilando y verificando en servidor…");
-    var isFile = window.location.protocol === "file:";
-    if (isFile) {
+    appendConsole("Compilando y verificando en servidor (" + board.toUpperCase() + ")…");
+    if (window.location.protocol === "file:") {
       runOfflineSimulation(true);
       appendConsole("[Modo offline file://] API no disponible; ejecutada traza determinista de referencia.");
       return;
@@ -247,11 +520,12 @@
           runOfflineSimulation(true);
           appendConsole(
             "Respuesta servidor (" + res.status + "): " +
-            ((res.data && (res.data.error || res.data.message)) || "fallback offline aplicado")
+            ((res.data && (res.data.error || res.data.message || (res.data.diagnostics && res.data.diagnostics.join(" ")))) || "fallback offline aplicado")
           );
           return;
         }
         var d = res.data;
+        renderAvrMetrics(d.avrMetrics || null);
         if (Array.isArray(d.trace) && d.trace.length) {
           currentTrace = d.trace;
           frameIdx = 0;
@@ -279,28 +553,66 @@
   function renderCases() {
     var grid = el("iot_cases_grid");
     if (!grid) return;
-    while (grid.firstChild) grid.removeChild(grid.firstChild);
-    (DATA.cases || []).forEach(function (c) {
-      var card = document.createElement("article");
-      card.className = "iot-case-mini";
+    clearNode(grid);
+    var sourceList = CATALOG.length ? CATALOG : (DATA.cases || []);
+    var q = searchQuery.trim().toLowerCase();
+
+    sourceList.forEach(function (c) {
+      if (activeFilter !== "ALL" && c.nivel !== activeFilter) return;
+      var hay = (c.id + " " + c.nombre + " " + (c.resumen || "") + " " + (c.modulos || []).join(" ")).toLowerCase();
+      if (q && hay.indexOf(q) === -1) return;
+
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "iot-case-mini" + ((currentCaseObj && currentCaseObj.id === c.id) ? " is-selected" : "");
       var tag = document.createElement("span");
-      tag.className = "iot-badge-warn";
+      tag.className = c.nivel === "IOT_CONECTADO" ? "iot-badge-ok" : "iot-badge-warn";
       tag.textContent = c.id + " · " + c.nivel;
       var h4 = document.createElement("h4");
       h4.textContent = c.nombre;
       var p = document.createElement("p");
-      p.textContent = (c.resumen || "").slice(0, 130) + (c.resumen && c.resumen.length > 130 ? "…" : "");
+      p.textContent = (c.resumen || "").slice(0, 118) + (c.resumen && c.resumen.length > 118 ? "…" : "");
+      var cta = document.createElement("span");
+      cta.className = "iot-case-open-tag";
+      cta.textContent = "Abrir simulador →";
+
       card.appendChild(tag);
       card.appendChild(h4);
       card.appendChild(p);
+      card.appendChild(cta);
+      card.addEventListener("click", function () {
+        switchPractice(c.id, { scrollTop: true });
+      });
       grid.appendChild(card);
     });
+  }
+
+  function restoreStarter() {
+    buffers[currentPracticeId] = getStarter(currentPracticeId);
+    loadBuffer();
+    appendConsole("Plantilla de referencia restaurada para " + (currentCaseObj ? currentCaseObj.id : currentPracticeId) + ".");
+  }
+
+  function readInitialRoute() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var c = params.get("case");
+      if (c && findCatalogCase(c)) return c;
+      var p = params.get("practice");
+      if (p) return p;
+    } catch (_) {
+      // noop
+    }
+    return "tres_tanques";
   }
 
   function init() {
     var bAr = el("iot_tab_arduino"), bPy = el("iot_tab_python");
     var bT = el("iot_prac_tanks"), bM = el("iot_prac_multi");
     var bRun = el("iot_btn_verify"), bPlay = el("iot_btn_play"), bPause = el("iot_btn_pause");
+    var bStep = el("iot_btn_step"), bReset = el("iot_btn_reset"), bRest = el("iot_btn_restore");
+    var sInp = el("iot_case_search"), fBar = el("iot_filter_bar"), chkF = el("iot_chk_fault");
+
     if (bAr) bAr.addEventListener("click", function () { switchTab("arduino"); });
     if (bPy) bPy.addEventListener("click", function () { switchTab("python"); });
     if (bT) bT.addEventListener("click", function () { switchPractice("tres_tanques"); });
@@ -308,10 +620,30 @@
     if (bRun) bRun.addEventListener("click", verifyWithServer);
     if (bPlay) bPlay.addEventListener("click", startPlayback);
     if (bPause) bPause.addEventListener("click", stopPlayback);
+    if (bStep) bStep.addEventListener("click", stepFrame);
+    if (bReset) bReset.addEventListener("click", resetSim);
+    if (bRest) bRest.addEventListener("click", restoreStarter);
+    if (chkF) chkF.addEventListener("change", function () { runOfflineSimulation(playing); });
+
+    if (sInp) {
+      sInp.addEventListener("input", function () {
+        searchQuery = sInp.value || "";
+        renderCases();
+      });
+    }
+    if (fBar) {
+      fBar.addEventListener("click", function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest(".iot-chip") : null;
+        if (!btn) return;
+        activeFilter = btn.getAttribute("data-filter") || "ALL";
+        var all = fBar.querySelectorAll(".iot-chip");
+        for (var i = 0; i < all.length; i++) all[i].classList.toggle("is-active", all[i] === btn);
+        renderCases();
+      });
+    }
 
     window.addEventListener("sim:langchange", loadBuffer);
-    renderCases();
-    switchPractice("tres_tanques");
+    switchPractice(readInitialRoute(), { skipUrl: true });
   }
 
   if (document.readyState === "loading") {

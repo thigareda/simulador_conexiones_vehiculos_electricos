@@ -1,7 +1,11 @@
 -- SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0
--- Migración aditiva e idempotente Wiki v3 (3.3.0): 41 artículos, imágenes curadas y 22 animaciones.
+-- Migración aditiva e idempotente Wiki v3 (3.3.0): 51 artículos, imágenes curadas y 29 animaciones.
 -- Generado automáticamente por: node wiki/tools/sync-wiki-db.mjs --emit-sql
 -- No destructiva: preserva f01..f12, historial de wiki_article_versions y sin credenciales.
+-- Importar SIEMPRE con: mariadb --default-character-set=utf8mb4 (FS-052).
+
+SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
+SET CHARACTER SET utf8mb4;
 
 START TRANSACTION;
 

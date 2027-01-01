@@ -1,4 +1,5 @@
 -- SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-HEUL-1.0
+SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci; -- FS-052: evita doble codificación UTF-8
 -- Migración idempotente: soporte de métricas de simuladores y desglose por tema en evaluaciones.
 
 USE simulador;
