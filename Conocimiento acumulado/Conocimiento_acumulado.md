@@ -4822,3 +4822,16 @@ La carpeta local se comparó con hashes de ruta larga y se archivó su delta en 
 - **Estado final:** conocimiento v2.43; G14 con **596 nodos / 836 aristas** y 0 errores; paridad total **162/162 archivos**; base CENDET local ausente y copia externa intacta; `verify-site.mjs` en 0 problemas; `cobertura.mjs` en 0 SIN COBERTURA (132 JS); auditoría de skills en 0 errores. El detalle de fuentes queda en F120.
 
 **Fuentes.** [F120·s1]; verificación directa de `SKILL/`, `.dsh/skills/`, `.agents/skills/`, `Simulador/.agents/skills/`, `_work/validate_acumulados.py` y de los comandos de cierre (02-01-2027).
+
+---
+
+## 71 · Paquete de Prompt Servidor v3.7.0: Análisis de Factibilidad y Rediseño de `visitas.html` con Tokens `--ddk-*` (02-01-2027, `FS-082`)
+
+> **Nota de conciliación Git (`main` `20a9f07` + `origin/main` `5be01fb`):** En `origin/main` esta sección venía numerada como `§63` (`FS-057`); se renumera a `§71` (`FS-082`) para evitar colisión con `§63`–`§70` y `FS-057`–`FS-081`.
+
+- Generado en `Prompts servidor/v3.7_rediseño_visitas/` (`ANALISIS_Y_FACTIBILIDAD_V37.md`, `PROMPT_SERVIDOR_V37_REDISENO_VISITAS.md`, `MANIFIESTO_V37_PROMPT.sha256` `2/2 OK`). **Sin cambios en código vivo ni `$PUB` todavía**; producción sigue en `v3.6.0` (`7a9f54c`).
+- **Incumplimientos corregidos del prompt externo respecto a Didaktikos:**
+  - Sustitución total de hexadecimales fijos (`#163042`, `#F2F6F9`, `#0B4F6C`, etc.) y Tailwind CSS por tokens oficiales de `web/vendor/didaktikos/css/didaktikos-tokens.css` (5 paletas + modo oscuro `#1A132B`) + CSS vanilla.
+  - Sustitución de `#theme_toggle` / `.lang-switch` heredados en `visitas.html` por la topbar estándar de `index.html` (`.ddk-theme-dots`, `#ddk_mode_toggle`, `.site-lang .lang-btn`, `[data-session-member]`, `FS-082`).
+  - Reemplazo de escudos universitarios externos por avatares monograma CSP-safe (`GEMINI.md §4`: cero logotipos de terceros) y enlace del botón footer al globo existente `#ddk_feedback_fab` (sin duplicar UI ni permitir acceso anónimo).
+  - Extensión retrocompatible planificada en `api/lib/stats-routes.mjs` (`0` cambios DDL): `?institution=`, `?from=&to=`, `dailySeries[]`, `previousSummary`, `institutionsCatalog` y `generatedAt`, manteniendo cero PII/IPs, cero descargas GeoIP/PDF y exportación CSV UTF-8 BOM + `@media print`.
