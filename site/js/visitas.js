@@ -16,21 +16,28 @@
   var lastData = null;
 
   var WORLD_REGIONS = [
-    { code: "CA", name_es: "Canadá", name_en: "Canada", name_zh: "加拿大", d: "M90,55 L210,48 L225,95 L105,102 Z" },
-    { code: "US", name_es: "Estados Unidos", name_en: "United States", name_zh: "美国", d: "M95,105 L220,100 L215,148 L112,148 Z" },
-    { code: "MX", name_es: "México", name_en: "Mexico", name_zh: "墨西哥", d: "M115,152 L176,152 L190,192 L154,196 L124,174 Z" },
-    { code: "CO", name_es: "Colombia", name_en: "Colombia", name_zh: "哥伦比亚", d: "M196,204 L230,204 L232,232 L198,232 Z" },
-    { code: "BR", name_es: "Brasil", name_en: "Brazil", name_zh: "巴西", d: "M225,222 L292,232 L286,294 L232,286 Z" },
-    { code: "AR", name_es: "Argentina", name_en: "Argentina", name_zh: "阿根廷", d: "M226,292 L262,296 L248,354 L222,346 Z" },
-    { code: "ES", name_es: "España", name_en: "Spain", name_zh: "西班牙", d: "M356,122 L392,122 L390,146 L354,146 Z" },
-    { code: "FR", name_es: "Francia", name_en: "France", name_zh: "法国", d: "M374,98 L408,98 L406,122 L372,122 Z" },
-    { code: "DE", name_es: "Alemania", name_en: "Germany", name_zh: "德国", d: "M410,88 L438,88 L438,116 L410,116 Z" },
-    { code: "GB", name_es: "Reino Unido", name_en: "United Kingdom", name_zh: "英国", d: "M358,76 L378,76 L378,98 L358,98 Z" },
-    { code: "AF", name_es: "África", name_en: "Africa", name_zh: "非洲", d: "M366,162 L462,162 L478,248 L436,312 L392,262 Z" },
-    { code: "IN", name_es: "India", name_en: "India", name_zh: "印度", d: "M534,154 L582,154 L568,214 L540,198 Z" },
-    { code: "CN", name_es: "China", name_en: "China", name_zh: "中国", d: "M556,92 L674,88 L684,158 L586,162 L552,134 Z" },
-    { code: "JP", name_es: "Japón", name_en: "Japan", name_zh: "日本", d: "M702,102 L722,96 L724,140 L702,144 Z" },
-    { code: "AU", name_es: "Australia", name_en: "Australia", name_zh: "澳大利亚", d: "M636,264 L722,264 L728,324 L644,322 Z" }
+    { code: "GL", name_es: "Groenlandia", name_en: "Greenland", name_zh: "格陵兰", d: "M330,22 L410,18 L435,44 L395,88 L355,90 L336,56 Z" },
+    { code: "CA", name_es: "Canadá", name_en: "Canada", name_zh: "加拿大", d: "M82,82 L126,52 L212,48 L290,54 L318,86 L296,120 L255,118 L235,128 L122,124 L92,108 Z" },
+    { code: "US", name_es: "Estados Unidos", name_en: "United States", name_zh: "美国", d: "M108,125 L254,125 L292,118 L302,136 L278,164 L264,190 L248,176 L218,178 L194,194 L144,182 L114,162 Z" },
+    { code: "MX", name_es: "México", name_en: "Mexico", name_zh: "墨西哥", d: "M138,180 L195,192 L205,212 L228,224 L214,234 L182,226 L158,208 L142,196 Z" },
+    { code: "CR", name_es: "Centroamérica", name_en: "Central America", name_zh: "中美洲", d: "M214,232 L238,242 L254,262 L244,268 L224,252 L208,240 Z" },
+    { code: "CO", name_es: "Colombia", name_en: "Colombia", name_zh: "哥伦比亚", d: "M250,262 L286,260 L294,288 L266,304 L248,288 Z" },
+    { code: "BR", name_es: "Brasil", name_en: "Brazil", name_zh: "巴西", d: "M282,272 L344,286 L378,318 L356,368 L314,390 L288,354 L274,316 Z" },
+    { code: "AR", name_es: "Argentina", name_en: "Argentina", name_zh: "阿根廷", d: "M272,354 L312,386 L296,448 L272,472 L262,430 L264,376 Z" },
+    { code: "GB", name_es: "Reino Unido", name_en: "United Kingdom", name_zh: "英国", d: "M452,96 L468,94 L472,118 L452,122 Z" },
+    { code: "SE", name_es: "Escandinavia", name_en: "Scandinavia", name_zh: "北欧", d: "M486,52 L538,44 L554,74 L528,104 L496,98 L484,74 Z" },
+    { code: "ES", name_es: "España", name_en: "Spain", name_zh: "西班牙", d: "M452,146 L486,144 L484,170 L452,170 Z" },
+    { code: "FR", name_es: "Francia", name_en: "France", name_zh: "法国", d: "M466,120 L498,118 L500,146 L470,146 Z" },
+    { code: "DE", name_es: "Alemania", name_en: "Germany", name_zh: "德国", d: "M500,108 L536,106 L544,142 L500,144 Z" },
+    { code: "IT", name_es: "Italia", name_en: "Italy", name_zh: "意大利", d: "M506,146 L526,148 L538,176 L526,182 L512,162 Z" },
+    { code: "RU", name_es: "Eurasia Norte", name_en: "Northern Eurasia", name_zh: "欧亚北部", d: "M544,54 L760,48 L885,68 L898,104 L792,114 L684,116 L552,112 Z" },
+    { code: "AF", name_es: "África", name_en: "Africa", name_zh: "非洲", d: "M458,184 L538,182 L582,216 L608,248 L576,304 L554,368 L522,380 L496,312 L462,256 L444,218 Z" },
+    { code: "SA", name_es: "Medio Oriente", name_en: "Middle East", name_zh: "中东", d: "M560,164 L628,162 L636,204 L592,226 L566,196 Z" },
+    { code: "IN", name_es: "India", name_en: "India", name_zh: "印度", d: "M658,174 L708,176 L692,238 L674,244 L658,202 Z" },
+    { code: "CN", name_es: "China", name_en: "China", name_zh: "中国", d: "M668,120 L774,114 L806,142 L794,186 L748,198 L704,188 L664,162 Z" },
+    { code: "JP", name_es: "Japón", name_en: "Japan", name_zh: "日本", d: "M832,130 L852,122 L856,164 L836,174 L828,154 Z" },
+    { code: "ID", name_es: "Sudeste Asiático", name_en: "SE Asia", name_zh: "东南亚", d: "M726,206 L776,214 L816,252 L792,266 L734,252 Z" },
+    { code: "AU", name_es: "Australia", name_en: "Australia", name_zh: "澳大利亚", d: "M764,312 L846,302 L884,344 L868,396 L812,402 L758,372 Z" }
   ];
 
   function getLang() {
@@ -134,7 +141,7 @@
     });
 
     var svg = document.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("viewBox", "0 0 800 380");
+    svg.setAttribute("viewBox", "60 10 860 475");
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", t("visitas_by_country"));
 
@@ -148,10 +155,11 @@
         "fill",
         v > 0
           ? "var(--ddk-accent-strong)"
-          : (hasInst ? "var(--ddk-sky)" : "var(--ddk-border-subtle)")
+          : (hasInst ? "var(--ddk-accent)" : "color-mix(in srgb, var(--ddk-text-secondary) 26%, var(--ddk-bg-surface))")
       );
       path.setAttribute("stroke", "var(--ddk-bg-surface)");
-      path.setAttribute("stroke-width", "1.5");
+      path.setAttribute("stroke-width", "1.6");
+      path.setAttribute("stroke-linejoin", "round");
       var title = document.createElementNS(SVG_NS, "title");
       title.textContent = countryName(reg.code) + ": " + v;
       path.appendChild(title);
