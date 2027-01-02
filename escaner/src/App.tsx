@@ -238,7 +238,28 @@ export function App() {
     <div>
       <header className="esc-topbar">
         <div className="esc-brand">
-          <a className="esc-btn" href="../../hub.html">{t.back_hub}</a>
+          <a
+            className="esc-btn"
+            href="../../index.html"
+            onClick={(ev) => {
+              if (isExam && !state.examSubmitted && !window.confirm(t.exam_leave_confirm)) {
+                ev.preventDefault();
+              }
+            }}
+          >
+            {t.back_home}
+          </a>
+          <a
+            className="esc-btn"
+            href="../../hub.html"
+            onClick={(ev) => {
+              if (isExam && !state.examSubmitted && !window.confirm(t.exam_leave_confirm)) {
+                ev.preventDefault();
+              }
+            }}
+          >
+            {t.back_hub}
+          </a>
           <div>
             <h1>{t.title}</h1>
             <small>{t.subtitle}</small>

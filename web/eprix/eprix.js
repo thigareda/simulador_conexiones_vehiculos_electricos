@@ -1256,6 +1256,7 @@ export function initEPrix(rootElement, options = {}) {
           <nav class="eprix-nav-tabs">
             <button class="eprix-tab-btn active" id="eprix_tab_prep">🏁 Preparación</button>
             <button class="eprix-tab-btn" id="eprix_tab_concepts">📚 Modo Conceptos</button>
+            ${window.location.pathname.includes("/eprix/") ? '<a class="eprix-tab-btn" href="../../index.html">🏠 Inicio</a><a class="eprix-tab-btn" href="../../hub.html">Hub de demos</a>' : ""}
           </nav>
         </header>
 

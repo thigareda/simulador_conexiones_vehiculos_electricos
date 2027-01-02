@@ -173,7 +173,6 @@ const HTML_PAGES = [
   "unirse.html",
   "wiki/index.html",
   "eval/index.html",
-  "eval/piloto.html",
   "web/index.html",
   "web/eprix/eprix.html",
   "profesor/index.html",
@@ -275,7 +274,6 @@ const GATED = [
   ["web/index.html", "session"],
   ["web/eprix/eprix.html", "session"],
   ["eval/index.html", "session"],
-  ["eval/piloto.html", "session-gate.js"],
   ["profesor/index.html", "session-gate.js"],
   ["site/diag/index.html", "session-gate.js"],
   ["SimuCANConnect/index.html", "session-gate.js"],
@@ -514,6 +512,29 @@ for (const [name, expected] of Object.entries(expectedStats)) {
   else if (actual !== expected) fail(`index.html: HUD ${name}=${actual}, se esperaba ${expected}`);
 }
 ok(`Landing v2: 5 rutas · ${expectedStats.sims} simuladores · ${expectedStats.wiki} artículos · ${expectedStats.items} reactivos; HUD coherente`);
+
+/* ------------------------------------------- 8. retorno universal portal/hub */
+
+const NAV_RETURN_TARGETS = [
+  ["web/index.html", "../index.html", "../hub.html"],
+  ["web/eprix/eprix.js", "index.html", "hub.html"],
+  ["SimuCANConnect/index.html", "../index.html", "../hub.html"],
+  ["SimuCANBus/src/App.tsx", "../../index.html", "../../hub.html"],
+  ["escaner/src/App.tsx", "../../index.html", "../../hub.html"],
+  ["hexapodo/dist/index.html", "../../index.html", "../../hub.html"],
+  ["IoT/lab.html", "../index.html", "../hub.html"],
+  ["eval/index.html", "../index.html", "../hub.html"],
+  ["profesor/index.html", "../index.html", "../hub.html"],
+  ["site/diag/index.html", "../index.html", "../hub.html"],
+  ["wiki/index.html", "../index.html", "../hub.html"],
+  ["visitas.html", "index.html", "hub.html"]
+];
+for (const [file, idxRef, hubRef] of NAV_RETURN_TARGETS) {
+  const txt = read(file);
+  if (!txt.includes(idxRef)) fail(`${file}: falta enlace de retorno a ${idxRef}`);
+  if (!txt.includes(hubRef)) fail(`${file}: falta enlace de retorno a ${hubRef}`);
+}
+ok(`Navegación de retorno verificada (${NAV_RETURN_TARGETS.length} módulos hacia Portal y Hub)`);
 
 /* --------------------------------------------------------- resultado */
 

@@ -23,7 +23,6 @@ import {
   normalizeMediaPathV2,
 } from "./lib/eval-bank-v2.mjs";
 import { handleTeacherRoutes } from "./lib/teacher-routes.mjs";
-import { handlePilotoRoutes } from "./lib/piloto-routes.mjs";
 import { handleDiagRoutes } from "./lib/diag-routes.mjs";
 import { handleAreasRoutes } from "./lib/areas-routes.mjs";
 import { handleIoTRoutes } from "./lib/iot-routes.mjs";
@@ -2325,17 +2324,6 @@ const server = http.createServer(async (req, res) => {
       });
       return sendJson(res, 200, { ok: true, flagKey, isEnabled: Boolean(isEnabled) });
     }
-
-    // -------------------------------------------------------------------------
-    // 7B. PILOTO PSICOMÉTRICO (/api/v1/piloto/*)
-    // -------------------------------------------------------------------------
-    const handledPiloto = await handlePilotoRoutes({
-      req, res, method, path, reqUrl, db,
-      COOKIE_NAME,
-      sendJson, readJsonBody, authenticateRequest,
-      writeAuditLog, verifyCsrfAndOrigin, getClientIp, hasRole,
-    });
-    if (handledPiloto) return;
 
     // -------------------------------------------------------------------------
     // 7C. SISTEMA EXPERTO DE FALLAS AMEF (/api/v1/diag/*)

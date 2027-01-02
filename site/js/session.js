@@ -425,6 +425,25 @@
       if (!user) return;
       el.textContent = (el.textContent || "").replace("{user}", user.displayName || user.name);
     });
+
+    // Si hay sesión activa, evita pasar por login.html?next=... al cambiar de curso/área.
+    document.querySelectorAll('a[href*="login.html?next="]').forEach(function (link) {
+      if (!link.dataset.loginHref) {
+        link.dataset.loginHref = link.getAttribute("href") || "";
+      }
+      if (!user) {
+        link.setAttribute("href", link.dataset.loginHref);
+        return;
+      }
+      var raw = link.dataset.loginHref;
+      var qIdx = raw.indexOf("?next=");
+      if (qIdx < 0) return;
+      var prefix = raw.slice(0, raw.indexOf("login.html"));
+      var nextVal = safeNext(decodeURIComponent(raw.slice(qIdx + 6)));
+      if (nextVal) {
+        link.setAttribute("href", prefix + nextVal);
+      }
+    });
   }
 
   function initialsOf(name) {

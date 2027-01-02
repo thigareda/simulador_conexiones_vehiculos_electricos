@@ -36,7 +36,7 @@ Trabaja en la raíz de Simulador (`$SRC`): local `Simulador/`, servidor `/var/ww
 
 | Lo que generaste o tocaste | Qué hacer |
 |---|---|
-| JS de lógica de cliente (`web/js/`, `site/js/`, `site/diag/diag.js`, `eval/eval.js`, `eval/piloto.js`, `profesor/`, `wiki/wiki.js`, `SimuCanConnect/js/`, bundles propios) | Alta en `OBFUSCATE_ALLOWLIST` de `tools/ofuscacion/ofuscacion.config.mjs` (ruta POSIX relativa a Simulador) |
+| JS de lógica de cliente (`web/js/`, `site/js/`, `site/diag/diag.js`, `eval/eval.js`, `profesor/`, `wiki/wiki.js`, `SimuCanConnect/js/`, bundles propios) | Alta en `OBFUSCATE_ALLOWLIST` de `tools/ofuscacion/ofuscacion.config.mjs` (ruta POSIX relativa a Simulador) |
 | Animación wiki (`wiki/animaciones/defs/anim-*.js`) | Alta en `OBFUSCATE_OPTIONAL_WIKI_ANIMS`; se publica con `--include-wiki-anims` |
 | Módulo en `SimuCANBus/src/` o `escaner/src/` | Ya se ofusca en el build Vite 6 (solo `/src/` con `didaktikosSrcObfuscatorPlugin`); **no** va a la lista blanca |
 | Bundle IIFE propio (`eprix.bundle.js`, `hexapodo/dist/assets/hexapodo.bundle.js`) | Genera el bundle (build del proyecto) y registra **el bundle** en la lista blanca |

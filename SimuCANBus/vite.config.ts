@@ -24,6 +24,9 @@ function didaktikosHubGatePlugin(): Plugin {
         '  <script src="../../site/js/tour-i18n.js" defer></script>',
         '  <script src="../../site/js/tour-engine.js" defer></script>',
         '  <script src="../../site/js/tour-defs.js" defer></script>',
+        '  <link rel="stylesheet" href="../../web/vendor/didaktikos/css/didaktikos-csp-overrides.css">',
+        '  <link rel="stylesheet" href="../../site/css/m3-chips.css">',
+        '  <link rel="stylesheet" href="../../site/css/feedback-widget.css">',
       ].join('\n');
 
       let out = html.replace(
@@ -31,6 +34,7 @@ function didaktikosHubGatePlugin(): Plugin {
         '<html lang="es" data-site-root="../../">'
       );
       out = out.replace('</head>', `${gateSnippet}\n</head>`);
+      out = out.replace('</body>', '  <script src="../../site/js/feedback-widget.js"></script>\n</body>');
       // Convert ESM script tag to classic deferred script for file:// compatibility
       out = out.replace(
         /<script type="module" crossorigin src="([^"]+)"><\/script>/g,

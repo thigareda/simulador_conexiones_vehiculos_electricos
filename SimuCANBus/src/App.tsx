@@ -88,7 +88,6 @@ export const App: React.FC = () => {
       // ignore
     }
   };
-  const hasHubSession = typeof window !== 'undefined' && 'DidakSession' in window;
   const t = useCallback((key: string) => TRANSLATIONS[lang][key] ?? key, [lang]);
 
   useEffect(() => {
@@ -359,15 +358,20 @@ export const App: React.FC = () => {
       {/* Top Branding Bar */}
       <header className="topbar">
         <div className="brand">
-          {hasHubSession && (
-            <a
-              href="../../hub.html"
-              className="btn btn-sm"
-              style={{ textDecoration: 'none' }}
-            >
-              {t('backToHub')}
-            </a>
-          )}
+          <a
+            href="../../index.html"
+            className="btn btn-sm"
+            style={{ textDecoration: 'none' }}
+          >
+            {t('backToHome')}
+          </a>
+          <a
+            href="../../hub.html"
+            className="btn btn-sm"
+            style={{ textDecoration: 'none' }}
+          >
+            {t('backToHub')}
+          </a>
           <div className="brand-logo">CAN</div>
           <div>
             <div className="brand-title">{t('appTitle')}</div>

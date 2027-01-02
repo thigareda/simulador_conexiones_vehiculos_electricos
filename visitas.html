@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-site-root="">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,7 +26,8 @@
       <nav class="site-nav" aria-label="Navegación principal">
         <a href="index.html" data-i18n="nav_home">Inicio</a>
         <a href="wiki/index.html" data-i18n="nav_wiki">Wiki</a>
-        <a href="login.html?next=hub.html" data-i18n="nav_hub">Hub de demos</a>
+        <a href="login.html?next=hub.html" data-session-guest data-i18n="nav_hub">Hub de demos</a>
+        <a href="hub.html" data-session-member data-i18n="nav_hub" hidden>Hub de demos</a>
       </nav>
       <div class="site-controls">
         <div class="lang-switch" role="group" aria-label="Idioma">

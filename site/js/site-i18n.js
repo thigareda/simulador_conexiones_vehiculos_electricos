@@ -65,11 +65,6 @@
       nav_home: "Inicio",
       nav_course: "Curso",
       nav_wiki: "Wiki",
-      nav_piloto: "Piloto",
-      tag_piloto: "Piloto",
-      demo_piloto: "Piloto psicométrico",
-      demo_piloto_desc: "Formas fijas de 59–60 reactivos para medir dificultad, discriminación y tiempos del banco. Es anónimo y no cuenta para calificación.",
-      hub_open_piloto: "Participar en el piloto ➔",
       nav_demos: "Demos",
       nav_login: "Entrar",
       nav_logout: "Cerrar sesión",
@@ -416,7 +411,6 @@
       tag_diag: "Diagnóstico & UDS",
       demo_escaner: "Escáner de diagnóstico OBD-II",
       demo_escaner_desc: "38 códigos DTC (genéricos, ejemplo y corpus NEV), 20 PIDs en vivo, cuadro congelado, pruebas activas y evaluación por semilla.",
-      piloto_doc_title: "Piloto psicométrico · Didaktikos Electromovilidad",
       nav_eval: "Evaluación",
       nav_diag: "Diagnóstico",
       diag_nav_faults: "Fallas AMEF",
@@ -722,8 +716,6 @@
       unirse_not_found: "Invitación no encontrada o inválida.",
       diag_err_load: "Error al cargar el catálogo.",
       diag_err_code: "Falta parámetro ?code=.",
-      piloto_open_attempt: "Tienes un intento abierto. Se reanudará al comenzar.",
-      piloto_notice_info: "No es una calificación: es el piloto psicométrico del banco."
     },
 
     en: {
@@ -771,11 +763,6 @@
       land_m28_desc: "6-state equations, degradation, derating, and V1–V7 validation cases.",
       land_m29_title: "Master curriculum map 00–47",
       land_m29_desc: "Cross-reference of 48 decks, 53 didactic decks, visual corpus, and wiki.",
-      nav_piloto: "Pilot",
-      tag_piloto: "Pilot",
-      demo_piloto: "Psychometric pilot",
-      demo_piloto_desc: "Fixed forms of 59–60 items to measure difficulty, discrimination and timing. Anonymous, not graded.",
-      hub_open_piloto: "Join the pilot ➔",
       site_brand_sub: "Electromobility",
       nav_home: "Home",
       nav_course: "Course",
@@ -1124,7 +1111,6 @@
       tag_diag: "Diagnostics & UDS",
       demo_escaner: "OBD-II Diagnostic Scanner",
       demo_escaner_desc: "38 DTCs (generic, example, and NEV corpus), 20 live PIDs, freeze frame, active tests, and seeded exam.",
-      piloto_doc_title: "Psychometric Pilot · Didaktikos Electromobility",
       nav_eval: "Evaluation",
       nav_diag: "Diagnostics",
       diag_nav_faults: "AMEF Faults",
@@ -1430,8 +1416,6 @@
       unirse_not_found: "Invitation not found or invalid.",
       diag_err_load: "Failed to load catalog.",
       diag_err_code: "Missing ?code= parameter.",
-      piloto_open_attempt: "You have an open attempt. It will resume when you start.",
-      piloto_notice_info: "This is not a grade: it is the psychometric item bank pilot."
     },
 
     zh: {
@@ -1483,11 +1467,6 @@
       nav_home: "首页",
       nav_course: "课程",
       nav_wiki: "知识库",
-         nav_piloto: "试点",
-         tag_piloto: "试点",
-         demo_piloto: "心理测量试点",
-         demo_piloto_desc: "59–60 道固定题目，用于测量难度、区分度和答题时间。匿名，不计成绩。",
-         hub_open_piloto: "参加试点 ➔",
       nav_demos: "演示",
       nav_login: "登录",
       nav_logout: "退出登录",
@@ -1804,7 +1783,6 @@
       tag_diag: "诊断与 UDS",
       demo_escaner: "OBD-II 诊断扫描仪",
       demo_escaner_desc: "38 个故障码（通用、示例与新能源课程库）、20 个实时 PID、冻结帧、动作测试与随机种子考核。",
-      piloto_doc_title: "心理测量试点 · Didaktikos 电动出行",
       nav_eval: "测评",
       nav_diag: "故障诊断",
       diag_nav_faults: "AMEF 故障库",
@@ -2110,8 +2088,6 @@
       unirse_not_found: "未找到邀请或邀请已失效。",
       diag_err_load: "加载目录失败。",
       diag_err_code: "缺少 ?code= 参数。",
-      piloto_open_attempt: "您有一个未完成的作答记录，开始后将继续。",
-      piloto_notice_info: "本次不计入成绩，仅用于题库心理测量学试测。"
     }
   });
 })();

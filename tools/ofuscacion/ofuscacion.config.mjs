@@ -79,7 +79,6 @@ export const OBFUSCATE_ALLOWLIST = [
 
   // Frente 4 · Evaluación (SOLO motor cliente; eval/data/* jamás se ofusca ni se sirve)
   "eval/eval.js",
-  "eval/piloto.js",
 
   // Frente 5 · Módulo Profesor y Red CAN clásica
   "profesor/profesor.js",

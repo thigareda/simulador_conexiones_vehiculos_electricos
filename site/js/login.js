@@ -297,6 +297,23 @@
       if (modeParam === "signup") switchAuthTab("signup");
     } catch (_) {}
 
+    // Si el usuario ya tiene sesión válida, redirigir directamente sin pedir login de nuevo.
+    if (window.DidakSession && window.DidakSession.currentUser && window.DidakSession.currentUser()) {
+      var nextTarget = window.DidakSession.readNextParam ? window.DidakSession.readNextParam() : "";
+      if (window.DidakApi && window.DidakApi.isHttpOrigin && window.DidakApi.isHttpOrigin()) {
+        fetch("/api/v1/auth/me", { credentials: "include" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (d && d.ok && d.user && nextTarget) {
+              window.DidakSession.redirectAfterLogin(HUB);
+            }
+          })
+          .catch(function () {});
+      } else if (nextTarget) {
+        window.DidakSession.redirectAfterLogin(HUB);
+      }
+    }
+
     if (signupForm) {
       signupForm.addEventListener("submit", function (event) {
         event.preventDefault();
