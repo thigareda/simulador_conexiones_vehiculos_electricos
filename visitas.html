@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es" data-site-root="">
+<html lang="es" data-theme="sky" data-mode="dark" data-doc-title="visitas_doc_title" data-site-root="">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-doc-title="visitas_doc_title">Didaktikos · Visitas por País, Estado y Universidad</title>
+  <title>Didaktikos · Visitas por País, Estado y Universidad</title>
   <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-fonts.css">
   <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-tokens.css">
   <link rel="stylesheet" href="web/vendor/didaktikos/css/didaktikos-components.css">
@@ -12,90 +12,180 @@
   <link rel="stylesheet" href="site/css/m3-chips.css">
   <link rel="stylesheet" href="site/css/visitas.css">
   <link rel="stylesheet" href="site/css/feedback-widget.css">
+  <link rel="icon" type="image/svg+xml" href="web/vendor/didaktikos/assets/svg/logos/isotipo-cohete-d.svg">
 </head>
-<body class="site">
+<body class="site ddk-visitas-clean">
+  <a class="skip-link" href="#contenido_visitas" data-i18n="skip_content">Saltar al contenido</a>
+
   <header class="site-topbar">
     <div class="site-topbar-inner">
       <a class="site-brand" href="index.html">
-        <img src="web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-golden.svg" alt="Didaktikos">
+        <img src="web/vendor/didaktikos/assets/svg/logos/logo-didaktikos-coral.svg" alt="Didaktikos">
         <span class="site-brand-text">
           <span class="site-brand-title">DIDAKTIKOS</span>
           <span class="site-brand-sub" data-i18n="visitas_brand_sub">Comunidad académica</span>
         </span>
       </a>
+
       <nav class="site-nav" aria-label="Navegación principal">
         <a href="index.html" data-i18n="nav_home">Inicio</a>
         <a href="wiki/index.html" data-i18n="nav_wiki">Wiki</a>
         <a href="login.html?next=hub.html" data-session-guest data-i18n="nav_hub">Hub de demos</a>
         <a href="hub.html" data-session-member data-i18n="nav_hub" hidden>Hub de demos</a>
       </nav>
-      <div class="site-controls">
-        <div class="lang-switch" role="group" aria-label="Idioma">
-          <button type="button" data-lang="es">ES</button>
-          <button type="button" data-lang="en">EN</button>
-          <button type="button" data-lang="zh">中文</button>
+
+      <div class="site-theme" role="group" aria-label="Tema Didaktikos">
+        <div class="ddk-theme-dots">
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--sky" data-ddk-theme="sky" title="Novato (Sky)" data-i18n-title="theme_novato" aria-pressed="true"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--golden" data-ddk-theme="golden" title="Principiante (Golden)" data-i18n-title="theme_principiante" aria-pressed="false"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--coral" data-ddk-theme="coral" title="Intermedio (Coral)" data-i18n-title="theme_intermedio" aria-pressed="false"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--aquamarine" data-ddk-theme="aquamarine" title="Avanzado (Aquamarine)" data-i18n-title="theme_avanzado" aria-pressed="false"></button>
+          <button type="button" class="ddk-dot-btn ddk-dot-btn--purple" data-ddk-theme="purple" title="Experto (Purple)" data-i18n-title="theme_experto" aria-pressed="false"></button>
         </div>
-        <button type="button" class="theme-toggle" id="theme_toggle" aria-label="Tema">🌓</button>
+        <button type="button" class="ddk-mode-btn" id="ddk_mode_toggle" aria-pressed="true" data-i18n="mode_dark">🌙 Oscuro</button>
+      </div>
+
+      <div class="site-lang" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+
+      <div class="session-chip" data-session-member hidden>
+        <span class="session-initials" data-session-initials aria-hidden="true"></span>
+        <span class="session-name" data-session-user></span>
+        <button type="button" class="session-logout" data-session-logout="" data-i18n="nav_logout">Cerrar sesión</button>
       </div>
     </div>
   </header>
 
-  <main class="ddk-visitas-wrap">
-    <div class="ddk-chip-row">
-      <a class="ddk-chip ddk-chip--assist ddk-chip--tone-sky" href="index.html" data-i18n="visitas_back_home">← Volver al inicio</a>
+  <main id="contenido_visitas" class="ddk-visitas-wrap">
+    <div class="ddk-visitas-head">
+      <div class="ddk-chip-row">
+        <a class="ddk-chip ddk-chip--assist ddk-chip--tone-sky" href="index.html" data-i18n="visitas_back_home">← Volver al inicio</a>
+      </div>
+      <h1 class="ddk-visitas-title" data-i18n="visitas_page_title">Comunidad Didaktikos: País, Estado y Universidad</h1>
+      <p class="ddk-visitas-sub" data-i18n="visitas_page_desc">Totales verificados con base en instituciones registradas y conteo diario deduplicado sin almacenar IPs ni rastreadores externos.</p>
     </div>
 
-    <h1 data-i18n="visitas_page_title">Comunidad Didaktikos: País, Estado y Universidad</h1>
-    <p class="ddk-fb-note" data-i18n="visitas_page_desc">Totales verificados con base en instituciones registradas y conteo diario deduplicado sin almacenar IPs ni rastreadores externos.</p>
+    <section class="ddk-visitas-controls" aria-label="Filtros y exportación">
+      <div class="ddk-visitas-controls__left">
+        <div class="ddk-chip-row" role="group" aria-label="Periodo">
+          <button type="button" class="ddk-chip ddk-chip--filter" data-visitas-range="30d" aria-pressed="false" data-i18n="visitas_range_30d">Últimos 30 días</button>
+          <button type="button" class="ddk-chip ddk-chip--filter" data-visitas-range="90d" aria-pressed="false" data-i18n="visitas_range_90d">Últimos 90 días</button>
+          <button type="button" class="ddk-chip ddk-chip--filter" data-visitas-range="all" aria-pressed="true" data-i18n="visitas_range_all">Todo el histórico</button>
+        </div>
+        <div class="ddk-visitas-daterange">
+          <label class="sr-only" for="visitas_from" data-i18n="visitas_from_label">Desde</label>
+          <input type="date" id="visitas_from" class="ddk-visitas-input" aria-label="Desde">
+          <span aria-hidden="true">–</span>
+          <label class="sr-only" for="visitas_to" data-i18n="visitas_to_label">Hasta</label>
+          <input type="date" id="visitas_to" class="ddk-visitas-input" aria-label="Hasta">
+          <button type="button" id="visitas_apply_dates" class="ddk-chip ddk-chip--assist" data-i18n="visitas_apply_dates">Aplicar</button>
+        </div>
+      </div>
 
-    <div class="ddk-chip-row" role="group" aria-label="Periodo">
-      <button type="button" class="ddk-chip ddk-chip--filter" data-visitas-range="30d" aria-pressed="false" data-i18n="visitas_range_30d">Últimos 30 días</button>
-      <button type="button" class="ddk-chip ddk-chip--filter" data-visitas-range="90d" aria-pressed="false" data-i18n="visitas_range_90d">Últimos 90 días</button>
-      <button type="button" class="ddk-chip ddk-chip--filter" data-visitas-range="all" aria-pressed="true" data-i18n="visitas_range_all">Todo el histórico</button>
-    </div>
+      <div class="ddk-visitas-controls__right">
+        <label class="sr-only" for="visitas_inst_filter" data-i18n="visitas_inst_filter_label">Filtrar por institución</label>
+        <select id="visitas_inst_filter" class="ddk-visitas-select" aria-label="Filtrar por institución">
+          <option value="" data-i18n="visitas_inst_all">Todas las instituciones</option>
+        </select>
+        <button type="button" id="visitas_export_csv" class="ddk-chip ddk-chip--assist ddk-chip--tone-aquamarine" data-i18n="visitas_export_csv">⬇ Exportar CSV</button>
+        <button type="button" id="visitas_print_pdf" class="ddk-chip ddk-chip--assist ddk-chip--tone-purple" data-i18n="visitas_print_pdf">🖨 Imprimir / PDF</button>
+      </div>
+    </section>
 
     <section class="ddk-visitas-kpis" aria-label="Indicadores globales">
       <article class="ddk-visitas-kpi">
-        <span class="ddk-visitas-kpi__val" id="vk_users">—</span>
-        <span class="ddk-visitas-kpi__lbl" data-i18n="visitas_kpi_users">Usuarios registrados</span>
+        <div class="ddk-visitas-kpi__top">
+          <div>
+            <span class="ddk-visitas-kpi__lbl" data-i18n="visitas_kpi_users">Usuarios registrados</span>
+            <span class="ddk-visitas-kpi__val" id="vk_users">—</span>
+            <span class="ddk-visitas-kpi__meta" id="vk_users_delta" data-i18n="visitas_kpi_users_sub">Estudiantes y académicos</span>
+          </div>
+          <div id="vk_users_spark" class="ddk-visitas-spark" aria-hidden="true"></div>
+        </div>
       </article>
+
       <article class="ddk-visitas-kpi">
-        <span class="ddk-visitas-kpi__val" id="vk_total">—</span>
-        <span class="ddk-visitas-kpi__lbl" data-i18n="visitas_kpi_total">Visitas registradas</span>
+        <div class="ddk-visitas-kpi__top">
+          <div>
+            <span class="ddk-visitas-kpi__lbl" data-i18n="visitas_kpi_total">Visitas registradas</span>
+            <span class="ddk-visitas-kpi__val" id="vk_total">—</span>
+            <span class="ddk-visitas-kpi__meta" id="vk_visits_delta" data-i18n="visitas_kpi_total_sub">Verificadas + Públicas</span>
+          </div>
+          <div id="vk_visits_spark" class="ddk-visitas-spark" aria-hidden="true"></div>
+        </div>
       </article>
+
       <article class="ddk-visitas-kpi">
-        <span class="ddk-visitas-kpi__val" id="vk_verified">—</span>
-        <span class="ddk-visitas-kpi__lbl" data-i18n="visitas_kpi_verified">Visitas con institución verificada</span>
+        <div class="ddk-visitas-kpi__top">
+          <div>
+            <span class="ddk-visitas-kpi__lbl" data-i18n="visitas_kpi_verified">Visitas con institución verificada</span>
+            <span class="ddk-visitas-kpi__val ddk-visitas-kpi__val--ok" id="vk_verified">—</span>
+            <span class="ddk-visitas-kpi__meta"><strong id="vk_verified_pct">0 %</strong> · <span data-i18n="visitas_kpi_of_total">del total</span></span>
+          </div>
+          <span class="ddk-visitas-kpi__badge ddk-visitas-kpi__badge--ok" aria-hidden="true">✓</span>
+        </div>
       </article>
+
       <article class="ddk-visitas-kpi">
-        <span class="ddk-visitas-kpi__val" id="vk_public">—</span>
-        <span class="ddk-visitas-kpi__lbl" data-i18n="visitas_kpi_public">Visitantes públicos sin institución</span>
+        <div class="ddk-visitas-kpi__top">
+          <div>
+            <span class="ddk-visitas-kpi__lbl" data-i18n="visitas_kpi_public">Visitantes públicos sin institución</span>
+            <span class="ddk-visitas-kpi__val ddk-visitas-kpi__val--warn" id="vk_public">—</span>
+            <span class="ddk-visitas-kpi__meta"><strong id="vk_public_pct">0 %</strong> · <span data-i18n="visitas_kpi_of_total">del total</span></span>
+          </div>
+          <span class="ddk-visitas-kpi__badge ddk-visitas-kpi__badge--warn" aria-hidden="true">🌐</span>
+        </div>
       </article>
     </section>
 
     <section class="ddk-visitas-grid">
       <article class="ddk-visitas-card">
-        <h2 data-i18n="visitas_by_country">Por país (verificado)</h2>
+        <div class="ddk-visitas-card__head">
+          <h2 data-i18n="visitas_by_country">Por país (verificado)</h2>
+          <span class="ddk-chip ddk-chip--input ddk-chip--tone-sky" data-i18n="visitas_interactive_badge">Interactivo</span>
+        </div>
+        <div id="chart_world_map" class="ddk-visitas-map"></div>
         <div id="chart_country"></div>
       </article>
+
       <article class="ddk-visitas-card">
-        <h2 data-i18n="visitas_by_state">Por estado / región (verificado)</h2>
+        <div class="ddk-visitas-card__head">
+          <h2 data-i18n="visitas_by_state">Por estado / región (verificado)</h2>
+        </div>
         <div id="chart_state"></div>
       </article>
+
       <article class="ddk-visitas-card">
-        <h2 data-i18n="visitas_by_university">Por universidad (visitas + usuarios)</h2>
+        <div class="ddk-visitas-card__head">
+          <h2 data-i18n="visitas_by_university">Por universidad (visitas + usuarios)</h2>
+        </div>
+        <div class="ddk-visitas-legend">
+          <span class="ddk-visitas-legend__item"><i class="ddk-dot-visits"></i><span data-i18n="visitas_legend_visits">Visitas</span></span>
+          <span class="ddk-visitas-legend__item"><i class="ddk-dot-users"></i><span data-i18n="visitas_legend_users">Usuarios</span></span>
+        </div>
         <div id="chart_university"></div>
       </article>
     </section>
 
-    <aside class="ddk-visitas-privacy" data-i18n="visitas_privacy_note">
-      Privacidad: no descargamos bases GeoIP de terceros ni almacenamos direcciones IP en claro. Los datos geográficos provienen exclusivamente de universidades y campus verificados en MariaDB.
+    <aside class="ddk-visitas-privacy">
+      <span aria-hidden="true">🛡️</span>
+      <span data-i18n="visitas_privacy_note">Privacidad: no descargamos bases GeoIP de terceros ni almacenamos direcciones IP en claro. Los datos geográficos provienen exclusivamente de universidades y campus verificados en MariaDB.</span>
     </aside>
+
+    <footer class="ddk-visitas-footer">
+      <span id="visitas_updated_at" class="ddk-visitas-footer__time">—</span>
+      <button type="button" id="visitas_feedback_btn" class="ddk-chip ddk-chip--assist" data-i18n="visitas_feedback_cta">💬 Reportar o mejorar</button>
+    </footer>
   </main>
 
+  <script src="site/js/api.js"></script>
   <script src="web/js/i18n.js"></script>
   <script src="site/js/site-i18n.js"></script>
   <script src="web/js/theme.js"></script>
+  <script src="site/js/session.js"></script>
   <script src="site/js/site.js"></script>
   <script src="site/js/visitas.js"></script>
   <script src="site/js/feedback-widget.js"></script>

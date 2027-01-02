@@ -91,7 +91,7 @@ Ampliar `GET /api/v1/stats/geo-breakdown`:
 2. **P1–P3:** Implementar cambios en `api/lib/stats-routes.mjs` (`chown superUsuario:www-data 640`), `visitas.html`, `site/css/visitas.css`, `site/js/visitas.js` y `site/js/site-i18n.js`.
 3. **P4 (QA bloqueante en `$SRC`):**
    - `node tools/verify-site.mjs` → **0 problemas** (`0` `style=`, `0` `<script>` inline, `100 %` claves `es`/`en`/`zh`).
-   - `node .agents/skills/ofuscate/scripts/cobertura.mjs --src .` → **0 SIN COBERTURA**.
+   - `node .agents/skills/ddktks-ofuscate/scripts/cobertura.mjs --src .` → **0 SIN COBERTURA**.
    - `node tools/audit-i18n-gaps.mjs` → **0 brechas críticas** (incluyendo inspección CSP de `visitas.js`).
    - Añadir prueba en `tests/v35_feedback_stats.test.mjs` (o `tests/v37_visitas.test.mjs`) validando porcentajes `0 %`–`100 %` sin `NaN`, ausencia de PII en `geo-breakdown`, y filtrado `institution` / `custom` date range.
 4. **P5:** Reiniciar `didaktikos-api.service`, ofuscar en `staging_v37`, ejecutar `smoke-obfuscated.mjs` (`5/5 OK`), publicar en `$PUB` con `rsync --delete --delete-excluded --include='LICENSE.md'`, validar `smoke-obfuscated.mjs` en `$PUB` y recargar `nginx`.

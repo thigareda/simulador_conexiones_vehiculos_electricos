@@ -143,43 +143,99 @@ export async function handleStatsRoutes(ctx) {
 
   // 3. GET /api/v1/stats/geo-breakdown — Agregados verificados para visitas.html (cacheado 120 s)
   if (method === "GET" && path === "/api/v1/stats/geo-breakdown") {
-    const rangeParam = reqUrl.searchParams.get("range") || "all";
-    const range = ["30d", "90d", "all"].includes(rangeParam) ? rangeParam : "all";
+    const rangeParam = String(reqUrl.searchParams.get("range") || "all").toLowerCase();
+    const range = ["30d", "90d", "all", "custom"].includes(rangeParam) ? rangeParam : "all";
+    const rawFrom = String(reqUrl.searchParams.get("from") || "").trim();
+    const rawTo = String(reqUrl.searchParams.get("to") || "").trim();
+    const isoRe = /^\d{4}-\d{2}-\d{2}$/;
+    const fromDate = range === "custom" && isoRe.test(rawFrom) ? rawFrom : "";
+    const toDate = range === "custom" && isoRe.test(rawTo) ? rawTo : "";
+    const rawInst = String(reqUrl.searchParams.get("institution") || "").trim().toUpperCase();
+    const instCode = /^[A-Z0-9_-]{2,30}$/.test(rawInst) ? rawInst : "";
+
+    const cacheKey = `${range}:${fromDate}:${toDate}:${instCode}`;
     const now = Date.now();
-    const cached = geoCache.get(range);
+    const cached = geoCache.get(cacheKey);
     if (cached && now - cached.ts < 120_000) {
       sendJson(res, 200, cached.payload); return true;
     }
 
-    let dateClause = "";
-    if (range === "30d") dateClause = "WHERE sve.visited_on >= DATE_SUB(UTC_DATE(), INTERVAL 30 DAY)";
-    else if (range === "90d") dateClause = "WHERE sve.visited_on >= DATE_SUB(UTC_DATE(), INTERVAL 90 DAY)";
+    const whereParts = [];
+    const params = [];
+    let windowDays = null;
+    if (range === "30d") {
+      whereParts.push("sve.visited_on >= DATE_SUB(UTC_DATE(), INTERVAL 30 DAY)");
+      windowDays = 30;
+    } else if (range === "90d") {
+      whereParts.push("sve.visited_on >= DATE_SUB(UTC_DATE(), INTERVAL 90 DAY)");
+      windowDays = 90;
+    } else if (range === "custom" && fromDate && toDate && fromDate <= toDate) {
+      whereParts.push("sve.visited_on BETWEEN ? AND ?");
+      params.push(fromDate, toDate);
+    }
 
+    let instId = null;
+    if (instCode) {
+      const instRow = await db.queryOne(
+        "SELECT id FROM institutions WHERE code = ? AND deleted_at IS NULL AND is_active = 1 LIMIT 1",
+        [instCode]
+      );
+      if (instRow) {
+        instId = Number(instRow.id);
+        whereParts.push("sve.institution_id = ?");
+        params.push(instId);
+      }
+    }
+
+    const whereSql = whereParts.length ? `WHERE ${whereParts.join(" AND ")}` : "";
     const summary = await db.queryOne(
       `SELECT COUNT(*) AS total_visits,
               SUM(CASE WHEN geo_source = 'institution' THEN 1 ELSE 0 END) AS verified_visits,
               SUM(CASE WHEN geo_source = 'unknown' THEN 1 ELSE 0 END) AS unknown_visits
-       FROM site_visit_events sve ${dateClause}`
+       FROM site_visit_events sve ${whereSql}`,
+      params
     );
-    const userRow = await db.queryOne("SELECT COUNT(*) AS cnt FROM users WHERE deleted_at IS NULL AND account_status = 'active'");
+    const userRow = instId
+      ? await db.queryOne(
+          `SELECT COUNT(DISTINCT u.id) AS cnt
+           FROM users u
+           JOIN user_roles ur ON ur.user_id = u.id AND ur.is_active = 1
+           WHERE u.deleted_at IS NULL AND u.account_status = 'active' AND ur.institution_id = ?`,
+          [instId]
+        )
+      : await db.queryOne("SELECT COUNT(*) AS cnt FROM users WHERE deleted_at IS NULL AND account_status = 'active'");
 
     const byCountry = await db.query(
       `SELECT sve.country_code AS code, COUNT(*) AS visits
        FROM site_visit_events sve
-       ${dateClause ? `${dateClause} AND` : "WHERE"} sve.geo_source = 'institution' AND sve.country_code IS NOT NULL
+       ${whereSql ? `${whereSql} AND` : "WHERE"} sve.geo_source = 'institution' AND sve.country_code IS NOT NULL
        GROUP BY sve.country_code
        ORDER BY visits DESC, code ASC
-       LIMIT 20`
+       LIMIT 20`,
+      params
     );
 
     const byState = await db.query(
       `SELECT sve.country_code AS countryCode, sve.state_region AS stateRegion, COUNT(*) AS visits
        FROM site_visit_events sve
-       ${dateClause ? `${dateClause} AND` : "WHERE"} sve.geo_source = 'institution' AND sve.state_region IS NOT NULL
+       ${whereSql ? `${whereSql} AND` : "WHERE"} sve.geo_source = 'institution' AND sve.state_region IS NOT NULL
        GROUP BY sve.country_code, sve.state_region
        ORDER BY visits DESC, stateRegion ASC
-       LIMIT 25`
+       LIMIT 25`,
+      params
     );
+
+    const dateOnlyParts = [];
+    const dateOnlyParams = [];
+    if (range === "30d") dateOnlyParts.push("sve.visited_on >= DATE_SUB(UTC_DATE(), INTERVAL 30 DAY)");
+    else if (range === "90d") dateOnlyParts.push("sve.visited_on >= DATE_SUB(UTC_DATE(), INTERVAL 90 DAY)");
+    else if (range === "custom" && fromDate && toDate && fromDate <= toDate) {
+      dateOnlyParts.push("sve.visited_on BETWEEN ? AND ?");
+      dateOnlyParams.push(fromDate, toDate);
+    }
+    const univDateSql = dateOnlyParts.length ? `AND ${dateOnlyParts.join(" AND ")}` : "";
+    const univWhereInst = instId ? "AND i.id = ?" : "";
+    const univParams = instId ? [...dateOnlyParams, instId] : dateOnlyParams;
 
     const byUniversity = await db.query(
       `SELECT i.code, i.name, i.country_code AS countryCode,
@@ -187,16 +243,64 @@ export async function handleStatsRoutes(ctx) {
               COUNT(DISTINCT sve.id) AS visits,
               (SELECT COUNT(DISTINCT ur.user_id) FROM user_roles ur WHERE ur.institution_id = i.id AND ur.is_active = 1) AS registeredUsers
        FROM institutions i
-       LEFT JOIN site_visit_events sve ON sve.institution_id = i.id ${dateClause ? dateClause.replace(/^WHERE\s+/i, "AND ") : ""}
-       WHERE i.deleted_at IS NULL AND i.is_active = 1
+       LEFT JOIN site_visit_events sve ON sve.institution_id = i.id ${univDateSql}
+       WHERE i.deleted_at IS NULL AND i.is_active = 1 ${univWhereInst}
        GROUP BY i.id, i.code, i.name, i.country_code
        ORDER BY visits DESC, registeredUsers DESC, i.name ASC
-       LIMIT 30`
+       LIMIT 30`,
+      univParams
     );
+
+    const institutionsCatalog = await db.query(
+      `SELECT code, name FROM institutions WHERE deleted_at IS NULL AND is_active = 1 ORDER BY name ASC LIMIT 50`
+    );
+
+    const seriesWhere = whereParts.length ? whereParts.slice() : ["sve.visited_on >= DATE_SUB(UTC_DATE(), INTERVAL 30 DAY)"];
+    const dailyRows = await db.query(
+      `SELECT DATE_FORMAT(sve.visited_on, '%Y-%m-%d') AS visit_date,
+              COUNT(*) AS total_visits,
+              SUM(CASE WHEN sve.geo_source = 'institution' THEN 1 ELSE 0 END) AS verified_visits
+       FROM site_visit_events sve
+       WHERE ${seriesWhere.join(" AND ")}
+       GROUP BY sve.visited_on
+       ORDER BY sve.visited_on ASC
+       LIMIT 90`,
+      params
+    );
+
+    let totalVisitsDeltaPct = null;
+    let registeredUsersDeltaPct = null;
+    if (windowDays) {
+      const prevParams = instId ? [windowDays * 2, windowDays, instId] : [windowDays * 2, windowDays];
+      const prevWhereInst = instId ? "AND sve.institution_id = ?" : "";
+      const prevVisit = await db.queryOne(
+        `SELECT COUNT(*) AS cnt
+         FROM site_visit_events sve
+         WHERE sve.visited_on >= DATE_SUB(UTC_DATE(), INTERVAL ? DAY)
+           AND sve.visited_on < DATE_SUB(UTC_DATE(), INTERVAL ? DAY) ${prevWhereInst}`,
+        prevParams
+      );
+      const prevV = Number(prevVisit?.cnt || 0);
+      const currV = Number(summary?.total_visits || 0);
+      if (prevV > 0) totalVisitsDeltaPct = Math.round(((currV - prevV) / prevV) * 1000) / 10;
+
+      const currU = await db.queryOne(
+        "SELECT COUNT(*) AS cnt FROM users WHERE deleted_at IS NULL AND account_status = 'active' AND created_at >= DATE_SUB(UTC_TIMESTAMP(3), INTERVAL ? DAY)",
+        [windowDays]
+      );
+      const prevU = await db.queryOne(
+        "SELECT COUNT(*) AS cnt FROM users WHERE deleted_at IS NULL AND account_status = 'active' AND created_at >= DATE_SUB(UTC_TIMESTAMP(3), INTERVAL ? DAY) AND created_at < DATE_SUB(UTC_TIMESTAMP(3), INTERVAL ? DAY)",
+        [windowDays * 2, windowDays]
+      );
+      const pU = Number(prevU?.cnt || 0);
+      if (pU > 0) registeredUsersDeltaPct = Math.round(((Number(currU?.cnt || 0) - pU) / pU) * 1000) / 10;
+    }
 
     const payload = {
       ok: true,
       range,
+      institution: instCode || null,
+      generatedAt: new Date().toISOString(),
       geoCoverage: "verified_institution_only",
       summary: {
         registeredUsers: Number(userRow?.cnt || 0),
@@ -204,6 +308,16 @@ export async function handleStatsRoutes(ctx) {
         verifiedVisits: Number(summary?.verified_visits || 0),
         unknownVisits: Number(summary?.unknown_visits || 0),
       },
+      previousSummary: {
+        totalVisitsDeltaPct,
+        registeredUsersDeltaPct,
+      },
+      dailySeries: dailyRows.map((d) => ({
+        date: d.visit_date,
+        totalVisits: Number(d.total_visits || 0),
+        verifiedVisits: Number(d.verified_visits || 0),
+      })),
+      institutionsCatalog: institutionsCatalog.map((i) => ({ code: i.code, name: i.name })),
       byCountry: byCountry.map((r) => ({ code: r.code, visits: Number(r.visits) })),
       byState: byState.map((r) => ({ countryCode: r.countryCode, stateRegion: r.stateRegion, visits: Number(r.visits) })),
       byUniversity: byUniversity.map((r) => ({
@@ -216,7 +330,7 @@ export async function handleStatsRoutes(ctx) {
       })),
     };
 
-    geoCache.set(range, { ts: now, payload });
+    geoCache.set(cacheKey, { ts: now, payload });
     sendJson(res, 200, payload); return true;
   }
 

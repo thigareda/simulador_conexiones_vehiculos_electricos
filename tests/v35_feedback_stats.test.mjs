@@ -69,3 +69,18 @@ test("Contador de visitas exclusivo en index.html y KNOWN_KEYS incluye hexapodo_
     assert.ok(!html.includes("ddk_landing_stats"), `${name} no debe tener ddk_landing_stats`);
   }
 });
+
+test("visitas.html y visitas.css usan tokens --ddk-* y topbar canónica sin hexadecimales fijos ni Tailwind", () => {
+  const html = fs.readFileSync(path.join(root, "visitas.html"), "utf8");
+  const css = fs.readFileSync(path.join(root, "site/css/visitas.css"), "utf8");
+  assert.ok(html.includes("data-ddk-theme"));
+  assert.ok(html.includes("ddk_mode_toggle"));
+  assert.ok(html.includes("lang-btn"));
+  assert.ok(html.includes("ddk-visitas-clean"));
+  assert.ok(!html.includes("tailwind"));
+  assert.ok(!css.includes("#163042"));
+  assert.ok(!css.includes("#F2F6F9"));
+  assert.ok(css.includes("var(--ddk-bg-surface)"));
+  assert.ok(css.includes("var(--ddk-purple)"));
+  assert.ok(css.includes("var(--ddk-aquamarine)"));
+});
