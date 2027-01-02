@@ -1,7 +1,7 @@
 # Lógica de Negocio Canónica · Plataforma Didaktikos
 
 > **Archivo núcleo 4 de 4** del `Conocimiento acumulado` de Didaktikos (junto con [`Conocimiento_acumulado.md`](Conocimiento_acumulado.md), [`Conocimiento_acumulado_grafos.md`](Conocimiento_acumulado_grafos.md) y [`fallas_y_soluciones.md`](fallas_y_soluciones.md)).
-> **Versión:** 2.9 · **Actualizado:** 02-01-2027 · **Licencia:** `GPL-3.0-only AND LicenseRef-HEUL-1.0`.
+> **Versión:** 2.10 · **Actualizado:** 02-01-2027 · **Licencia:** `GPL-3.0-only AND LicenseRef-HEUL-1.0`.
 > **Regla de gobernanza:** Cada ejecución de prompt o cambio funcional en Didaktikos **debe** actualizar este archivo cuando cambien roles, flujos, API, reglas físicas/didácticas, evaluaciones, simuladores, wiki o despliegue, y sincronizarlo en `Conocimiento acumulado/` y `Simulador/Conocimiento acumulado/`.
 
 ---
@@ -157,3 +157,5 @@ Todos los simuladores registran ejecuciones mediante `DidakSimTracker` (`POST /a
 19. **Espejo total del conocimiento (02-01-2027, §70, `FS-077`):** `Simulador/Conocimiento acumulado/` debe ser idéntico byte a byte a `Conocimiento acumulado/` en todo su árbol, incluidos los respaldos del banco; la verificación es `4/4` y paridad total con `_work/validate_acumulados.py`.
 
 20. **Alcance planificado v3.7.0 (02-01-2027, §71, `FS-082`, no desplegado):** rediseño analítico de `visitas.html` 100 % con tokens `--ddk-*` (`didaktikos-tokens.css`, 5 paletas + modo oscuro sin textura de robots), topbar canónica (`[data-ddk-theme]`, `#ddk_mode_toggle`, `.lang-btn`, `[data-session-member]`), avatares monograma (cero logos externos), mapa SVG ligero (`< 8 KB`), sparklines y filtro `?institution=` / `?from=&to=` en `stats-routes.mjs` sin cambios DDL, exportación CSV BOM + `@media print`, trilingüe y CSP-safe. *(En `origin/main` `5be01fb` figuraba como punto 13 / `§63` / `FS-057`; renumerado al conciliar.)*
+
+21. **Cierre de merge y mantenimiento del índice de archivos (02-01-2027, §72, `FS-083`):** tras cualquier merge se verifica contra ambos padres, se normaliza solo para comparar y se ejecuta el cierre con bump de versiones; los manifiestos de texto en CRLF se validan normalizando a LF y no se edita el archivo histórico para forzarlo. `INDICE_ARCHIVOS.md` e `INDICE_ARCHIVOS.xlsx` inventarían todo el árbol, se incluyen a sí mismos y se regeneran desde el disco; toda alta, baja, renombrado o cambio de versión obliga a actualizarlos y repetir la paridad total. La columna de versión usa la declarada por el archivo; si no existe se registra `No declarada` y en imágenes `No aplica`. Si los metadatos de medios no coinciden con los archivos reales, el índice describe el archivo existente y la diferencia se registra como falla (`FS-084`); no se renombran ni sustituyen medios sin decisión.

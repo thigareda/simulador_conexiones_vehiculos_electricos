@@ -1,6 +1,6 @@
 ---
 titulo: "Conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.43"
+version: "2.44"
 fecha: "2027-01-02"
 sede: "Instituto Tecnológico de Zacatepec (ITZ) · Seminario en Instituto Tecnológico de Puebla (ITP)"
 alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN, ingeniería inversa de CANTest, simulador web SimuCANBus, proyecto de software, arquitectura MariaDB, despliegue productivo endurecido (SO, Nginx, API, evaluación 100 % servidor), eje de tracción integrado, gestión del vehículo y electrónica de potencia (VCU, energía, PDU, alta tensión, carga y CC/CC), manual de diagramas del AITO M7, traducción editorial de los cuatro libros chinos con figuras generadas, biblioteca de skills, biblioteca documental, sistema de grafos, corpus visual de las diapositivas (1 042 imágenes) y bloque de diagnóstico y fallas (F80–F88), arquitecturas híbridas, chasis X-by-Wire, industria mexicana, normativa y manual AITO M7 traducido y banco de preguntas con imágenes asociadas y skill `ddktks-image-classificator` para clasificación y etiquetado rápido de imágenes, skill reutilizable `ddktks-wiki-creator` (generador de conocimiento + decks) y su despliegue en el Doctorado CENDET Mecatrónica; auditoría de activos, patente CN208507066U y duplicados pendientes; conocimiento CENDET conciliado (F117–F119) y biblioteca de skills `ddktks-` (F120)"
@@ -13,7 +13,7 @@ consolida: "conocimientos_acumulados.md + conocimiento_acumulado.md + conocimien
 
 # Conocimiento acumulado
 
-Este documento reúne **lo que la carpeta sabe**: qué contiene, qué se aprendió del seminario, qué se aprendió al reconstruirlo y qué queda abierto. No es un resumen de diapositivas: es el estado base del conocimiento al 25 de noviembre de 2026, actualizado en §70 (02-01-2027), con trazabilidad a las fuentes y separación explícita entre **dato**, **inferencia** y **conjetura**.
+Este documento reúne **lo que la carpeta sabe**: qué contiene, qué se aprendió del seminario, qué se aprendió al reconstruirlo y qué queda abierto. No es un resumen de diapositivas: es el estado base del conocimiento al 25 de noviembre de 2026, actualizado en §72 (02-01-2027), con trazabilidad a las fuentes y separación explícita entre **dato**, **inferencia** y **conjetura**.
 
 La versión en grafo de este mismo conocimiento está en [`Conocimiento_acumulado_grafos.md`](Conocimiento_acumulado_grafos.md).
 
@@ -1296,6 +1296,7 @@ Estos aprendizajes no están en las diapositivas: son el resultado de extraer, g
 | Revisar los grafos originales | `Analisis_NEV/grafos/00_ontologia.md` |
 | Reextraer el corpus | `python Analisis_NEV/_trabajo/extraer_corpus.py` |
 | Validar los grafos | `python Analisis_NEV/_trabajo/validar_grafos.py --fix` |
+| Inventariar los archivos del directorio | [`INDICE_ARCHIVOS.md`](INDICE_ARCHIVOS.md) y [`INDICE_ARCHIVOS.xlsx`](INDICE_ARCHIVOS.xlsx) (164 archivos, v1.0) |
 
 ### 16.2 Cómo añadir conocimiento
 
@@ -3602,12 +3603,12 @@ que el simulador tiene a mano los diagramas reales de un vehículo de producció
 | §14 | G08, G09 | México, capacidades y activos |
 | Anexo D | G14 (C, K) | Motor de simulación, parámetros y casos de validación |
 
-**Estado del grafo hermano:** G14 v2.43, **596 nodos / 836 aristas**, 28 clústeres y 15 vistas
+**Estado del grafo hermano:** G14 v2.44, **596 nodos / 836 aristas**, 28 clústeres y 15 vistas
 Mermaid. Cualquier cambio en las tablas de este documento debe reflejarse allí y viceversa; los conteos
 se recalculan, no se copian.
 
 > **Cómo citar este documento:** «Conocimiento acumulado del Seminario de Electromovilidad ITZ 2026,
-> v2.43, 02-01-2027», con la cita de la fuente original que corresponda. No sustituye a la fuente ni a
+> v2.44, 02-01-2027», con la cita de la fuente original que corresponda. No sustituye a la fuente ni a
 > la verificación primaria.
 
 ---
@@ -4835,3 +4836,44 @@ La carpeta local se comparó con hashes de ruta larga y se archivó su delta en 
   - Sustitución de `#theme_toggle` / `.lang-switch` heredados en `visitas.html` por la topbar estándar de `index.html` (`.ddk-theme-dots`, `#ddk_mode_toggle`, `.site-lang .lang-btn`, `[data-session-member]`, `FS-082`).
   - Reemplazo de escudos universitarios externos por avatares monograma CSP-safe (`GEMINI.md §4`: cero logotipos de terceros) y enlace del botón footer al globo existente `#ddk_feedback_fab` (sin duplicar UI ni permitir acceso anónimo).
   - Extensión retrocompatible planificada en `api/lib/stats-routes.mjs` (`0` cambios DDL): `?institution=`, `?from=&to=`, `dailySeries[]`, `previousSummary`, `institutionsCatalog` y `generatedAt`, manteniendo cero PII/IPs, cero descargas GeoIP/PDF y exportación CSV UTF-8 BOM + `@media print`.
+
+---
+
+## 72 · Verificación del merge, publicación del índice y deriva de medios (02-01-2027, `FS-083`–`FS-084`)
+
+La revisión posterior al merge `e0a2fb5` se hizo contra el commit y sus dos padres, no solo contra `git status`. El merge tiene padres `20a9f07` (`main`) y `5be01fb` (`origin/main`), con base común `7a9f54c`. Conservó el contenido de ambos, pero las versiones de los cuatro archivos núcleo seguían en narrativa/grafo v2.43, fallas 1.20 y lógica 2.9: el cierre de gobernanza no se había ejecutado. Se registra como `FS-083` y se cierra con narrativa/grafo **v2.44**, fallas **1.21** y lógica **2.10**.
+
+### 72.1 Conciliación de los padres y del prompt v3.7
+
+- **`main` (`20a9f07`)** aportó §0–§70, `FS-001`–`FS-081`, las reglas 1–19, `F1`–`F120`, el grafo con 596 nodos / 836 aristas y los respaldos `_banco_177_respaldo.json` y `_banco_217_respaldo.json`.
+- **`origin/main` (`5be01fb`)** aportó el paquete de `Prompts servidor/v3.7_rediseño_visitas/` y su análisis. Su sección 63, su falla `FS-057` y su regla 13 pasaron a §71, `FS-082` y regla 20, respectivamente, con nota de renumeración.
+- **Integridad comprobada:** la narrativa tiene secciones 0–71 continuas y sin duplicados; fallas tiene `FS-001`–`FS-082` consecutivos; la lógica conserva las reglas 1–20; no hay marcadores de conflicto; el diff de `HEAD^1` al merge solo añade contenido y el grafo no ganó nodos ni aristas (`596 / 836`).
+- **Manifiesto v3.7:** los SHA-256 exactos de los dos archivos de trabajo no coinciden con `MANIFIESTO_V37_PROMPT.sha256` porque están en CRLF por `core.autocrlf=true`; al normalizar a LF coinciden **2/2**. No se editaron los prompts históricos para forzar el hash.
+
+### 72.2 Índice de archivos
+
+Se publicaron en la raíz del conocimiento dos archivos v1.0:
+
+- [`INDICE_ARCHIVOS.md`](INDICE_ARCHIVOS.md): índice legible con los 164 archivos.
+- [`INDICE_ARCHIVOS.xlsx`](INDICE_ARCHIVOS.xlsx): hoja **Archivos** con las columnas «Nombre del archivo», «Directorio», «Breve descripción» y «Versión»; hoja **Resumen** con conteos y criterios.
+
+El inventario pasó de **162 a 164 archivos**: los 162 existentes más los dos índices, que se listan a sí mismos. No se movió ni renombró ningún archivo preexistente. Por directorio: raíz 14, `export/` 1, `piloto/` 2, `media/fallas/` 36 y `media/preguntas/` 111. Por extensión: 127 JPG, 20 PNG, 8 MD, 1 XLSX, 6 JSON, 1 PY y 1 XML. La columna «Directorio» es la ruta relativa a la raíz del proyecto. La «Versión» registra la versión propia declarada por el archivo; si no la declara, dice `No declarada`, y en las imágenes `No aplica`. Las descripciones de las imágenes de fallas provienen de `imagen_alt`. En preguntas, 95 archivos usan `alt` del banco actual, 8 actuales sin `alt` usan su enunciado y 8 archivos históricos usan el enunciado del respaldo 217; el detalle está en §72.4 y `FS-084`.
+
+Los archivos auxiliares conservan su corte histórico: `piloto/formas.json` y `Piloto_psicometrico.md` se refieren al piloto de 217 reactivos, y `export/eval_compat.json` tiene 177 preguntas; no equivalen al banco actual de 257 reactivos. Esta diferencia queda explícita en las descripciones, no se corrige en el índice.
+
+### 72.3 Cierre verificado
+
+- **Versiones:** narrativa 2.44, grafo 2.44, fallas 1.21 y lógica 2.10. El grafo conserva **596 nodos / 836 aristas**, con 0 errores y 0 avisos.
+- **Gobernanza:** `FS-083` registra el merge sin cierre; `FS-084` documenta la deriva de medios y queda pendiente de decisión. La regla 21 fija la verificación de merges y el mantenimiento del índice.
+- **Espejo:** los cuatro archivos núcleo y los dos índices están en `Conocimiento acumulado/` y `Simulador/Conocimiento acumulado/`; paridad total **164/164**. No se añadieron fuentes: siguen `F1`–`F120`.
+
+### 72.4 Hallazgo adicional: deriva de medios del banco de preguntas
+
+La revisión cruzada del inventario con los metadatos detectó una inconsistencia preexistente, ajena al merge:
+
+- `banco_preguntas.json` v2.0 declara 111 medios. Ocho rutas de los reactivos `q32-5`–`q39-5` no existen en `media/preguntas/`: el manifiesto las llama `q32_5_calentador_ptc_aletas.jpg` … `q39_5_camara_termografica.jpg`. El banco y el árbol de medios eran idénticos en `20a9f07` y `5be01fb`, de modo que la deriva ya estaba en ambos padres y no la introdujo la conciliación.
+- En su lugar, la carpeta contiene ocho archivos del corte 217. Esos ocho coinciden por nombre y SHA-1 con las entradas de `_banco_217_respaldo.json`, que los vincula a `q32-5`–`q39-5`; el respaldo tiene 103 medios. Las ocho imágenes actuales que faltan sí existen en `Simulador/site/media/eval/` y su SHA-1 coincide con el manifiesto actual del banco.
+- Además, `q40-5`–`q47-5` no declaran `alt`; el índice usa su enunciado. De los 111 archivos reales de `media/preguntas/`, 95 usan `alt` actual, 8 actuales usan enunciado por falta de `alt` y 8 históricos usan el enunciado del respaldo 217 y se identifican como «Medio del corte 217».
+- No se modificaron el banco, los medios ni el sitio. El hallazgo se registra como `FS-084`; queda pendiente decidir si se reponen los ocho medios actuales en la carpeta del conocimiento o si se actualiza el banco.
+
+**Fuentes.** Verificación directa de Git (`HEAD`, padres, merge-base, diffs y manifiestos), de los 164 archivos, del cruce entre banco, respaldos y medios, y de `_work/validate_acumulados.py`; el detalle operativo está en `_work/_verificacion_conocimiento_20270102/`.

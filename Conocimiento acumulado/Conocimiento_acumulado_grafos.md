@@ -1,7 +1,7 @@
 ---
 id: G14
 titulo: "Grafo de conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.43"
+version: "2.44"
 tipo: grafo
 cluster: integrador
 fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105, F106, F107, F108, F109, F110, F111, F112, F113, F114, F115, F116, F117, F118, F119, F120]
@@ -2529,7 +2529,7 @@ vacíos que el material chino no explicita.
 
 ### 7.3 Cómo citarlo
 
-> «Grafo de conocimiento acumulado del Seminario de Electromovilidad ITZ 2026 (G14), v2.43, 02-01-2027», con la cita de la fuente original que corresponda.
+> «Grafo de conocimiento acumulado del Seminario de Electromovilidad ITZ 2026 (G14), v2.44, 02-01-2027», con la cita de la fuente original que corresponda.
 
 ### 7.4 Auditoría de integridad (02-01-2027)
 
@@ -2557,6 +2557,7 @@ Se corrigió el catálogo: los 19 IDs de la serie de plataforma se renombraron a
 - Documento narrativo hermano: [`Conocimiento_acumulado.md`](Conocimiento_acumulado.md) — §21 plataforma, §22 licenciamiento, §23 mapas, §47–§52
 - Lógica de negocio canónica: [`logica.md`](logica.md)
 - Bitácora técnica de fallas y soluciones: [`fallas_y_soluciones.md`](fallas_y_soluciones.md)
+- Índice de archivos del conocimiento: [`INDICE_ARCHIVOS.md`](INDICE_ARCHIVOS.md) y [`INDICE_ARCHIVOS.xlsx`](INDICE_ARCHIVOS.xlsx) (164 archivos, v1.0)
 - Datos y verificación: [`Analisis_NEV/03_datos.md`](../Curso 04 - Aprender Electromovilidad/Analisis_NEV/03_datos.md)
 - Calidad del corpus: [`Analisis_NEV/04_calidad.md`](../Curso 04 - Aprender Electromovilidad/Analisis_NEV/04_calidad.md)
 
@@ -2580,3 +2581,5 @@ Se corrigió el catálogo: los 19 IDs de la serie de plataforma se renombraron a
 
 > **Cierre v2.43 (02-01-2027).** Normalización `ddktks-`: se añadió `POL-SKILLS-DDKTKS` y 2 aristas (`E14-CEN18`, `E14-CEN19`); catálogo real **596 nodos / 836 aristas**; 0 duplicados, 0 referencias rotas, 0 huérfanos. 19 skills generadas renombradas (15 raíz + 4 plataforma), `generate-image` externa sin cambio, espejo de `ddktks-ofuscate` reconciliado (`FS-077`), paridad total 162/162. Detalle en §70 y F120. [F42·§70]
 - **Paquete Prompt Servidor v3.7.0 (02-01-2027, §71, `FS-082`, sin despliegue aún):** análisis de factibilidad y prompt refinado en `Prompts servidor/v3.7_rediseño_visitas/` para rediseñar `visitas.html` con tokens `--ddk-*`, sparklines y filtros sin cambios DDL. Sin nodos nuevos desplegados: `n_nodos = 596`, `n_aristas = 836`. *(Renumerado desde `§63`/`FS-057` de `origin/main` `5be01fb` al conciliar con `20a9f07`.)*
+
+> **Cierre v2.44 (02-01-2027).** Verificación del merge `e0a2fb5` (padres `20a9f07` y `5be01fb`) y publicación del índice: §63→§71, FS-057→FS-082 y regla 13→20 preservados; sin nodos ni aristas nuevos, catálogo real **596 nodos / 836 aristas**; 0 duplicados, 0 referencias rotas, 0 huérfanos. Índices `INDICE_ARCHIVOS.md`/`.xlsx` con 164 archivos; paridad total 164/164. Detalle en §72, `FS-083` y regla 21. Se registró además `FS-084` por la deriva de 8 medios del banco de preguntas frente a la carpeta del conocimiento; sin nodos ni aristas nuevos.

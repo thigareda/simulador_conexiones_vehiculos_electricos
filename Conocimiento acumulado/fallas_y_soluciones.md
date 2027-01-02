@@ -2,7 +2,7 @@
 
 > **Archivo núcleo 3 de 4** del `Conocimiento acumulado` de Didaktikos (junto con [`Conocimiento_acumulado.md`](Conocimiento_acumulado.md), [`Conocimiento_acumulado_grafos.md`](Conocimiento_acumulado_grafos.md) y [`logica.md`](logica.md)).
 > **Aclaración importante:** Este documento registra **fallas técnicas, de arquitectura, despliegue, build y entorno del proyecto Didaktikos** y sus soluciones verificadas. No sustituye a [`fallas_y_soluciones.json`](fallas_y_soluciones.json), que es el **catálogo AMEF de 114 fallas automotrices** usado por el sistema experto de diagnóstico (`site/diag/` y `escaner/`).
-> **Versión:** 1.20 · **Actualizado:** 02-01-2027 · **Regla:** Actualizar tras cada ejecución de prompt que descubra o resuelva incidencias y sincronizar en `Conocimiento acumulado/` y `Simulador/Conocimiento acumulado/`.
+> **Versión:** 1.21 · **Actualizado:** 02-01-2027 · **Regla:** Actualizar tras cada ejecución de prompt que descubra o resuelva incidencias y sincronizar en `Conocimiento acumulado/` y `Simulador/Conocimiento acumulado/`.
 
 ---
 
@@ -176,3 +176,19 @@
 | ID | Módulo | Síntoma / Error exacto | Causa raíz | Solución verificada | Qué NO hacer |
 |---|---|---|---|---|---|
 | `FS-082` | UI/Estilos · Controles de tema/idioma heredados en `visitas.html` vs tokens `--ddk-*` | (a) `visitas.html` v3.5 usa `.lang-switch` y `#theme_toggle` que `site.js`/`theme.js` no enlazan (esperan `.site-lang .lang-btn`, `[data-ddk-theme]` y `#ddk_mode_toggle`); (b) rediseños con hexadecimales fijos (`#F2F6F9`, `#FFFFFF`, `#163042`), Tailwind CSS o escudos externos rompen las 5 paletas, el modo oscuro y `GEMINI.md` | Plantilla inicial simplificada y maquetas externas sin tokens `--ddk-*` ni `didaktikos-tokens.css` | **Diagnosticada y especificada (02-01-2027 · v3.7.0; renumerada desde FS-057 en origin/main 5be01fb al conciliar):** documentada en `Prompts servidor/v3.7_rediseño_visitas/` (barra estándar `index.html`, mapeo completo `--ddk-*`, avatares monograma, sparklines sin DDL) | Usar Tailwind, colores fijos claros o `#theme_toggle`/`.lang-switch` en lugar de `didaktikos-tokens.css` y `.site-topbar` canónica |
+
+---
+
+## 14 · Verificación del merge y cierre de gobernanza (v2.44)
+
+| ID | Módulo | Síntoma / Error exacto | Causa raíz | Solución verificada | Qué NO hacer |
+|---|---|---|---|---|---|
+| `FS-083` | Conocimiento acumulado / merge Git | El merge `e0a2fb5` conservó §71, `FS-082` y la regla 20 de ambos padres, pero narrativa y grafo seguían en v2.43, fallas en 1.20 y lógica en 2.9: el cierre de gobernanza no se ejecutó | La conciliación resolvió la numeración y añadió los prompts v3.7, pero no corrió el procedimiento de cierre ni el bump de versiones | **Verificada (02-01-2027):** revisión de `HEAD`, padres y base; contenido preservado con renumeración §63→§71 / FS-057→FS-082 / regla 13→20; sin marcadores ni duplicados; bump a 2.44/2.44/1.21/2.10; §72, regla 21 e índices `INDICE_ARCHIVOS.md`/`.xlsx` de 164 archivos; paridad 164/164 | Declarar el merge cerrado solo por `git status` limpio o por ver los textos; reescribir prompts históricos para forzar hashes exactos CRLF/LF |
+
+---
+
+## 15 · Deriva de medios del banco de preguntas (v2.44)
+
+| ID | Módulo | Síntoma / Error exacto | Causa raíz | Solución verificada | Qué NO hacer |
+|---|---|---|---|---|---|
+| `FS-084` | Banco de preguntas / medios | `banco_preguntas.json` v2.0 declara 111 medios, pero las 8 rutas de `q32-5`–`q39-5` no existen en `Conocimiento acumulado/media/preguntas/`; la carpeta contiene en su lugar 8 archivos del corte 217. Ocho reactivos actuales (`q40-5`–`q47-5`) no declaran `alt` | El banco y el árbol de medios ya eran idénticos en los dos padres del merge; la carpeta del conocimiento conserva 8 imágenes del respaldo 217 mientras el banco actual referencia los 8 medios nuevos publicados en `Simulador/site/media/eval/` | **Diagnosticada, pendiente de decisión (02-01-2027), sin modificar el banco ni los medios:** los 8 archivos reales del conocimiento coinciden por nombre y SHA-1 con el respaldo 217; los 8 ausentes están en `site/media/eval/` con SHA-1 igual al manifiesto actual; el índice describe los 111 archivos reales (95 con `alt` actual, 8 actuales sin `alt` y 8 históricos del corte 217) | Renombrar o sustituir imágenes o editar el banco para ocultar la deriva sin respaldo y sin decidir la fuente de verdad; describir los archivos históricos con el `alt` del banco actual |
