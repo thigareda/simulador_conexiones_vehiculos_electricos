@@ -34,7 +34,7 @@ Se integró de extremo a extremo el ecosistema educativo de **IoT y Sistemas Pro
 - `node --test tests/iot_validation.test.mjs` → **5/5 OK**.
 - `node tests/battery_validation.test.mjs` → **48/48 OK**.
 - `node --test web/eprix/tests/*.test.mjs` → **15/15 OK**.
-- `node .agents/skills/ofuscate/scripts/cobertura.mjs --src .` → **0 SIN COBERTURA**.
+- `node .agents/skills/ddktks-ofuscate/scripts/cobertura.mjs --src .` → **0 SIN COBERTURA**.
 """
 if "## 59 ·" not in t1:
     p1.write_text(t1.rstrip() + sec59, encoding="utf-8")

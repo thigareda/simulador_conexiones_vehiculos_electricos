@@ -1,12 +1,12 @@
 ---
 id: G14
 titulo: "Grafo de conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.36"
+version: "2.43"
 tipo: grafo
 cluster: integrador
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105, F106, F107, F108, F109, F110, F111, F112, F113, F114, F115, F116]
-n_nodos: 584
-n_aristas: 809
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105, F106, F107, F108, F109, F110, F111, F112, F113, F114, F115, F116, F117, F118, F119, F120]
+n_nodos: 596
+n_aristas: 836
 actualizado: 2027-01-02
 documento_hermano: "Conocimiento_acumulado.md"
 ---
@@ -27,7 +27,7 @@ documento_hermano: "Conocimiento_acumulado.md"
 
 ## 0 · Convenciones
 
-Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV/grafos/00_ontologia.md):
+Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Curso 04 - Aprender Electromovilidad/Analisis_NEV/grafos/00_ontologia.md):
 
 - **Tipos de nodo:** `CON-` concepto, `TEC-` tecnología, `CMP-` componente, `MAT-` material/química, `PRD-` producto, `EMP-` empresa, `ORG-` organización, `MKT-` mercado, `POL-` política/norma, `HIT-` hito, `DAT-` dato, `PER-` persona, `PRY-` proyecto, `PRG-` programa, `ESP-` especialidad, `ASG-` asignatura, `RIE-` reto, `EVT-` evento, `PROC-` procedimiento, `INS-` instrumento, `PREG-` pregunta, `INSG-` insight, `CLU-` clúster.
 - **Relaciones:** vocabulario cerrado de 20 relaciones. No se inventan relaciones ad hoc.
@@ -43,7 +43,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | **F31** | 9b. Batería de potencia — versión didáctica (69 diapositivas) | `[F31·s01]`…`[F31·s69]` |
 | **F32** | 9-11 动力电池 (original chino, 100 diapositivas) | fuente de F31 |
 | **F33** | Simulador VB «Sistema de simulación y aprendizaje de VE» | `[F33]` |
-| **F34** | Patentes y modelos de utilidad del banco (CN201721646858 y familia) | `[F34]` |
+| **F34** | Patentes y modelos de utilidad del banco (CN201721646858 / CN208507066U y familia; ver §63) | `[F34]` |
 | **F35** | 12-14. Sistema de Gestión de Batería (BMS) — original (45 diapositivas) | `[F35·s01]`…`[F35·s45]` |
 | **F36** | 12-14b. Sistema de gestión de batería (BMS) — versión didáctica (59 diapositivas) | `[F36·s01]`…`[F36·s59]` |
 | **F37** | 4. Estructura del vehículo completo y principio de funcionamiento — original (76 diapositivas) | `[F37·s01]`…`[F37·s76]` |
@@ -107,6 +107,10 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | **F114** | Frasca, Arena y Fortuna (2004), Bio-inspired emergent control | `[F114·s01]` |
 | **F115** | Isermann (2005), Model-based fault detection and diagnosis | `[F115·s01]` |
 | **F116** | Estado del arte 2026 del proyecto | `[F116·s03]` |
+| **F117** | Paquete local `Conocimiento acumulado CENDET` (13 documentos de nivel raíz; conciliación y retiro) | `[F117·s1]`…`[F117·s7]` |
+| **F118** | `04_INVENTARIO.xlsx` de CENDET (568 fuentes, 7 079 pares, 67 actuales) | `[F118·s1]` |
+| **F119** | `06_ESTADO_DEL_ARTE.md` de CENDET (2005–2026) | `[F119·s3]`…`[F119·s5]` |
+| **F120** | Auditoría de la biblioteca de skills y sus capas (19 generadas, 16 raíz, 5 plataforma) | `[F120·s1]` |
 
 ### 0.2 Los dieciséis clústeres
 
@@ -126,7 +130,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | **L · Tracción, térmica y desmontaje** | Motor/MCU/FOC, refrigeración (norma 2025), mantenimiento Diario/A/B y SOP desmontaje/montaje | ¿Cómo se controla y enfría el tren motriz y cómo se mantiene y desmonta el pack sin accidentes? |
 | **M · Bus CAN** | Física del bus, trama, IDR, matriz VCU-MCU, experimento de banco y CANTest | ¿Cómo hablan los ECUs entre sí y cómo se documenta y verifica esa conversación? |
 | **N · Documentación técnica y biblioteca** | Manual de diagramas del AITO M7, biblioteca china, prompts, imágenes caracterizadas y manuales propios | ¿Con qué documentos reales se verifica y se produce todo lo anterior? |
-| **N2 · Traducción editorial** | Escaneos bitonales, OCR, figuras generadas, gate de calidad y skills | ¿Cómo se convierte un libro chino en material en español? |
+| **N2 · Traducción editorial** | Escaneos bitonales, OCR, restauración previa, figuras generadas, gate de calidad y skills | ¿Cómo se convierte un libro chino en material en español? |
 | **O · Gestión del vehículo y electrónica de potencia** | VCU, EMS, PDU, seguridad de AT, OBC, carga rápida y CC/CC, más el mapa de fallas del sistema de tracción | ¿Quién decide, quién reparte, quién protege y quién carga? |
 | **Q · Diagnóstico y fallas** | 114 fallas con AMEF, síntomas, pruebas y acciones; árboles y reglas | ¿Cómo se pasa del síntoma a la causa y a la reparación? |
 | **P · Evaluación y banco de preguntas** | Reactivos, cobertura, polaridad, imágenes asociadas, plantillas dinámicas y validación | ¿Cómo se comprueba que el conocimiento se adquirió y no se memorizó? |
@@ -149,7 +153,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | ORG-MOFCOM-AIBO | Instituto de Capacitación para Funcionarios Internacionales (Colegio Vocacional de Comercio Exterior de Shandong) | Organización | formación de funcionarios; niveles jerárquicos | [F5·p1] [F6·h] |
 | PER-LIU-XINLEI | Liu Xinlei | Persona | ponente; proyectos de tracción y bancos | [F4·s01] |
 | POL-OFICIO-1166 | Oficio M00.3/1166/2026 | Política | 12-11-2026; designa docentes; objetivo de transferencia | [F5·p1] |
-| PRY-BANCO-TREN-MOTRIZ | Banco de prácticas de tren motriz VE (modelo de utilidad) | Proyecto | motor, MCU, pedal, selector, batería y relés sobre base móvil | [F30·s33] [F34] |
+| PRY-BANCO-TREN-MOTRIZ | Banco de prácticas de tren motriz VE (modelo de utilidad) | Proyecto | motor, MCU, pedal, selector, batería y relés sobre base móvil; patente de tercero, uso sujeto a licencia | [F30·s33] [F34] |
 | PRY-SIMULADOR-VE | Sistema de simulación y aprendizaje de VE (VB, Zhang Qi) | Proyecto | 10 formularios; 2 proyectos; documentación de código | [F33] |
 | PRY-FSAE | Monoplaza eléctrico FSAE | Proyecto | chasis tubular, motor, batería de tracción y suspensión | [F30·s33] |
 
@@ -442,6 +446,15 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | CON-CONFIANZA | Nivel de confianza | Concepto | A explícito, B inferencia, C interpretación | [G00] |
 | PRY-DECK-4B | Versión didáctica 4b | Proyecto | 50 diapositivas; 4 bloques; guion y ejercicios | [F30·s01] |
 | PRY-DECK-9B | Versión didáctica 9b | Proyecto | 69 diapositivas; 7 bloques; guion y ejercicios | [F31·s01] |
+| ORG-JINAN-YINGCHUANG | Jinan Yingchuang Tianyuan Education Technology | Organización | solicitante/titular de CN208507066U; no es el ITZ | [F34] |
+| DOC-PATENTE-CN208507066U | Patente CN208507066U | Instrumento | solicitud 201721646858.0; presentada 2017-12-01; concedida 2019-02-15 | [F34] |
+| DOC-MEMORIA-TECNICA-BANCO | Memoria técnica del banco | Instrumento | atribuye titularidad a Liu Xinlei e inventores distintos a la patente | [F34] |
+| RIE-TITULARIDAD-PATENTE | Titularidad del banco | Reto | patente de Jinan frente a memoria que atribuye a Liu; ITZ sin título acreditado | [F34] |
+| INSG-BANCO-PATENTADO | El banco es de un tercero | Insight | su uso docente requiere licencia, cesión o convenio | [F34] |
+| PREG-PATENTE-LICENCIA | ¿Qué licencia permite usar el banco? | Pregunta | licencia, cesión o convenio con el titular | [F34] |
+| DAT-DUP-ACTIVOS-2027 | Duplicados de activos (02-01-2027) | Dato | 36 grupos exactos / 7,16 MB; 22 planos chinos, 9 PDFs comunes, 4 imágenes, 1 par VB | [F42·§63] |
+| RIE-DUPLICADOS-ACTIVOS | Duplicados sin depurar | Reto | los recursos de formularios deben preservarse; la limpieza está pendiente | [F42·§63] |
+| PREG-LIMPIEZA-ACTIVOS | ¿Se eliminan los duplicados? | Pregunta | eliminar o conservar por trazabilidad | [F42·§63] |
 
 ### 1.10 Clúster J · BMS y patrón didáctico
 
@@ -479,8 +492,8 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | PRY-DIDAKTIKOS | Plataforma Didaktikos | Proyecto | aplicación web 100 % frontend (HTML5 + SVG/Canvas + JS ES6); funciona offline por `file://` y en `didaktikos.com.mx` | [F42·§21] |
 | PRY-EPRIX | Módulo E-Prix Didaktikos | Proyecto | carrera didáctica: 4 plataformas × 4 químicas = 16 combinaciones; 4 pistas; motor determinista | [F42·§21] |
 | PRY-MODULO-BATTERY-LAB | Laboratorio de diseño de baterías | Proyecto | banco de diseño y validación con los 7 casos analíticos del curso | [F42·§21] |
-| PRY-REA | Herramienta REA (*Reverse Engineer Anything*) | Proyecto | clon de `morluto/rea`; CLI 6.10.1; wrapper `rea.cmd` | [F42·§21] |
-| PRY-LEGACY-CS | Simulador legacy C# (.NET Framework 4.8) | Proyecto | 8 páginas; 16 dispositivos; 22 conexiones físicas; 17 conexiones lógicas | [F42·§21] |
+| PRY-REA | Herramienta REA (*Reverse Engineer Anything*) | Proyecto | clon de `morluto/rea`; CLI 6.10.1; retirada; wrapper `rea.cmd` huérfano | [F42·§21] [F42·§63] |
+| PRY-LEGACY-CS | Simulador legacy C# (.NET Framework 4.8) | Proyecto | 8 páginas; 16 dispositivos; 22 conexiones físicas; 17 conexiones lógicas; fuente retirada, análisis histórico | [F42·§21] [F42·§63] |
 | TEC-WEB-ESTATICA | Aplicación web estática sin backend | Tecnología | entrada `web/index.html`; lanzador `iniciar_simulador.bat`; sin frameworks pesados | [F42·§21] |
 | TEC-SVG-CANVAS | Motor SVG/Canvas interactivo | Tecnología | ruteo ortogonal y validación de cableado; render a 60 Hz con interpolación | [F42·§21] |
 | TEC-MULBERRY32 | PRNG Mulberry32 | Tecnología | semilla determinista (`?seed=1234`) para reproducir la carrera | [F42·§21] |
@@ -617,6 +630,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | RIE-VERSION-CANTEST | Versión de CANTest ambigua | Reto | instalador 2.33 frente a «Acerca de» 2.34 | [F54·m.1] [F54·m.6.9] |
 | PREG-TRAMAS-AUX | Faltan tramas reales de BMS, OBC, DC-DC, PDU y carrocería | Pregunta | solo se listan funciones; no hay IDs, ciclos ni señales | [F51·s07] |
 | PRY-CANBUS-SIM | Simulador de red y tramas CAN (`SimuCANBus`, Didaktikos) | Proyecto | React+TS+Vite; Web Serial API (5 codecs) + Bus EV virtual + WS CANET 13 B; DBC/J1939, SJA1000 ECC/ALC, `.can`; integrado en `hub.html` (IIFE + `session-gate.js` CSP-safe), servido desde `/SimuCANBus/dist/` con `src/` bloqueado (`403`) por Nginx | [F51·s34] [F65·§31.2] [F66] |
+| DAT-VERIFICACION-SEMILLA-CAN | Verificación de la semilla y de la matriz VCU-MCU | Dato | 2 nodos / 2 mensajes / 14 señales (12 de F52 + 2 de F51·s36); 12/12 idénticas a `Sheet1`; 0 solapamientos; 0 errores; 12 avisos T-01 (SNA = todos-unos) | [F52·Sheet1] |
 | PROC-RE-CANTEST | Ingeniería inversa estática de CANTest v2.33 | Procedimiento | REA `7.0.0` + Ghidra `12.2`; solo lectura; 28 PE (Fase 1) + 14 binarios descompilados (1 194 registros REA, 26,97 MB) | [F66] |
 | DAT-CANTEST-ARQ-5CAPAS | Arquitectura 5 capas y protocolos binarios de CANTest | Dato | Win32 x86 VC++2005 (`cantest.exe` → `FrmAnalysis` → `plugin/*` → `ControlCAN` 14 `__stdcall` → `kerneldlls/*`); `VCI_CAN_OBJ` 24 B; CANET 13 B; `.can` `"Zhiyuan CAN Data"` | [F66] |
 | DAT-SJA1000-ECC-ALC | Catálogo de 21 errores ZLG y registros ECC/ALC SJA1000 | Dato | `ErrorCodeDisplay.dll`: `0x0001..0x30007`; ECC `[7:6]` tipo, `[5]` RX/TX, `[4:0]` segmento; ALC `& 0x1F` (`0x0B` SRTR, `0x0C` IDE, `0x1F` ERTR) | [F66] |
@@ -651,10 +665,14 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | INS-PITCH-TRAMA | Medición del periodo de trama | Instrumento | autocorrelación + FFT; 8,8 px en `CHINO 3` p. 7 | [F69·§35.1] |
 | PROC-OCR-VISION | OCR por visión página a página | Procedimiento | columna por columna y por mitades; dudas marcadas ⟨?⟩; sin `tesseract` | [F69·§35.5] |
 | CON-ESTILO-X-TABLAS | Estilo X para tablas (VNE) | Concepto | solo tablas; `#F6F8FC`/`#0A1830`; celdas combinadas; español | [F70·§35.3] |
-| PROC-FIGURA-GENERADA | Figura generada desde descripción | Procedimiento | describir → generar o dibujar → rotular → gate | [F69·§35.3] |
-| INS-GATE-FIGURAS | Gate de calidad de figuras | Instrumento | perfiles foto/línea; nitidez ≥25, contraste ≥45, puros ≤70 %, escala ≤3× | [F70·§35.3] |
+| PROC-FIGURA-GENERADA | Figura generada desde descripción | Procedimiento | si falla la restauración: describir → generar o dibujar → rotular → gate | [F69·§35.3] [F42·§67] |
+| INS-GATE-FIGURAS | Gate de calidad de figuras | Instrumento | perfiles foto/línea; nitidez ≥25, contraste ≥45, puros ≤70 %, escala ≤3×; además trama residual, texto ilegible y rechazo visual | [F70·§35.3] [F42·§67] |
 | INS-SKILLS-EM | Biblioteca de skills `SKILL/` | Instrumento | 7 skills `SKILL.md`; instalación dual `.dsh` y `.agents` | [F70·§35.6] |
 | DAT-PROMPT-ANTIGRAVITY | Prompt de 11 fases para Antigravity | Dato | brief completo para correr los 4 libros fuera del entorno | [F70·§35.7] |
+| PROC-RESTAURACION-FIGURAS | Restauración previa de figuras 1-bit | Procedimiento | descreen adaptativo σ=clip(P/2.5, 0,7; 2,2), NLM h=9, CLAHE 1,2, tono p2–p98→[12,248], enfoque modulado, Lanczos ≥2000 px; primera pasada, no figura final | [F42·§67] |
+| DAT-RESTAURACION-MUESTRA | Muestra de restauración de 12 figuras | Dato | 12/12 a ≥2000 px; `L3_p005_r01` negro puro 50 %→1,8 %; medios tonos 18–77 % | [F42·§67] |
+| DAT-ENTORNO-RESTAURACION | Entorno de restauración con OpenCV | Dato | `cv2` 5.0.0 solo en `C:\Program Files\Python313\python.exe`; runtime DSH sin `cv2`; sin Real-ESRGAN, OCR ni texto→imagen | [F42·§67] |
+| DAT-LIMITE-VISION | Límite de verificación visual | Dato | el modelo de la sesión no acepta imágenes; el gate es cuantitativo y la revisión visual queda pendiente | [F42·§64] [F42·§67] |
 
 ### 1.21 Clúster O · Gestión del vehículo y electrónica de potencia (F71–F79, v2.10)
 
@@ -765,9 +783,9 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | MOD-BEV-WIRING-V2 | Interfaz panorámica Cableado BEV v2 | Tecnología | Escena 16:9 (`1920×1080`) con 16 sprites isométricos RGBA, 39 bornes, 22 conexiones y silueta X-Ray | [§49] |
 | MOD-WIKI-V3 | Wiki Didaktikos v3 (29 artículos + 22 animaciones) | Instrumento | Artículos `f01–f29`, 90 imágenes curadas, 22 módulos `:::anim` CSP-safe y migración `12_migracion_wiki_v3.sql` | [§47] |
 | MOD-TOUR-SPOTLIGHT | Tour interactivo Spotlight trilingüe | Tecnología | Guía SVG 60 FPS (`[data-tour-launch]`, 220 claves `es`/`en`/`zh`) persistida en `extra_ui_settings_json` | [§49] |
-| PROC-OFUSCACION-CLIENTE | Pipeline de ofuscación cliente CSP-safe | Proceso | Publicación en `/var/www/didaktikos-prod` preservando `/var/www/simulador` claro, SPDX y 0 `eval()`; cobertura auditada por `ofuscate` | [§48] |
+| PROC-OFUSCACION-CLIENTE | Pipeline de ofuscación cliente CSP-safe | Proceso | Publicación en `/var/www/didaktikos-prod` preservando `/var/www/simulador` claro, SPDX y 0 `eval()`; cobertura auditada por `ddktks-ofuscate` | [§48] |
 | DOC-LOGICA-NEGOCIO | Lógica de negocio canónica (`logica.md`) | Instrumento | Archivo núcleo 4/4 con RBAC, flujos docentes/QR, simuladores, evaluación, wiki y reglas operativas | [§49] |
-| DOC-FALLAS-SOLUCIONES | Bitácora técnica `fallas_y_soluciones.md` | Instrumento | Archivo núcleo 3/4 con incidencias reales (`FS-001..FS-038`) de BD, CSP, Vite, ofuscación, i18n y Windows | [§49] |
+| DOC-FALLAS-SOLUCIONES | Bitácora técnica `fallas_y_soluciones.md` | Instrumento | Archivo núcleo 3/4 con incidencias reales (`FS-001..FS-058`) de BD, CSP, Vite, ofuscación, i18n y Windows | [§49] |
 | REG-GOBERNANZA-4ARCHIVOS | Regla obligatoria de 4 archivos tras cada prompt | Política | Norma en `Simulador/GEMINI.md`: cada prompt actualiza y sincroniza los 4 archivos de `Conocimiento acumulado` | [§49] |
 
 
@@ -778,13 +796,14 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | PROC-FONDO-BLANCO-ISNET | Pipeline secuencial fondo `#FFFFFF` (`isnet-general-use`) | Proceso | Limpieza Fase 0 → segmentación Fase 1 (`188` fotos, `206` diagramas omitidos) → auditoría en 4 hojas de contacto + 9 rescates selectivos | [F42·§50] |
 | INS-IMAGENES-CARACTERIZADAS | Biblioteca `Imagenes caracterizadas/` (`908` imágenes) | Instrumento | `188` fotos base a color sobre `#FFFFFF` en 10 decks + `720` estilizadas en `18` subcarpetas Didaktikos curadas en `F32_bateria/` | [F42·§50] |
 | INS-CATALOGO-ESTILOS-DDK | Catálogo de estilos visuales Didaktikos (`design-tokens.json`) | Instrumento | `25` estilos generados → `18` conservados sobre `F32_bateria/` usando exclusivamente tokens `--ddk-*` y máscara externa en fondos oscuros | [F42·§50] |
-| INS-SKILLS-3CAPAS | Biblioteca de skills en 3 capas (`20` del ecosistema) | Instrumento | `13` skills raíz (`SKILL/` → `.agents`/`.dsh`, incluye `wiki_creator`, `ofuscate` e `image-classificator`), `5` plataforma (`Simulador/.agents/skills/`, con espejo de `ofuscate`) y `3` globales Didaktikos (`~/.gemini/config/skills/`) | [F42·§50] |
-| INS-SKILL-OFUSCATE | Skill `ofuscate`: ofuscación obligatoria del contenido nuevo de cliente | Instrumento | Registro en la lista blanca, puerta `cobertura.mjs` (`0 SIN COBERTURA`), staging aislado, SPDX, `0 eval()` y `smoke` antes de publicar; espejo raíz + plataforma | [F42·§53] |
+| INS-SKILLS-3CAPAS | Biblioteca de skills en 3 capas (`24` entradas; 19 generadas con prefijo) | Instrumento | `16` skills raíz (`SKILL/` → `.agents`/`.dsh`: 15 `ddktks-` + `generate-image` externa), `5` plataforma (`Simulador/.agents/skills/`: 4 propias + espejo `ddktks-ofuscate`) y `3` globales Didaktikos (`~/.gemini/config/skills/`, no renombradas); 9 utilidades globales no Didaktikos; 19 skills generadas únicas con prefijo | [F42·§50] [F42·§68] [F120·s1] |
+| INS-SKILL-OFUSCATE | Skill `ddktks-ofuscate`: ofuscación obligatoria del contenido nuevo de cliente | Instrumento | Registro en la lista blanca, puerta `cobertura.mjs` (`0 SIN COBERTURA`), staging aislado, SPDX, `0 eval()` y `smoke` antes de publicar; espejo raíz + plataforma | [F42·§53] |
 | INS-DOMINIO-EM | Dominio `Curso 04 - Aprender Electromovilidad/`: contenido del dominio en la raíz | Instrumento | `12` carpetas · `6 077` archivos · `1 804.6 MB` movidos el 28-12-2026; `Simulador/` y `SKILL/` congelados (solo copia del conocimiento); taller `_work*` actualizado; renombrado a `Curso 04 - Aprender Electromovilidad/` y rutas recortadas (§57); convención `Curso NN - Aprender <Dominio>` | [F42·§56] |
 | INS-BIBLIOTECA-IOT | Biblioteca de casos prácticos IoT (`Curso 02 - Aprender IoT/Casos prácticos/`) | Instrumento | 20 casos · 128 imágenes · 70 ideas; 12 IOT_CONECTADO, 4 EMBEBIDO, 4 POR_CONFIRMAR; fuentes Tutoría y Conferencias; 66 candidatos evaluados; gate 0 errores | [F42·§58] |
 | PROC-RECORTE-RUTAS | Recorte de rutas largas por MAX_PATH | Proceso | 89 carpetas y 257 archivos renombrados (mapa `_work/_reorg_electromovilidad/mapa_nombres.csv`); 6 077 archivos y bytes idénticos; máximo 258; 0 rutas >260; 3 rutas 251–258 canónicas intactas | [F42·§57] |
-| INS-SKILL-IMAGE-CLASSIFICATOR | Skill `image-classificator`: clasificación y etiquetado rápido de imágenes | Instrumento | Taxonomía de `15` categorías, esquema `{id, categoria, n_personas, descripcion, etiquetas, texto_visible}`, metadatos con Pillow + SHA-256, dedupe y pipeline por lotes; instalada en `.dsh` y `.agents` | [F42·§54] |
-| PROC-GOBERNANZA-SKILL | Skill `conocimiento-acumulado-didaktikos` | Proceso | Runbook verificable de actualización de 4 archivos núcleo, recálculo de `G14`, paridad SHA-256, UTF-8 sin BOM y auditoría de skills | [F42·§50] |
+| INS-SKILL-IMAGE-CLASSIFICATOR | Skill `ddktks-image-classificator`: clasificación y etiquetado rápido de imágenes | Instrumento | Taxonomía de `15` categorías, esquema `{id, categoria, n_personas, descripcion, etiquetas, texto_visible}`, metadatos con Pillow + SHA-256, dedupe y pipeline por lotes; instalada en `.dsh` y `.agents` | [F42·§54] |
+| INS-SKILL-PROMPT-SERVIDOR | Skill `ddktks-prompt-servidor`: prompts ejecutables para el servidor | Instrumento | Estructura de paquete, baseline abort, manifiesto SHA-256, respaldo atómico, copia con permisos, migración/flag, staging ofuscado, publicación atómica, verificación HTTP/CSP y rollback; capa raíz | [F42·§68] |
+| PROC-GOBERNANZA-SKILL | Skill `ddktks-conocimiento-acumulado` | Proceso | Runbook verificable de actualización de 4 archivos núcleo, recálculo de `G14`, paridad SHA-256, UTF-8 sin BOM y auditoría de skills | [F42·§50] |
 
 ### 1.27 Clúster T · Portal multiárea Didaktikos® v3.0 y Hexápodo CNN (v2.26, implementado)
 
@@ -815,6 +834,50 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | MOD-AREA-IOT-ELEC | Página `iot.html` con diseño electrónico Didaktikos | Módulo | Interfaz electrónica de pistas/nodos sobre `--ddk-sky`/`--ddk-aquamarine` con paridad `es`/`en`/`zh` | [F42·§52] |
 | PKG-DESPLIEGUE-V31 | Paquete autocontenido de servidor `Simulador/Prompts servidor/` (v3.1.0 → v3.3.0) | Instrumento | `[DESPLEGADO v3.3.0 · 29-12-2026]` `51` artículos (`f01–f51`), migraciones `12` + `14` (IoT), `60/60` ofuscados (`smoke 5/5`), staging `staging_v33` con `--delete-excluded`, `$PUB` sin `.md` heredados, `21/21` `200` + `14/14` `403`, `FS-036..FS-050` | [F42·§52] [F42·§55.7] [F42·§59.4] |
 | INS-PROMPT-LANDING-V2 | Prompt v2.0 del rediseño de la landing por rutas «Aprender …» | Instrumento | `[IMPLEMENTADO]` 25-12-2026: 5 secciones (Diseño 3D, IoT, Robótica Móvil, Electromovilidad, Emprender), barra de rutas, HUD `data-stat` con guarda en `verify-site.mjs` y `26` claves i18n nuevas (`503` en total); absorbe el hexápodo y prohíbe la invención | [F42·§52.5] |
+
+### 1.28 Clúster U · Manual esencial VNE y figuras integradas (v2.37)
+
+| ID | Etiqueta | Tipo | Atributos clave | Fuente |
+|---|---|---|---|---|
+| PROC-MANUAL-FIGURAS | Generación del manual VNE con figuras | Procedimiento | 10 mazos → corpus 225 KB → inventario → inserción con `Figura N.M`, pie y referencia → PDF | [F42·§34] [F42·§64] |
+| PROC-EXTRACCION-MAZOS | Extracción de los 6 mazos nuevos | Procedimiento | `extraer_nuevos_decks.py`: python-pptx (texto + tablas + notas) de F32/F35/F37/F38/F39/F40 | [F42·§64] |
+| INS-INVENTARIO-FIGURAS | Inventario de figuras | Instrumento | `inventario_figuras.json`: 188 registros (deck, slide, unidad, pie, ruta); 8 `.webp`→PNG con Pillow | [F42·§64] |
+| DAT-MANUAL-188-FIGURAS | 188 figuras integradas | Dato | 12 bloques (U0–U10 + A); 188 pies; 188 referencias; 22 H1; PDF 131 p.; DOCX 24,9 MB | [F42·§64] |
+| INS-ESTILO-DIDAKTIKOS-DOCX | Identidad Didaktikos en DOCX | Instrumento | 5 colores `--ddk-*`; Bruno Ace/Fredoka/Nunito; cajas de llamada; franja de unidad; TOC field; fallback Calibri/Segoe UI | [F42·§64] |
+| PROC-VALIDACION-MANUAL | Validación del manual | Procedimiento | reabrir con python-docx: 188 `inline_shapes`, 188 pies, 189 referencias, 22 H1; PDF `%PDF-` | [F42·§64] |
+| PREG-MANUAL-PIES | ¿Coinciden los pies con las imágenes? | Pregunta | 188 pies derivados del título de sección del archivo y del texto de diapositiva; falta verificación visual con modelo con visión | [F42·§64] |
+
+
+### 1.29 Clúster V · Skill `ddktks-wiki-creator` y fusión CENDET (v2.38)
+
+| ID | Etiqueta | Tipo | Atributos clave | Fuente |
+|---|---|---|---|---|
+| INS-SKILL-WIKI-CREATOR | Skill `ddktks-wiki-creator`: generador reutilizable de conocimiento + decks | Instrumento | Skill agnóstica de proyecto: bootstrap de los 4 archivos núcleo + grafo G1, decks didácticos con imágenes por etiqueta y estilizado `--ddk-*`; instalación dual `.dsh`/`.agents` | [F42·§65] |
+| PRY-CENDET-FUSION | Fusión del conocimiento CENDET (Doctorado) | Proyecto | `ddktks-wiki-creator` desplegada en Doctorado CENDET Mecatrónica; `Conocimiento acumulado CENDET/` fusionado en modo aditivo a los 4 archivos (narrativa inicial v1.0); grafo G1 actualizado a 23 nodos / 22 aristas; consolidación, retiro y política de skills en §69–§70 | [F42·§65] [F117·s1] |
+| DAT-CENDET-CORPUS | Corpus CENDET (FTC de hexápodo) | Dato | 345 resúmenes + 1 índice con 530 entradas (con duplicados) · 568 fuentes · 7 079 pares de citas · 67 fuentes actuales · 7 lotes (detection_ft 83, tesis_cenidet 74, cnn 54, predoctoral 46, chua_walking_ga 34, agentes_cpg 31, clasicos_avances 23) | [F42·§65] [F117·s1] [F118·s1] |
+
+### 1.30 Clúster CENDET · base doctoral conciliada (v2.42)
+
+| ID | Etiqueta | Tipo | Atributos clave | Fuente |
+|---|---|---|---|---|
+| CON-HEXAPODO-FTC | Control tolerante a fallas del hexápodo | Concepto | Dirección canónica: FTC del hexápodo con CPG y agentes inteligentes; FDI/FTC | [F117·s3] |
+| CON-HEXAPODO-ROBOT | Robot hexápodo | Concepto | Seis patas; locomoción con patas; marchas tolerantes a fallas | [F117·s3] |
+| TEC-CPG | Generador central de patrones | Tecnología | Ritmos de locomoción; implementación con CNN en el firmware | [F117·s3] |
+| TEC-CNN | Redes neuronales celulares | Tecnología | Célula de segundo orden; seis neuronas; 72 pesos | [F117·s3] [F117·s5] |
+| TEC-AGENTES | Agentes inteligentes / multiagente | Tecnología | Control distribuido; agentes para la tolerancia a fallas | [F117·s3] |
+| PROC-FDI | Detección y aislamiento de fallas | Procedimiento | Redundancia analítica; observadores; fallas en patas | [F117·s3] |
+| TEC-GA-MARCHAS | Algoritmo genético para marchas | Tecnología | GA determinista (`mulberry32(42)`); tres marchas; líneas base MSE | [F117·s5] |
+| CON-LOCOMOCION-BIO | Locomoción bioinspirada | Concepto | Marchas tolerantes a fallas; convergencia CPG–CNN–agentes | [F117·s3] |
+| DAT-CIRCUITO-CHUA | Circuito de Chua | Dato | Oscilador no lineal asociado al CPG | [F117·s3] |
+| PRY-HEXPOD-WIKI | Paquete didáctico Hexpod_wiki | Proyecto | 12 módulos; 4 bloques; 60 h; 3 decks; 30 imágenes | [F117·s4] |
+| PRY-LIC-DOCTORAL | Paquete de licenciamiento del software doctoral | Proyecto | GPL-3.0-or-later + CC BY 4.0; tesis fuera del repositorio; crédito CONAHCYT/CENIDET | [F117·s6] |
+| EVT-CENDET-CONSOLIDACION | Conciliación y retiro de la base CENDET (02-01-2027) | Evento | 5 365 archivos locales; 10 documentos distintos; 1 exclusivo; ZIP delta de 13 documentos; cierre §69 | [F117·s1] [F118·s1] [F42·§69] |
+
+### 1.31 Política de nombres de skills (v2.43)
+
+| ID | Etiqueta | Tipo | Atributos clave | Fuente |
+|---|---|---|---|---|
+| POL-SKILLS-DDKTKS | Política de nombres de skills del proyecto | Política | Prefijo `ddktks-` para las 19 skills generadas (15 raíz + 4 plataforma); `generate-image`, globales, copias anidadas y respaldos fuera; catálogo ordenado por bloques; copias instaladas regeneradas | [F120·s1] [F42·§70] |
 
 ## 2 · Catálogo de aristas
 
@@ -1203,6 +1266,14 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-327 | CON-CONFIANZA | HABILITA | INSG-COSTE-DATOS | B | [F1·s39] | obliga a verificar |
 | E14-328 | PROC-GRAFOS | HABILITA | INSG-DIDACTICA | C | [G00] | estructura para enseñar |
 | E14-329 | EMP-BMW | COMPITE_CON | EMP-TESLA | B | [F3·s16] | rivalidad en el segmento premium eléctrico |
+| E14-PAT01 | ORG-JINAN-YINGCHUANG | PRODUCE | DOC-PATENTE-CN208507066U | A | [F34] | solicitante/titular de la patente |
+| E14-PAT02 | DOC-PATENTE-CN208507066U | CONTRADICE | DOC-MEMORIA-TECNICA-BANCO | A | [F34] | titular e inventores discordantes |
+| E14-PAT03 | DOC-PATENTE-CN208507066U | EVIDENCIA | RIE-TITULARIDAD-PATENTE | A | [F34] | patente de un tercero |
+| E14-PAT04 | RIE-TITULARIDAD-PATENTE | LIMITA | PRY-BANCO-TREN-MOTRIZ | B | [F34] | uso sujeto a licencia o convenio |
+| E14-PAT05 | RIE-TITULARIDAD-PATENTE | EVIDENCIA | INSG-BANCO-PATENTADO | B | [F34] | conclusión de titularidad |
+| E14-PAT06 | PREG-PATENTE-LICENCIA | ABORDA | RIE-TITULARIDAD-PATENTE | A | [F34] | pregunta abierta |
+| E14-DUP01 | DAT-DUP-ACTIVOS-2027 | EVIDENCIA | RIE-DUPLICADOS-ACTIVOS | A | [F42·§63] | auditoría SHA-256 |
+| E14-DUP02 | PREG-LIMPIEZA-ACTIVOS | ABORDA | RIE-DUPLICADOS-ACTIVOS | A | [F42·§63] | decisión pendiente |
 
 ### 2.12 BMS y patrón didáctico
 
@@ -1427,6 +1498,8 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-CB60 | PROC-IIFE-OFFLINE-GATE | REQUIERE | PRY-DIDAKTIKOS | A | [F66] | inyecta puerta de sesión (`session-gate.js` / `DidakSession.requireSession`) y sincroniza `simulador_lang` |
 | E14-CB61 | INSG-CANTEST-RE-A-WEB | EVIDENCIA | DAT-CANTEST-ARQ-5CAPAS | B | [F66] | los protocolos documentados se ejecutan en React+TS con 11/11 pruebas |
 | E14-CB62 | PRY-CANBUS-SIM | ABORDA | TEC-DBC-DECODE | A | [F66] | supera el subconjunto legacy de `FrameAnalyzerDLL` sin exigir `-E-U` |
+| E14-CB63 | DAT-VERIFICACION-SEMILLA-CAN | EVIDENCIA | DAT-MATRIZ-VCU-MCU | A | [F52·Sheet1] | 12 señales del modelo idénticas campo a campo al volcado de Sheet1 |
+| E14-CB64 | PRY-CANBUS-SIM | USA | DAT-VERIFICACION-SEMILLA-CAN | A | [F52·Sheet1] | la semilla del simulador se audita contra la matriz |
 
 ### 2.16 Clúster L2 · Motores y taller (F55–F63)
 
@@ -1546,12 +1619,21 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-TR01 | DAT-ESCANEO-BITONAL | EVIDENCIA | PROC-OCR-VISION | A | [F69·§35.1] | sin capa de texto utilizable, el OCR es por visión |
 | E14-TR02 | PROC-OCR-VISION | HABILITA | PROC-TRADUCCION-LIBROS | A | [F69·§35.5] | no hay traducción sin transcripción previa |
 | E14-TR03 | CON-ESTILO-X-TABLAS | PARTE_DE | PROC-TRADUCCION-LIBROS | A | [F70·§35.3] | las tablas se reconstruyen con VNE |
-| E14-TR04 | PROC-FIGURA-GENERADA | PARTE_DE | PROC-TRADUCCION-LIBROS | A | [F69·§35.3] | las figuras se generan, no se re-estilizan |
+| E14-TR04 | PROC-FIGURA-GENERADA | PARTE_DE | PROC-TRADUCCION-LIBROS | A | [F69·§35.3] [F42·§67] | la figura final se genera; la restauración es solo la primera pasada |
 | E14-TR05 | PROC-FIGURA-GENERADA | REQUIERE | INS-GATE-FIGURAS | A | [F70·§35.3] | sin gate no se entrega una figura |
-| E14-TR06 | INS-PITCH-TRAMA | EVIDENCIA | DAT-ESCANEO-BITONAL | A | [F69·§35.1] | 8,8 px de trama explican por qué no se restaura |
+| E14-TR06 | INS-PITCH-TRAMA | EVIDENCIA | DAT-ESCANEO-BITONAL | A | [F69·§35.1] [F42·§67] | 8,8 px de trama explican por qué la restauración sola no basta |
 | E14-TR07 | INS-SKILLS-EM | HABILITA | PROC-FIGURA-GENERADA | A | [F70·§35.6] | la skill fija el procedimiento y el gate |
 | E14-TR08 | INS-SKILLS-EM | HABILITA | PROC-TRADUCCION-LIBROS | A | [F70·§35.6] | orquesta las fases 0–6 del pipeline |
 | E14-TR09 | DAT-PROMPT-ANTIGRAVITY | HABILITA | PROC-TRADUCCION-LIBROS | A | [F70·§35.7] | permite ejecutar el pipeline fuera de este entorno |
+| E14-TR10 | PROC-RESTAURACION-FIGURAS | PARTE_DE | PROC-TRADUCCION-LIBROS | A | [F42·§67] | primera pasada de la figura antes de generar |
+| E14-TR11 | PROC-RESTAURACION-FIGURAS | REQUIERE | INS-GATE-FIGURAS | A | [F42·§67] | sin gate no se acepta como figura final |
+| E14-TR12 | PROC-RESTAURACION-FIGURAS | USA | INS-PITCH-TRAMA | A | [F42·§67] | el sigma del descreen sale del periodo medido |
+| E14-TR13 | PROC-RESTAURACION-FIGURAS | ANTECEDE_A | PROC-FIGURA-GENERADA | A | [F42·§67] | si falla el gate se describe y se genera |
+| E14-TR14 | PROC-RESTAURACION-FIGURAS | PRODUCE | DAT-RESTAURACION-MUESTRA | A | [F42·§67] | la muestra se restauró con esta cadena |
+| E14-TR15 | DAT-RESTAURACION-MUESTRA | EVIDENCIA | PROC-RESTAURACION-FIGURAS | A | [F42·§67] | 12/12 a ≥2000 px y medios tonos recuperados |
+| E14-TR16 | PROC-RESTAURACION-FIGURAS | DEPENDE_DE | DAT-ENTORNO-RESTAURACION | A | [F42·§67] | OpenCV solo en Python 3.13 |
+| E14-TR17 | DAT-LIMITE-VISION | LIMITA | PROC-RESTAURACION-FIGURAS | A | [F42·§67] | sin visión no hay verificación visual de la restauración |
+| E14-TR18 | DAT-ENTORNO-RESTAURACION | LIMITA | PROC-FIGURA-GENERADA | A | [F42·§67] | sin texto→imagen, la figura que falla el gate queda pendiente |
 
 ### 2.21 Clúster O · Gestión del vehículo y electrónica de potencia (F71–F79)
 
@@ -1683,24 +1765,24 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 
 | ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
 |---|---|---|---|---|---|---|
-| E14-R01 | INS-BDD-MARIADB-112 | HABILITA | PRY-DIDAKTIKOS | A | [§49] | Persistencia unificada de 112 tablas |
-| E14-R02 | MOD-EVAL-V2-SERVIDOR | USA | INS-BDD-MARIADB-112 | A | [§49] | Banco v2/v3 y calificación server-side |
-| E14-R03 | MOD-PROFESOR-QR | USA | INS-BDD-MARIADB-112 | A | [§49] | Grupos, universidades e invitaciones QR |
-| E14-R04 | MOD-PROFESOR-QR | USA | MOD-EVAL-V2-SERVIDOR | A | [§49] | Consulta de intentos y calificación docente |
-| E14-R05 | MOD-PILOTO-PSI | EVIDENCIA | MOD-EVAL-V2-SERVIDOR | A | [§49] | 5 formas balanceadas A–E |
-| E14-R06 | MOD-SISTEMA-DIAG-AMEF | USA | INS-BDD-MARIADB-112 | A | [§49] | 12 tablas + 2 vistas AMEF (114 fallas) |
-| E14-R07 | MOD-ESCANER-OBD | USA | MOD-SISTEMA-DIAG-AMEF | A | [§49] | Acoplamiento determinista falla→PIDs→DTC |
-| E14-R08 | MOD-OSCILOSCOPIO-4CH | DEPENDE_DE | MOD-ESCANER-OBD | A | [§49] | Comparte `SimState` y Modo Examen opaco |
-| E14-R09 | MOD-OSCILOSCOPIO-4CH | ABORDA | TEC-CAN | A | [§49] | Terminación 60 Ω y reflexión abierta 120 Ω |
-| E14-R10 | MOD-BEV-WIRING-V2 | PARTE_DE | PRY-DIDAKTIKOS | A | [§49] | Escena panorámica 16:9 con 16 sprites RGBA |
-| E14-R11 | MOD-WIKI-V3 | PARTE_DE | PRY-DIDAKTIKOS | A | [§47] | 29 artículos, 90 imágenes y 22 animaciones |
-| E14-R12 | MOD-WIKI-V3 | USA | INS-BDD-MARIADB-112 | A | [§47] | Migración `12_migracion_wiki_v3.sql` (v3.1.0) |
-| E14-R13 | MOD-TOUR-SPOTLIGHT | HABILITA | PRY-DIDAKTIKOS | A | [§49] | Delegación `[data-tour-launch]` y `tour-i18n.js` |
-| E14-R14 | PROC-OFUSCACION-CLIENTE | BENEFICIA_A | PRY-DIDAKTIKOS | A | [§48] | Publica `/var/www/didaktikos-prod` CSP-safe |
-| E14-R15 | DOC-LOGICA-NEGOCIO | EVIDENCIA | PRY-DIDAKTIKOS | A | [§49] | Reglas de negocio, RBAC, API y simuladores |
-| E14-R16 | DOC-FALLAS-SOLUCIONES | EVIDENCIA | PROC-OFUSCACION-CLIENTE | A | [§48] | Incidencias `FS-001..FS-027` y soluciones |
-| E14-R17 | REG-GOBERNANZA-4ARCHIVOS | REGULA | DOC-LOGICA-NEGOCIO | A | [§49] | Actualización obligatoria tras cada prompt |
-| E14-R18 | REG-GOBERNANZA-4ARCHIVOS | REGULA | DOC-FALLAS-SOLUCIONES | A | [§49] | Sincronización doble de los 4 archivos núcleo |
+| E14-PLAT01 | INS-BDD-MARIADB-112 | HABILITA | PRY-DIDAKTIKOS | A | [§49] | Persistencia unificada de 112 tablas |
+| E14-PLAT02 | MOD-EVAL-V2-SERVIDOR | USA | INS-BDD-MARIADB-112 | A | [§49] | Banco v2/v3 y calificación server-side |
+| E14-PLAT03 | MOD-PROFESOR-QR | USA | INS-BDD-MARIADB-112 | A | [§49] | Grupos, universidades e invitaciones QR |
+| E14-PLAT04 | MOD-PROFESOR-QR | USA | MOD-EVAL-V2-SERVIDOR | A | [§49] | Consulta de intentos y calificación docente |
+| E14-PLAT05 | MOD-PILOTO-PSI | EVIDENCIA | MOD-EVAL-V2-SERVIDOR | A | [§49] | 5 formas balanceadas A–E |
+| E14-PLAT06 | MOD-SISTEMA-DIAG-AMEF | USA | INS-BDD-MARIADB-112 | A | [§49] | 12 tablas + 2 vistas AMEF (114 fallas) |
+| E14-PLAT07 | MOD-ESCANER-OBD | USA | MOD-SISTEMA-DIAG-AMEF | A | [§49] | Acoplamiento determinista falla→PIDs→DTC |
+| E14-PLAT08 | MOD-OSCILOSCOPIO-4CH | DEPENDE_DE | MOD-ESCANER-OBD | A | [§49] | Comparte `SimState` y Modo Examen opaco |
+| E14-PLAT09 | MOD-OSCILOSCOPIO-4CH | ABORDA | TEC-CAN | A | [§49] | Terminación 60 Ω y reflexión abierta 120 Ω |
+| E14-PLAT10 | MOD-BEV-WIRING-V2 | PARTE_DE | PRY-DIDAKTIKOS | A | [§49] | Escena panorámica 16:9 con 16 sprites RGBA |
+| E14-PLAT11 | MOD-WIKI-V3 | PARTE_DE | PRY-DIDAKTIKOS | A | [§47] | 29 artículos, 90 imágenes y 22 animaciones |
+| E14-PLAT12 | MOD-WIKI-V3 | USA | INS-BDD-MARIADB-112 | A | [§47] | Migración `12_migracion_wiki_v3.sql` (v3.1.0) |
+| E14-PLAT13 | MOD-TOUR-SPOTLIGHT | HABILITA | PRY-DIDAKTIKOS | A | [§49] | Delegación `[data-tour-launch]` y `tour-i18n.js` |
+| E14-PLAT14 | PROC-OFUSCACION-CLIENTE | BENEFICIA_A | PRY-DIDAKTIKOS | A | [§48] | Publica `/var/www/didaktikos-prod` CSP-safe |
+| E14-PLAT15 | DOC-LOGICA-NEGOCIO | EVIDENCIA | PRY-DIDAKTIKOS | A | [§49] | Reglas de negocio, RBAC, API y simuladores |
+| E14-PLAT16 | DOC-FALLAS-SOLUCIONES | EVIDENCIA | PROC-OFUSCACION-CLIENTE | A | [§48] | Incidencias `FS-001..FS-058` y soluciones |
+| E14-PLAT17 | REG-GOBERNANZA-4ARCHIVOS | REGULA | DOC-LOGICA-NEGOCIO | A | [§49] | Actualización obligatoria tras cada prompt |
+| E14-PLAT18 | REG-GOBERNANZA-4ARCHIVOS | REGULA | DOC-FALLAS-SOLUCIONES | A | [§49] | Sincronización doble de los 4 archivos núcleo |
 
 
 ### 2.27 Clúster S · Pipeline de imágenes Didaktikos y biblioteca de skills en 3 capas
@@ -1711,13 +1793,14 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-SK02 | PROC-FONDO-BLANCO-ISNET | REQUIERE | INS-CORPUS-IMAGENES | A | [F42·§50] | Filtra 188 fotografías y omite 206 diagramas |
 | E14-SK03 | INS-CATALOGO-ESTILOS-DDK | PARTE_DE | INS-IMAGENES-CARACTERIZADAS | A | [F42·§50] | 18 subcarpetas curadas × 40 fotos = 720 salidas en `F32_bateria/` |
 | E14-SK04 | INS-CATALOGO-ESTILOS-DDK | DEPENDE_DE | PROC-FONDO-BLANCO-ISNET | A | [F42·§50] | Regla `FS-027`: nunca estilizar antes de remover fondo |
-| E14-SK05 | INS-SKILLS-3CAPAS | HABILITA | PRY-DIDAKTIKOS | A | [F42·§50] | 13 raíz + 5 Simulador + 3 globales Didaktikos |
-| E14-SK06 | PROC-GOBERNANZA-SKILL | PARTE_DE | INS-SKILLS-3CAPAS | A | [F42·§50] | Skill `SKILL/conocimiento-acumulado-didaktikos/` |
+| E14-SK05 | INS-SKILLS-3CAPAS | HABILITA | PRY-DIDAKTIKOS | A | [F42·§50] | 16 raíz + 5 Simulador + 3 globales Didaktikos |
+| E14-SK06 | PROC-GOBERNANZA-SKILL | PARTE_DE | INS-SKILLS-3CAPAS | A | [F42·§50] | Skill `SKILL/ddktks-conocimiento-acumulado/` |
 | E14-SK07 | PROC-GOBERNANZA-SKILL | REGULA | REG-GOBERNANZA-4ARCHIVOS | A | [F42·§50] | Automatiza paridad SHA-256, recálculo `G14` y auditoría |
-| E14-SK08 | PROC-GOBERNANZA-SKILL | USA | DOC-FALLAS-SOLUCIONES | A | [F42·§50] | Registra incidencias `FS-001..FS-027` sin mezclar con AMEF JSON |
+| E14-SK08 | PROC-GOBERNANZA-SKILL | USA | DOC-FALLAS-SOLUCIONES | A | [F42·§50] | Registra incidencias `FS-001..FS-058` sin mezclar con AMEF JSON |
 | E14-OF01 | INS-SKILL-OFUSCATE | PARTE_DE | INS-SKILLS-3CAPAS | A | [F42·§53] | Skill de capa 1 con espejo en capa 2 |
 | E14-OF02 | INS-SKILL-OFUSCATE | HABILITA | PROC-OFUSCACION-CLIENTE | A | [F42·§53] | Puerta de registro y cobertura antes de ofuscar/publicar |
 | E14-IC01 | INS-SKILL-IMAGE-CLASSIFICATOR | PARTE_DE | INS-SKILLS-3CAPAS | A | [F42·§54] | Skill de capa 1 (raíz) para clasificación y etiquetado rápido de imágenes |
+| E14-PS01 | INS-SKILL-PROMPT-SERVIDOR | PARTE_DE | INS-SKILLS-3CAPAS | A | [F42·§68] | Skill de capa 1 (raíz) para redactar y auditar prompts de servidor Didaktikos |
 | E14-EM01 | INS-DOMINIO-EM | PARTE_DE | PRY-DIDAKTIKOS | A | [F42·§56] | 12 carpetas de contenido movidas a `Electromovilidad/`; plataforma Didaktikos en la raíz |
 | E14-EM02 | INS-DOMINIO-EM | REQUIERE | PROC-RECORTE-RUTAS | A | [F42·§57] | Mantener 0 rutas >260 tras el renombrado del dominio |
 | E14-IOT01 | INS-BIBLIOTECA-IOT | PARTE_DE | PRY-DIDAKTIKOS | A | [F42·§58] | Biblioteca de casos IoT del Curso 02 |
@@ -1741,7 +1824,7 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-LM13 | PKG-DESPLIEGUE-V31 | REGULA | MOD-HEXAPODO-CNN | A | [F42·§52] | Excluye `hexapodo/src/` de `$PUB`, bloquea `13/13` rutas `403` en Nginx, permite `/hexapodo/LICENSE.md` (`FS-037`) y valida `smoke 5/5` (`FS-035`) |
 | E14-LM14 | PKG-DESPLIEGUE-V31 | USA | PROC-OFUSCACION-CLIENTE | A | [F42·§52] | Ofusca `33` scripts núcleo + `22` animaciones wiki preservando bundles Vite (`FS-012`) |
 | E14-LM15 | PKG-DESPLIEGUE-V31 | HABILITA | MOD-AREA-IOT-ELEC | A | [F42·§59.4] | Despliegue `v3.3.0`: `IoT/lab.html`, `POST /api/v1/iot/compile-verify`, migración `14` y `f42–f51` publicados con `60/60` JS ofuscados (`FS-050`) |
-| E14-LM12 | INS-PROMPT-LANDING-V2 | HABILITA | MOD-PORTAL-MULTIAREA | A | [F42·§52.5] | Rediseño de la portada por rutas; no cambia BD ni simuladores |
+| E14-PLAT19 | INS-PROMPT-LANDING-V2 | HABILITA | MOD-PORTAL-MULTIAREA | A | [F42·§52.5] | Rediseño de la portada por rutas; no cambia BD ni simuladores |
 | E14-HX01 | CON-HEXPOD-BI | PARTE_DE | MOD-AREA-ROBOTICA-MOVIL | A | [F42·§55] | Bloque I de la ruta de 12 módulos |
 | E14-HX02 | CON-HEXPOD-BII | PARTE_DE | MOD-AREA-ROBOTICA-MOVIL | A | [F42·§55] | Bloque II de la ruta de 12 módulos |
 | E14-HX03 | CON-HEXPOD-BIII | PARTE_DE | MOD-AREA-ROBOTICA-MOVIL | A | [F42·§55] | Bloque III de la ruta de 12 módulos |
@@ -1758,6 +1841,56 @@ Se aplican las reglas de [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV
 | E14-HX14 | MOD-HEXPOD-M10 | PARTE_DE | CON-HEXPOD-BIV | A | [F42·§55] | M10 dentro del bloque IV |
 | E14-HX15 | MOD-HEXPOD-M11 | PARTE_DE | CON-HEXPOD-BIV | A | [F42·§55] | M11 dentro del bloque IV |
 | E14-HX16 | MOD-HEXPOD-M12 | PARTE_DE | CON-HEXPOD-BIV | A | [F42·§55] | M12 dentro del bloque IV |
+
+### 2.29 Clúster U · Manual esencial VNE y figuras integradas
+
+| ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
+|---|---|---|---|---|---|---|
+| E14-MAN01 | PROC-MANUAL-FIGURAS | PRODUCE | PRY-MANUAL-NEV | A | [F42·§64] | el pipeline genera el manual completo |
+| E14-MAN02 | PROC-MANUAL-FIGURAS | USA | INS-INVENTARIO-FIGURAS | A | [F42·§64] | consume los 188 registros |
+| E14-MAN03 | PROC-MANUAL-FIGURAS | USA | INS-IMAGENES-CARACTERIZADAS | A | [F42·§64] | inserta las 188 imágenes base (no las 720 estilizadas) |
+| E14-MAN04 | INS-INVENTARIO-FIGURAS | PARTE_DE | PROC-MANUAL-FIGURAS | A | [F42·§64] | insumo del pipeline |
+| E14-MAN05 | PROC-MANUAL-FIGURAS | DEPENDE_DE | PROC-EXTRACCION-MAZOS | A | [F42·§64] | el corpus de 225 KB alimenta el contenido |
+| E14-MAN06 | PROC-EXTRACCION-MAZOS | HABILITA | PROC-MANUAL-FIGURAS | B | [F42·§64] | sin la extracción no hay texto para redactar |
+| E14-MAN07 | PROC-MANUAL-FIGURAS | USA | INS-ESTILO-DIDAKTIKOS-DOCX | A | [F42·§64] | identidad visual del manual |
+| E14-MAN08 | PROC-MANUAL-FIGURAS | PRODUCE | DAT-MANUAL-188-FIGURAS | A | [F42·§64] | resultado verificado |
+| E14-MAN09 | DAT-MANUAL-188-FIGURAS | EVIDENCIA | PRY-MANUAL-NEV | A | [F42·§64] | 188 figuras y 131 páginas |
+| E14-MAN10 | PROC-VALIDACION-MANUAL | PARTE_DE | PROC-MANUAL-FIGURAS | A | [F42·§64] | control de cierre |
+| E14-MAN11 | PROC-VALIDACION-MANUAL | ABORDA | PREG-MANUAL-PIES | B | [F42·§64] | pendiente de verificación visual |
+| E14-MAN12 | PRY-MANUAL-NEV | USA | INS-ESTILO-DIDAKTIKOS-DOCX | A | [F42·§64] | el manual usa la identidad Didaktikos |
+
+
+### 2.30 Clúster V · Skill `ddktks-wiki-creator` y fusión CENDET
+
+| ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
+|---|---|---|---|---|---|---|
+| E14-WIK1 | INS-SKILL-WIKI-CREATOR | GENERA | PRY-CENDET-FUSION | A | [F42·§65] | la skill produjo la fusión CENDET |
+| E14-WIK2 | PRY-CENDET-FUSION | ABORDA | DAT-CENDET-CORPUS | A | [F42·§65] | fusiona 346 resúmenes en 4 archivos |
+| E14-WIK3 | INS-SKILL-WIKI-CREATOR | PARTE_DE | INS-SKILLS-3CAPAS | A | [F42·§50] | skill de la capa raíz |
+
+### 2.31 Clúster CENDET, consolidación y política (v2.42–v2.43)
+
+| ID | Origen | Relación | Destino | Conf. | Evidencia | Nota |
+|---|---|---|---|---|---|---|
+| E14-CEN01 | CON-HEXAPODO-FTC | ABORDA | CON-HEXAPODO-ROBOT | A | [F117·s3] | la tesis trata del hexápodo |
+| E14-CEN02 | CON-HEXAPODO-FTC | USA | TEC-CPG | A | [F117·s3] | el CPG genera la locomoción |
+| E14-CEN03 | CON-HEXAPODO-FTC | USA | TEC-AGENTES | A | [F117·s3] | agentes para el control tolerante |
+| E14-CEN04 | TEC-CPG | USA | TEC-CNN | B | [F117·s3] | CNN como sustrato del CPG |
+| E14-CEN05 | CON-HEXAPODO-FTC | REQUIERE | PROC-FDI | A | [F117·s3] | detectar la falla antes de tolerarla |
+| E14-CEN06 | PROC-FDI | EVIDENCIA | DAT-CENDET-CORPUS | A | [F117·s3] | corpus de diagnóstico y tolerancia |
+| E14-CEN07 | TEC-GA-MARCHAS | HABILITA | CON-LOCOMOCION-BIO | B | [F117·s5] | GA de marchas tolerantes |
+| E14-CEN08 | CON-LOCOMOCION-BIO | PARTE_DE | CON-HEXAPODO-ROBOT | A | [F117·s3] | locomoción bioinspirada del hexápodo |
+| E14-CEN09 | TEC-CPG | USA | DAT-CIRCUITO-CHUA | C | [F117·s3] | oscilador no lineal asociado |
+| E14-CEN10 | DAT-CENDET-CORPUS | EVIDENCIA | CON-HEXAPODO-FTC | A | [F117·s3] | respaldo documental del corpus |
+| E14-CEN11 | PRY-HEXPOD-WIKI | HABILITA | MOD-AREA-ROBOTICA-MOVIL | A | [F117·s4] | el paquete derivó en el curso |
+| E14-CEN12 | MOD-AREA-ROBOTICA-MOVIL | ABORDA | CON-HEXAPODO-FTC | A | [F117·s7] | la ruta didáctica conserva la dirección |
+| E14-CEN13 | PRY-CENDET-FUSION | ANTECEDE_A | EVT-CENDET-CONSOLIDACION | A | [F42·§69] | la fusión de 2026 antecede la consolidación de 2027 |
+| E14-CEN14 | EVT-CENDET-CONSOLIDACION | ABORDA | DAT-CENDET-CORPUS | A | [F42·§69] | la consolidación verifica y corrige el corpus |
+| E14-CEN15 | EVT-CENDET-CONSOLIDACION | USA | INS-SKILLS-3CAPAS | A | [F42·§69] | usa la biblioteca de skills para el cierre |
+| E14-CEN16 | POL-LFDA | REGULA | PRY-LIC-DOCTORAL | B | [F117·s6] | marco legal del paquete de licenciamiento |
+| E14-CEN17 | PRY-LIC-DOCTORAL | CONTRADICE | POL-GPL-HEUL | A | [F117·s6] | el esquema adoptado corrige la híbrida defectuosa |
+| E14-CEN18 | EVT-CENDET-CONSOLIDACION | PRODUCE | POL-SKILLS-DDKTKS | A | [F42·§70] | la consolidación produjo la política ddktks- |
+| E14-CEN19 | POL-SKILLS-DDKTKS | REGULA | INS-SKILLS-3CAPAS | A | [F42·§70] | la política regula la biblioteca activa de skills |
 
 ## 3 · Vistas Mermaid
 
@@ -2175,6 +2308,49 @@ flowchart LR
   PORT --> DID["PRY-DIDAKTIKOS"]
 ```
 
+### 3.12 Activos, patentes y duplicados (v2.37)
+
+```mermaid
+flowchart LR
+  subgraph PI["Propiedad intelectual"]
+    JIN["ORG-JINAN-YINGCHUANG"] -->|PRODUCE| PAT["DOC-PATENTE-CN208507066U"]
+    PAT -->|CONTRADICE| MEM["DOC-MEMORIA-TECNICA-BANCO"]
+    PAT -->|EVIDENCIA| RIE["RIE-TITULARIDAD-PATENTE"]
+    RIE -->|LIMITA| BAN["PRY-BANCO-TREN-MOTRIZ"]
+    RIE -->|EVIDENCIA| INS["INSG-BANCO-PATENTADO"]
+    PREG["PREG-PATENTE-LICENCIA"] -->|ABORDA| RIE
+  end
+  subgraph DUP["Duplicados"]
+    DAT["DAT-DUP-ACTIVOS-2027"] -->|EVIDENCIA| RD["RIE-DUPLICADOS-ACTIVOS"]
+    PD["PREG-LIMPIEZA-ACTIVOS"] -->|ABORDA| RD
+  end
+```
+
+### 3.13 Conciliación CENDET y política de skills (v2.42–v2.43)
+
+```mermaid
+flowchart LR
+  FTC[CON-HEXAPODO-FTC] -->|ABORDA| HEX[CON-HEXAPODO-ROBOT]
+  FTC -->|USA| CPG[TEC-CPG]
+  FTC -->|USA| AG[TEC-AGENTES]
+  CPG -->|USA| CNN[TEC-CNN]
+  FTC -->|REQUIERE| FDI[PROC-FDI]
+  FDI -->|EVIDENCIA| CORP[DAT-CENDET-CORPUS]
+  GA[TEC-GA-MARCHAS] -->|HABILITA| BIO[CON-LOCOMOCION-BIO]
+  BIO -->|PARTE_DE| HEX
+  CPG -->|USA| CHUA[DAT-CIRCUITO-CHUA]
+  CORP -->|EVIDENCIA| FTC
+  WIKI[PRY-HEXPOD-WIKI] -->|HABILITA| AREA[MOD-AREA-ROBOTICA-MOVIL]
+  AREA -->|ABORDA| FTC
+  FUSION[PRY-CENDET-FUSION] -->|ANTECEDE_A| EVT[EVT-CENDET-CONSOLIDACION]
+  EVT -->|ABORDA| CORP
+  EVT -->|USA| SKILLS[INS-SKILLS-3CAPAS]
+  LFDA[POL-LFDA] -->|REGULA| LICENSE[PRY-LIC-DOCTORAL]
+  LICENSE -->|CONTRADICE| GPL[POL-GPL-HEUL]
+  EVT -->|PRODUCE| POL[POL-SKILLS-DDKTKS]
+  POL -->|REGULA| SKILLS
+```
+
 ## 4 · Cadenas de inferencia
 
 Estas rutas no las muestra ningún nodo aislado; son el valor del grafo.
@@ -2277,12 +2453,15 @@ vacíos que el material chino no explicita.
 | Clúster L | G14 (nuevo) | **Tracción, térmica y desmontaje**: motor/MCU/FOC, refrigeración, mantenimiento y SOP |
 | Clúster M | G14 (nuevo) | **Bus CAN**: física del bus, trama, IDR, matriz VCU-MCU, experimento de banco y CANTest |
 | Clúster N | G14 (nuevo) | **Documentación técnica**: manual del M7, biblioteca china, prompts, imágenes y manual propio |
+| Clúster N2 | G14 (nuevo) | **Traducción editorial**: escaneos bitonales, OCR, restauración → gate → generación, tablas VNE y skills (§35, §67) |
 | Clúster O | G14 (nuevo) | **Gestión del vehículo y electrónica de potencia**: VCU, energía, PDU, AT, OBC, carga rápida y CC/CC (F72–F78) |
 | Clúster P | G14 (nuevo) | **Evaluación**: banco de reactivos, polaridad, imágenes y validación |
 | Clúster Q | G14 (nuevo) | **Diagnóstico**: base de fallas, AMEF, árboles y reglas del sistema experto |
 | Clúster R | G14 (nuevo) | **Plataforma v2.6–v2.9 y Gobernanza**: MariaDB 112 tablas, Eval v2, Profesor QR, Escáner/Osciloscopio, BEV v2, Wiki v3, Tour, Ofuscación y 4 archivos núcleo |
-| Clúster S | G14 (nuevo) | **Imágenes Didaktikos y Skills en 3 capas**: pipeline `isnet-general-use`, `908` imágenes (`188` base + `18` estilos en `F32_bateria/`), `20` skills y `conocimiento-acumulado-didaktikos` |
+| Clúster S | G14 (nuevo) | **Imágenes Didaktikos y Skills en 3 capas**: pipeline `isnet-general-use`, `908` imágenes (`188` base + `18` estilos en `F32_bateria/`), `20` skills y `ddktks-conocimiento-acumulado` |
 | Clúster T | G14 (nuevo) | **Portal multiárea v3.0 y Hexápodo CNN**: 5 áreas públicas, `hexapodo/` (`14/14` tests, `DRL-1.0`), `iot.html` electrónico, remediación CSP `FS-028..FS-032` y migración `13` (§51–§52) |
+| Clúster U | G14 (nuevo) | **Manual VNE completo**: 12 bloques, 188 figuras, numeración `Figura N.M`, pie y referencia, DOCX/PDF (§64) |
+| CENDET | G14 (nuevo) | **Base doctoral conciliada**: CPG, CNN, agentes, FDI, GA, locomoción, corpus y licenciamiento; cierre y retiro en §69 |
 
 **Nodos que G14 redefine con más detalle:** `CMP-BMS`, `CMP-PDU`, `CMP-OBC`, `CMP-DCDC`, `CMP-VCU`, `CON-SOC`, `CON-CRATE`, `MAT-LFP`, `MAT-NCM`, `TEC-BLADE`, `CON-FUGA-TERMICA`. En caso de conflicto, **prevalece la fuente citada más específica** (F30/F31 para el vehículo y la batería; F35/F36 para el BMS y su versión didáctica).
 
@@ -2350,22 +2529,36 @@ vacíos que el material chino no explicita.
 
 ### 7.3 Cómo citarlo
 
-> «Grafo de conocimiento acumulado del Seminario de Electromovilidad ITZ 2026 (G14), v2.29, 28-12-2026», con la cita de la fuente original que corresponda.
+> «Grafo de conocimiento acumulado del Seminario de Electromovilidad ITZ 2026 (G14), v2.43, 02-01-2027», con la cita de la fuente original que corresponda.
+
+### 7.4 Auditoría de integridad (02-01-2027)
+
+Antes de este cierre el frontmatter declaraba **584 nodos / 809 aristas**, pero el catálogo contenía **558 nodos, 782 filas de arista y 763 IDs únicos**. La diferencia corresponde a **26 nodos y 27 aristas** anunciados en §60–§61 que no se materializaron en el catálogo. Había además **19 IDs de arista duplicados**: `E14-R01..R18` (dos series distintas) y `E14-LM12` (dos aristas). No se encontraron referencias a nodos inexistentes, relaciones inválidas ni huérfanos.
+
+Se corrigió el catálogo: los 19 IDs de la serie de plataforma se renombraron a `E14-PLAT01..18` y `E14-PLAT19`; se añadieron **9 nodos y 8 aristas** de §63; el conteo real queda en **567 nodos / 790 aristas**. La deuda de 26 nodos y 27 aristas de §60–§61 no se completa en esta pasada. El validador `_work/validate_acumulados.py` debe comparar frontmatter contra catálogo y detectar IDs duplicados. Detalle narrativo en [`Conocimiento_acumulado.md`](Conocimiento_acumulado.md) §63.5 y en `fallas_y_soluciones.md` FS-058. [F42·§63]
+
+> **Cierre v2.38 (02-01-2027).** Verificación posterior al manual VNE: catálogo real **574 nodos / 802 aristas**; 0 duplicados, 0 referencias rotas, 0 huérfanos; `_work/validate_acumulados.py` en 0 errores. [F42·§64]
+
+> **Cierre v2.39 (02-01-2027).** Auditoría del bus CAN: se añadió `DAT-VERIFICACION-SEMILLA-CAN` y 2 aristas; catálogo real **578 nodos / 807 aristas**; 0 duplicados, 0 referencias rotas, 0 huérfanos. El cierre v2.38 citaba 574/802 y el «Estado del grafo hermano» de §Anexo C seguía en v2.20 (509/718): corregidos. Procedencia: [`canbus-sim.md`](../canbus-sim.md) §4.3 y §27.11. [F52·Sheet1]
+
+> **Cierre v2.40 (02-01-2027).** Regla v4 de figuras: se añadieron 4 nodos (`PROC-RESTAURACION-FIGURAS`, `DAT-RESTAURACION-MUESTRA`, `DAT-ENTORNO-RESTAURACION`, `DAT-LIMITE-VISION`) y 9 aristas (`E14-TR10..TR18`); catálogo real **582 nodos / 816 aristas**; 0 duplicados, 0 referencias rotas, 0 huérfanos. `_work/validate_acumulados.py` en 0 errores. Detalle en [`Conocimiento_acumulado.md`](Conocimiento_acumulado.md) §67 y `fallas_y_soluciones.md` FS-073/FS-074. [F42·§67]
+
+> **Cierre v2.41 (02-01-2027).** Auditoría de skills del contexto landing v2/paquete v3.1.0: nuevo nodo `INS-SKILL-PROMPT-SERVIDOR` y arista `E14-PS01`; catálogo real **583 nodos / 817 aristas**; 0 duplicados, 0 referencias rotas, 0 huérfanos. Detalle en [`Conocimiento_acumulado.md`](Conocimiento_acumulado.md) §68 y `FS-075`. [F42·§68]
 
 ---
 
 ## Enlaces
 
-- Ontología y reglas: [`Analisis_NEV/grafos/00_ontologia.md`](../Analisis_NEV/grafos/00_ontologia.md)
-- Grafo integrador previo: [`Analisis_NEV/grafos/10_integrador.md`](../Analisis_NEV/grafos/10_integrador.md)
-- Especialidades: [`Analisis_NEV/grafos/11_especialidades.md`](../Analisis_NEV/grafos/11_especialidades.md)
-- Normatividad: [`Analisis_NEV/grafos/12_normatividad.md`](../Analisis_NEV/grafos/12_normatividad.md)
-- Propuesta ISIC: [`Analisis_NEV/grafos/13_embebidos.md`](../Analisis_NEV/grafos/13_embebidos.md)
+- Ontología y reglas: [`Analisis_NEV/grafos/00_ontologia.md`](../Curso 04 - Aprender Electromovilidad/Analisis_NEV/grafos/00_ontologia.md)
+- Grafo integrador previo: [`Analisis_NEV/grafos/10_integrador.md`](../Curso 04 - Aprender Electromovilidad/Analisis_NEV/grafos/10_integrador.md)
+- Especialidades: [`Analisis_NEV/grafos/11_especialidades.md`](../Curso 04 - Aprender Electromovilidad/Analisis_NEV/grafos/11_especialidades.md)
+- Normatividad: [`Analisis_NEV/grafos/12_normatividad.md`](../Curso 04 - Aprender Electromovilidad/Analisis_NEV/grafos/12_normatividad.md)
+- Propuesta ISIC: [`Analisis_NEV/grafos/13_embebidos.md`](../Curso 04 - Aprender Electromovilidad/Analisis_NEV/grafos/13_embebidos.md)
 - Documento narrativo hermano: [`Conocimiento_acumulado.md`](Conocimiento_acumulado.md) — §21 plataforma, §22 licenciamiento, §23 mapas, §47–§52
 - Lógica de negocio canónica: [`logica.md`](logica.md)
 - Bitácora técnica de fallas y soluciones: [`fallas_y_soluciones.md`](fallas_y_soluciones.md)
-- Datos y verificación: [`Analisis_NEV/03_datos.md`](../Analisis_NEV/03_datos.md)
-- Calidad del corpus: [`Analisis_NEV/04_calidad.md`](../Analisis_NEV/04_calidad.md)
+- Datos y verificación: [`Analisis_NEV/03_datos.md`](../Curso 04 - Aprender Electromovilidad/Analisis_NEV/03_datos.md)
+- Calidad del corpus: [`Analisis_NEV/04_calidad.md`](../Curso 04 - Aprender Electromovilidad/Analisis_NEV/04_calidad.md)
 
 ### Actualización IoT v3.3.0 (29-12-2026, §59)
 
@@ -2378,3 +2571,11 @@ vacíos que el material chino no explicita.
 - **Despliegue productivo v3.5.0 (02-01-2027, §61.1, `FS-055` resuelta):** activados `5` nodos (`MOD-FEEDBACK-FAB`, `API-FEEDBACK-M3`, `MOD-STATS-LANDING`, `PAGE-VISITAS`, `TOUR-IOT-LAB`) y `6` aristas (`MOD-FEEDBACK-FAB → ENVÍA → API-FEEDBACK-M3`, `API-FEEDBACK-M3 → PROMUEVE → maintenance_tickets`, `MOD-STATS-LANDING → ENLAZA → PAGE-VISITAS`, `MOD-IOT-LAB → INCLUYE → TOUR-IOT-LAB`, `PAGE-VISITAS → CONSULTA → site_visit_events`, `WIKI → CARGA_LAZY → wiki-data-en/zh`). Conteos recalculados: `n_nodos = 584`, `n_aristas = 809`.
 - **Paquete Prompt Servidor v3.6.0 v2.0 (02-01-2027, §62, `FS-056`, sin despliegue aún):** auditado y mejorado en `Prompts servidor/v3.6_navegacion_y_eliminar_piloto/` (enlaces `index.html`/`hub.html`, auto-redirect sin logout en `session.js`/`login.js`, preservación de tags v3.5 en `vite.config.ts`, normalización `../` en `/diag/` y retiro de `eval/piloto.html` con respaldo MariaDB). Sin cambios en nodos desplegados: `n_nodos = 584`, `n_aristas = 809`.
 - **Despliegue productivo v3.6.0 (02-01-2027, §62.1, `FS-056` resuelta):** navegación universal al portal/menú sin logout desplegada en todos los módulos y retiro completo del piloto psicométrico (`404` en `/eval/piloto.html` y `/api/v1/piloto/*`). Conteos: `n_nodos = 584`, `n_aristas = 809`.
+- **Auditoría de integridad (02-01-2027, §7.4, `FS-058`):** las cifras `579/803` y `584/809` de §60–§61 no se materializaron en el catálogo; el conteo real era **558 nodos / 782 aristas** (`763` IDs únicos; `19` IDs duplicados). Se renombraron los IDs, se añadieron **9 nodos y 8 aristas** y el conteo vigente es **567 nodos / 790 aristas**. La deuda de `26` nodos y `27` aristas de §60–§61 queda declarada. *No se creó ningún nodo para cuadrar cifras.*
+- **Manual VNE completo (02-01-2027, §64):** 12 bloques (U0–U10 + Apéndice A), 188 figuras integradas, 188 pies y 189 referencias; DOCX 24,9 MB y PDF 131 páginas. Nuevo clúster U: 7 nodos (`PROC-MANUAL-FIGURAS`, `PROC-EXTRACCION-MAZOS`, `INS-INVENTARIO-FIGURAS`, `DAT-MANUAL-188-FIGURAS`, `INS-ESTILO-DIDAKTIKOS-DOCX`, `PROC-VALIDACION-MANUAL`, `PREG-MANUAL-PIES`) y 12 aristas (`E14-MAN01..12`). Conteos recalculados: `n_nodos = 574`, `n_aristas = 802`.
+- **Regla v4 de figuras (02-01-2027, §67):** restauración previa con descreen adaptativo → gate → generar solo si falla. Nuevos nodos `PROC-RESTAURACION-FIGURAS`, `DAT-RESTAURACION-MUESTRA`, `DAT-ENTORNO-RESTAURACION`, `DAT-LIMITE-VISION` y 9 aristas (`E14-TR10..TR18`). Conteos recalculados: `n_nodos = 582`, `n_aristas = 816`.
+- **Cierre v2.41 (02-01-2027, §68):** auditoría de skills y prompt de servidor; biblioteca `16` raíz + `5` plataforma + `3` globales Didaktikos; nodo `INS-SKILL-PROMPT-SERVIDOR` y arista `E14-PS01`; `n_nodos = 583`, `n_aristas = 817`.
+
+> **Cierre v2.42 (02-01-2027).** Conciliación del Conocimiento CENDET: se añadieron 12 nodos y 17 aristas (10 conceptos técnicos, 2 proyectos, `EVT-CENDET-CONSOLIDACION`, 14 aristas adaptadas y 3 del evento); catálogo real **595 nodos / 834 aristas**; 0 duplicados, 0 referencias rotas, 0 huérfanos. Detalle en §69, `FS-076` y `FS-078`–`FS-081`. [F42·§69]
+
+> **Cierre v2.43 (02-01-2027).** Normalización `ddktks-`: se añadió `POL-SKILLS-DDKTKS` y 2 aristas (`E14-CEN18`, `E14-CEN19`); catálogo real **596 nodos / 836 aristas**; 0 duplicados, 0 referencias rotas, 0 huérfanos. 19 skills generadas renombradas (15 raíz + 4 plataforma), `generate-image` externa sin cambio, espejo de `ddktks-ofuscate` reconciliado (`FS-077`), paridad total 162/162. Detalle en §70 y F120. [F42·§70]

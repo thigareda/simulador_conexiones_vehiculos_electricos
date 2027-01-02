@@ -4,8 +4,8 @@
  * Puerta de cobertura de la ofuscación de cliente de Didaktikos.
  *
  * Uso:
- *   node SKILL/ofuscate/scripts/cobertura.mjs --src Simulador
- *   node .agents/skills/ofuscate/scripts/cobertura.mjs --src .
+ *   node SKILL/ddktks-ofuscate/scripts/cobertura.mjs --src Simulador
+ *   node .agents/skills/ddktks-ofuscate/scripts/cobertura.mjs --src .
  *
  * Recorre SOLO los JS de cliente de web/, site/, eval/, profesor/, wiki/,
  * SimuCanConnect/, SimuCANBus/, escaner/ y hexapodo/, y los clasifica contra

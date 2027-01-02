@@ -1,10 +1,10 @@
 ---
 titulo: "Conocimiento acumulado · Seminario de Electromovilidad ITZ 2026"
-version: "2.35"
-fecha: "2026-12-29"
+version: "2.43"
+fecha: "2027-01-02"
 sede: "Instituto Tecnológico de Zacatepec (ITZ) · Seminario en Instituto Tecnológico de Puebla (ITP)"
-alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN, ingeniería inversa de CANTest, simulador web SimuCANBus, proyecto de software, arquitectura MariaDB, despliegue productivo endurecido (SO, Nginx, API, evaluación 100 % servidor), eje de tracción integrado, gestión del vehículo y electrónica de potencia (VCU, energía, PDU, alta tensión, carga y CC/CC), manual de diagramas del AITO M7, traducción editorial de los cuatro libros chinos con figuras generadas, biblioteca de skills, biblioteca documental, sistema de grafos, corpus visual de las diapositivas (1 042 imágenes) y bloque de diagnóstico y fallas (F80–F88), arquitecturas híbridas, chasis X-by-Wire, industria mexicana, normativa y manual AITO M7 traducido y banco de preguntas con imágenes asociadas y skill `image-classificator` para clasificación y etiquetado rápido de imágenes"
-fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105, F106, F107, F108, F109, F110, F111, F112, F113, F114, F115, F116]
+alcance: "Carpeta completa consolidada: seminario, versiones didácticas, notas de curso, planes de estudio, normatividad, bus CAN, ingeniería inversa de CANTest, simulador web SimuCANBus, proyecto de software, arquitectura MariaDB, despliegue productivo endurecido (SO, Nginx, API, evaluación 100 % servidor), eje de tracción integrado, gestión del vehículo y electrónica de potencia (VCU, energía, PDU, alta tensión, carga y CC/CC), manual de diagramas del AITO M7, traducción editorial de los cuatro libros chinos con figuras generadas, biblioteca de skills, biblioteca documental, sistema de grafos, corpus visual de las diapositivas (1 042 imágenes) y bloque de diagnóstico y fallas (F80–F88), arquitecturas híbridas, chasis X-by-Wire, industria mexicana, normativa y manual AITO M7 traducido y banco de preguntas con imágenes asociadas y skill `ddktks-image-classificator` para clasificación y etiquetado rápido de imágenes, skill reutilizable `ddktks-wiki-creator` (generador de conocimiento + decks) y su despliegue en el Doctorado CENDET Mecatrónica; auditoría de activos, patente CN208507066U y duplicados pendientes; conocimiento CENDET conciliado (F117–F119) y biblioteca de skills `ddktks-` (F120)"
+fuentes: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105, F106, F107, F108, F109, F110, F111, F112, F113, F114, F115, F116, F117, F118, F119, F120]
 estado: "Síntesis de estudio e investigación; cifras fieles al corpus, no verificadas con fuente primaria"
 documento_hermano: "Conocimiento_acumulado_grafos.md"
 documento_simulador: "../canbus-sim.md"
@@ -13,7 +13,7 @@ consolida: "conocimientos_acumulados.md + conocimiento_acumulado.md + conocimien
 
 # Conocimiento acumulado
 
-Este documento reúne **lo que la carpeta sabe**: qué contiene, qué se aprendió del seminario, qué se aprendió al reconstruirlo y qué queda abierto. No es un resumen de diapositivas: es el estado del conocimiento al 25 de noviembre de 2026, con trazabilidad a las fuentes y separación explícita entre **dato**, **inferencia** y **conjetura**.
+Este documento reúne **lo que la carpeta sabe**: qué contiene, qué se aprendió del seminario, qué se aprendió al reconstruirlo y qué queda abierto. No es un resumen de diapositivas: es el estado base del conocimiento al 25 de noviembre de 2026, actualizado en §70 (02-01-2027), con trazabilidad a las fuentes y separación explícita entre **dato**, **inferencia** y **conjetura**.
 
 La versión en grafo de este mismo conocimiento está en [`Conocimiento_acumulado_grafos.md`](Conocimiento_acumulado_grafos.md).
 
@@ -56,6 +56,8 @@ La versión en grafo de este mismo conocimiento está en [`Conocimiento_acumulad
 | **Total** | **545 archivos (486 originales + 59 de trabajo)** | **791,8 MB** | | |
 
 > **Nota de consolidación.** La carpeta `Conocimiento acumulado/` ya no forma parte del inventario anterior: quedó reducida a estos dos documentos. Su contenido previo está absorbido aquí y en el grafo.
+>
+> **Estado vigente (02-01-2027).** El inventario de esta tabla es histórico (25-11-2026). El contenido de Electromovilidad vive en `Curso 04 - Aprender Electromovilidad/`; `Notas del curso` tiene **148 archivos / 34,73 MB** y `Simulador` **8 258 archivos / 275,49 MB** (sin `.git`). No existen ya `Simulador/rea/` ni el proyecto C#; el balance completo está en §63.
 
 **Composición por tipo:** 169 PDF, 97 JPG, 62 MD, 42 SLDPRT, 40 PNG, 42 PY, 19 DOCX, 12 PPTX, 18 PYC, 10 FRM, 5 FRX, 5 LOG, 4 TXT, 3 JSON, 2 VBW, 2 VBP, 2 SLDASM, 2 CSV, 2 EXE, 2 DWG, 1 XLSX, 1 HTML, 1 GIF, 1 SCC, 1 ZIP.
 
@@ -214,7 +216,7 @@ La carpeta tiene **tres capas de conocimiento** y conviene no confundirlas:
 | **F31** | **9b. Batería de potencia — versión didáctica** | **69 diapositivas** | **Nuevo: magnitudes, estructura, químicas, C-rate, pila, estado sólido** |
 | **F32** | **9-11 动力电池 (original chino)** | **100 diapositivas** | Fuente de F31 |
 | **F33** | Simulador VB «Sistema de simulación y aprendizaje de VE» (Zhang Qi) | 10 formularios + 2 proyectos | Activo didáctico y modelo de simulación |
-| **F34** | Patentes y modelos de utilidad del banco (CN201721646858 y familia) | 4 desarrollos | Activos de laboratorio y transferencia |
+| **F34** | Patentes y modelos de utilidad del banco (CN201721646858 / CN208507066U y familia; ver §63) | 4 desarrollos | Activos de laboratorio y transferencia |
 | **F35** | **12-14. Sistema de Gestión de Batería (BMS) de Vehículos de Nueva Energía** | **45 diapositivas** | **Fuente original del tema BMS** |
 | **F36** | **12-14b. Sistema de gestión de batería (BMS) — versión didáctica** | **59 diapositivas + PDF** | **Rediseño didáctico: 4 bloques, diagramas, casos y taller** |
 | **F37** | **4. Estructura del vehículo completo y principio de funcionamiento de VNE** | **76 diapositivas** | **Original de F30 (4b): composición del BEV, tres eléctricos, modos de tracción, ciclos NEDC/CLTC/WLTC, recuperación de frenado, HEV/EREV/FCEV** |
@@ -299,6 +301,10 @@ La carpeta tiene **tres capas de conocimiento** y conviene no confundirlas:
 | **F114** | **Frasca, Arena y Fortuna (2004), Bio-Inspired Emergent Control of Locomotion Systems** | **Libro** | **Nuevo (v2.30): referencia de sistemas emergentes (§55)** |
 | **F115** | **Isermann (2005), Model-based fault-detection and diagnosis: Status and applications** | **Artículo** | **Nuevo (v2.30): marco FDI (§55)** |
 | **F116** | **Estado del arte 2026 del proyecto** | **Documento** | **Nuevo (v2.30): frontera de CPG y tolerancia a fallas (§55)** |
+| **F117** | **Paquete local `Conocimiento acumulado CENDET`: 13 documentos de nivel raíz (4 archivos núcleo + guía, plan, estado e inventario)** | **Paquete documental** | **Nuevo (v2.42): conciliación, archivo delta y retiro; §69** |
+| **F118** | **`04_INVENTARIO.xlsx` de CENDET: 568 fuentes, 7 079 pares de cadena de citas y 67 fuentes actuales** | **Control bibliográfico** | **Nuevo (v2.42): cifras verificadas de CENDET; §69** |
+| **F119** | **`06_ESTADO_DEL_ARTE.md` de CENDET: control de hexápodos con CPG y tolerancia a fallas (2005–2026)** | **Documento** | **Nuevo (v2.42): estado del arte y problemas abiertos; §69** |
+| **F120** | **Auditoría de la biblioteca de skills (02-01-2027): 19 generadas, 16 raíz, 5 plataforma, copias instaladas y espejo de `ddktks-ofuscate`** | **Auditoría** | **Nuevo (v2.43): normalización `ddktks-`; §70** |
 > **Nota de nomenclatura.** Los materiales originales no traían los IDs F30–F40; se asignaron en este documento para conservar la trazabilidad. Quedan integrados al sistema sin renumerar los F1–F29.
 
 ---
@@ -1681,6 +1687,8 @@ Simulador/
     └── index.html               # aplicación interactiva
 ```
 
+> **Estado 02-01-2027.** El directorio `Simulador/rea/`, el proyecto C# y los artefactos `bin/`/`obj/` ya no están en disco; `rea.cmd` quedó como wrapper huérfano. El análisis de §21.2–§21.3 se conserva como registro histórico. El simulador operativo es `Simulador/web/` (F33) y el portal de `Simulador/`. Ver §63.
+
 ### 21.2 REA: instalación, parche y compilación
 
 REA (*Reverse Engineer Anything*) es un clon de `morluto/rea` (CLI 6.10.1) que se usa para leer el
@@ -2207,6 +2215,29 @@ El 02–03 de diciembre de 2026 se realizó ingeniería inversa estática de sol
 
 **Contradicciones y decisiones** (el detalle completo está en `canbus-sim.md` §6.3): el enunciado del encargo decía «offset 0» y la matriz fija el mínimo (prevalece la matriz); el «bit inicial» de la matriz es absoluto, no dentro del byte; el `.docx` del ejercicio tiene la cadena binaria truncada y un bloque repetido, pero el resultado se verificó; la guía manda copiar `ControlCAN.dll` también a CANPro y el manual solo a CAN Test; el A/C y el estéreo no figuran en [F51·s07] y por eso el simulador los trata como plantilla sintética.
 
+### 27.11 Verificación reproducible de la matriz y de la semilla (cierre 02-01-2027)
+
+El documento de especificación [`canbus-sim.md`](../canbus-sim.md) (v1.0, 02-12-2026) no se queda en la
+promesa: su red semilla se contrastó contra la fuente con scripts independientes el 02-01-2027. Los guiones
+viven en `_work_canbus_sim/` y **no modifican ninguna fuente** (F51–F54 se abren en solo lectura).
+
+| Script | Qué comprueba | Resultado |
+|---|---|---|
+| `validar_doc.py` | Bloques JSON de la especificación, esquema de red, señales, solapamientos, DLC, capacidad de cada rango y SNA | 3/3 JSON válidos; 2 nodos, 2 mensajes, **14 señales** (12 de F52 + 2 de F51·s36); **12/12 señales de `VCU_MCU` idénticas a `Sheet1`**; 0 solapamientos; 0 errores; 12 avisos esperados (T-01) |
+| `check_md.py` | Tablas, bloques de código y enlaces relativos | 48 tablas coherentes en la especificación; 0 enlaces rotos; 0 marcadores pendientes |
+| `verificar.py` | Aritmética del corpus: IDR, campos J1939, códigos brutos, carga y tiempo de bit | `0xEAF96F5C` → `57 DA DE B8`; códigos del banco `50/200/250/170`; carga ≈1,6 % a 500 kb/s |
+| `count_graph.py` | Recuento de nodos y aristas del G14 | **582 nodos / 816 aristas**; 0 duplicados; 0 extremos inexistentes |
+| `_work/validate_acumulados.py` | Paridad SHA-256 de los 4 archivos y validez de aristas | 4/4 idénticos, UTF-8 sin BOM, 0 errores |
+
+Reproducción: `python _work_canbus_sim/validar_doc.py`, `python _work_canbus_sim/check_md.py`,
+`python _work_canbus_sim/count_graph.py` y `python _work/validate_acumulados.py`. La misma verificación
+está empaquetada en la skill `ddktks-canbus` (`SKILL/ddktks-canbus/scripts/verificar_canbus.py`).
+
+La semilla no es una maqueta: `VCU_MCU` reproduce **las 12 señales de `[F52·Sheet1]`** con su byte/bit
+absoluto, longitud, factor, offset, rango, SNA y unidad, y `MCU_VCU` usa **velocidad (×1, +0) y
+temperatura (×0,1, −30) de `[F51·s36]`**. Las trampas T-01/T-01b/T-06 y las decisiones D-1…D-11 están en
+`canbus-sim.md` §1.3 y §6.3; la implementación ejecutable es `SimuCANBus` (§21.8, `[F66]`).
+
 ---
 
 ## 28 · Los cuatro motores: CC con escobillas, BLDC, asíncrono y síncrono de imanes permanentes (F55–F58)
@@ -2278,7 +2309,7 @@ probar, diagnosticar, desmontar y explicar hasta su transmisión.
 
 ### 30.1 Entregables y dominios funcionales (`BDD Design/`)
 
-- **Entregables en [`BDD Design/`](../BDD%20Design):** `01_trazabilidad_y_arquitectura.md` (matriz Sitio→BD + 9 diagramas Mermaid), `02_ddl_schema_didaktikos_mariadb.sql` (**87 tablas base**, **5 vistas analíticas**, **304 índices**, **146 FK**, **39 `CHECK`** y particionamiento trimestral), `03_inserts_catalogos.sql` (catálogos RBAC, 5 rangos Didaktikos, fuentes, 12 artículos wiki, banco de 60 conceptos / 60 preguntas / 240 opciones con `why` / 10 dinámicas y Anexo D), `04_inserts_datos_congruentes.sql` (1 058 filas cubriendo el 100 % de las tablas), `05_queries_verificacion.sql`, `06_plan_transicion_api.md`, `07_migracion_signup_y_progreso.sql` y `.env.example`.
+- **Entregables en [`BDD Design/`](../Simulador/BDD%20Design):** `01_trazabilidad_y_arquitectura.md` (matriz Sitio→BD + 9 diagramas Mermaid), `02_ddl_schema_didaktikos_mariadb.sql` (**87 tablas base**, **5 vistas analíticas**, **304 índices**, **146 FK**, **39 `CHECK`** y particionamiento trimestral), `03_inserts_catalogos.sql` (catálogos RBAC, 5 rangos Didaktikos, fuentes, 12 artículos wiki, banco de 60 conceptos / 60 preguntas / 240 opciones con `why` / 10 dinámicas y Anexo D), `04_inserts_datos_congruentes.sql` (1 058 filas cubriendo el 100 % de las tablas), `05_queries_verificacion.sql`, `06_plan_transicion_api.md`, `07_migracion_signup_y_progreso.sql` y `.env.example`.
 - **Ocho dominios:** (1) Identidad, sesiones `HttpOnly` y RBAC (8 roles, 26 permisos, `CURP`/`RFC` segregados en `user_sensitive_data`), (2) Universidades (`ITZ`, `ITP`, `UTS`) y grupos, (3) CMS versionado y Wiki verificable (`f01..f12`), (4) Evaluaciones, integridad anti-copia y rúbricas, (5) Catálogo de simuladores, Anexo D y telemetría submuestreada `1–2 Hz` particionada frente al paso físico `dt = 1/120 s`, (6) Gamificación (5 rangos, XP, monedas, medallas), (7) Planes, asientos universitarios y CFDI 4.0 + `license_agreements_log` (`GPL-3.0-only AND LicenseRef-HEUL-1.0`), (8) Operación, auditoría inmutable y *feature flags*.
 - **Cinco vistas analíticas en producción:** `vw_student_consolidated_report_card`, `vw_eprix_global_leaderboard` (sin DNF y *ledger* ≤ ±2 %), `vw_university_license_utilization`, `vw_cms_editorial_lineage` y `vw_exam_integrity_alerts`.
 
@@ -2464,6 +2495,8 @@ construido con `build_manual.py` a partir del corpus de los decks nuevos (225 KB
 figuras con 9 imágenes verificadas. Es el primer entregable del curso que **no es una presentación**:
 sirve como texto de consulta y como base del Tomo 2.
 
+> **Ampliación (02-01-2027).** La versión vigente del manual ya no se limita al Tomo 1: cubre los diez mazos, con 12 bloques (U0–U10 y Apéndice A) y **188 figuras** integradas. El detalle está en §64; la cifra de «9 imágenes verificadas» correspondía a la primera maqueta.
+
 ### 34.4 Los prompts como memoria del métodoLos nueve prompts no son apuntes sueltos: son la **memoria operativa** del proyecto. Cada uno fija reglas
 que después se aplicaron —el renombrado de diapositivas, el estilo de las didácticas, la arquitectura del
 simulador CAN o la generación de la base de datos—. Leídos en orden, cuentan cómo se produjo el corpus
@@ -2571,7 +2604,7 @@ Hechos medidos, que condicionan todo lo demás:
 | Intento | Qué se hizo | Resultado | Veredicto |
 |---|---|---|---|
 | 1 · Estilo «cómic» | planos + tinta, paleta VNE | cartel de alto contraste; rótulos deformados y fotos irreconocibles | **rechazado** |
-| 2 · Restauración realista | descreening adaptativo, NLM, CLAHE, tono p2–p98, enfoque modulado | aceptable en 7–8 de 10 fotos; blando y con moteado en las de trama gruesa | **insuficiente como figura final** |
+| 2 · Restauración realista | descreening adaptativo, NLM, CLAHE, tono p2–p98, enfoque modulado | aceptable en 7–8 de 10 fotos; blando y con moteado en las de trama gruesa | **primera pasada válida**; si el gate falla, se genera (§67) |
 | 3 · Generación | describir → dibujar o generar → rotular en español | figuras limpias, texto correcto y consistente | **vigente** |
 
 La lección no es de herramientas sino de encuadre: *un recorte de escaneo es una prueba de procedencia, no una figura*. Y el texto generado por modelos de imagen se deforma, así que la regla práctica es **generar sin texto y rotular aparte**.
@@ -2581,7 +2614,7 @@ La lección no es de herramientas sino de encuadre: *un recorte de escaneo es un
 | Tipo de imagen | Tratamiento | Destino |
 |---|---|---|
 | **Tabla** (contenido tabular llegado como imagen) | reconstruir con **estilo X VNE** y traducir todas las celdas | `tablas_estilo_X/` |
-| **Figura** (diagrama, esquema, corte, ilustración, foto de producto) | describir en `<id>.desc.md` y **generar nueva** en español | `figuras_generadas/` |
+| **Figura** (diagrama, esquema, corte, ilustración, foto de producto) | **restaurar** con la cadena adaptativa → **gate**; si no pasa, describir en `<id>.desc.md` y **generar nueva** en español | `figuras_restauradas_es/` (si pasa) · `figuras_generadas/` |
 | **Ilegible o cortado por el escaneo** | no inventar; registrar incidencia y conservar el original | `imagenes_extraidas/` + informe |
 
 Gate de calidad (dos perfiles, porque una figura de línea no se mide como una foto):
@@ -2590,9 +2623,9 @@ Gate de calidad (dos perfiles, porque una figura de línea no se mide como una f
 |---|---|
 | `foto` | nitidez (var. Laplaciano) ≥ 25 · contraste (sd) ≥ 45 · píxeles puros ≤ 70 % |
 | `linea` | nitidez ≥ 25 · cobertura de tinta entre 0,5 % y 45 % |
-| ambos | escala ≤ 3× respecto del original |
+| ambos | escala ≤ 3× respecto del original y ≥ 2000 px de lado; **trama residual, texto ilegible o rechazo en revisión visual = FALLA** |
 
-El gate no detecta si cambió un borne, una flecha o un rótulo: **siempre hay revisión visual**.
+**Regla v2.40 (02-01-2027, §67).** La restauración es **primera pasada**, no figura final: primero se restaura, luego se mide con el gate y solo si falla se describe y se genera. El gate no detecta si cambió un borne, una flecha o un rótulo: **siempre hay revisión visual**.
 
 ### 35.4 La muestra de `CHINO 3` (12 imágenes)
 
@@ -2624,15 +2657,15 @@ Nueve skills en formato `SKILL.md` (frontmatter `name`, `description`, `whenToUs
 
 | Skill | Qué encapsula |
 |---|---|
-| `traduccion-libros-electromovilidad` | pipeline completo, fases 0–6, reglas y trampas |
-| `escaneos-bitonal-doble-pagina` | forense del Canon, extracción, medición de trama, recorte |
-| `tablas-estilo-vne` | tokens VNE, celdas combinadas, renderizador desde JSON |
-| `figuras-tecnicas-es` | describir → generar/dibujar → rotular → gate |
-| `glosario-electromovilidad` | terminología LATAM y equivalencias chino→español |
-| `diapositivas-didacticas` | orden, nombres y versiones didácticas del seminario |
+| `ddktks-traduccion-libros-electromovilidad` | pipeline completo, fases 0–6, reglas y trampas |
+| `ddktks-escaneos-bitonal-doble-pagina` | forense del Canon, extracción, medición de trama, recorte |
+| `ddktks-tablas-estilo-vne` | tokens VNE, celdas combinadas, renderizador desde JSON |
+| `ddktks-figuras-tecnicas-es` | describir → generar/dibujar → rotular → gate |
+| `ddktks-glosario-electromovilidad` | terminología LATAM y equivalencias chino→español |
+| `ddktks-diapositivas-didacticas` | orden, nombres y versiones didácticas del seminario |
 | `generate-image` | generación con OpenAI o Gemini (requiere clave) |
-| `imagenes-diapositivas` | corpus visual de las diapositivas: extracción, catálogo, índice y siete puertas |
-| `verificacion-visual-corpus` | confirmación píxel a píxel de zonas calientes y leyendas reales de fotografías (requiere visión) |
+| `ddktks-imagenes-diapositivas` | corpus visual de las diapositivas: extracción, catálogo, índice y siete puertas |
+| `ddktks-verificacion-visual-corpus` | confirmación píxel a píxel de zonas calientes y leyendas reales de fotografías (requiere visión) |
 
 Instalación: `powershell -ExecutionPolicy Bypass -File SKILL\install.ps1` (o `-Target dsh` / `-Target antigravity`, y `-Link` para enlaces).
 
@@ -2658,13 +2691,13 @@ generar en volumen.
 
 ```powershell
 # cobertura texto ↔ imágenes de un libro
-python .agents\skills\traduccion-libros-electromovilidad\scripts\verificar_cobertura.py "libros de electromovilidad\CHINO 3"
+python .agents\skills\ddktks-traduccion-libros-electromovilidad\scripts\verificar_cobertura.py "libros de electromovilidad\CHINO 3"
 
 # gate de una figura (perfil línea)
-python .agents\skills\figuras-tecnicas-es\scripts\gate.py "libros de electromovilidad\CHINO 3\figuras_generadas\L3_p005_r02_generada_es.png" --tipo linea
+python .agents\skills\ddktks-figuras-tecnicas-es\scripts\gate.py "libros de electromovilidad\CHINO 3\figuras_generadas\L3_p005_r02_generada_es.png" --tipo linea
 
 # trama de una página escaneada
-python .agents\skills\escaneos-bitonal-doble-pagina\scripts\medir_trama.py "_work\paginas\p007.png"
+python .agents\skills\ddktks-escaneos-bitonal-doble-pagina\scripts\medir_trama.py "_work\paginas\p007.png"
 ```
 
 ---
@@ -3569,12 +3602,12 @@ que el simulador tiene a mano los diagramas reales de un vehículo de producció
 | §14 | G08, G09 | México, capacidades y activos |
 | Anexo D | G14 (C, K) | Motor de simulación, parámetros y casos de validación |
 
-**Estado del grafo hermano:** G14 v2.20, **509 nodos y 718 aristas**, 19 clústeres (A–R + N2, N3, Q2) y 11 vistas
+**Estado del grafo hermano:** G14 v2.43, **596 nodos / 836 aristas**, 28 clústeres y 15 vistas
 Mermaid. Cualquier cambio en las tablas de este documento debe reflejarse allí y viceversa; los conteos
 se recalculan, no se copian.
 
 > **Cómo citar este documento:** «Conocimiento acumulado del Seminario de Electromovilidad ITZ 2026,
-> v2.11, 08-12-2026», con la cita de la fuente original que corresponda. No sustituye a la fuente ni a
+> v2.43, 02-01-2027», con la cita de la fuente original que corresponda. No sustituye a la fuente ni a
 > la verificación primaria.
 
 ---
@@ -3860,7 +3893,7 @@ Se auditaron y consolidaron los **30 archivos** de `Prompts/` (`28` `.md` + `2` 
 | `Prompts/` | `PROMPT_antigravity_eval_v2_y_profesor.md` | `logica.md` §2–§4 · `BDD Design/08,09` · `G14` | `[IMPLEMENTADO]` |
 | `Prompts/` | `PROMPT_banco_preguntas_v3.md` | `logica.md` §4 · `banco_preguntas.json` (`257` ítems) | `[IMPLEMENTADO]` |
 | `Prompts/` | `PROMPT_canbus_sim_mejorado.md` | `logica.md` §5 · `SimuCANBus/` · `G14` Clúster M | `[IMPLEMENTADO]` |
-| `Prompts/` | `PROMPT_despliegue_migracion_12_wiki_v3.md` | `logica.md` §7 · `fallas_y_soluciones.md` `FS-002` · `didaktikos-bdd-y-migraciones` | `[IMPLEMENTADO]` |
+| `Prompts/` | `PROMPT_despliegue_migracion_12_wiki_v3.md` | `logica.md` §7 · `fallas_y_soluciones.md` `FS-002` · `ddktks-bdd-y-migraciones` | `[IMPLEMENTADO]` |
 | `Prompts/` | `PROMPT_diapositivas_didacticas_mejorado.md` | `Conocimiento_acumulado.md` §15–§20 · `.agents/skills/` | `[IMPLEMENTADO]` |
 | `Prompts/` | `PROMPT_EPrix_mejorado.md` | `logica.md` §5 · `fallas_y_soluciones.md` `FS-019,FS-020` · `web/eprix/` | `[IMPLEMENTADO]` |
 | `Prompts/` | `PROMPT_fallas_y_soluciones_AMEF.md` | `logica.md` §6 · `fallas_y_soluciones.json` (`114` fallas) | `[IMPLEMENTADO]` |
@@ -3879,13 +3912,13 @@ Se auditaron y consolidaron los **30 archivos** de `Prompts/` (`28` `.md` + `2` 
 | `Prompts/` | `PROMPT_uniformizar_didacticas_imagenes.md` | `.agents/skills/diapositivas*` · `Conocimiento_acumulado.md` §45 | `[CONSOLIDADO]` |
 | `Prompts/` | `PROMPT_verificar_wiki_y_animaciones_v3.md` | `Conocimiento_acumulado.md` §47 · `didaktikos-wiki-animaciones` | `[IMPLEMENTADO]` |
 | `Prompts/` | `PROMPT_vision_gemini_antigravity.md` | `fallas_y_soluciones.md` `FS-025` | `[CONSOLIDADO]` |
-| `Prompts servidor/` | `PROMPT_actualizacion_banco_preguntas_v3.md` | `logica.md` §4 · `didaktikos-bdd-y-migraciones` | `[IMPLEMENTADO]` |
+| `Prompts servidor/` | `PROMPT_actualizacion_banco_preguntas_v3.md` | `logica.md` §4 · `ddktks-bdd-y-migraciones` | `[IMPLEMENTADO]` |
 | `Prompts servidor/` | `PROMPT_antigravity_piloto_y_sistema_experto.md` | `logica.md` §4,§6 · `BDD Design/09,10` · `api/lib/piloto-routes.mjs` | `[IMPLEMENTADO]` |
 | `Prompts servidor/` | `PROMPT_antigravity_sistema_experto_fallas.md` | `logica.md` §6 · `BDD Design/10` · `api/lib/diag-routes.mjs` | `[IMPLEMENTADO]` |
-| `Prompts servidor/` | `PROMPT_auditoria_global_i18n_3_idiomas.md` | `logica.md` §8 · `fallas_y_soluciones.md` `FS-018` · `didaktikos-i18n-y-qa` | `[IMPLEMENTADO]` |
+| `Prompts servidor/` | `PROMPT_auditoria_global_i18n_3_idiomas.md` | `logica.md` §8 · `fallas_y_soluciones.md` `FS-018` · `ddktks-i18n-y-qa` | `[IMPLEMENTADO]` |
 | `Prompts servidor/` | `PROMPT_boton_tour_simuladores_didaktikos.md` | `logica.md` §8 · `fallas_y_soluciones.md` `FS-009` | `[IMPLEMENTADO]` |
 | `Prompts servidor/` | `PROMPT_despliegue_migracion_12_wiki_v3.md` | `logica.md` §7 · `fallas_y_soluciones.md` `FS-002` | `[IMPLEMENTADO]` |
-| `Prompts servidor/` | `PROMPT_despliegue_migracion_eval_v2_profesor.md` | `logica.md` §3,§4 · `didaktikos-bdd-y-migraciones` | `[IMPLEMENTADO]` |
+| `Prompts servidor/` | `PROMPT_despliegue_migracion_eval_v2_profesor.md` | `logica.md` §3,§4 · `ddktks-bdd-y-migraciones` | `[IMPLEMENTADO]` |
 | `Prompts servidor/` | `PROMPT_escaner_obd_servidor.md` | `logica.md` §5 · `escaner/` · `11_escaner_obd.sql` | `[SUPERADO]` |
 | `Prompts servidor/` | `PROMPT_escaner_obd_servidor_mejorado.md` | `logica.md` §5 · `escaner/` · `11_escaner_obd.sql` | `[IMPLEMENTADO]` |
 | `Prompts servidor/` | `PROMPT_escaner_obd_v1_especificacion.md` | `logica.md` §5 · `escaner/` | `[IMPLEMENTADO]` |
@@ -3895,7 +3928,7 @@ Se auditaron y consolidaron los **30 archivos** de `Prompts/` (`28` `.md` + `2` 
 | `Prompts servidor/` | `PROMPT_tour_interactivo_simuladores_didaktikos.md` | `logica.md` §8 · `site/js/tour-engine.js`, `tour-i18n.js` | `[IMPLEMENTADO]` |
 | `Prompts servidor/` | `README_BEV_V2_SERVIDOR.md` + `MANIFIESTO_BEV_V2.sha256` + maqueta `.jpeg` | `docs/bev_v2/` + `web/img/bev_v2/` | `[IMPLEMENTADO]` |
 | `Prompts servidor/` | `README_ESCANER_SERVIDOR.md` + `MANIFIESTO_ESCANER.sha256` | `escaner/` + `BDD Design/11_escaner_obd.sql` | `[IMPLEMENTADO]` |
-| `Prompts servidor/` | `README_DESPLIEGUE.md` + `MANIFIESTO_OFUSCACION.sha256` + `ofuscacion/*` | `tools/ofuscacion/` + `didaktikos-despliegue-y-ofuscacion` | `[IMPLEMENTADO]` |
+| `Prompts servidor/` | `README_DESPLIEGUE.md` + `MANIFIESTO_OFUSCACION.sha256` + `ofuscacion/*` | `tools/ofuscacion/` + `ddktks-despliegue-y-ofuscacion` | `[IMPLEMENTADO]` |
 ---
 
 ## 50 · Procesamiento de imágenes Didaktikos, traducción de `Notas del curso/` y biblioteca de skills en 3 capas (25-12-2026)
@@ -3909,13 +3942,15 @@ Se consolidó la evidencia operativa de las sesiones de procesamiento visual, tr
 - **Catálogo de estilos con tokens de `Estilos-globales/tokens/design-tokens.json` (`F32_bateria/`):** Sobre las `40` fotografías base de `F32_bateria/` se generaron inicialmente `25` subcarpetas de estilos (`1 000` salidas con matrices comparativas `5×5`, aplicando la paleta oficial `--ddk-*` y corrigiendo la máscara externa conectada al borde en `07_Moody_Dark` y `18_Claroscuro` para eliminar micro-puntos en reflejos blancos, `FS-027`). Tras curaduría del usuario permanecen en disco **`18` estilos seleccionados** (`01_Blanco_y_negro`, `02_Sepia_Vintage`, `03_Alto_contraste`, `04_Baja_saturacion`, `05_HDR`, `06_Cinematic`, `07_Moody_Dark`, `08_Light_and_Airy`, `14_Comic_Cartoon`, `16_Pop_Art`, `18_Claroscuro`, `19_Soft_focus_Glow`, `20_Editorial_Fashion`, `21_Duotono`, `22_Golden_hour_Sunset`, `23_Blue_hour`, `24_Infrarrojo`, `25_Minimalista`; `18 × 40 = 720` imágenes), sumando **`908` imágenes vigentes** en `Imagenes caracterizadas/` (`188` base + `720` estilizadas).
 - **Traducción editable en `Notas del curso/`:** Los `4` documentos `.docx` y `1` presentación `.pptx` de las carpetas `1`–`3` (banco de trabajo con ranura aislante, base modular móvil, memoria técnica de patente, diagrama de principios y conexión motor-controlador) quedaron renombrados y traducidos al español técnico conservando planos y PDF de patente originales.
 
-### 50.2 Inventario consolidado de Skills en 3 capas (`20` skills del ecosistema + `8` utilidades globales; `ofuscate` en capa 1 y espejo en capa 2)
+### 50.2 Inventario consolidado de Skills en 3 capas (`20` skills del ecosistema + `8` utilidades globales; `ddktks-ofuscate` en capa 1 y espejo en capa 2)
 
 | Capa | Ubicación | Skills activas | Propósito |
 |---|---|---|---|
-| **1 · Proyecto raíz (corpus y gobernanza)** | `SKILL/` → `.agents/skills/` y `.dsh/skills/` (vía `SKILL\install.ps1`) | `13`: `conocimiento-acumulado-didaktikos`, `diapositivas-didacticas`, `escaneos-bitonal-doble-pagina`, `figuras-tecnicas-es`, `generate-image`, `glosario-electromovilidad`, `imagenes-diapositivas`, `tablas-estilo-vne`, `traduccion-libros-electromovilidad`, `verificacion-visual-corpus`, `wiki_creator`, `ofuscate` *(nueva)*, `image-classificator` | Traducción editorial de libros chinos, curaduría de diapositivas/imágenes, glosario LATAM, mantenimiento obligatorio de los 4 archivos núcleo de `Conocimiento acumulado` y **puerta de ofuscación de todo contenido nuevo de cliente** |
-| **2 · Plataforma web (`Simulador/`)** | `Simulador/.agents/skills/` | `5`: `didaktikos-arquitectura-y-desarrollo`, `didaktikos-bdd-y-migraciones`, `didaktikos-despliegue-y-ofuscacion`, `didaktikos-i18n-y-qa`, `ofuscate` *(espejo de la puerta de ofuscación para el agente del servidor)* | Desarrollo CSP-safe/offline, migraciones MariaDB aditivas, despliegue/ofuscación en Linux y paridad trilingüe `es`/`en`/`zh` |
+| **1 · Proyecto raíz (corpus y gobernanza)** | `SKILL/` → `.agents/skills/` y `.dsh/skills/` (vía `SKILL\install.ps1`) | `13`: `ddktks-conocimiento-acumulado`, `ddktks-diapositivas-didacticas`, `ddktks-escaneos-bitonal-doble-pagina`, `ddktks-figuras-tecnicas-es`, `generate-image`, `ddktks-glosario-electromovilidad`, `ddktks-imagenes-diapositivas`, `ddktks-tablas-estilo-vne`, `ddktks-traduccion-libros-electromovilidad`, `ddktks-verificacion-visual-corpus`, `ddktks-wiki-creator`, `ddktks-ofuscate` *(nueva)*, `ddktks-image-classificator` | Traducción editorial de libros chinos, curaduría de diapositivas/imágenes, glosario LATAM, mantenimiento obligatorio de los 4 archivos núcleo de `Conocimiento acumulado` y **puerta de ofuscación de todo contenido nuevo de cliente** |
+| **2 · Plataforma web (`Simulador/`)** | `Simulador/.agents/skills/` | `5`: `ddktks-arquitectura-y-desarrollo`, `ddktks-bdd-y-migraciones`, `ddktks-despliegue-y-ofuscacion`, `ddktks-i18n-y-qa`, `ddktks-ofuscate` *(espejo de la puerta de ofuscación para el agente del servidor)* | Desarrollo CSP-safe/offline, migraciones MariaDB aditivas, despliegue/ofuscación en Linux y paridad trilingüe `es`/`en`/`zh` |
 | **3 · Globales Didaktikos (máquina)** | `~/.gemini/config/skills/` | `3` de Didaktikos: `didaktikos-wiki-animaciones`, `didaktikos-wiki-curacion`, `procesamiento-imagenes-didaktikos` *(actualizada con `FS-026`/`FS-027`)* | Animaciones `:::anim`, curación de artículos `f01–f29` y procesamiento por lotes con paleta Didaktikos |
+
+> **Nota viva (02-01-2027, §68):** la capa raíz tiene `16` skills (incluye `ddktks-prompt-servidor`), la plataforma `5` y las globales Didaktikos `3`, además de `9` utilidades globales no Didaktikos. El conteo histórico de esta sección queda superado; el inventario vigente se verifica contra `SKILL/`, `Simulador/.agents/skills/` y `~/.gemini/config/skills/`.
 
 > **Estado de `Prompts/`:** Carpeta en `0` archivos tras la absorción completa de los `30` prompts en §49 y la cristalización de sus procedimientos recurrentes en las 3 capas de skills.
 
@@ -4020,32 +4055,32 @@ Se consolidó y endureció el paquete autocontenido `Simulador/Prompts servidor/
 - **Ejecución productiva verificada (26-12-2026, `https://www.didaktikos.com.mx`):** respaldo atómico en `/root/backups/didaktikos_v31_20261226_165009` (`simulador_pre_v31.sql` 2.3M, `src_pre_v31.tar.gz` 109M, `pub_pre_v31.tar.gz` 97M, Nginx); integridad `121` exactos + `14` solo `CRLF→LF` (`0` diffs reales, `FS-036`); `verify-site.mjs` `0` problemas, `48/48` batería, `15/15` E-Prix y `14/14` hexápodo; migración `13` aplicada (`5` áreas, `hexapodo_cnn`, `landing_multiarea = 1`, `113` tablas) y `didaktikos-api.service` reiniciado (`/api/v1/areas` `200`, POST sin CSRF `403`); ofuscación de `55/55` archivos (`1050.6K → 1107.4K`, gzip `260.8K → 329.5K`) y `smoke-obfuscated.mjs` `5/5 OK` en staging y `/var/www/didaktikos-prod`; Nginx endurecido con `location = /hexapodo/LICENSE.md` (`FS-037`) y `403` en `13/13` rutas internas/`DRL-1.0`; auditoría HTTPS `25/25` `HTTP 200` + CSP intacta.
 
 
-## 53 · Skill `ofuscate`: puerta de ofuscación obligatoria para todo contenido nuevo de cliente (26-12-2026)
+## 53 · Skill `ddktks-ofuscate`: puerta de ofuscación obligatoria para todo contenido nuevo de cliente (26-12-2026)
 
-Se creó la skill `ofuscate` (fuente `SKILL/ofuscate/`, instalada en `.agents/skills/` y `.dsh/skills/`, y espejo en `Simulador/.agents/skills/ofuscate/` para el agente del servidor). Su regla es: **ningún JS de cliente nuevo o modificado se da por terminado ni se publica sin estar registrado en la lista blanca y ofuscado**. Cierra el hueco detectado tras la auditoría de §48: el pipeline solo ofusca lo que está en `ofuscacion.config.mjs`, así que un archivo nuevo no listado se servía en claro sin que ninguna puerta lo avisara (`FS-038`).
+Se creó la skill `ddktks-ofuscate` (fuente `SKILL/ddktks-ofuscate/`, instalada en `.agents/skills/` y `.dsh/skills/`, y espejo en `Simulador/.agents/skills/ddktks-ofuscate/` para el agente del servidor). Su regla es: **ningún JS de cliente nuevo o modificado se da por terminado ni se publica sin estar registrado en la lista blanca y ofuscado**. Cierra el hueco detectado tras la auditoría de §48: el pipeline solo ofusca lo que está en `ofuscacion.config.mjs`, así que un archivo nuevo no listado se servía en claro sin que ninguna puerta lo avisara (`FS-038`).
 
 - **Prompt generador:** Prompts/PROMPT_crear_skill_ofuscate.md (especificación de la skill; no ejecuta).
 - **Disparador y alcance:** creación o edición de JS/bundles/HTML de cliente en `Simulador/` (`web/`, `site/`, `eval/`, `profesor/`, `wiki/`, `SimuCanConnect/`, `SimuCANBus/`, `escaner/`, `hexapodo/`). Excluye `api/` (backend), datos, i18n, CSS y medios, que no se ofuscan.
 - **Registro obligatorio:** el JS de lógica se da de alta en `Simulador/tools/ofuscacion/ofuscacion.config.mjs` (`OBFUSCATE_ALLOWLIST`, 33 archivos) o en `OBFUSCATE_OPTIONAL_WIKI_ANIMS` (22, se publica con `--include-wiki-anims`); los módulos de `SimuCANBus/src/` y `escaner/src/` se ofuscan en su build Vite 6 (solo `/src/`) y los bundles propios se registran como bundle. Datos, i18n, Markdown y vendor van a `EXCLUDE_FROM_OBFUSCATION` con razón; jamás a la lista blanca (el script aborta si hay conflicto).
-- **Puerta de cobertura (`SKILL/ofuscate/scripts/cobertura.mjs`):** clasifica todos los JS de cliente y devuelve **exit 1** si hay alguno `SIN COBERTURA`. Estado verificado de la primera ejecución (26-12-2026): **100** JS → 33 allowlist · 22 opcionales · 15 excluidos · 25 build bundle (hexápodo/E-Prix) · 5 build tool · **0 sin cobertura**; con un archivo sin registrar devuelve fallo y lo nombra.
+- **Puerta de cobertura (`SKILL/ddktks-ofuscate/scripts/cobertura.mjs`):** clasifica todos los JS de cliente y devuelve **exit 1** si hay alguno `SIN COBERTURA`. Estado verificado de la primera ejecución (26-12-2026): **100** JS → 33 allowlist · 22 opcionales · 15 excluidos · 25 build bundle (hexápodo/E-Prix) · 5 build tool · **0 sin cobertura**; con un archivo sin registrar devuelve fallo y lo nombra.
 - **Pipeline y verificación:** `obfuscate-client.mjs --src <origen> --out <staging> --apply [--include-wiki-anims] --report <json>` (nunca dentro de `--src`), `smoke-obfuscated.mjs` (`5/5 OK`), banner SPDX, `0` `eval()`/`new Function()`, `verify-site.mjs` en la fuente clara y publicación atómica en `/var/www/didaktikos-prod` con rollback por respaldo. Las opciones conservadoras y prohibidas de `FS-013` se mantienen.
 - **Contenido que no es JS:** CSS, JSON, Markdown, medios e i18n no se ofuscan; una página HTML nueva exige `0` `<script>`/`on*`/`style=` inline, alta en `HTML_PAGES` de `verify-site.mjs` y claves i18n `es`/`en`/`zh` (`FS-018`).
-- **Aplicación:** `Simulador/GEMINI.md` §4/§5 incorporan la regla; `GEMINI.md` raíz la remite; la skill `didaktikos-despliegue-y-ofuscacion` cita a `ofuscate` y actualiza la lista blanca (`33` núcleo + `site/diag/diag.js` + `SimuCANConnect` + `hexapodo.bundle.js`); `SKILL/README.md` añade la fila.
+- **Aplicación:** `Simulador/GEMINI.md` §4/§5 incorporan la regla; `GEMINI.md` raíz la remite; la skill `ddktks-despliegue-y-ofuscacion` cita a `ddktks-ofuscate` y actualiza la lista blanca (`33` núcleo + `site/diag/diag.js` + `SimuCANConnect` + `hexapodo.bundle.js`); `SKILL/README.md` añade la fila.
 
-## 54 · Skill `image-classificator`: clasificación y etiquetado rápido de imágenes (27-12-2026)
+## 54 · Skill `ddktks-image-classificator`: clasificación y etiquetado rápido de imágenes (27-12-2026)
 
-Se incorporó a `SKILL/` la skill `image-classificator` (origen: biblioteca de fotos `Mis fotos/SKILL/image_classificator/SKILL.md`), instalada en `.dsh/skills/image-classificator/` y `.agents/skills/image-classificator/`. Encapsula el método de análisis rápido de imágenes de la biblioteca fotográfica: metadatos con Pillow + SHA-256, deduplicación por hash, taxonomía de `15` categorías, etiquetado visual por lotes (`read_image`, `20` imágenes por lote y hasta `8` en paralelo) y salida JSON `{id, categoria, n_personas, descripcion, etiquetas, texto_visible}`.
+Se incorporó a `SKILL/` la skill `ddktks-image-classificator` (origen: biblioteca de fotos `Mis fotos/SKILL/image_classificator/SKILL.md`), instalada en `.dsh/skills/ddktks-image-classificator/` y `.agents/skills/ddktks-image-classificator/`. Encapsula el método de análisis rápido de imágenes de la biblioteca fotográfica: metadatos con Pillow + SHA-256, deduplicación por hash, taxonomía de `15` categorías, etiquetado visual por lotes (`read_image`, `20` imágenes por lote y hasta `8` en paralelo) y salida JSON `{id, categoria, n_personas, descripcion, etiquetas, texto_visible}`.
 
-- **Nombre canónico:** `image-classificator` (DSH no admite `_`; el nombre de origen era `image_classificator`).
+- **Nombre canónico:** `ddktks-image-classificator` (DSH no admite `_`; el nombre de origen era `image_classificator`).
 - **Uso:** etiquetar, clasificar o analizar imágenes; modos estándar, incremental (solo imágenes nuevas por `id`/SHA-256) y rápido (triage con hojas de contacto); reutiliza las etiquetas de `directorio.xlsx` y `_etiquetas/etiquetas_todas.json`.
-- **Relación con otras skills:** comparte taxonomía y esquema con `organizar-fotos` y `organizar-videos`; la actualización de este documento la rige `conocimiento-acumulado-didaktikos`.
+- **Relación con otras skills:** comparte taxonomía y esquema con `organizar-fotos` y `organizar-videos`; la actualización de este documento la rige `ddktks-conocimiento-acumulado`.
 - **Inventario:** `13` skills raíz en `SKILL/` (antes `12`) y `20` del ecosistema (antes `19`); ver §50.2.
 - **Instalación:** `powershell -ExecutionPolicy Bypass -File SKILL\install.ps1`.
 
-**Verificación:** `SKILL/README.md` con la fila de la skill; `.dsh/skills/image-classificator/SKILL.md` y `.agents/skills/image-classificator/SKILL.md` presentes; `Conocimiento_acumulado.md` y `Conocimiento_acumulado_grafos.md` en `v2.29`; espejo `Simulador/Conocimiento acumulado/` con SHA-256 idéntico y UTF-8 sin BOM.
+**Verificación:** `SKILL/README.md` con la fila de la skill; `.dsh/skills/ddktks-image-classificator/SKILL.md` y `.agents/skills/ddktks-image-classificator/SKILL.md` presentes; `Conocimiento_acumulado.md` y `Conocimiento_acumulado_grafos.md` en `v2.29`; espejo `Simulador/Conocimiento acumulado/` con SHA-256 idéntico y UTF-8 sin BOM.
 
-- **Sincronización Git en servidor `/var/www/simulador` (28-12-2026, `FS-039`):** corregida propiedad `root:root` heredada de `sudo git commit` previo (`9e5ad4e`) en `.git/` y `Prompts servidor/sitio/`, verificada paridad `SHA-256` de los `12` archivos parcialmente escritos por el intento fallido anterior, completado `git pull --ff-only origin main` (`9e5ad4e..c831f5a`) preservando `_backups/`, resincronizado byte a byte `Prompts servidor/sitio/Conocimiento acumulado/` y verificado `node tools/verify-site.mjs` (`0` problemas) y `node .agents/skills/ofuscate/scripts/cobertura.mjs --src .` (`100` JS, `0 SIN COBERTURA`).
-- **Auditoría de prompts de servidor, saneamiento de `$PUB` y aplicación de skill `ofuscate` (28-12-2026, `FS-040`):** se auditaron los dos prompts en `Prompts servidor/`: `PROMPT_migracion_activacion_servidor.md` (`v3.1.0`) confirmado ya desplegado (`113` tablas, migración `13`, `0` diffs reales contra `$SRC`) y `PROMPT_despliegue_robotica_wiki_v32_servidor.md` (`v3.2.0`) confirmado compatible con el servidor (`api/server.mjs` con `f\d{2}`, `NO_NEW_SERVICE`, MariaDB `12.3.4`, `Node v22.22.1`, `5.1 GB` libres) pero bloqueado en P1/P2 en espera de subir el paquete `v3.2.0` desde local (`41` artículos + `MANIFIESTO_ROBOTICA_WIKI_V32.sha256`). En Fase A se creó respaldo en `/root/backups/didaktikos_obf_clean_20261228_200018` (`98M` + bundles Vite), se normalizaron permisos `root:root` en `/opt/didaktikos-obf` y `/var/www/didaktikos-prod`, se reconstruyó `$STAGE` con `rsync -a --delete --delete-excluded` eliminando físicamente `10` carpetas internas heredadas (`FS-040`), se ofuscaron `55/55` scripts (`1050.6K → 1107.2K`, gzip `260.8K → 328.9K`, reporte `obfuscation-20261228_200018.json`) preservando bundles Vite (`FS-012`), se publicó atómicamente en `$PUB` (`0` residuos físicos) y se validó `smoke 5/5 OK`, `verify-site.mjs` (`0` problemas), `cobertura.mjs` (`0 SIN COBERTURA`), `48/48` batería, `15/15` E-Prix, `14/14` hexápodo, `nginx -t`, `31/31` `HTTP 200`, `15/15` rutas internas/`DRL-1.0` bloqueadas y CSP intacta.
+- **Sincronización Git en servidor `/var/www/simulador` (28-12-2026, `FS-039`):** corregida propiedad `root:root` heredada de `sudo git commit` previo (`9e5ad4e`) en `.git/` y `Prompts servidor/sitio/`, verificada paridad `SHA-256` de los `12` archivos parcialmente escritos por el intento fallido anterior, completado `git pull --ff-only origin main` (`9e5ad4e..c831f5a`) preservando `_backups/`, resincronizado byte a byte `Prompts servidor/sitio/Conocimiento acumulado/` y verificado `node tools/verify-site.mjs` (`0` problemas) y `node .agents/skills/ddktks-ofuscate/scripts/cobertura.mjs --src .` (`100` JS, `0 SIN COBERTURA`).
+- **Auditoría de prompts de servidor, saneamiento de `$PUB` y aplicación de skill `ddktks-ofuscate` (28-12-2026, `FS-040`):** se auditaron los dos prompts en `Prompts servidor/`: `PROMPT_migracion_activacion_servidor.md` (`v3.1.0`) confirmado ya desplegado (`113` tablas, migración `13`, `0` diffs reales contra `$SRC`) y `PROMPT_despliegue_robotica_wiki_v32_servidor.md` (`v3.2.0`) confirmado compatible con el servidor (`api/server.mjs` con `f\d{2}`, `NO_NEW_SERVICE`, MariaDB `12.3.4`, `Node v22.22.1`, `5.1 GB` libres) pero bloqueado en P1/P2 en espera de subir el paquete `v3.2.0` desde local (`41` artículos + `MANIFIESTO_ROBOTICA_WIKI_V32.sha256`). En Fase A se creó respaldo en `/root/backups/didaktikos_obf_clean_20261228_200018` (`98M` + bundles Vite), se normalizaron permisos `root:root` en `/opt/didaktikos-obf` y `/var/www/didaktikos-prod`, se reconstruyó `$STAGE` con `rsync -a --delete --delete-excluded` eliminando físicamente `10` carpetas internas heredadas (`FS-040`), se ofuscaron `55/55` scripts (`1050.6K → 1107.2K`, gzip `260.8K → 328.9K`, reporte `obfuscation-20261228_200018.json`) preservando bundles Vite (`FS-012`), se publicó atómicamente en `$PUB` (`0` residuos físicos) y se validó `smoke 5/5 OK`, `verify-site.mjs` (`0` problemas), `cobertura.mjs` (`0 SIN COBERTURA`), `48/48` batería, `15/15` E-Prix, `14/14` hexápodo, `nginx -t`, `31/31` `HTTP 200`, `15/15` rutas internas/`DRL-1.0` bloqueadas y CSP intacta.
 
 ## 55 · Integración de Hexpod_wiki en Robótica Móvil: ruta de 12 módulos y 41 artículos de wiki (28-12-2026)
 
@@ -4175,9 +4210,9 @@ multilínea de `build_deck.py`): doble pasada en `0` cambios, `py_compile` 127/1
   `Analisis_NEV/_trabajo/corpus_NEV.md` (si faltan las fuentes, el script informa y termina con 0).
 - `Simulador/wiki/articles/29-mapa-temario-00-47.md` y `wiki/wiki-data.js` mantienen el texto «53 decks en
   `Diapositivas didácticas/`».
-- `SKILL/**` (Anexo A del prompt: `AGENTS.snippet.md`, `imagenes-diapositivas`, `diapositivas-didacticas`,
-  `escaneos-bitonal-doble-pagina`, `traduccion-libros-electromovilidad`, `glosario-electromovilidad`,
-  `verificacion-visual-corpus`, `conocimiento-acumulado-didaktikos`, `wiki_creator`) conserva sus rutas de ejemplo
+- `SKILL/**` (Anexo A del prompt: `AGENTS.snippet.md`, `ddktks-imagenes-diapositivas`, `ddktks-diapositivas-didacticas`,
+  `ddktks-escaneos-bitonal-doble-pagina`, `ddktks-traduccion-libros-electromovilidad`, `ddktks-glosario-electromovilidad`,
+  `ddktks-verificacion-visual-corpus`, `ddktks-conocimiento-acumulado`, `ddktks-wiki-creator`) conserva sus rutas de ejemplo
   viejas; no se reeditó ni se ejecutó `install.ps1`.
 - `Simulador/Prompts servidor/sitio/` conserva la copia de conocimiento y el manifiesto anteriores al 28-12-2026;
   se sincronizará en el próximo despliegue.
@@ -4346,7 +4381,7 @@ Se integró de extremo a extremo el ecosistema educativo de **IoT y Sistemas Pro
 - `node --test tests/iot_validation.test.mjs` → **5/5 OK**.
 - `node tests/battery_validation.test.mjs` → **48/48 OK**.
 - `node --test web/eprix/tests/*.test.mjs` → **15/15 OK**.
-- `node .agents/skills/ofuscate/scripts/cobertura.mjs --src .` → **0 SIN COBERTURA**.
+- `node .agents/skills/ddktks-ofuscate/scripts/cobertura.mjs --src .` → **0 SIN COBERTURA**.
 
 ### 59.4 Ejecución productiva v3.3.0 en servidor Linux (29-12-2026, `FS-050`)
 
@@ -4377,7 +4412,7 @@ Se integró de extremo a extremo el ecosistema educativo de **IoT y Sistemas Pro
 Se preparó el paquete completo y ejecutable para servidor en `Prompts servidor/v3.4_utf8_y_simuladores_cp01_cp20/` (preservando sin modificar el paquete histórico v3.3.0 en `Prompts servidor/` raíz). **No se ejecutaron cambios sobre el código de aplicación, MariaDB viva ni `/var/www/didaktikos-prod`.**
 
 - **Diagnóstico forense `FS-052` (mojibake activo en MariaDB):** `GET http://127.0.0.1:4000/api/v1/wiki/articles` devuelve **`154` campos JSON doblemente codificados** (`icon_emoji`, `title`, `didactic_summary`, `citations_json`; `100/102` `title`/`didactic_summary`) y `markdown_body` corrupto en los **`51/51` artículos** (ej. `f42`: `didÃ¡ctico`, `mediciÃ³n`, `conversiÃ³n`, `histÃ©resis`). Prueba de control: `wiki/articles/*.md`, `wiki/wiki-data.js`, `/var/www/didaktikos-prod/`, `api/lib/mariadb-client.mjs` (`UTF8MB4_UNICODE_CI = 224`) y `/api/v1/areas` (`13_migracion_areas_landing.sql`, con `SET NAMES utf8mb4;`) están **limpios**. Causa raíz: `BDD Design/12_migracion_wiki_v3.sql` (y `wiki/tools/sync-wiki-db.mjs`) carece de `SET NAMES utf8mb4;` (igual que `07`, `08`, `09_migracion_modulo_profesor.sql`, `09_piloto_psicometrico.sql` y `10_diagnostico.sql`), y `dbq()` en el prompt v3.3.0 omitió `--default-character-set=utf8mb4`. Además, `simulador_schema_actual.sql` presenta `22` líneas / `36` coincidencias mojibake en comentarios DDL.
-- **Punto ciego de auditoría `FS-053`:** `.agents/skills/ofuscate/scripts/cobertura.mjs` omite `"IoT"` en `CLIENT_ROOTS`, dejando invisibles ante la puerta de cobertura los JS futuros en `IoT/`.
+- **Punto ciego de auditoría `FS-053`:** `.agents/skills/ddktks-ofuscate/scripts/cobertura.mjs` omite `"IoT"` en `CLIENT_ROOTS`, dejando invisibles ante la puerta de cobertura los JS futuros en `IoT/`.
 - **Artefactos generados en `Prompts servidor/v3.4_utf8_y_simuladores_cp01_cp20/` (`11` archivos UTF-8 sin BOM + manifiesto SHA-256):**
   - `PROMPT_SERVIDOR_V34_UTF8_Y_CP01_CP20.md` — Prompt maestro ejecutable (`P0`–`P12`) dimensionado para `1` vCPU / `1962 MiB` RAM (swap lleno) / `3.4 GB` libres: `20` módulos JS vanilla ligeros (`IoT/sims/cp01-*.js`..`cp20-*.js`), `IoT/cases/cp-catalog.js`, `IoT/cases/sim-registry.js`, `api/lib/iot-cp-harnesses.mjs` (compatible `arduino:avr@1.8.8` `uno`/`mega`/`nano`, `g++` harness, `python3 -I`, `SAFE_ENV`, `MAX_CONCURRENT_COMPILES = 1`), sección «Cómo funciona el caso de estudio» con los 3 diagramas verificados (`missing=0`) de `site/media/wiki/iot/` y remediación UTF-8.
   - `ANALISIS_RECURSOS_PROMPT_ANTERIOR.md` — Auditoría recurso por recurso de `Prompts servidor/` v3.3.0 (reutilizar, actualizar, referencia, no reutilizar).
@@ -4398,6 +4433,8 @@ Se preparó el paquete completo y ejecutable para servidor en `Prompts servidor/
 - **Auditoría de ciberseguridad (01-01-2027):**
   - *Fortalezas confirmadas:* UFW activo (`deny incoming`, solo `22`/`80`/`443`/`41641/udp Tailscale`); `fail2ban` y `unattended-upgrades` activos; SSH (`permitrootlogin prohibit-password`, `passwordauthentication no`, `maxauthtries 3`, `x11forwarding no`); MariaDB Docker en `127.0.0.1:3306` (`Privileged=false`, `User=65532`, `CapAdd=[]`); `didaktikos-api` como `www-data` con `PrivateTmp=yes`, `ProtectHome=yes`, `ProtectSystem=strict`, `NoNewPrivileges=yes`, `api.env` `640 root:www-data`, `api/*.mjs` `640 superUsuario:www-data`, `/opt/arduino-cli` `750/640 root:www-data`, `0` archivos `root` en `$SRC`; `0` secretos embebidos y `0` `eval()`/`innerHTML` en `IoT/`; `7/7` cabeceras HTTPS (`HSTS`, `CSP` estricta sin `'unsafe-inline'`, `nosniff`, `SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`); `14/14` rutas públicas `200`, `16/16` internas `403`, `compile-verify` `403` sin CSRF / `401` sin sesión, solo `LICENSE.md` y `hexapodo/LICENSE.md` en `$PUB`.
   - *Recomendaciones futuras de endurecimiento:* fijar `MemoryMax=1G`, `CPUQuota=80%` y `CapabilityBoundingSet=` mínimo en `didaktikos-api.service`; revisar `RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX` en la unidad (verificado `~` en salida systemd); considerar `2 vCPU` si crece la concurrencia de compilación AVR; limpiar opcionalmente los `22` comentarios DDL históricos.
+
+> **Auditoría G14 (02-01-2027).** Los 21 nodos y 21 aristas anunciados en el grafo para esta ejecución no se materializaron en el catálogo; cifras reales y deuda en §63.5.
 
 ## 61 · Paquete de Prompt Servidor v3.5.0: Globo Feedback + M3 Chips, i18n Total, Tours y Contador Landing (02-01-2027, `FS-055`)
 
@@ -4421,6 +4458,8 @@ Se generó el paquete mejorado para ejecución en servidor en `Prompts servidor/
 - **Wiki trilingüe (`51 × 3 = 153` versiones):** traducidos los `51` artículos a `wiki/articles/en/*.md` y `wiki/articles/zh/*.md`, validados al `100 %` con `tools/verify-wiki-i18n.mjs` (`102` archivos), empaquetados como carga perezosa (`wiki-data-en.js` `282 KB`, `wiki-data-zh.js` `267 KB`, excluidos de ofuscación), importados vía `BDD Design/17_migracion_wiki_i18n.sql` (`es=51`, `en=51`, `zh=51` en MariaDB) y corregido `?lang=` en `api/server.mjs` (`GET /api/v1/wiki/articles?lang=` y `/:code?lang=` con fallback `COALESCE`).
 - **Ofuscación, publicación y verificación HTTPS:** `84` archivos JS ofuscados en `/opt/didaktikos-obf/staging_v35` (`1277.7K → 1441.3K`, `smoke 5/5 OK` en staging y `$PUB`), `verify-site.mjs` `0` problemas (`26` páginas), `cobertura.mjs` `0 SIN COBERTURA`, `v35_feedback_stats.test.mjs` `4/4`, `battery_validation` `48/48`, `eprix` `15/15`, `iot_validation` `8/8`. En HTTPS productivo: `200` en `visitas.html`/`m3-chips.css`/`feedback-widget.js`/`visitas.js`/`wiki-data-en.js`/`wiki-data-zh.js`, `403` en rutas protegidas, `403/401` en `/api/v1/feedback` sin CSRF/sesión y `51/51` artículos con `fallback=0` en `es`, `en` y `zh`.
 
+> **Auditoría G14 (02-01-2027).** Los 5 nodos y 6 aristas previstos para esta ejecución no están en el catálogo; deuda y conteo real en §63.5.
+
 ## 62 · Paquete de Prompt Servidor v3.6.0 (v2.0): Navegación Universal al Portal sin Logout y Eliminación del Piloto Psicométrico (02-01-2027, `FS-056`)
 
 - Generado y verificado forensemente (v2.0) en `Prompts servidor/v3.6_navegacion_y_eliminar_piloto/` (**sin cambios en código vivo ni `$PUB` todavía**; producción permanece en `v3.5.0` / `e3a3cb5`).
@@ -4441,3 +4480,345 @@ Se generó el paquete mejorado para ejecución en servidor en `Prompts servidor/
   - Preservación de sesión sin re-login: `site/js/session.js` (`applySessionUI`) reescribe `a[href*="login.html?next="]` al destino directo si hay sesión activa, y `site/js/login.js` auto-redirige si `currentUser()` es válido.
 - **Eliminación total del Piloto Psicométrico:** retirados `eval/piloto.{html,js,css}`, `api/lib/piloto-routes.mjs`, `tools/{export-piloto,import-piloto-formas,piloto-formas-test,piloto-diag-e2e}.mjs`, enlaces en `hub.html` (`38` + tarjeta `demo_piloto`), `eval/index.html`, `site/diag/index.html`, 24 líneas `*_piloto*` en `site/js/site-i18n.js`, `handlePilotoRoutes` en `api/server.mjs`, `eval/piloto.html` en `tools/verify-site.mjs` (`HTML_PAGES` `26→25`, `GATED` `11→10`) y `eval/piloto.js` en `ofuscacion.config.mjs` (`ALLOWLIST` `59→58`). Conservadas las tablas históricas `piloto_*` en MariaDB.
 - **Puertas QA, ofuscación y HTTPS:** `verify-site.mjs` `0` problemas (incluyendo regla de retorno universal en 12 módulos), `cobertura.mjs` `0 SIN COBERTURA`, `audit-i18n-gaps.mjs` `0` brechas (`648` `site-i18n`, `255` `tour-i18n`), `verify-wiki-i18n.mjs` `102/102`, `v35_feedback_stats` `4/4`, `battery` `48/48`, `eprix` `15/15`, `iot_validation` `8/8`. Ofuscados `83` scripts (`1267.6K → 1424.4K`, `smoke 5/5 OK`), `404` confirmado en `/eval/piloto.{html,js,css}` y `/api/v1/piloto/formas`, `0` archivos `root`.
+
+> **Auditoría G14 (02-01-2027).** Los conteos declarados en el grafo (`584` nodos / `809` aristas) no coinciden con el catálogo real (`558` / `782`; `763` IDs únicos, `19` IDs duplicados). La deuda y la corrección están en §63.5 y en `Conocimiento_acumulado_grafos.md` §7.4.
+
+---
+
+## 63 · Cierre de activos, propiedad intelectual y duplicados (02-01-2027)
+
+**Motivo.** Revisión de cierre de `Notas del curso/` y `Simulador/` tras detectar que las cuatro copias de `Conocimiento acumulado/` y `Simulador/Conocimiento acumulado/` no coincidían. No se eliminó ningún archivo de los acervos: se documenta su estado y la decisión pendiente.
+
+### 63.1 Copias y estado del simulador
+
+La copia de `Simulador/` era la más reciente (conocimiento 2.35, grafo 2.36, fallas 1.14, lógica 2.3); la raíz conservaba 2.33, 2.33, 1.12 y 2.1. El nodo raíz era un subconjunto estricto de Simulador salvo `version`/`fecha`: faltaban §60–§62 y el grafo actualizado. La base canónica para este cierre fue, por tanto, la copia de `Simulador/`, replicada luego a la raíz y a la inversa. Las cuatro parejas deben quedar con SHA-256 idéntico (ver §63.5).
+
+En `Curso 04 - Aprender Electromovilidad/Notas del curso` hay **148 archivos / 34,73 MB**. En `Simulador` hay **8 258 archivos / 275,49 MB** sin `.git`. Ya no existen `Simulador/rea/`, el proyecto C# ni `bin/`/`obj/`; `rea.cmd` es un wrapper huérfano. El proyecto C# retirado usaba el nombre de ensamblado ajeno `SynapticsPointingDeviceDriver`: no se ejecutó y no se incorpora como activo vigente. El simulador que se conserva es la aplicación web de F33; el análisis histórico de §21.3 permanece.
+
+### 63.2 Patente CN208507066U y titularidad
+
+| Dato | Patente publicada | Memoria técnica en español |
+|---|---|---|
+| Número | `CN208507066U` | Sin número de publicación |
+| Solicitud | `201721646858.0`, presentada 2017-12-01 | — |
+| Concesión | 2019-02-15 | — |
+| Título | «一种电动汽车动力系统实训台» | Banco de prácticas para sistema de propulsión de vehículos eléctricos |
+| Titular | Jinan Yingchuang Tianyuan Education Technology | Liu Xinlei |
+| Inventores | Liu Xinlei, Chen Jian, Yang Jinliang, Ma Ruike | Liu Xinlei, Ma Ruike, Qiu Tianyu |
+
+Las dos piezas del expediente F34 **no coinciden** en titularidad ni en inventores. La patente publicada atribuye la titularidad a una empresa de Jinan; la memoria en español la atribuye a Liu Xinlei. Conclusión: no hay evidencia documental de que el ITZ sea titular; cualquier práctica, réplica o transferencia requiere licencia, cesión o convenio con el titular. El estado legal no se verificó ante IMPI/CNIPA.
+
+### 63.3 Duplicados detectados (sin eliminar)
+
+Auditoría SHA-256 del 02-01-2027 sobre `Notas del curso` y `Carreras`: **36 grupos exactos, 7,16 MB recuperables**.
+
+| Categoría | Grupos | MB recuperables | Decisión |
+|---|---:|---:|---|
+| Planos SolidWorks contra la carpeta china `刘老师  实验台三维图纸` | 22 | 5,29 | Pendiente de decisión |
+| Imágenes repetidas (`9.png`, vistas de base, foto de referencia) | 4 | 0,03 | Pendiente de decisión |
+| PDFs comunes Industrial/Sistemas | 9 | 1,49 | Conservar hasta decidir consolidación |
+| `Form6.frx` = `Form10.frx` | 1 | 0,35 | **No eliminar**: recursos de formularios |
+| **Total** | **36** | **7,16** | **Ningún archivo eliminado en esta ejecución** |
+
+`Page6.resx`, `Page7.resx` y `Page8.resx` son recursos del proyecto y tampoco se eliminan. La limpieza de duplicados y la eventual consolidación de los 9 PDFs comunes quedan como decisión documentada, no como acción ejecutada.
+
+### 63.4 Pendientes
+
+1. Definir licencia, cesión o convenio para el banco patentado y para los demás desarrollos de `Notas del curso`.
+2. Decidir si se eliminan los duplicados y si los 9 PDFs comunes se consolidan; conservar los recursos de formularios.
+3. Actualizar el DOCX `Integracion_Especialidad_ISIC.docx` con los activos disponibles; no se regeneró en este cierre.
+4. Completar la deuda de G14 descrita en §63.5.
+
+### 63.5 Integridad de G14
+
+El catálogo real antes de este cierre era **558 nodos, 782 filas de arista y 763 IDs únicos**. El frontmatter declaraba **584 / 809**, que equivalen a sumar **26 nodos y 27 aristas** de §60–§61 que no fueron materializados en el catálogo. Además había **19 IDs de arista duplicados**: `E14-R01..R18` (dos series distintas) y `E14-LM12` (dos aristas). No había referencias a nodos inexistentes, relaciones inválidas ni huérfanos.
+
+Corrección aplicada en el grafo: se renombraron los 19 IDs de la serie de plataforma a `E14-PLAT01..18` y `E14-PLAT19`; se añadieron **9 nodos y 8 aristas** de este cierre; y se fijaron los conteos reales en **567 nodos / 790 aristas**. La deuda de 26 nodos y 27 aristas de §60–§61 no se completa en esta pasada y queda declarada. El validador `_work/validate_acumulados.py` se endureció para comparar frontmatter contra catálogo y detectar IDs duplicados. El detalle técnico está en `Conocimiento_acumulado_grafos.md` §7.4 y en `fallas_y_soluciones.md` FS-057/FS-058.
+
+**Estado final:** las cuatro copias quedan sincronizadas byte a byte; no se ejecutó ningún binario ni se modificó el sitio. Fuentes: F34 (patente y memoria) y F42·§63 (auditoría de archivos y revisión de G14).
+
+---
+
+## 64 · Manual completo de electromovilidad: 12 bloques y 188 figuras (02-01-2027)
+
+**Motivo.** Cerrar el paso del manual de dos mazos (Tomo 1) al manual que cubre los diez mazos del seminario y que integra en el texto las 188 imágenes caracterizadas.
+
+### 64.1 Estructura vigente
+
+| Bloque | Tema | Figuras | Fuente |
+|---|---|---:|---|
+| U0 | Bienvenida y contexto institucional | 0 | F5 |
+| U1 | Conceptos y taxonomía de los VNE | 11 | F1·s01–s15 |
+| U2 | Los «Tres Eléctricos» y tecnologías clave | 4 | F1·s16–s21 |
+| U3 | Estructura y funcionamiento del vehículo | 19 | F37 |
+| U4 | Batería de potencia | 40 | F32 |
+| U5 | BMS y balanceo de celdas | 10 | F35 + F40 |
+| U6 | Fundamentos de electricidad y electrónica | 26 | F2 |
+| U7 | Sistema de alta tensión y seguridad | 9 | F38 |
+| U8 | Vehículos de baja velocidad | 21 | F39 |
+| U9 | Historia, mercado y política | 10 | F1·s22–s40 |
+| U10 | Modelos y marcas | 22 | F3 |
+| A | Perfil profesional y proyectos del ponente | 16 | F4 |
+| **Total** | | **188** | |
+
+### 64.2 Convención de figuras
+
+- Numeración por unidad `Figura {unidad}.{n}`; apéndice `Figura A.n`.
+- Pie `Figura N.M — nombre`; referencia obligatoria en el texto `(véase la Figura N.M)`; índice de figuras al frente.
+- Resultado verificado: **188 figuras = 188 pies = 188 referencias** (más 1 ejemplo en «Cómo usar»), **22 encabezados H1** y PDF de **131 páginas**.
+- Las figuras provienen de las **188 fotografías base** de `Imagenes caracterizadas/` (no de las 720 estilizadas; §50).
+
+### 64.3 Implementación y verificación
+
+| Pieza | Detalle |
+|---|---|
+| `_trabajo/extraer_nuevos_decks.py` | python-pptx: texto, tablas y notas de F32, F35, F37, F38, F39 y F40 → `corpus_nuevos_decks.md` (225 296 bytes) |
+| `_trabajo/preparar_figuras.py` | Solo hijos directos de cada deck (excluye subcarpetas de estilos); convierte 8 `.webp`→PNG con Pillow; `inventario_figuras.json` (188 registros) |
+| `build_manual.py` | `FigMan`: numeración por unidad, `peek_num()` para la referencia previa y `place()` que inserta imagen (ancho ≤5,4" o alto ≤4,6"), pie y contador |
+| Identidad | Tokens Didaktikos: 5 colores `--ddk-*`, Bruno Ace/Fredoka/Nunito, cajas de llamada y franja de unidad |
+| Validación | `python-docx`: 188 `inline_shapes`, 188 pies, 189 referencias, 22 H1; PDF `%PDF-1.7` de 131 páginas |
+| Título | «Manual esencial de vehículos de nuevas energías»; se conserva el nombre de archivo `Manual_esencial_de_VNE_Tomo_1_Principios_Basicos` |
+
+### 64.4 Límites declarados
+
+- El modelo de la sesión no tiene entrada de imagen: los pies se derivaron del título de sección codificado en el nombre del archivo y del texto de la diapositiva. Queda pendiente la verificación visual con un modelo con visión (`PREG-MANUAL-PIES`, skill `ddktks-verificacion-visual-corpus`).
+- Bruno Ace, Fredoka y Nunito no están instaladas en el equipo: el PDF las sustituye; el DOCX conserva los nombres de fuente para equipos que sí las tengan (`FS-063`).
+- Las 16 imágenes de pila de combustible comparten sección; se integraron todas con pies diferenciados por diapositiva.
+- Tras la reorganización del dominio, `preparar_figuras.py` se corrigió para no recorrer las subcarpetas de estilos (908→188) y se regeneró el inventario con rutas actuales (`FS-064`, `FS-065`).
+
+**Estado final:** DOCX de 24,9 MB y PDF de 8,5 MB en `Curso 04 - Aprender Electromovilidad/Manual_NEV/Tomo_01_Principios_Basicos/`; las cuatro copias de `Conocimiento acumulado` sincronizadas byte a byte; G14 con **574 nodos / 802 aristas**. La biblioteca `SKILL/` pasa a **14 skills** con `ddktks-manual-didactico-vne`, propagada a `.dsh/skills/` y `.agents/skills/`; `ddktks-conocimiento-acumulado` se refuerza con `FS-066`. Fuentes: [F42·§34], [F42·§50], F1–F4, F32, F35, F37, F38, F39, F40.
+
+
+## 65 · Skill `ddktks-wiki-creator` y fusión del conocimiento CENDET (02-01-2027)
+
+La skill **`ddktks-wiki-creator`** (reutilizable y agnóstica de proyecto, creada en esta sesión) se consolidó como el
+puente entre el método validado en electromovilidad y cualquier otro dominio, y se desplegó además en el
+proyecto **Doctorado CENDET Mecatrónica** (fuera del ecosistema Didaktikos).
+
+### 65.1 Qué es `ddktks-wiki-creator`
+
+Skill de la capa raíz (`SKILL/ddktks-wiki-creator/`, propagada a `.dsh/skills/` y `.agents/skills/`) que generaliza el
+método del repositorio para, desde material crudo de cualquier tema, producir: (1) un `Conocimiento acumulado/`
+con los 4 archivos núcleo + grafo, y (2) diapositivas didácticas con imágenes por etiqueta estilizadas con
+tokens `--ddk-*`. Estructura: `SKILL.md` (7 habilidades) + `references/` (estructura-conocimiento,
+tokens-didaktikos, plantilla-deck, ejemplo-electromovilidad) + `scripts/` (`bootstrap_conocimiento.py`,
+`verificar_skill.py`).
+
+### 65.2 Despliegue en Doctorado CENDET y fusión del conocimiento
+
+| Hecho | Detalle |
+|---|---|
+| Ubicación | `Mi curriculum/Documentos probatorios/Investigación/3 años o más/Doctorado CENDET Mecatrónica/` |
+| Instalación | dual: `SKILL/ddktks-wiki-creator/` + `.dsh/skills/` + `.agents/skills/` |
+| Fusión | `Conocimiento acumulado CENDET/` (corpus preexistente) fusionado **en modo aditivo** con los 4 archivos: narrativa v1.0, grafo G1 (12 nodos / 10 aristas), fallas_y_soluciones y logica |
+| Corpus fusionado | 530 documentos referenciados · **346 resúmenes** en 7 lotes: `detection_ft` 83, `tesis_cenidet` 74, `cnn` 54, `predoctoral` 46, `chua_walking_ga` 34, `agentes_cpg` 31, `clasicos_avances` 23 |
+| Dirección canónica | Control tolerante a fallas de un robot hexápodo bajo CPG mediante agentes inteligentes |
+
+La fusión no borró el material previo (`resumenes/`, `datos/`, `grafos/`, `anexos/ocr/`): añadió los 4 archivos
+núcleo como índice unificador. Verificado con `verificar_skill.py`: grafos consistentes, UTF-8 sin BOM y SHA-256
+par entre las 3 ubicaciones de la skill.
+
+
+## 66 · Cierre v2.39: auditoría del bus CAN y skill `ddktks-canbus` (02-01-2027)
+
+**Qué se auditó.** La especificación `canbus-sim.md` (v1.0, 02-12-2026) y su semilla se contrastaron contra la fuente con los guiones de `_work_canbus_sim/`: 3/3 bloques JSON válidos, 2 nodos / 2 mensajes / 14 señales, **12/12 señales de `VCU_MCU` idénticas a `[F52·Sheet1]`**, 0 solapamientos, 0 errores y 12 avisos T-01 esperados; IDR `0xEAF96F5C` → `57 DA DE B8`; 48 tablas de la especificación coherentes y 0 enlaces rotos. Nada de esto modificó F51–F54 (solo lectura). Detalle en §27.11.
+
+**Qué se cambió.** G14 añade `DAT-VERIFICACION-SEMILLA-CAN` y 2 aristas (**578 nodos / 807 aristas**, 0 errores); `fallas_y_soluciones.md` registra `FS-067`–`FS-072` (XLS BIFF por Excel COM, bit absoluto y offset = mínimo, SNA de todos-unos y SNA de 1 bit, DOCX IDR truncado, CANTest/DBC, matriz sin emisor ni DBC); `logica.md` fija la regla de procedencia (semilla F52, plantillas clase C ‡); §27.11 documenta la verificación. Se corrigieron dos desfases: el «Estado del grafo hermano» seguía en v2.20 (509/718) y el cierre v2.38 decía 574/802 frente a 577/805 reales; los cierres fechados se conservaron como historial.
+
+**Skills.** `SKILL/` pasa a **15 skills** con `ddktks-canbus` (verificador `scripts/verificar_canbus.py`: 0 errores / 0 avisos, propagado a `.dsh/skills/` y `.agents/skills/`); `ddktks-conocimiento-acumulado` se refuerza con el caso de estado vivo vs. cierres fechados y el cierre vigente 578/807. Verificación final: `_work/validate_acumulados.py` (4/4 SHA-256, UTF-8 sin BOM, 0 errores) y `node Simulador/tools/verify-site.mjs` (sin problemas).
+
+## 67 · Regla v4 de figuras: restaurar, medir el gate y solo entonces generar (02-01-2027)
+
+**Motivo.** Cerrar la contradicción entre dos políticas: el prompt de traducción v2 mandaba generar toda figura y
+el prompt de restauración v3 mejoraba el recorte 1-bit. El usuario resolvió: **si la restauración no se ve bien,
+se genera**. El prompt de traducción v4 (integra v2 + v3) fija el orden y las skills lo ejecutan.
+
+### 67.1 La decisión en tres pasos
+
+| Paso | Qué se hace | Criterio de salida |
+|---|---|---|
+| 1 · Restaurar | cadena adaptativa sobre el recorte 1-bit | `figuras_restauradas_es/<id>_restaurada_es.png` |
+| 2 · Medir | gate objetivo + revisión visual | pasa → figura final; falla → paso 3 |
+| 3 · Generar | describir el contenido y generar/dibujar en español | `figuras_generadas/<id>_generada_es.png` + `<id>.desc.md` |
+
+Si no hay modelo texto→imagen, la figura que falla el gate queda **«pendiente de generación»** con su `.desc.md`;
+no se declara terminada ni se entrega el recorte.
+
+### 67.2 Cadena de restauración verificada (`_work/muestra_x2/restore_v2.py`)
+
+| Etapa | Parámetro | Por qué |
+|---|---|---|
+| Medición de trama | autocorrelación/FFT; periodo `P` por figura | el `P` medido decide el descreen; no se usa un kernel fijo |
+| Descreening | gaussiano `σ = clip(P/2.5, 0,7; 2,2)` | promedia la trama y preserva detalle (un `7×7` fijo sobre-suaviza la trama fina) |
+| Denoise | `cv2.fastNlMeansDenoising(h=9, template 7, búsqueda 15)` | quita el moteado sin borrar bordes |
+| Contraste local | CLAHE `clipLimit=1,2`, `tileGridSize=(8,8)` | recupera volumen y profundidad |
+| Tono | percentiles `p2–p98` → `[12, 248]` con S-curva al 20 % | evita empastar negros y quemar blancos |
+| Enfoque | unsharp modulado por máscara de bordes (`amount 0,40`, `σ 1`) | evita halos |
+| Limpieza | papel a blanco, motas `< 14 px` | deja fondo editorial |
+| Escala | Lanczos a lado mayor ≥ 2000 px y retoque suave | entrega en resolución de pliego |
+
+### 67.3 Gate de calidad v2.40
+
+Falla si cualquiera de estos se cumple: nitidez (varianza del Laplaciano) < 25; contraste (sd) < 45;
+píxeles puros (`≤ 2` o `≥ 253`) > 70 %; ampliación > 3×; **trama residual**; **texto ilegible**; **rechazo en
+revisión visual**. Los tres últimos son criterios humanos que `gate.py` no mide. El perfil `linea` usa
+cobertura de tinta `0,5–45 %` en lugar de contraste.
+
+### 67.4 Resultado de la muestra (12 figuras de `CHINO 3`)
+
+- **12/12** restauradas a ≥ 2000 px de lado.
+- `L3_p005_r01`: el negro puro bajó de **50 % a 1,8 %**; medios tonos recuperados entre **18 % y 77 %**.
+- La muestra anterior (v1, kernel fijo `7×7`) quedó superada: sobre-suavizaba y empastaba los negros.
+
+### 67.5 Entorno y límites
+
+| Hecho | Dato |
+|---|---|
+| OpenCV | `cv2 5.0.0` **solo** en `C:\Program Files\Python313\python.exe`; el Python del runtime DSH no lo tiene |
+| Herramientas ausentes | sin Real-ESRGAN, sin OCR local y sin modelo texto→imagen en este equipo; si falta el generador, la figura queda pendiente |
+| Visión | el modelo de la sesión no acepta imágenes: el gate es cuantitativo y **la revisión visual queda pendiente** (`FS-025`) |
+| Recortes | `imagenes_extraidas/` no se borra: es la prueba de procedencia |
+
+### 67.6 Prompt absorbido y skills reforzadas
+
+- Los prompts `PROMPT_traduccion_libros_v4.md` y `PROMPT_restauracion_imagenes_v3.md` no están en `Prompts/` en
+  este estado: la regla vive en esta sección, en §35.3 y en las skills de figuras y traducción.
+- `ddktks-figuras-tecnicas-es` pasa a **v1.1.0** con el paso 0 «restaurar y decidir», el script `restaurar_1bit.py`
+  (porta la cadena de §67.2) y el gate ampliado.
+- `ddktks-traduccion-libros-electromovilidad` y `ddktks-escaneos-bitonal-doble-pagina` actualizan la fase de figuras y el juicio
+  sobre la trama; `SKILL/README.md` fija «restaurar si pasa el gate; si no, generar».
+
+## 68 · Cierre de auditoría: contexto de landing v2 y paquete de servidor, y refuerzo de skills (02-01-2027)
+
+**Alcance.** Se auditó el contexto completo de la ejecución de la landing multiárea v2 (25-12-2026) y del paquete de migración/activación v3.1.0 (26-12-2026), ya registrado en §52.5, §52.6 y `FS-033`–`FS-036`. No se duplicaron secciones históricas: se añadieron los datos verificados que faltaban en la narrativa y se actualizó la capa de skills. La auditoría no cambió código de aplicación ni `$PUB`.
+
+### 68.1 Datos verificados que faltaban
+
+| Hecho | Dato verificado (02-01-2027) |
+|---|---|
+| Prompt v2 de landing | `Prompts/landing_multiarea/PROMPT_landing_multiarea_didaktikos_v2.md`: **357 líneas**, **28 135 bytes**; cabecera con la nota «Ejecutado 25-12-2026 → v3.1.0»; la v1.0 queda como historial. |
+| Evidencia visual | `Simulador/docs/capturas/landing-v2/`: **14 PNG** (5 de la landing: escritorio, EN, ZH, claro y móvil; más login, hub, wiki, SPAs, E-Prix y evaluación). El paquete de servidor llevó **5 JPG** de evidencia. |
+| QA local de la iteración v3.1.0 | `verify-site` en **0 problemas**; batería **48/48**; E-Prix **15/15**; hexápodo **14/14**; `browser-test` en **72/98** con **26** comprobaciones obsoletas de eval v1 (`FS-033`), que no son regresión de la landing. |
+| Paquete v3.1.0 | **123 archivos** en la carpeta (`112` en `sitio/`, `3` en `ofuscacion/`, `5` en `capturas/`, prompt, README y manifiesto), **5 834 060 bytes (5,56 MB)**; el manifiesto tiene **122 entradas** porque no se incluye a sí mismo. Prompt de **324 líneas**; README de **85 líneas**. |
+| Base y seguridad del prompt | Exige producción ≥ **v2.9.0** y aborta si no se cumple; no usa `rsync -a` sobre la fuente (`umask 022; rsync -rlt`); conserva permisos `640` y grupo `www-data` en `api/server.mjs` y `api/lib/areas-routes.mjs`; los secretos se leen del entorno del contenedor, sin escribirlos ni imprimirlos. |
+| Regla de seguridad de la portada | Instrucción expresa del autor: **la landing pública no debe exponer información del servidor que sirve el curso**. La auditoría de `Simulador/index.html` no encuentra Nginx, MariaDB, Node.js, systemd, puertos, `/var/www` ni rutas internas; la frase funcional «Banco calificado 100 % en servidor» describe el modelo de evaluación, no la infraestructura. Las rutas internas siguen en `403` y fuera de `$PUB` (`§52.6`, `FS-035`). |
+
+### 68.2 Skills: cobertura y cambios
+
+Se auditó el inventario real en las 3 capas (02-01-2027): **16 skills raíz** en `SKILL/` (con `ddktks-prompt-servidor` nueva), **5** de plataforma en `Simulador/.agents/skills/` y **3** globales Didaktikos en `~/.gemini/config/skills/`; hay además **9** utilidades globales no Didaktikos. El inventario histórico de §50.2 queda superado por esta nota viva.
+
+| Acción del contexto | Skill(s) que la cubren | Acción tomada |
+|---|---|---|
+| Redactar y ejecutar la landing v2 (5 rutas, chips sticky, HUD, i18n, `verify-site`, capturas) | `ddktks-arquitectura-y-desarrollo` y `ddktks-i18n-y-qa` (capa 2) | Se reforzaron con el patrón de portal, la guarda del HUD, la regla de no invención, la evidencia y la regla de seguridad de la portada. |
+| Crear/mejorar prompts ejecutables para el servidor y su paquete autocontenido | No existía; se crea `ddktks-prompt-servidor` (capa 1) | Skill nueva con estructura de paquete, compuertas P0–Pn, manifiesto SHA-256, respaldo, permisos, migraciones, ofuscación, publicación, verificación y rollback. |
+| Migración `13` y API de áreas | `ddktks-bdd-y-migraciones` (capa 2) | Se actualizó al rango real de migraciones `02..17`, con `FS-034` (grants), `FS-045` (root del contenedor) y `FS-052` (UTF-8). |
+| Ofuscación, staging y publicación | `ddktks-ofuscate` (capa 1, espejo en capa 2) y `ddktks-despliegue-y-ofuscacion` (capa 2) | Se actualizaron al estado verificado de v3.6 (`107` JS, `35` allowlist, `25` opcionales, `0 SIN COBERTURA`, `smoke 5/5`) y se retiró la referencia a `eval/piloto.js`. |
+| Cierre y sincronización de los 4 archivos | `ddktks-conocimiento-acumulado` (capa 1) | Se añadió el caso de auditoría de contexto ya registrado y el cierre `v2.41` (`583` nodos / `817` aristas). |
+
+**Estado verificado al cierre (02-01-2027):** `node Simulador/tools/verify-site.mjs` → **0 problemas**; `51` artículos de wiki; `25` páginas HTML; `site-i18n` con `648` claves y `tour-i18n` con `255`; `643` claves distintas en HTML; HUD `5/13/51/257/3`; `cobertura.mjs` → `107` JS, `ALLOWLIST 35`, `OPCIONAL 25`, `EXCLUIDO 17`, `BUILD-BUNDLE 25`, `BUILD-TOOL 5`, **0 SIN COBERTURA**. El detalle de la brecha de skills queda en `FS-075`.
+
+### 68.3 G14
+
+Se añadió el nodo `INS-SKILL-PROMPT-SERVIDOR` y la arista `E14-PS01` (`PARTE_DE` → `INS-SKILLS-3CAPAS`). El catálogo queda en **583 nodos / 817 aristas**; `_work/validate_acumulados.py` en 0 errores y paridad SHA-256 4/4. La skill nueva vive en `SKILL/ddktks-prompt-servidor/SKILL.md`, se registró en `SKILL/README.md` y se instaló en `.agents/skills/` y `.dsh/skills/` con `SKILL\install.ps1`.
+
+**Fuentes.** [F42·§52.5] [F42·§52.6]; verificación directa de `Prompts/landing_multiarea/`, `Simulador/docs/capturas/landing-v2/`, del paquete v3.1.0 en el commit `1228fa8` y de `verify-site.mjs`/`cobertura.mjs` (02-01-2027), confianza A.
+
+---
+
+## 69 · Conciliación del Conocimiento CENDET y retiro de su carpeta (02-01-2027)
+
+**Qué se concilió.** El paquete local `Curso 03 - Aprender Robótica Móvil\Conocimiento acumulado CENDET\` se contrastó con el conocimiento general de la raíz, con el espejo de `Simulador/Conocimiento acumulado/` y con la copia externa de `Mi curriculum\Documentos probatorios\Investigación\3 años o más\Doctorado CENDET Mecatrónica\Conocimiento acumulado CENDET\`. La información valiosa se integró en modo aditivo y la carpeta local se retiró el 02-01-2027. §55 y §65 conservan el registro histórico de la integración didáctica; §69 es el cierre de la conciliación y del retiro, no una reinterpretación de aquel historial.
+
+### 69.1 Inventario y reconciliación de cifras
+
+| Hecho verificado | Valor adoptado | Fuente |
+|---|---:|---|
+| Paquete local CENDET | 5 365 archivos · 388 316 314 bytes · 15 directorios · 13 documentos de nivel raíz (9 de guía/plan/estado/inventario + 4 núcleo) | [F117·s1] |
+| Copia externa de referencia | 5 364 archivos · 388 275 953 bytes · 15 directorios | [F117·s1] |
+| Comparación local ↔ externa | 5 354 idénticos · 10 distintos (todos documentos de nivel raíz) · 1 solo en la local (`07_TRANSFERENCIA_DIDACTICA.md`, 6 607 bytes) · 0 solo en la externa | [F117·s1] |
+| Archivo de evidencia | 13 documentos en ZIP de 742 780 bytes; SHA-256 `79edcc194564ab03e4853532f021d866ab5222a588c5aa00b962b17cf6257dc8` | [F117·s1] |
+| Resúmenes | 346 archivos `.md`: **345 resúmenes + 1 índice**; el índice enumera **530 entradas con duplicados** | [F117·s1] |
+| Textos OCR | 2 816 archivos en `anexos/ocr/pdfs`: 1 417 `.txt` y 1 399 `.meta.json` | [F117·s1] |
+| Imágenes extraídas | 2 015 archivos | [F117·s1] |
+| Inventario bibliográfico | **568 fuentes** en la hoja «Fuentes APA»; **7 079 pares** en «Cadena de citas»; **67 fuentes actuales** (58 con DOI) | [F118·s1] |
+| Grafo G1 de CENDET | **23 nodos / 22 aristas** (antes `03_GRAFOS.md` hablaba de 19/17) | [F117·s2] |
+| Conocimiento general al iniciar | **583 nodos / 817 aristas**, v2.41, `FS-075` | [F42·§68] |
+| Conocimiento general tras esta fase | **595 nodos / 834 aristas**, v2.42 | [F42·§69] |
+
+**Cifras reconciliadas.** `01_BASE_CONOCIMIENTO.md` hablaba de 530 resúmenes y 370 fuentes; el artefacto verificable contiene 345 resúmenes (más el índice de 530 entradas) y el Excel tiene 568 fuentes. Los 1 399 `.meta.json` no contradicen los 1 417 textos: hay documentos con texto sin ficha meta. Los 9 986 archivos que el propio CENDET declara corresponden a la carpeta doctoral completa, no al paquete derivado de 5 365 archivos. CENDET habla de 41 artículos de wiki y del sitio v3.3.0 como estado; al corte la raíz registra **51 artículos** y el sitio vigente es posterior. Esos datos se conservan fechados como historia.
+
+### 69.2 Fuentes, fallas y grafo
+
+- El paquete se registra como **F117**; el Excel como **F118**; el estado del arte como **F119**. No se reutilizan `F1`–`F12` de CENDET: sus lotes `F1`–`F7` y sus productos `F8`–`F12` tienen otro espacio de nombres. Las equivalencias de mayor valor ya estaban en §55 (F8–F10 → F107–F116), §52.3 (F11) y el análisis de licenciamiento (F12).
+- Las fallas `FS-001`–`FS-016` de CENDET se mapearon contra la bitácora general: `FS-001`→`FS-041`, `FS-002`→`FS-042`, `FS-003`→`FS-043`, `FS-004`→`FS-044`, `FS-005`→`FS-036`, `FS-006`→`FS-040`, `FS-007`→`FS-045`, `FS-008`/`FS-011`→`FS-013`, `FS-009`→`FS-011`, `FS-012`→`FS-022` y `FS-016`→`FS-024`/`FS-057`. Cuatro no tenían equivalente (`FS-010`, `FS-013`, `FS-014`, `FS-015` de CENDET) y se importaron como `FS-078`–`FS-081`. La divergencia de copias se registró como `FS-076`.
+- El grafo incorpora **12 nodos y 17 aristas**: 11 nodos técnicos/proyecto de CENDET (los conceptos de CPG, CNN, agentes, FDI, GA, locomoción, circuito de Chua, `Hexpod_wiki` y el paquete de licenciamiento), el evento `EVT-CENDET-CONSOLIDACION`, 14 aristas adaptadas (se remapearon `DAT-CORPUS-530`, `MOD-DIDAKTIKOS-ROBOTICA` e `INS-SIMULADOR-HEXAPODO` a nodos existentes) y las 3 aristas del evento. Se descartaron 9 nodos históricos, periféricos o ya representados; el detalle está en `_work/_conciliacion_cendet_skills_20270102/matriz_nodos_aristas.csv`. El cierre v2.43 (§70) añadió el nodo `POL-SKILLS-DDKTKS` y sus dos aristas.
+
+### 69.3 Hallazgos científicos, técnicos y de licenciamiento
+
+- **Estado del arte 2005–2026.** La línea evolucionó de circuitos analógicos dedicados (Arena y Fortuna, 2002; chip CPG-CNN, 2006) a CPG con aprendizaje y control tolerante a fallas (CPG-RL de Bellegarda e Ijspeert, 2022; FT-CPG de Zhang et al., 2025; marchas tolerantes de Yang y Kim, 1998). Los problemas abiertos son la tolerancia general en tiempo real ante fallas no previstas y múltiples, la generalización entre cuerpos, la brecha simulación–realidad y la unificación de CPG, CNN y agentes inteligentes. [F119·s3] [F119·s4] [F119·s5]
+- **Modelo CNN del firmware.** El firmware del hexápodo (`Master.c`, `Slave.c`, `Neurona.c`) implementa seis neuronas (una por pata, orden L3·L2·L1·R1·R2·R3), célula de segundo orden con dos estados y dos salidas, μ=0.5, s=1, i1=−0.3, i2=0.3, paso de Euler h=1, salida `y = ½(|x+1| − |x−1|)`, sinapsis fuente→destino y criterio signado `y1 > 0.2`; el PWM es `duty = 87 ± 20·y`. La plantilla base es `chrom_normal_127`. Las ecuaciones y el acoplamiento ya están en §52.3; esta sección añade los coeficientes y la convención que no estaban allí. [F117·s5]
+- **GA determinista.** Población 160, 350 generaciones, elitismo 5 %, torneo k=3, cruza aritmética con ruido, mutación gaussiana (p=0.3, σ=0.2), PRNG `mulberry32(42)`, pesos en [−1,1], objetivo MSE más 0.001·ΣT². Líneas base: 0.4818→0.0409 (normal), 0.6364→0.0327 (una falla), 0.3568→0.0727 (dos fallas); GD 0.3636. Preservar la secuencia exacta del PRNG es una prueba de regresión (`FS-079`). [F117·s5]
+- **Límites que no se convierten en resultados.** El simulador no detecta fallas automáticamente (el usuario las marca) y el prototipo no cerró la FDI física; la ruta didáctica lo declara desde §55. [F117·s4]
+- **Licenciamiento.** El análisis de CENDET concluyó que la combinación original GPL v3 + HEUL es defectuosa: GPL §7 y §10 prohíben restricciones adicionales como «uso educativo exclusivo» o «no comercial»; la figura de «donación al dominio público» del art. 109 LFDA citada en el aviso no existe; el texto GPL estaba mutilado y la aceptación por clonado no es eficaz. El esquema adoptado para el software de investigación es **GPL-3.0-or-later + CC BY 4.0**, con la tesis fuera del repositorio; el simulador web CNN conserva **DRL-1.0** (no open source, sin cesión institucional). El hallazgo se registra como `FS-080` y `FS-081`; **la licencia del sitio y de `Simulador/` no se modifica en esta ejecución**. Queda como decisión abierta del titular y no como cambio silencioso. [F117·s6]
+- **Transferencia didáctica.** La conversión de CENDET en Robótica Móvil (12 módulos, 4 bloques, 60 h) y el despliegue v3.2.0 están en §55.7; los `F01`–`F10` internos de `Hexpod_wiki` se mapearon a `F107`–`F116`. [F117·s4] [F117·s7]
+
+### 69.4 Retiro y archivo
+
+La carpeta local se comparó con hashes de ruta larga y se archivó su delta en `_work/_archivo/Conocimiento_CENDET_20270102/archivo_delta_cendet.zip` antes de borrarla. El ZIP contiene los 13 documentos de nivel raíz, verificados byte a byte; la copia externa de `Mi curriculum` no se modificó y conserva los 5 364 archivos. Las referencias históricas que aún citan la ruta original (por ejemplo, `Hexpod_wiki/04_EJECUCION_DEL_PROMPT.md`) se conservan como historia; las instrucciones vigentes remiten a esta sección o al archivo de evidencia. El borrado se ejecutó sobre la ruta exacta `…\Curso 03 - Aprender Robótica Móvil\Conocimiento acumulado CENDET`, sin comodines y sin tocar otras subcarpetas de `Curso 03`. [F117·s1]
+
+---
+
+## 70 · Biblioteca de skills `ddktks-` y cierre de la normalización (02-01-2027)
+
+**Qué se hizo.** Se analizaron los catálogos activos, se reforzaron las skills existentes que cubrían los flujos de conciliación y gobierno, y se renombraron **19 skills generadas** con el prefijo `ddktks-`: 15 de la raíz y 4 propias de la plataforma. El espejo `ofuscate` se cuenta una sola vez. `generate-image` (externa, MIT), las 3 skills globales Didaktikos, las 9 utilidades globales, las 3 copias anidadas de `wiki_creator` en `Curso 03` y los respaldos históricos quedaron fuera. Las copias instaladas en `.dsh/skills/` y `.agents/skills/` se regeneraron, sin directorios con nombres anteriores. No hizo falta crear una skill nueva: `conocimiento-acumulado-didaktikos` y `wiki_creator` se reforzaron y la primera recibió `scripts/auditar_skills.py`. [F120·s1]
+
+### 70.1 Inventario final
+
+| Capa | Total | Generadas y prefijadas | Externas o fuera de alcance | Observación |
+|---|---:|---:|---|---|
+| Raíz (`SKILL/`) | 16 | 15 | 1 (`generate-image`) | 15 `ddktks-` + 1 externa MIT |
+| DSH (`.dsh/skills/`) | 16 | 15 | 1 | Copias idénticas de la raíz |
+| Antigravity (`.agents/skills/`) | 16 | 15 | 1 | Copias idénticas de la raíz |
+| Plataforma (`Simulador/.agents/skills/`) | 5 | 5 | 0 | 4 propias + espejo `ddktks-ofuscate` |
+| Globales Didaktikos (`~/.gemini/config/skills/`) | 3 | 0 | 3 | No renombradas; deuda declarada |
+| Utilidades globales no Didaktikos | 9 | 0 | 9 | No se tocan |
+| Copias anidadas en `Curso 03` | 3 | 0 | 3 | `wiki_creator` de otro proyecto; no renombrado |
+| Respaldos, paquetes históricos y `Prompts/` | — | — | — | No se renombran ni se reescriben |
+
+### 70.2 Mapa de equivalencias y orden del catálogo
+
+| Bloque | Nombre anterior | Nombre nuevo |
+|---|---|---|
+| Gobernanza y conocimiento | `conocimiento-acumulado-didaktikos` | `ddktks-conocimiento-acumulado` |
+| Gobernanza y conocimiento | `wiki_creator` | `ddktks-wiki-creator` |
+| Editorial y corpus | `traduccion-libros-electromovilidad` | `ddktks-traduccion-libros-electromovilidad` |
+| Editorial y corpus | `escaneos-bitonal-doble-pagina` | `ddktks-escaneos-bitonal-doble-pagina` |
+| Editorial y corpus | `tablas-estilo-vne` | `ddktks-tablas-estilo-vne` |
+| Editorial y corpus | `figuras-tecnicas-es` | `ddktks-figuras-tecnicas-es` |
+| Editorial y corpus | `glosario-electromovilidad` | `ddktks-glosario-electromovilidad` |
+| Editorial y corpus | `diapositivas-didacticas` | `ddktks-diapositivas-didacticas` |
+| Editorial y corpus | `imagenes-diapositivas` | `ddktks-imagenes-diapositivas` |
+| Editorial y corpus | `verificacion-visual-corpus` | `ddktks-verificacion-visual-corpus` |
+| Editorial y corpus | `manual-didactico-vne` | `ddktks-manual-didactico-vne` |
+| Editorial y corpus | `image-classificator` | `ddktks-image-classificator` |
+| Dominio y ofuscación | `canbus-didaktikos` | `ddktks-canbus` |
+| Dominio y ofuscación | `ofuscate` | `ddktks-ofuscate` |
+| Publicación y plataforma | `prompt-servidor-didaktikos` | `ddktks-prompt-servidor` |
+| Publicación y plataforma | `didaktikos-arquitectura-y-desarrollo` | `ddktks-arquitectura-y-desarrollo` |
+| Publicación y plataforma | `didaktikos-bdd-y-migraciones` | `ddktks-bdd-y-migraciones` |
+| Publicación y plataforma | `didaktikos-despliegue-y-ofuscacion` | `ddktks-despliegue-y-ofuscacion` |
+| Publicación y plataforma | `didaktikos-i18n-y-qa` | `ddktks-i18n-y-qa` |
+
+**Exclusiones explícitas.** `generate-image` conserva su nombre por ser externa con licencia MIT. Las globales Didaktikos `didaktikos-wiki-animaciones`, `didaktikos-wiki-curacion` y `procesamiento-imagenes-didaktikos` no se renombran en esta ejecución. Las 3 copias de `wiki_creator` dentro de `Curso 03 - Aprender Robótica Móvil` (en `SKILL`, `.dsh/skills` y `.agents/skills`) pertenecen a otro proyecto y se conservan como deuda. Las copias históricas de `Prompts/`, `Simulador/Prompts servidor/` y `_work*` tampoco se editan.
+
+**Orden canónico.** El catálogo de `SKILL/README.md` quedó organizado en gobernanza y conocimiento, editorial y corpus, dominio y ofuscación, publicación y plataforma, y externas. Las skills de la capa de plataforma se listan aparte en la sección de nomenclatura. El detalle operativo del renombrado y de sus exclusiones está en `ddktks-conocimiento-acumulado/SKILL.md` §8.
+
+### 70.3 Cambios, deriva y verificación
+
+- **Refuerzo de skills:** `ddktks-conocimiento-acumulado` recibió las secciones de conciliación/retiro y de gobierno de nombres, la regla de paridad total, el nuevo caso CENDET y el script de solo lectura `scripts/auditar_skills.py`. `ddktks-wiki-creator` recibió la advertencia de no fusionar en paralelo en proyectos gobernados y actualizó su caso histórico CENDET; su `verificar_skill.py` se corrigió para contar catálogos con subsecciones y no confundir nodos `EVT-` con aristas.
+- **Deriva de `ofuscate`:** el espejo de la plataforma incluía `IoT` en `CLIENT_ROOTS` y la raíz no. Se reconcilió la copia, se sincronizaron raíz y plataforma, ambas se renombraron a `ddktks-ofuscate` y se regeneraron las copias instaladas. Se registró como `FS-077`; la auditoría final no reporta diferencias entre los espejos.
+- **Referencias:** se actualizaron las referencias activas dentro de las skills, `SKILL/README.md`, `SKILL/AGENTS.snippet.md`, `GEMINI.md`, `Simulador/GEMINI.md` y `Simulador/tools/sync-iot-knowledge.py`. No se editaron prompts ejecutados, paquetes de servidor, respaldos ni copias históricas. El catálogo DSH se recarga al iniciar la sesión; en esta ejecución ya se confirmó la nueva lista y el auditor de skills da 0 errores.
+- **Acoplamiento con la reja de validación:** `ddktks-ofuscate/scripts/cobertura.mjs` mantiene `IoT` y la puerta `0 SIN COBERTURA`; la verificación final con la ruta nueva reporta **132 JS** → **58** allowlist · **25** opcionales · **19** excluidos · **25** build-bundle · **5** build-tool. La corrección del espejo elevó el recuento desde los 107 JS que veía la versión incompleta, sin añadir código cliente.
+- **Estado final:** conocimiento v2.43; G14 con **596 nodos / 836 aristas** y 0 errores; paridad total **162/162 archivos**; base CENDET local ausente y copia externa intacta; `verify-site.mjs` en 0 problemas; `cobertura.mjs` en 0 SIN COBERTURA (132 JS); auditoría de skills en 0 errores. El detalle de fuentes queda en F120.
+
+**Fuentes.** [F120·s1]; verificación directa de `SKILL/`, `.dsh/skills/`, `.agents/skills/`, `Simulador/.agents/skills/`, `_work/validate_acumulados.py` y de los comandos de cierre (02-01-2027).

@@ -12,6 +12,8 @@ Reglas vinculantes para todo desarrollo, mantenimiento, migración o despliegue 
 4. **`logica.md`** — Cualquier cambio en lógica de negocio, roles RBAC, flujos, API `/api/v1/*`, simuladores, evaluaciones, wiki o despliegue.
 
 > Ningún prompt se considera terminado si los 4 archivos no reflejan lo ejecutado o si existe divergencia entre la carpeta raíz `Conocimiento acumulado/` y `Simulador/Conocimiento acumulado/`.
+>
+> **Espejo total (02-01-2027):** además de los 4 archivos núcleo, el árbol completo de `Simulador/Conocimiento acumulado/` debe coincidir byte a byte con `Conocimiento acumulado/`; la verificación es `4/4` y paridad total.
 
 ## 2 · Arquitectura y Stack Obligatorio
 
@@ -41,5 +43,5 @@ Reglas vinculantes para todo desarrollo, mantenimiento, migración o despliegue 
 
 1. `node tools/verify-site.mjs` → **0 problemas**.
 2. Si se tocó física/batería/E-Prix: `node tests/battery_validation.test.mjs` (`48/48`) y `node --test web/eprix/tests/*.test.mjs` (`15/15`).
-3. Si se ofusca cliente: mantener fuente clara en `/var/www/simulador`, publicar en `/var/www/didaktikos-prod` y validar `tools/ofuscacion/smoke-obfuscated.mjs` (`5/5 OK`). Todo JS de cliente nuevo o modificado debe registrarse en `tools/ofuscacion/ofuscacion.config.mjs` (`OBFUSCATE_ALLOWLIST`) y pasar la puerta de cobertura de la skill `ofuscate` (`0 SIN COBERTURA`); una página HTML nueva exige `0` `<script>`/`on*`/`style=` inline y alta en `HTML_PAGES` de `verify-site.mjs`.
+3. Si se ofusca cliente: mantener fuente clara en `/var/www/simulador`, publicar en `/var/www/didaktikos-prod` y validar `tools/ofuscacion/smoke-obfuscated.mjs` (`5/5 OK`). Todo JS de cliente nuevo o modificado debe registrarse en `tools/ofuscacion/ofuscacion.config.mjs` (`OBFUSCATE_ALLOWLIST`) y pasar la puerta de cobertura de la skill `ddktks-ofuscate` (`0 SIN COBERTURA`); una página HTML nueva exige `0` `<script>`/`on*`/`style=` inline y alta en `HTML_PAGES` de `verify-site.mjs`.
 4. Confirmar que los **4 archivos de `Conocimiento acumulado`** están actualizados y sincronizados en raíz y en `Simulador/Conocimiento acumulado/`.
